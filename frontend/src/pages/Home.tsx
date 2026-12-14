@@ -1,38 +1,41 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { api } from '../api'
-import { Failed, Loading, Page, Ring, useLoad } from '../ui'
+import { api, nodePath, urls } from '../api'
+import { Bar, Failed, Loading, nodeTitle, Page, Ring, useLoad } from '../ui'
 
 export default function Home() {
-  const { data, error } = useLoad(api.topics, [])
+  const { data, error } = useLoad(api.topics, [], urls.topics)
   if (error) return <Failed error={error} />
   if (!data) return <Loading />
+  // Đang học dở chủ đề nào thì đưa lên đầu; chưa học gì thì gợi ý chủ đề đầu tiên
+  const current = data.find(t => t.done > 0 && t.next) ?? data.find(t => t.next)
+
   return (
     <Page>
-      <section className="hero">
-        <h1>Hôm nay bạn muốn <em>học gì?</em></h1>
-        <p>Chọn một chủ đề. Mỗi ngày gồm lý thuyết và thực hành có đáp án, mỗi tuần một bài test.</p>
-      </section>
-      <div className="topics">
+      {current?.next && (
+        <section className="next">
+          <Ring value={current.total ? current.done / current.total : 0} />
+          <div className="grow">
+            <p className="kicker">{current.done ? 'Học tiếp' : 'Bắt đầu'}</p>
+            <h1>{nodeTitle(current.next)}</h1>
+            <p>{current.title}</p>
+          </div>
+          <Link className="btn" to={nodePath(current.id, current.next)}>Vào học</Link>
+        </section>
+      )}
+
+      <h2 className="label">Tất cả chủ đề</h2>
+      <ul className="cards">
         {data.map((t, i) => {
-          const body = (
+          const inner = (
             <>
-              <div className="topic-head">
-                <span className="pill">{t.status === 'ready' ? `${t.weeks} tuần` : 'Sắp mở'}</span>
-                {t.status === 'ready' && <Ring value={t.total ? t.done / t.total : 0} />}
-              </div>
-              <h2>{t.title}</h2>
-              <p>{t.description}</p>
-              {t.status === 'ready' && <span className="go">{t.done ? 'Học tiếp' : 'Bắt đầu'} <b>→</b></span>}
+              <i className="avatar" aria-hidden>{t.title[0]}</i>
+              <span className="grow"><b>{t.title}</b><small>{t.description}</small></span>
+              {t.status === 'ready' ? <span className="progress"><Bar value={t.total ? t.done / t.total : 0} /><small>{t.done}/{t.total}</small></span> : <small>Sắp mở</small>}
             </>
           )
-          return (
-            <motion.div key={t.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 + i * .1 }} whileHover={t.status === 'ready' ? { y: -4 } : undefined}>
-              {t.status === 'ready' ? <Link to={`/t/${t.id}`} className="card topic">{body}</Link> : <div className="card topic soon">{body}</div>}
-            </motion.div>
-          )
+          return <li key={t.id} className={t.status === 'ready' ? '' : 'locked'} style={{ '--i': i } as React.CSSProperties}>{t.status === 'ready' ? <Link to={`/t/${t.id}`}>{inner}</Link> : <div>{inner}</div>}</li>
         })}
-      </div>
+      </ul>
     </Page>
   )
 }

@@ -8,4 +8,7 @@ public interface ITopicCatalog
 
     /// <summary>Chủ đề đã mở (status ready); ném NotFoundException nếu không có.</summary>
     Topic GetReady(string id);
+
+    /// <summary>Đọc lại toàn bộ bài học từ database.</summary>
+    Task ReloadAsync();
 }

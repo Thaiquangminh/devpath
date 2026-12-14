@@ -27,12 +27,13 @@ public static class LearningPath
             {
                 var p = progress.GetValueOrDefault(d.Number) ?? Progress.Empty;
                 Add($"day-{d.Number}", "day", w.Number, d.Number, d.Title,
-                    weekPassed || (p.Theory && p.Practice), p.Theory, p.Practice);
+                    weekPassed || (p.Theory && (p.Practice || (d.Exercise.Trim().Length == 0 && d.Labs.Count == 0))), p.Theory, p.Practice);
             }
-            Add($"week-{w.Number}", "week", w.Number, null, $"Test tuần {w.Number}", weekPassed);
-            if (w.Number % 4 == 0)
+            if (w.Quiz.Count > 0)
+                Add($"week-{w.Number}", "week", w.Number, null, $"Test tuần {w.Number}", weekPassed);
+            if (w.Number % 4 == 0 && topic.Weeks.Any(x => x.Number > w.Number - 4 && x.Number <= w.Number && x.Quiz.Count > 0))
                 Add($"big-{w.Number}", "big", w.Number, null, $"Test lớn: tuần {w.Number - 3}–{w.Number}", passed.Contains($"big-{w.Number}"));
-            if (w.Number == lastWeek)
+            if (w.Number == lastWeek && topic.Weeks.Any(x => x.Quiz.Count > 0))
                 Add("final", "final", w.Number, null, "Test cuối khóa", passed.Contains("final"));
         }
         return nodes;

@@ -1,6 +1,36 @@
 # Định dạng nội dung
 
-Sửa file xong thì khởi động lại backend (hoặc `docker compose restart app`).
+## Cách nhanh: một file .md là một chủ đề
+
+Trang **Bài học** có nút **Tải file mẫu** và ô gõ trực tiếp.
+
+    # Tên chủ đề
+    Một dòng mô tả
+
+    ## Bài: Tên bài
+    Lý thuyết
+    ### Bài tập
+    Đề bài
+    ### Đáp án
+    Đáp án
+
+    ## Test
+    ### Câu hỏi?
+    - [x] Đúng
+    - [ ] Sai
+    > Giải thích
+
+Bài tập, đáp án, test đều không bắt buộc. Mỗi phần Test kết thúc một tuần; không có Test thì cứ 7 bài thành một tuần. Upload lại file cùng tên chủ đề sẽ thay toàn bộ nội dung cũ, giữ tiến độ theo số thứ tự bài.
+
+## Cách đầy đủ: nhiều file
+
+Bài học nằm trong database. Thêm hoặc sửa bằng trang **Quản lý bài học**, có hiệu lực ngay, không cần khởi động lại. Sửa file trong `content/` trên máy **không** làm đổi bài đã nạp: hãy upload lại.
+
+Upload được:
+- một file `.zip` chứa thư mục chủ đề (tên thư mục là mã chủ đề: chữ thường không dấu, số, gạch ngang);
+- hoặc các file `.md`, `.sql` lẻ vào một chủ đề đã chọn. File có tên trùng nhau giữa các tuần (`week.md`, `quiz.md`) thì phải dùng zip.
+
+Upload chỉ thêm và ghi đè file, không xóa file cũ. Muốn bỏ một file thì tải chủ đề về, xóa chủ đề, rồi upload lại bản đã bỏ file. Cả chủ đề được kiểm tra trước khi lưu; sai một chỗ thì không lưu gì. Giới hạn: 20 MB mỗi lần gửi, 30 MB sau khi giải nén.
 
     content/<chủ-đề>/topic.md
     content/<chủ-đề>/week-01/week.md
@@ -58,4 +88,4 @@ Bài lab SQL đặt cạnh file ngày, phải có đủ cặp đề và đáp á
 Vị trí đáp án được xáo khi ra đề.
 
 ## Thêm chủ đề mới
-Tạo thư mục mới trong `content/` theo cấu trúc trên, đánh số tuần liên tục từ 1 và số ngày không trùng nhau.
+Tạo thư mục theo cấu trúc trên, nén thành zip rồi upload; đánh số tuần liên tục từ 1 và số ngày không trùng nhau.

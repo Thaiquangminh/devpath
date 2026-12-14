@@ -8,6 +8,13 @@ public sealed class DatabaseInitializer(NpgsqlDataSource source)
     public async Task InitAsync()
     {
         await using var cmd = source.CreateCommand("""
+            CREATE TABLE IF NOT EXISTS content_files (
+                topic_id   text        NOT NULL,
+                path       text        NOT NULL,
+                body       text        NOT NULL,
+                updated_at timestamptz NOT NULL DEFAULT now(),
+                PRIMARY KEY (topic_id, path)
+            );
             CREATE TABLE IF NOT EXISTS progress (
                 topic_id      text        NOT NULL,
                 day           int         NOT NULL,

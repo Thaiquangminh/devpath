@@ -8,5 +8,11 @@
 | PUT | /api/topics/{topic}/days/{n}/progress | `{theory?, practice?, note?}` |
 | GET | /api/topics/{topic}/quizzes/{id} | đề thi: `week-1`, `big-4`, `final` |
 | POST | /api/topics/{topic}/quizzes/{id} | `{attemptNo, answers}`; trả điểm và giải thích |
+| GET | /api/library | chủ đề đang có trong database |
+| POST | /api/library/upload | form `files` (zip hoặc .md/.sql), `topicId` tùy chọn |
+| GET | /api/library/{topic}/download | tải chủ đề về dạng zip |
+| DELETE | /api/library/{topic} | xóa bài học của chủ đề (giữ tiến độ) |
 
-Luật khóa nằm ở `Path.cs`, cách ra đề ở `Quizzes.cs`.
+Hai lệnh ghi của library cần header `X-DevPath: 1`.
+
+Luật khóa nằm ở `Application/Learning/`, cách ra đề ở `Application/Quizzes/`.

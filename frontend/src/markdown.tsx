@@ -2,13 +2,44 @@ import { useMemo } from 'react'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import hljs from 'highlight.js/lib/core'
+import bash from 'highlight.js/lib/languages/bash'
+import csharp from 'highlight.js/lib/languages/csharp'
+import dockerfile from 'highlight.js/lib/languages/dockerfile'
+import javascript from 'highlight.js/lib/languages/javascript'
+import json from 'highlight.js/lib/languages/json'
 import sql from 'highlight.js/lib/languages/sql'
-hljs.registerLanguage('sql', sql)
+import yaml from 'highlight.js/lib/languages/yaml'
 
-export const Markdown = ({ text }: { text: string }) => {
-  const html = useMemo(() => DOMPurify.sanitize(marked.parse(text, { async: false, breaks: true }) as string), [text])
-  return <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+for (const [name, language] of Object.entries({ bash, csharp, dockerfile, javascript, json, sql, yaml }))
+  hljs.registerLanguage(name, language)
+
+export interface Heading { id: string; level: number; text: string }
+
+/** Markdown → HTML đã làm sạch, tô màu code và gắn id cho tiêu đề để làm mục lục. */
+export function render(text: string) {
+  const holder = document.createElement('template')
+  holder.innerHTML = DOMPurify.sanitize(marked.parse(text, { async: false, breaks: true }) as string)
+  const headings: Heading[] = []
+  holder.content.querySelectorAll('h2,h3,h4').forEach((h, i) => {
+    h.id = `muc-${i}`
+    headings.push({ id: h.id, level: Number(h.tagName[1]), text: h.textContent ?? '' })
+  })
+  holder.content.querySelectorAll<HTMLElement>('pre code[class*=language-]').forEach(code => {
+    const lang = /language-([\w#-]+)/.exec(code.className)?.[1] ?? ''
+    if (hljs.getLanguage(lang)) code.innerHTML = hljs.highlight(code.textContent ?? '', { language: lang }).value
+  })
+  holder.content.querySelectorAll('table').forEach(table => {
+    const wrap = document.createElement('div')
+    wrap.className = 'table'
+    table.replaceWith(wrap)
+    wrap.append(table)
+  })
+  return { html: holder.innerHTML, headings }
 }
+
+export const Html = ({ html }: { html: string }) => <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+
+export const Markdown = ({ text }: { text: string }) => <Html html={useMemo(() => render(text).html, [text])} />
 
 export const Sql = ({ code }: { code: string }) => {
   const html = useMemo(() => hljs.highlight(code, { language: 'sql' }).value, [code])

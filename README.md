@@ -1,6 +1,8 @@
 # DevPath: app học theo lộ trình
 
-React (frontend) · C# .NET 8 (backend) · PostgreSQL 16 (tiến độ học) · nội dung là file Markdown trong `content/`.
+React (frontend) · C# .NET 8 (backend) · PostgreSQL 16 (bài học và tiến độ học).
+
+Bài học được upload ở trang **Quản lý bài học** (file .zip hoặc .md lẻ) và có hiệu lực ngay. Thư mục `content/` chỉ dùng để nạp lần đầu khi database chưa có bài nào.
 
 ## Chạy nhanh bằng Docker (chỉ cần Docker Desktop)
 
@@ -34,12 +36,12 @@ Sau đó đổi `Port=5433` thành cổng của bạn (thường là 5432) trong
 
 ## Cấu trúc
 
-    content/            bài học (.md), bài lab (.sql)
+    content/            bài học mẫu (.md, .sql), nạp vào database ở lần chạy đầu
     backend/DevPath.Api API C#
       Controllers/      nhận request, trả response
-      Application/      nghiệp vụ, mỗi mảng một thư mục (Topics, Days, Quizzes, Learning)
+      Application/      nghiệp vụ, mỗi mảng một thư mục (Topics, Days, Quizzes, Learning, Library)
       Models/           kiểu dữ liệu
-      Data/             đọc nội dung (Catalog) và truy vấn DB (Repository)
+      Data/             phân tích nội dung (Catalog) và truy vấn DB (Repository)
       DatabaseContext/  tạo bảng
       Exceptions/       lỗi nghiệp vụ và đổi thành mã HTTP
       Extensions/       phục vụ giao diện đã build
@@ -48,4 +50,4 @@ Sau đó đổi `Port=5433` thành cổng của bạn (thường là 5432) trong
 
 App dành cho một người dùng trên máy cá nhân: **không có đăng nhập**, đừng mở ra internet.
 
-Làm lại từ đầu: `docker compose down -v` (xóa toàn bộ tiến độ).
+Làm lại từ đầu: `docker compose down -v` (xóa toàn bộ tiến độ và bài đã upload).

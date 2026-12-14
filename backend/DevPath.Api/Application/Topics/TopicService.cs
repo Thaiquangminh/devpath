@@ -1,6 +1,7 @@
 using DevPath.Api.Application.Learning;
 using DevPath.Api.Application.Topics.Response;
 using DevPath.Api.Data.Catalog;
+using DevPath.Api.Models.Learning;
 
 namespace DevPath.Api.Application.Topics;
 
@@ -13,13 +14,15 @@ public sealed class TopicService(ITopicCatalog catalog, ILearningStateService le
         {
             var total = 0;
             var done = 0;
+            Node? next = null;
             if (t.Status == "ready")
             {
                 var state = await learning.GetAsync(t);
                 total = state.Nodes.Count;
                 done = state.Nodes.Count(n => n.Status == "done");
+                next = state.Nodes.FirstOrDefault(n => n.Status != "done");
             }
-            result.Add(new TopicSummaryResponse(t.Id, t.Title, t.Description, t.Status, total, done, t.Weeks.Count));
+            result.Add(new TopicSummaryResponse(t.Id, t.Title, t.Description, t.Status, total, done, t.Weeks.Count, next));
         }
         return result;
     }

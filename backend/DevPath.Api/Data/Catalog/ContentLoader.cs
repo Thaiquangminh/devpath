@@ -3,66 +3,83 @@ using DevPath.Api.Models.Catalog;
 
 namespace DevPath.Api.Data.Catalog;
 
-/// <summary>Đọc toàn bộ nội dung học từ thư mục content/ (file .md và .sql).</summary>
+/// <summary>
+/// Dựng một chủ đề từ bộ file của nó. Khóa là đường dẫn trong chủ đề, ví dụ "week-01/day-001.md".
+/// Sai định dạng thì ném FormatException kèm tên file.
+/// </summary>
 public static class ContentLoader
 {
-    public static List<Topic> Load(string root)
+    public static Topic LoadTopic(string id, IReadOnlyDictionary<string, string> files)
     {
-        if (!Directory.Exists(root)) throw new DirectoryNotFoundException($"Không thấy thư mục nội dung: {root}");
-        return Directory.GetDirectories(root)
-            .Where(d => File.Exists(Path.Combine(d, "topic.md")))
-            .Select(LoadTopic)
-            .OrderBy(t => t.Order)
-            .ToList();
+        if (!files.ContainsKey("topic.md")) throw new FormatException("Thiếu file topic.md");
+        var (meta, _) = Parse(files, "topic.md");
+        var weeks = files.Keys.Where(p => p.Contains('/')).Select(p => p[..p.IndexOf('/')]).Distinct()
+            .Select(dir => LoadWeek(files, dir)).OrderBy(w => w.Number).ToList();
+        var status = meta.GetValueOrDefault("status", "ready");
+
+        for (var i = 0; i < weeks.Count; i++)
+            if (weeks[i].Number != i + 1)
+                throw new FormatException($"Số tuần phải liên tục từ 1: đang thiếu hoặc trùng ở tuần {i + 1}");
+        var repeated = weeks.SelectMany(w => w.Days).GroupBy(d => d.Number).FirstOrDefault(g => g.Count() > 1);
+        if (repeated is not null) throw new FormatException($"Ngày {repeated.Key} bị trùng");
+        if (status == "ready" && weeks.Count == 0)
+            throw new FormatException("Chủ đề chưa có tuần nào. Thêm week-01/ hoặc đặt status: soon trong topic.md");
+
+        return new Topic(id, Required(meta, "title", "topic.md"), meta.GetValueOrDefault("description", ""),
+            Number(meta.GetValueOrDefault("order", "99"), "topic.md"), status, weeks);
     }
 
-    private static Topic LoadTopic(string dir)
+    private static Week LoadWeek(IReadOnlyDictionary<string, string> files, string dir)
     {
-        var (meta, _) = Parse(Path.Combine(dir, "topic.md"));
-        var weeks = Directory.GetDirectories(dir, "week-*").Select(LoadWeek).OrderBy(w => w.Number).ToList();
-        return new Topic(Path.GetFileName(dir), meta["title"], meta.GetValueOrDefault("description", ""),
-            int.Parse(meta.GetValueOrDefault("order", "99")), meta.GetValueOrDefault("status", "ready"), weeks);
-    }
+        var weekFile = $"{dir}/week.md";
+        if (!files.ContainsKey(weekFile)) throw new FormatException($"Thiếu file {weekFile}");
+        var (meta, _) = Parse(files, weekFile);
+        var number = Number(Required(meta, "week", weekFile), weekFile);
+        var days = files.Keys.Where(p => p.StartsWith($"{dir}/day-") && p.EndsWith(".md"))
+            .Select(p => LoadDay(files, p)).OrderBy(d => d.Number).ToList();
+        if (days.Count == 0) throw new FormatException($"{dir}: chưa có file day-NNN.md nào");
 
-    private static Week LoadWeek(string dir)
-    {
-        var (meta, _) = Parse(Path.Combine(dir, "week.md"));
-        var days = Directory.GetFiles(dir, "day-*.md").Select(LoadDay).OrderBy(d => d.Number).ToList();
-        var number = int.Parse(meta["week"]);
-        var examFile = new[] { "big-exam.md", "final-exam.md" }.Select(f => Path.Combine(dir, f)).FirstOrDefault(File.Exists);
         Exam? exam = null;
+        var examFile = new[] { $"{dir}/big-exam.md", $"{dir}/final-exam.md" }.FirstOrDefault(files.ContainsKey);
         if (examFile is not null)
         {
-            var (m, body) = Parse(examFile);
+            var (m, body) = Parse(files, examFile);
             var s = Sections(body);
-            exam = new Exam(m["title"], s.GetValueOrDefault("exercise", ""), s.GetValueOrDefault("answer", ""));
+            exam = new Exam(Required(m, "title", examFile), s.GetValueOrDefault("exercise", ""), s.GetValueOrDefault("answer", ""));
         }
-        var quizFile = Path.Combine(dir, "quiz.md");
-        var quiz = File.Exists(quizFile) ? LoadQuiz(quizFile, number) : new List<Question>();
-        return new Week(number, meta["title"], meta.GetValueOrDefault("focus", ""), days, quiz, exam);
+        var quizFile = $"{dir}/quiz.md";
+        var quiz = files.ContainsKey(quizFile) ? LoadQuiz(files, quizFile, number) : [];
+        return new Week(number, Required(meta, "title", weekFile), meta.GetValueOrDefault("focus", ""), days, quiz, exam);
     }
 
-    private static Day LoadDay(string file)
+    private static Day LoadDay(IReadOnlyDictionary<string, string> files, string file)
     {
-        var (meta, body) = Parse(file);
+        var (meta, body) = Parse(files, file);
         var s = Sections(body);
+        if (!s.ContainsKey("theory")) throw new FormatException($"{file}: thiếu dòng <!-- theory -->");
         var stem = file[..^3];
         var labs = new List<Lab>();
         foreach (var (id, title) in new[] { ("notebook", "Thực hành theo sổ tay SQL"), ("big", "Bộ bài SQL lớn") })
         {
-            var task = $"{stem}.{id}.task.sql";
-            var answer = $"{stem}.{id}.answer.sql";
-            if (File.Exists(task) && File.Exists(answer))
-                labs.Add(new Lab(id, title, File.ReadAllText(task), File.ReadAllText(answer)));
+            if (files.TryGetValue($"{stem}.{id}.task.sql", out var task) &&
+                files.TryGetValue($"{stem}.{id}.answer.sql", out var answer))
+                labs.Add(new Lab(id, title, task, answer));
         }
-        return new Day(int.Parse(meta["day"]), meta["title"], meta.GetValueOrDefault("goal", ""), meta.GetValueOrDefault("output", ""),
-            s.GetValueOrDefault("theory", ""), s.GetValueOrDefault("exercise", ""), s.GetValueOrDefault("answer", ""), labs);
+        return new Day(Number(Required(meta, "day", file), file), Required(meta, "title", file),
+            meta.GetValueOrDefault("goal", ""), meta.GetValueOrDefault("output", ""),
+            s["theory"], s.GetValueOrDefault("exercise", ""), s.GetValueOrDefault("answer", ""), labs);
     }
 
+    private static string Required(Dictionary<string, string> meta, string key, string file) =>
+        meta.TryGetValue(key, out var v) && v.Length > 0 ? v : throw new FormatException($"{file}: thiếu dòng '{key}:'");
+
+    private static int Number(string value, string file) =>
+        int.TryParse(value, out var n) ? n : throw new FormatException($"{file}: '{value}' không phải số");
+
     // Định dạng: "## câu hỏi", các dòng "- [x] đúng" / "- [ ] sai", dòng "> giải thích".
-    private static List<Question> LoadQuiz(string file, int week)
+    private static List<Question> LoadQuiz(IReadOnlyDictionary<string, string> files, string file, int week)
     {
-        var (_, body) = Parse(file);
+        var (_, body) = Parse(files, file);
         var list = new List<Question>();
         foreach (var block in Regex.Split(body, @"^## ", RegexOptions.Multiline).Skip(1))
         {
@@ -77,9 +94,9 @@ public static class ContentLoader
         return list;
     }
 
-    private static (Dictionary<string, string> Meta, string Body) Parse(string file)
+    private static (Dictionary<string, string> Meta, string Body) Parse(IReadOnlyDictionary<string, string> files, string file)
     {
-        var text = File.ReadAllText(file).Replace("\r\n", "\n");
+        var text = files[file].TrimStart('\uFEFF').Replace("\r\n", "\n");
         var meta = new Dictionary<string, string>();
         var m = Regex.Match(text, @"\A---\n(.*?)\n---\n", RegexOptions.Singleline);
         if (!m.Success) throw new FormatException($"{file}: thiếu phần đầu ---");
