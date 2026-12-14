@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_DB: devpath, POSTGRES_USER: devpath, POSTGRES_PASSWORD: devpath }
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devpath -d devpath"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    profiles: ["full"]
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=devpath;Username=devpath;Password=devpath"
+      ContentDir: /content
+      Urls: "http://0.0.0.0:8080"
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./content:/content:ro"]
+volumes:
+  pgdata:

@@ -1,0 +1,258 @@
+-- =====================================================================
+-- LAB NGÀY 013 — PHÂN TRANG: OFFSET/LIMIT VÀ KEYSET (SEEK) PAGINATION
+-- Dữ liệu: TPC-H (sf=1) trong PostgreSQL, database tpch — DBeaver
+-- Bài làm trong schema lab (tự tạo ở Phần 0, tự dọn ở cuối file)
+-- Đầu ra theo lộ trình: Chọn cách phân trang cho một endpoint và nêu trade-off.
+-- Thời lượng gợi ý: ~2 giờ 20 phút
+--
+-- CÁCH LÀM
+--   1. Mở file này trong DBeaver (File → Open File), gắn với kết nối PostgreSQL tpch.
+--   2. Làm lần lượt từng phần. Chỗ nào ghi  -- TODO  là chỗ bạn tự viết.
+--   3. Với bài dự đoán: viết DỰ ĐOÁN vào comment trước khi chạy.
+--   4. Điền phần GHI CHÚ ở cuối mỗi phần. Đáp án ở ngay_013_dap_an.sql (chỉ xem sau khi làm).
+--   Chạy 1 câu: đặt con trỏ vào câu đó → Ctrl+Enter.  Chạy cả khối: bôi đen → Ctrl+Enter.
+--
+-- LƯU Ý: So sánh hai kiểu phân trang trên lab.orders (khoảng 1.5 triệu dòng ở scale lớn). Ghi lại Execution Time và số dòng bị đọc.
+-- =====================================================================
+
+
+-- =====================================================================
+-- PHẦN 0 — CHUẨN BỊ VÀ KIỂM TRA DỮ LIỆU (5 phút)
+-- Bài học từ Ngày 003: luôn kiểm tra dữ liệu trước khi phân tích.
+-- Kết quả đúng: region 5 | nation 25 | supplier 10000 | customer 150000 | part 200000 | partsupp 800000 | orders 1500000 | lineitem ~6001215
+-- =====================================================================
+-- Chạy khối chuẩn bị này TRƯỚC (có thể mất vài chục giây):
+CREATE SCHEMA IF NOT EXISTS lab;
+DROP TABLE IF EXISTS lab.orders;
+CREATE TABLE lab.orders AS SELECT * FROM public.orders;
+CREATE UNIQUE INDEX ux_o_key ON lab.orders (o_orderkey);
+CREATE INDEX idx_o_date_key ON lab.orders (o_orderdate DESC, o_orderkey DESC);
+VACUUM (ANALYZE) lab.orders;
+SET search_path = lab, public;
+
+SELECT 'region' AS bang, COUNT(*) AS so_dong FROM region   UNION ALL
+SELECT 'nation',         COUNT(*)            FROM nation   UNION ALL
+SELECT 'supplier',       COUNT(*)            FROM supplier UNION ALL
+SELECT 'customer',       COUNT(*)            FROM customer UNION ALL
+SELECT 'part',           COUNT(*)            FROM part     UNION ALL
+SELECT 'partsupp',       COUNT(*)            FROM partsupp UNION ALL
+SELECT 'orders',         COUNT(*)            FROM orders   UNION ALL
+SELECT 'lineitem',       COUNT(*)            FROM lineitem;
+
+
+-- =====================================================================
+-- PHẦN 1 — VÍ DỤ MẪU (đọc hiểu, đã có lời giải) (15 phút)
+-- Chạy từng câu, đọc kết quả và phần giải thích. Đây là khuôn mẫu cho các phần sau.
+-- =====================================================================
+
+-- Ví dụ 1:
+-- Trang 1 bằng OFFSET: 20 đơn mới nhất (ORDER BY o_orderdate DESC, o_orderkey DESC).
+SELECT o_orderkey, o_orderdate, o_totalprice FROM lab.orders ORDER BY o_orderdate DESC, o_orderkey DESC LIMIT 20 OFFSET 0;
+
+-- Ví dụ 2:
+-- Trang 5 bằng OFFSET (mỗi trang 20 dòng).
+SELECT o_orderkey, o_orderdate FROM lab.orders ORDER BY o_orderdate DESC, o_orderkey DESC LIMIT 20 OFFSET 80;
+
+
+-- =====================================================================
+-- PHẦN 2 — CƠ BẢN: ÁP DỤNG TRỰC TIẾP (25 phút)
+-- Đề bài ngắn, dùng đúng kiến thức vừa học. Làm lần lượt từng bài.
+-- =====================================================================
+
+-- Bài 2.1
+-- Tại sao phải có tiêu chí sắp xếp ổn định (thêm o_orderkey làm tie-breaker)? Thử bỏ o_orderkey và so sánh hai lần chạy với OFFSET.
+-- TODO
+
+
+-- Bài 2.2
+-- EXPLAIN ANALYZE trang 1 và trang 10000 (OFFSET 199980) bằng OFFSET. Dòng nào bị đọc?
+-- TODO
+
+
+-- Bài 2.3
+-- Lấy trang kế tiếp bằng keyset: biết dòng cuối trang trước là (o_orderdate, o_orderkey) = (D, K), viết truy vấn lấy 20 dòng tiếp theo bằng so sánh hàng.
+-- TODO
+
+
+-- Bài 2.4
+-- EXPLAIN ANALYZE keyset ở trang sâu với giá trị cố định (1994-01-01, 3000000) và so sánh với OFFSET sâu.
+-- TODO
+
+
+-- Bài 2.5
+-- Đếm tổng số trang bằng count(*): vì sao tốn kém? EXPLAIN ANALYZE.
+-- TODO
+
+
+-- GHI CHÚ PHẦN 2:
+--   Bài nào bạn làm sai hoặc phải xem gợi ý? Vì sao?
+--   ...
+
+
+-- =====================================================================
+-- PHẦN 3 — TRUNG BÌNH: KẾT HỢP NHIỀU KHÁI NIỆM (35 phút)
+-- Cần kết hợp nhiều khái niệm hoặc một bước trung gian. Nếu kẹt quá 10 phút, xem gợi ý trong phần Giải thích của file đáp án rồi tự viết lại.
+-- =====================================================================
+
+-- Bài 3.1
+-- Kỹ thuật has_next: lấy 21 dòng thay vì 20 để biết còn trang sau không; trả cờ has_next.
+-- TODO
+
+
+-- Bài 3.2
+-- Keyset đơn giản với cột duy nhất: phân trang theo o_orderkey tăng dần, trang kế dùng o_orderkey > last.
+-- TODO
+
+
+-- Bài 3.3
+-- Phân trang ngược (trang trước): dùng điều kiện > rồi sắp ngược, rồi đảo lại kết quả bằng subquery.
+-- TODO
+
+
+-- Bài 3.4
+-- Keyset có bộ lọc: chỉ đơn trạng thái 'O', phân trang theo (o_orderdate DESC, o_orderkey DESC). Cần index gì?
+-- TODO
+
+
+-- Bài 3.5
+-- Cursor token: biểu diễn (o_orderdate, o_orderkey) thành chuỗi base64 và giải mã lại bằng SQL.
+-- TODO
+
+
+-- Bài 3.6
+-- Giới hạn kích thước trang: viết biểu thức LEAST(GREATEST(x,1),100) để ép page size về [1,100].
+-- TODO
+
+
+-- Bài 3.7
+-- Window function row_number() không thay thế được keyset: EXPLAIN ANALYZE phân trang dạng row_number() BETWEEN 199981 AND 200000.
+-- TODO
+
+
+-- GHI CHÚ PHẦN 3:
+--   Bài nào bạn làm sai hoặc phải xem gợi ý? Vì sao?
+--   ...
+
+
+-- =====================================================================
+-- PHẦN 4 — NÂNG CAO: ĐO, SO SÁNH VÀ GIẢI THÍCH (20 phút)
+-- Bài khó: có đo đạc, so sánh hai cách làm hoặc giải thích bằng lời. Ghi số đo thật của bạn vào comment.
+-- =====================================================================
+
+-- Bài 4.1
+-- Keyset hai cột với hướng sắp xếp lẫn lộn (o_orderdate DESC, o_orderkey ASC). Viết điều kiện trang kế đúng.
+-- TODO
+
+
+-- Bài 4.2
+-- Keyset với cột có thể NULL: thiết kế quy tắc xử lý (NULLS LAST) bằng ví dụ với bảng nhỏ.
+-- TODO
+
+
+-- Bài 4.3
+-- Tìm kiếm kết hợp: lọc theo khoảng ngày + keyset. Viết truy vấn và EXPLAIN.
+-- TODO
+
+
+-- Bài 4.4
+-- Đo cụ thể: trang 1, 100, 1000, 10000 bằng OFFSET; ghi bảng thời gian (chạy từng EXPLAIN ANALYZE).
+-- TODO
+
+
+-- GHI CHÚ PHẦN 4:
+--   Bài nào bạn làm sai hoặc phải xem gợi ý? Vì sao?
+--   ...
+
+
+-- =====================================================================
+-- PHẦN 5 — BẪY: DỰ ĐOÁN TRƯỚC KHI CHẠY (15 phút)
+-- Viết DỰ ĐOÁN của bạn vào comment TRƯỚC khi chạy, rồi chạy và ghi THỰC TẾ. Chỗ nào dự đoán sai chính là chỗ cần học.
+-- =====================================================================
+
+-- Bài 5.1
+-- Dự đoán: dữ liệu bị chèn thêm giữa hai lần xem trang thì OFFSET gây hiện tượng gì? Mô phỏng.
+-- DỰ ĐOÁN: ...
+-- THỰC TẾ: ...
+-- TODO
+
+
+-- Bài 5.2
+-- Dự đoán: nếu chỉ dùng điều kiện o_orderdate < last_date (thiếu tie-breaker), có mất dòng không?
+-- DỰ ĐOÁN: ...
+-- THỰC TẾ: ...
+-- TODO
+
+
+-- Bài 5.3
+-- Dự đoán: OFFSET lớn hơn tổng số dòng trả về gì?
+-- DỰ ĐOÁN: ...
+-- THỰC TẾ: ...
+-- TODO
+
+
+-- GHI CHÚ PHẦN 5:
+--   Bài nào bạn làm sai hoặc phải xem gợi ý? Vì sao?
+--   ...
+
+
+-- =====================================================================
+-- PHẦN 6 — SỬA LỖI: TÌM CHỖ SAI (10 phút)
+-- Mỗi đề có một chỗ sai hoặc không tối ưu. Tìm ra và viết lại đúng.
+-- =====================================================================
+
+-- Bài 6.1
+-- Sửa: SELECT * FROM lab.orders LIMIT 20 OFFSET -5 — cách chặn offset âm ở phía server.
+-- TODO
+
+
+-- Bài 6.2
+-- Sửa lỗi: WHERE (o_orderdate, o_orderkey) < ('1996-01-01') thiếu một phần tử của hàng.
+-- TODO
+
+
+-- GHI CHÚ PHẦN 6:
+--   Bài nào bạn làm sai hoặc phải xem gợi ý? Vì sao?
+--   ...
+
+
+-- =====================================================================
+-- PHẦN 7 — THỰC CHIẾN: BÀI TỔNG HỢP THEO LỘ TRÌNH (5 phút)
+-- Bài tổng hợp đúng với "Đầu ra theo lộ trình". Làm xong là đã có sản phẩm để lưu vào sổ.
+-- =====================================================================
+
+-- Bài 7.1
+-- Thiết kế API danh sách mèo của CatHub: GET /cats?limit=20&cursor=... Viết truy vấn SQL parameterized (dùng PREPARE) với keyset theo (tao_luc DESC, id DESC) trên bảng giả lập.
+-- TODO
+
+
+-- GHI CHÚ PHẦN 7:
+--   Bài nào bạn làm sai hoặc phải xem gợi ý? Vì sao?
+--   ...
+
+
+-- =====================================================================
+-- PHẦN 8 — TỔNG KẾT (đầu ra theo lộ trình) (10 phút)
+-- Tự trả lời bằng lời của bạn, ngắn gọn:
+-- =====================================================================
+
+-- 1. Điều quan trọng nhất bạn rút ra về "Phân trang: OFFSET/LIMIT và keyset (seek) pagination" hôm nay là gì (tối đa 3 câu)?
+--    ...
+
+-- 2. Bài nào khó nhất và bạn tìm ra cách làm như thế nào?
+--    ...
+
+-- 3. Lỗi hoặc bẫy dễ gặp nhất ở chủ đề này và cách tránh?
+--    ...
+
+-- 4. Một lỗi sai bạn mắc trong lab này và cách bạn phát hiện ra nó:
+--    ...
+
+-- 5. Đầu ra theo lộ trình đã xong chưa? → Chọn cách phân trang cho một endpoint và nêu trade-off.
+--    ...
+
+
+-- =====================================================================
+-- PHẦN CUỐI — DỌN DẸP (chạy khi làm xong tất cả) (1 phút)
+-- =====================================================================
+DROP SCHEMA lab CASCADE;
+RESET search_path;
