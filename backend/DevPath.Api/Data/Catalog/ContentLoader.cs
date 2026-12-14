@@ -1,13 +1,7 @@
 using System.Text.RegularExpressions;
+using DevPath.Api.Models.Catalog;
 
-namespace DevPath.Api;
-
-public record Lab(string Id, string Title, string Task, string Answer);
-public record Day(int Number, string Title, string Goal, string Output, string Theory, string Exercise, string Answer, List<Lab> Labs);
-public record Question(string Id, string Text, List<string> Options, int Correct, string Explain);
-public record Exam(string Title, string Exercise, string Answer);
-public record Week(int Number, string Title, string Focus, List<Day> Days, List<Question> Quiz, Exam? Exam);
-public record Topic(string Id, string Title, string Description, int Order, string Status, List<Week> Weeks);
+namespace DevPath.Api.Data.Catalog;
 
 /// <summary>Đọc toàn bộ nội dung học từ thư mục content/ (file .md và .sql).</summary>
 public static class ContentLoader

@@ -1,9 +1,7 @@
-namespace DevPath.Api;
+using DevPath.Api.Models.Catalog;
+using DevPath.Api.Models.Learning;
 
-public record Progress(bool Theory, bool Practice, string Note);
-
-/// <summary>Một chặng trên lộ trình: bài học, test tuần, test lớn hoặc test cuối khóa.</summary>
-public record Node(string Id, string Type, int Week, int? Day, string Title, string Status, bool TheoryDone, bool PracticeDone);
+namespace DevPath.Api.Application.Learning;
 
 /// <summary>Quy tắc khóa bài: lộ trình là một đường thẳng, chặng sau chỉ mở khi mọi chặng trước đã xong.</summary>
 public static class LearningPath
@@ -27,7 +25,7 @@ public static class LearningPath
             var weekPassed = passed.Contains($"week-{w.Number}");
             foreach (var d in w.Days)
             {
-                var p = progress.GetValueOrDefault(d.Number) ?? new Progress(false, false, "");
+                var p = progress.GetValueOrDefault(d.Number) ?? Progress.Empty;
                 Add($"day-{d.Number}", "day", w.Number, d.Number, d.Title,
                     weekPassed || (p.Theory && p.Practice), p.Theory, p.Practice);
             }

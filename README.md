@@ -36,6 +36,13 @@ Sau đó đổi `Port=5433` thành cổng của bạn (thường là 5432) trong
 
     content/            bài học (.md), bài lab (.sql)
     backend/DevPath.Api API C#
+      Controllers/      nhận request, trả response
+      Application/      nghiệp vụ, mỗi mảng một thư mục (Topics, Days, Quizzes, Learning)
+      Models/           kiểu dữ liệu
+      Data/             đọc nội dung (Catalog) và truy vấn DB (Repository)
+      DatabaseContext/  tạo bảng
+      Exceptions/       lỗi nghiệp vụ và đổi thành mã HTTP
+      Extensions/       phục vụ giao diện đã build
     frontend/           React + Vite
     docs/               định dạng nội dung, API
 

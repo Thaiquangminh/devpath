@@ -1,9 +1,10 @@
-namespace DevPath.Api;
+using DevPath.Api.Models.Catalog;
+using DevPath.Api.Models.Learning;
 
-public record ShuffledQuestion(Question Source, List<string> Options, int Correct);
+namespace DevPath.Api.Application.Quizzes;
 
 /// <summary>Chọn câu và xáo đáp án. Cùng (topic, quiz, lần thi) luôn ra cùng một đề nên server không cần lưu đề.</summary>
-public static class Quizzes
+public static class QuizBuilder
 {
     public const int WeekPass = 70;
     public const int TestOutPass = 80;

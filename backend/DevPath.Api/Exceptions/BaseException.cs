@@ -1,0 +1,17 @@
+namespace DevPath.Api.Exceptions;
+
+/// <summary>Lỗi nghiệp vụ: service ném ra, BaseExceptionHandler đổi thành mã HTTP.</summary>
+public abstract class BaseException(int statusCode, string? message = null) : Exception(message)
+{
+    public int StatusCode { get; } = statusCode;
+    public string? Detail { get; } = message;
+}
+
+public sealed class BadRequestException(string message) : BaseException(StatusCodes.Status400BadRequest, message);
+
+public sealed class LockedException()
+    : BaseException(StatusCodes.Status403Forbidden, "Bài này đang khóa. Hãy hoàn thành các chặng trước.");
+
+public sealed class NotFoundException() : BaseException(StatusCodes.Status404NotFound);
+
+public sealed class ConflictException(string message) : BaseException(StatusCodes.Status409Conflict, message);
