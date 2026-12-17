@@ -27,6 +27,28 @@ Chạy trong psql bằng tài khoản quản trị:
 
 Sau đó đổi `Port=5433` thành cổng của bạn (thường là 5432) trong `backend/DevPath.Api/appsettings.json`. Bảng được tạo tự động khi backend chạy.
 
+## Tài khoản
+- Mỗi người có tài khoản riêng (đăng ký bằng tên đăng nhập và mật khẩu); tiến độ, ghi chú, kết quả test tách riêng theo từng người.
+- **Người đăng ký đầu tiên là quản trị viên**: là người duy nhất được thêm, sửa, xóa bài học, và nhận toàn bộ tiến độ có từ trước khi app có tài khoản.
+- Phiên đăng nhập lưu bằng cookie 30 ngày. Đổi mật khẩu thì các thiết bị khác bị đăng xuất. Đăng nhập/đăng ký bị giới hạn 20 lần mỗi phút.
+
+## Tính năng
+- **Tìm kiếm** mọi bài học không cần gõ dấu (`Ctrl K` hoặc `/`), kiêm bảng lệnh.
+- **Thống kê**: chuỗi ngày học, lịch học 12 tháng, mục tiêu mỗi ngày, điểm test, hoạt động gần đây, 14 **huy hiệu**, **bảng xếp hạng** tuần giữa những người dùng.
+- **Đồng hồ tập trung** (Pomodoro) ở thanh bên: chạy tiếp khi chuyển trang, báo khi hết giờ.
+- **Ghi chú và đánh dấu**: ghi chú tự lưu trong từng bài, gom về một trang, lọc và xuất ra .md; ngôi sao để đánh dấu bài cần xem lại.
+- **Ôn tập**: luyện lại câu hỏi đang sai, từng sai hoặc mọi câu đã học, xem đáp án ngay, không tính điểm.
+- **Ôn tập ngắt quãng**: mỗi câu hỏi có hộp nhớ riêng, trả lời đúng thì lâu hơn mới gặp lại (1 đến 60 ngày), sai thì gặp lại ngay. Trang chủ nhắc số câu cần ôn hôm nay.
+- **Thảo luận** dưới mỗi bài: mọi người dùng đã mở bài đó đều bình luận được; người viết hoặc quản trị viên xóa được.
+- **Nghe bài học** bằng giọng đọc có sẵn của trình duyệt, chỉnh được tốc độ; app **nhớ chỗ đang đọc** dở của từng bài.
+- **Tốc độ học và ngày dự kiến xong** từng chủ đề; **pháo giấy** khi xong bài hoặc đạt test, **thông báo** khi nhận huy hiệu mới.
+- **Cài app** lên máy hoặc điện thoại (PWA) ở Cài đặt, mở như một ứng dụng riêng.
+- **Làm test**: bảng chuyển câu, đồng hồ, lịch sử các lần thi, bài làm dở được giữ khi tải lại trang.
+- **Đọc bài**: mục lục, thời gian đọc, nút chép code, chế độ tập trung, chỉnh cỡ chữ, in gọn.
+- **Giao diện sáng/tối** (theo máy hoặc tự chọn), dùng tốt trên điện thoại.
+- **Sao lưu/khôi phục** toàn bộ dữ liệu học ra file JSON; **học lại từ đầu** một chủ đề.
+- **Phím tắt**: bấm `?` để xem.
+
 ## Luật học
 - Một ngày xong khi tick cả **Lý thuyết** và **Thực hành**. Chưa xong thì các bài sau bị khóa (server chặn, không chỉ ẩn trên giao diện).
 - Hết 7 ngày có **test tuần**: 10 câu, đạt từ 70%.
@@ -48,6 +70,6 @@ Sau đó đổi `Port=5433` thành cổng của bạn (thường là 5432) trong
     frontend/           React + Vite
     docs/               định dạng nội dung, API
 
-App dành cho một người dùng trên máy cá nhân: **không có đăng nhập**, đừng mở ra internet.
+App chạy HTTP thường. Nếu muốn mở cho người khác dùng qua mạng, hãy đặt sau một reverse proxy có HTTPS, nếu không mật khẩu sẽ đi qua mạng ở dạng đọc được.
 
 Làm lại từ đầu: `docker compose down -v` (xóa toàn bộ tiến độ và bài đã upload).

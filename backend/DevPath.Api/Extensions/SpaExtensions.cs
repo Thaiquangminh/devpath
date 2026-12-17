@@ -17,11 +17,11 @@ public static class SpaExtensions
 
     public static WebApplication MapSpaFallback(this WebApplication app)
     {
-        app.MapFallback("/api/{**path}", () => Results.NotFound());
+        app.MapFallback("/api/{**path}", () => Results.NotFound()).AllowAnonymous();
         app.MapFallbackToFile("index.html", new StaticFileOptions
         {
             OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "no-cache"
-        });
+        }).AllowAnonymous();   // trang đăng nhập cũng nằm trong index.html
         return app;
     }
 }

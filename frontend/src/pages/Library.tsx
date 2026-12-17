@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, urls, type LibraryTopic, type UploadResult } from '../api'
+import { useSession } from '../auth'
 import sample from '../bai-hoc-mau.md?raw'
-import { Failed, Loading, Page, useLoad } from '../ui'
+import { Failed, Loading, Page, useLoad, useTitle } from '../ui'
 
 const tooBig = (files: File[]) => files.reduce((sum, f) => sum + f.size, 0) > 19 * 1024 * 1024
 
@@ -14,6 +15,8 @@ function downloadSample() {
 }
 
 export default function Library() {
+  useTitle('Bài học')
+  const { user } = useSession()
   const { data, error, reload } = useLoad(api.library, [], urls.library)
   const [mode, setMode] = useState<'file' | 'write'>('file')
   const [text, setText] = useState('')
@@ -42,6 +45,23 @@ export default function Library() {
     try { await api.removeTopic(t.id); reload() }
     catch (e) { setProblem((e as Error).message) }
   }
+
+  if (!user.isAdmin) return (
+    <Page>
+      <h1>Bài học</h1>
+      <p className="callout">Chỉ quản trị viên mới thêm, sửa hoặc xóa bài học. Bạn vẫn tải được nội dung các chủ đề về máy.</p>
+      <div className="section-head"><h2>Chủ đề đang có</h2></div>
+      {data.map(t => (
+        <div key={t.id} className="card row">
+          <div className="grow"><h3>{t.title}</h3><small className="muted">{t.days} bài</small></div>
+          <div className="actions">
+            {t.status === 'ready' && <Link className="btn ghost" to={`/t/${t.id}`}>Mở</Link>}
+            <a className="btn ghost" href={`/api/library/${t.id}/download`}>Tải về ({t.single ? '.md' : '.zip'})</a>
+          </div>
+        </div>
+      ))}
+    </Page>
+  )
 
   return (
     <Page>

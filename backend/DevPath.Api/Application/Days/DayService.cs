@@ -1,3 +1,4 @@
+using DevPath.Api.Application.Auth;
 using DevPath.Api.Application.Days.Request;
 using DevPath.Api.Application.Days.Response;
 using DevPath.Api.Application.Learning;
@@ -8,7 +9,7 @@ using DevPath.Api.Models.Learning;
 
 namespace DevPath.Api.Application.Days;
 
-public sealed class DayService(ITopicCatalog catalog, ILearningStateService learning, IProgressRepository progressRepository)
+public sealed class DayService(ITopicCatalog catalog, ILearningStateService learning, IProgressRepository progressRepository, ICurrentUser user)
     : IDayService
 {
     private const int MaxNoteLength = 5000;
@@ -35,6 +36,6 @@ public sealed class DayService(ITopicCatalog catalog, ILearningStateService lear
         if (request.Note is { Length: > MaxNoteLength })
             throw new BadRequestException($"Ghi chú tối đa {MaxNoteLength} ký tự.");
 
-        await progressRepository.SaveAsync(topic.Id, number, request.Theory, request.Practice, request.Note);
+        await progressRepository.SaveAsync(user.Id, topic.Id, number, request.Theory, request.Practice, request.Note, request.Bookmarked);
     }
 }

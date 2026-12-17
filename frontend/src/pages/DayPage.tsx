@@ -2,7 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, nodePath, urls, type DayResponse, type Lab } from '../api'
 import { Html, Markdown, render, Sql } from '../markdown'
-import { Failed, Loading, Page, useLoad } from '../ui'
+import { Comments } from '../comments'
+import { confetti, toast } from '../effects'
+import { setPrefs, usePrefs } from '../prefs'
+import { readableText, speechSupported, useSpeech } from '../speech'
+import { Failed, Icon, Loading, Page, saveFile, useKeys, useLoad, useTitle } from '../ui'
 
 const tabs = [['theory', 'Lý thuyết'], ['practice', 'Thực hành']] as const
 
@@ -19,11 +23,16 @@ function Lesson({ topic, data }: { topic: string; data: DayResponse }) {
   const [tab, setTab] = useState<'theory' | 'practice'>('theory')
   const [done, setDone] = useState({ theory: data.progress.theory, practice: data.progress.practice })
   const [error, setError] = useState('')
+  const [starred, setStarred] = useState(data.progress.bookmarked)
+  const { wide } = usePrefs()
   const navigate = useNavigate()
+  useTitle(`Ngày ${day.number}. ${day.title}`)
   const active = useActiveHeading(tab)
   const hasPractice = !!day.exercise.trim() || day.labs.length > 0
   const complete = data.node.status === 'done' || (done.theory && (done.practice || !hasPractice))
   const theory = useMemo(() => render(day.theory), [day.theory])
+  // Khoảng 200 từ mỗi phút, tính cả đề bài
+  const minutes = useMemo(() => Math.max(1, Math.round(`${day.theory} ${day.exercise}`.split(/\s+/).length / 200)), [day.theory, day.exercise])
   const goTo = (id: string) => { setTab('theory'); requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })) }
 
   async function toggle(key: 'theory' | 'practice') {
@@ -31,17 +40,77 @@ function Lesson({ topic, data }: { topic: string; data: DayResponse }) {
     try { await api.saveProgress(topic, day.number, { [key]: value }); setError('') }
     catch (e) { setError((e as Error).message); return }
     setDone(d => ({ ...d, [key]: value }))
+    const nowDone = { ...done, [key]: value }
+    if (value && !complete && nowDone.theory && (nowDone.practice || !hasPractice)) { confetti(); toast('Xong bài hôm nay!', day.title, '🎉') }
     if (key === 'theory' && value && !done.practice && hasPractice) { setTab('practice'); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   }
+
+  async function star() {
+    const value = !starred
+    setStarred(value)
+    try { await api.saveProgress(topic, day.number, { bookmarked: value }); setError('') }
+    catch (e) { setStarred(!value); setError((e as Error).message) }
+  }
+
+  const speech = useSpeech()
+  useResume(`${topic}/${day.number}`, [tab])
+  const spoken = () => readableText(tab === 'theory' ? theory.html : render(`${day.exercise}\n\n${day.output ? `Đầu ra cần có: ${day.output}` : ''}`).html)
+  const listen = () => {
+    if (speech.state === 'playing') speech.pause()
+    else if (speech.state === 'paused') speech.resume()
+    else {
+      if (!speech.hasVietnamese()) toast('Máy chưa có giọng tiếng Việt', 'Sẽ đọc bằng giọng mặc định, có thể nghe sai dấu. Cài giọng tiếng Việt trong cài đặt hệ điều hành.', '🔈')
+      speech.play(spoken())
+    }
+  }
+  const faster = () => { const r = speech.rate >= 1.6 ? 0.8 : Math.round((speech.rate + 0.2) * 10) / 10; speech.setRate(r); speech.play(spoken(), r) }
+
+  const prev = day.number > 1 ? `/t/${topic}/day/${day.number - 1}` : ''
+  useKeys(e => {
+    if (e.key === 'ArrowLeft' && prev) navigate(prev)
+    else if (e.key === 'ArrowRight' && complete && data.next) navigate(nodePath(topic, data.next))
+    else if (e.key === 't' && hasPractice) setTab(t => t === 'theory' ? 'practice' : 'theory')
+    else if (e.key === 'x') toggle(tab)
+    else if (e.key === 'b') star()
+    else if (e.key === 'f') setPrefs({ wide: !wide })
+  })
 
   return (
     <Page wide>
       <div className="reading" aria-hidden />
-      <div className="lesson">
+      <div className={wide ? 'lesson focus' : 'lesson'}>
         <div className="lesson-body">
-          <p className="back"><Link to={`/t/${topic}`}>Lộ trình</Link> / Tuần {data.node.week} / Ngày {day.number}</p>
+          <div className="lesson-top">
+            <p className="back grow"><Link to={`/t/${topic}`}>Lộ trình</Link> / Tuần {data.node.week} / Ngày {day.number} · <span title="Thời gian đọc ước tính">~{minutes} phút đọc</span></p>
+            {speechSupported && (
+              <span className="listen">
+                <button className="icon-btn" onClick={listen} aria-pressed={speech.state === 'playing'}
+                  title={speech.state === 'playing' ? 'Tạm dừng đọc' : speech.state === 'paused' ? 'Đọc tiếp' : 'Nghe bài học'} aria-label="Nghe bài học">
+                  <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    {speech.state === 'playing' ? <path d="M8 5v14M16 5v14" /> : <><path d="M11 5 6 9H3v6h3l5 4Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></>}
+                  </svg>
+                </button>
+                {speech.state !== 'idle' && <>
+                  <button className="icon-btn" onClick={speech.stop} title="Dừng" aria-label="Dừng đọc">■</button>
+                  <button className="link small-link" onClick={faster} title="Đổi tốc độ đọc">{speech.rate.toFixed(1)}×</button>
+                </>}
+              </span>
+            )}
+            <button className="icon-btn" onClick={() => setPrefs({ wide: !wide })} aria-pressed={wide} title="Chế độ tập trung (phím f)" aria-label="Chế độ tập trung">
+              <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>{wide ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}</svg>
+            </button>
+            <button className={`star ${starred ? 'on' : ''}`} onClick={star} aria-pressed={starred} title={starred ? 'Bỏ đánh dấu (phím b)' : 'Đánh dấu để xem lại (phím b)'} aria-label="Đánh dấu bài này">
+              <Icon name="star" />
+            </button>
+          </div>
           <h1>{day.title}</h1>
           <p className="muted">{day.goal}</p>
+          {tab === 'theory' && theory.headings.length > 1 && (
+            <details className="toc-mobile">
+              <summary>Mục lục ({theory.headings.length})</summary>
+              {theory.headings.map(h => <button key={h.id} className={`l${h.level}`} onClick={e => { (e.currentTarget.parentElement as HTMLDetailsElement).open = false; goTo(h.id) }}>{h.text}</button>)}
+            </details>
+          )}
 
           <div className={hasPractice ? 'tabs' : 'tabs none'} role="tablist" data-tab={tab}>
             {hasPractice && tabs.map(([id, name]) => (
@@ -69,19 +138,20 @@ function Lesson({ topic, data }: { topic: string; data: DayResponse }) {
             <label className="check"><input type="checkbox" checked={done[tab]} onChange={() => toggle(tab)} />
               <span>{tab === 'theory' ? 'Mình đã đọc và hiểu lý thuyết' : 'Mình đã làm xong bài thực hành'}</span></label>
             <div className="pager">
-              {day.number > 1 ? <Link className="link" to={`/t/${topic}/day/${day.number - 1}`}>Bài trước</Link> : <span />}
-              {complete && data.next && <button className="btn fade" onClick={() => navigate(nodePath(topic, data.next!))}>Bài tiếp theo</button>}
+              {prev ? <Link className="link" to={prev} title="Phím ←">Bài trước</Link> : <span />}
+              {complete && data.next && <button className="btn fade" onClick={() => navigate(nodePath(topic, data.next!))} title="Phím →">Bài tiếp theo</button>}
             </div>
           </div>
+          <Comments topic={topic} day={day.number} />
         </div>
 
-        <aside className="side">
+        <aside className="side" hidden={wide}>
           {tab === 'theory' && theory.headings.length > 1 && (
             <nav className="toc" aria-label="Mục lục">
               {theory.headings.map(h => <button key={h.id} className={`l${h.level} ${active === h.id ? 'on' : ''}`} onClick={() => goTo(h.id)}>{h.text}</button>)}
             </nav>
           )}
-          <Note topic={topic} day={day.number} initial={data.progress.note} />
+          <Note topic={topic} day={day.number} title={day.title} initial={data.progress.note} />
           {error && <p className="callout bad" role="alert">{error}</p>}
         </aside>
       </div>
@@ -90,7 +160,7 @@ function Lesson({ topic, data }: { topic: string; data: DayResponse }) {
 }
 
 // Tự lưu ghi chú: sau 1 giây ngừng gõ, và khi rời trang. Tách riêng để mỗi phím gõ chỉ vẽ lại ô này.
-function Note({ topic, day, initial }: { topic: string; day: number; initial: string }) {
+function Note({ topic, day, title, initial }: { topic: string; day: number; title: string; initial: string }) {
   const [note, setNote] = useState(initial)
   const [message, setMessage] = useState('')
   const latest = useRef(note)
@@ -118,7 +188,10 @@ function Note({ topic, day, initial }: { topic: string; day: number; initial: st
       <label className="note">Ghi chú
         <textarea value={note} maxLength={5000} onChange={e => setNote(e.target.value)} onBlur={flush} placeholder="Điều chưa rõ, lỗi đã gặp..." />
       </label>
-      <p className="muted small" aria-live="polite">{message}</p>
+      <div className="note-foot">
+        <p className="muted small grow" aria-live="polite">{message}</p>
+        {note.trim() && <button className="link small-link" onClick={() => saveFile(`ghi-chu-ngay-${day}.md`, `# Ngày ${day}. ${title}\n\n${note}\n`, 'text/markdown')}>Tải .md</button>}
+      </div>
     </>
   )
 }
@@ -151,12 +224,7 @@ function LabCard({ lab, day }: { lab: Lab; day: number }) {
   const [view, setView] = useState<'' | 'task' | 'answer'>('')
   const [copied, setCopied] = useState(false)
   const code = view === 'answer' ? lab.answer : lab.task
-  function download() {
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([code], { type: 'text/plain' }))
-    a.download = `ngay-${day}-${lab.id}-${view === 'answer' ? 'dap-an' : 'de'}.sql`
-    a.click(); URL.revokeObjectURL(a.href)
-  }
+  const download = () => saveFile(`ngay-${day}-${lab.id}-${view === 'answer' ? 'dap-an' : 'de'}.sql`, code)
   return (
     <article className="lab">
       <h2>{lab.title}</h2>
@@ -168,4 +236,34 @@ function LabCard({ lab, day }: { lab: Lab; day: number }) {
       {view && <Sql code={code} />}
     </article>
   )
+}
+
+/** Nhớ chỗ đang đọc: lần sau mở lại bài thì cuộn về đó (chỉ khi đã đọc xuống đủ xa). */
+function useResume(key: string, deps: unknown[]) {
+  const storage = `devpath:scroll:${key}`
+  const first = useRef(true)
+  useEffect(() => {
+    if (!first.current) { window.scrollTo(0, 0); return }   // đổi tab Lý thuyết/Thực hành thì về đầu
+    first.current = false
+    const saved = Number(localStorage.getItem(storage))
+    if (saved > 600) {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: saved })
+        toast('Đã về chỗ bạn đang đọc', undefined, '📖')
+      })
+    }
+  }, deps) // eslint-disable-line
+  useEffect(() => {
+    let timer = 0
+    const onScroll = () => {
+      clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        // Gần cuối trang thì coi như đã đọc xong, lần sau bắt đầu từ đầu
+        const atEnd = scrollY + innerHeight > document.documentElement.scrollHeight - 300
+        try { atEnd || scrollY < 600 ? localStorage.removeItem(storage) : localStorage.setItem(storage, String(Math.round(scrollY))) } catch { /* bỏ qua */ }
+      }, 400)
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => { clearTimeout(timer); removeEventListener('scroll', onScroll) }
+  }, [storage])
 }

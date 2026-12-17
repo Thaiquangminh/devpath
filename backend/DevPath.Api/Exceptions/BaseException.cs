@@ -15,3 +15,9 @@ public sealed class LockedException()
 public sealed class NotFoundException() : BaseException(StatusCodes.Status404NotFound);
 
 public sealed class ConflictException(string message) : BaseException(StatusCodes.Status409Conflict, message);
+
+public sealed class UnauthorizedException(string? message = null)
+    : BaseException(StatusCodes.Status401Unauthorized, message ?? "Bạn cần đăng nhập.");
+
+public sealed class ForbiddenException()
+    : BaseException(StatusCodes.Status403Forbidden, "Bạn không có quyền làm việc này.");

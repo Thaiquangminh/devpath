@@ -1,11 +1,12 @@
 import { memo, useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, nodePath, urls, type TopicDetail, type Week } from '../api'
-import { Bar, Failed, Loading, NodeRow, Page, useLoad } from '../ui'
+import { Bar, Failed, Icon, Loading, NodeRow, Page, useLoad, useTitle } from '../ui'
 
 export default function Roadmap() {
   const { topic = '' } = useParams()
   const { data, error } = useLoad(() => api.topic(topic), [topic], urls.topic(topic))
+  useTitle(data?.title)
   if (error) return <Failed error={error} />
   if (!data) return <Loading />
   return <Plan topic={topic} data={data} />
@@ -18,6 +19,8 @@ function Plan({ topic, data }: { topic: string; data: TopicDetail }) {
   const done = all.filter(n => n.status === 'done').length
   // Thi vượt: chỉ cho test tuần của tuần đang học
   const toggle = useCallback((week: number, value: boolean) => setOpen(o => ({ ...o, [week]: value })), [])
+  const isOpen = (w: Week) => open[w.number] ?? w.number === (next?.week ?? 1)
+  const allOpen = data.weeks.every(isOpen)
   const testOut = next && next.type === 'day' ? data.weeks.find(w => w.number === next.week)?.nodes.find(n => n.type === 'week') : undefined
 
   return (
@@ -28,11 +31,17 @@ function Plan({ topic, data }: { topic: string; data: TopicDetail }) {
       <div className="summary">
         <span className="progress wide"><Bar value={all.length ? done / all.length : 0} /><small>{done}/{all.length} đã xong</small></span>
         {testOut && <Link className="link" to={nodePath(topic, testOut)} title="Đạt từ 80% thì cả tuần được tính là xong">Thi vượt tuần {next!.week}</Link>}
+        <Link className="link" to={`/t/${topic}/review`} title="Luyện lại câu hỏi test, không tính điểm">Ôn tập</Link>
         {next && <Link className="btn" to={nodePath(topic, next)}>Học tiếp</Link>}
       </div>
 
+      <div className="weeks-head">
+        <small className="muted">{data.weeks.length} tuần · {all.filter(n => n.type === 'day').length} bài · {all.filter(n => n.type !== 'day').length} bài test</small>
+        <button className="link small-link" onClick={() => setOpen(Object.fromEntries(data.weeks.map(w => [w.number, !allOpen])))}>{allOpen ? 'Thu gọn tất cả' : 'Mở tất cả'}</button>
+      </div>
+
       <div className="weeks">
-        {data.weeks.map(w => <WeekCard key={w.number} topic={topic} week={w} best={data.best} open={open[w.number] ?? w.number === (next?.week ?? 1)} onToggle={toggle} />)}
+        {data.weeks.map(w => <WeekCard key={w.number} topic={topic} week={w} best={data.best} open={isOpen(w)} onToggle={toggle} />)}
       </div>
     </Page>
   )
@@ -45,16 +54,20 @@ const WeekCard = memo(function WeekCard({ topic, week, best, open, onToggle }: {
   const [mounted, setMounted] = useState(open) // chỉ dựng danh sách bài khi đã từng mở
   if (open && !mounted) setMounted(true)
   const count = week.nodes.filter(n => n.status === 'done').length
+  // Ba trạng thái nhìn khác hẳn nhau: đã xong, đang học, chưa mở
+  const state = count === week.nodes.length ? 'done' : week.nodes.every(n => n.status === 'locked') ? 'locked' : 'current'
   return (
-    <section className={`week ${week.nodes.every(n => n.status === 'locked') ? 'locked' : ''} ${open ? 'open' : ''}`} style={{ '--i': Math.min(week.number, 8) } as React.CSSProperties}>
-      <button className="week-head" onClick={() => onToggle(week.number, !open)} aria-expanded={open}>
-        <span className="num">Tuần {week.number}</span>
+    <section className={`week ${state} ${open ? 'open' : ''}`} style={{ '--i': Math.min(week.number, 8) } as React.CSSProperties}>
+      <button className="week-head" onClick={() => onToggle(week.number, !open)} aria-expanded={open}
+        title={state === 'locked' ? 'Hoàn thành các tuần trước để mở. Bấm để xem trước danh sách bài.' : undefined}>
+        <span className="num">{state === 'done' ? '✓ ' : state === 'locked' ? <Icon name="lock" /> : null}Tuần {week.number}</span>
         <i aria-hidden />
-        <span className="grow">{week.title}</span>
-        <small>{count === week.nodes.length ? 'Đã xong' : `${count}/${week.nodes.length}`}</small>
+        <span className="grow">{week.title}{state === 'current' && <span className="now">Đang học</span>}</span>
+        {state === 'current' && <span className="week-meter" aria-hidden><Bar value={count / week.nodes.length} /></span>}
+        <small>{state === 'done' ? 'Đã xong' : state === 'locked' ? 'Chưa mở' : `${count}/${week.nodes.length}`}</small>
       </button>
       <div className="fold" inert={!open}>
-        <div>{mounted && <ul className="list rows">{week.nodes.map((n, i) => <NodeRow key={n.id} index={i} topic={topic} node={n} best={best[n.id]} />)}</ul>}</div>
+        <div>{mounted && week.focus && <p className="focus-line"><b>Trọng tâm:</b> {week.focus}</p>}{mounted && <ul className="list rows">{week.nodes.map((n, i) => <NodeRow key={n.id} index={i} topic={topic} node={n} best={best[n.id]} />)}</ul>}</div>
       </div>
     </section>
   )

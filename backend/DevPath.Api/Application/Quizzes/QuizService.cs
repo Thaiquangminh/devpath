@@ -1,3 +1,4 @@
+using DevPath.Api.Application.Auth;
 using DevPath.Api.Application.Learning;
 using DevPath.Api.Application.Quizzes.Request;
 using DevPath.Api.Application.Quizzes.Response;
@@ -8,7 +9,7 @@ using DevPath.Api.Models.Learning;
 
 namespace DevPath.Api.Application.Quizzes;
 
-public sealed class QuizService(ITopicCatalog catalog, ILearningStateService learning, IQuizAttemptRepository attemptRepository)
+public sealed class QuizService(ITopicCatalog catalog, ILearningStateService learning, IQuizAttemptRepository attemptRepository, IReviewCardRepository cards, ICurrentUser user)
     : IQuizService
 {
     public async Task<QuizResponse> GetAsync(string topicId, string quizId)
@@ -45,9 +46,72 @@ public sealed class QuizService(ITopicCatalog catalog, ILearningStateService lea
         var score = results.Count(r => r.Chosen == r.Correct);
         var passed = score * 100 >= PassPercent(node) * results.Count;
 
-        if (!await attemptRepository.AddAsync(topic.Id, quizId, request.AttemptNo, score, results.Count, passed, answers))
+        if (!await attemptRepository.AddAsync(user.Id, topic.Id, quizId, request.AttemptNo, score, results.Count, passed, answers))
             throw new ConflictException("Đề này đã được nộp.");
         return new QuizResultResponse(score, results.Count, passed, results);
+    }
+
+    public async Task<List<ReviewQuestionResponse>> GetReviewAsync(string topicId)
+    {
+        var topic = catalog.GetReady(topicId);
+        return await ReviewPoolAsync(topic);
+    }
+
+    public async Task<ReviewAnswerResponse> AnswerReviewAsync(string topicId, string questionId, ReviewAnswerRequest request)
+    {
+        // Ngày theo giờ máy người dùng; chỉ nhận lệch tối đa một ngày so với giờ UTC của server
+        var utcToday = DateOnly.FromDateTime(DateTime.UtcNow);
+        if (request.Today < utcToday.AddDays(-1) || request.Today > utcToday.AddDays(1))
+            throw new BadRequestException("Ngày không hợp lệ. Hãy kiểm tra đồng hồ máy tính.");
+        var topic = catalog.GetReady(topicId);
+        var question = (await ReviewPoolAsync(topic)).FirstOrDefault(q => q.Id == questionId) ?? throw new NotFoundException();
+        var (box, due) = Spaced.Next(question.Box, request.Correct, request.Today);
+        await cards.SaveAsync(user.Id, topic.Id, questionId, box, due);
+        return new ReviewAnswerResponse(box, due);
+    }
+
+    public async Task<List<ReviewSummaryResponse>> GetReviewSummaryAsync(DateOnly today)
+    {
+        var result = new List<ReviewSummaryResponse>();
+        foreach (var topic in catalog.All.Where(t => t.Status == "ready"))
+        {
+            var pool = await ReviewPoolAsync(topic);
+            var due = pool.Count(q => q.Due is { } d && d <= today);
+            var fresh = pool.Count(q => q.Due is null);
+            if (due + fresh > 0) result.Add(new ReviewSummaryResponse(topic.Id, topic.Title, due, fresh));
+        }
+        return result;
+    }
+
+    private async Task<List<ReviewQuestionResponse>> ReviewPoolAsync(Models.Catalog.Topic topic)
+    {
+        var state = await learning.GetAsync(topic);
+        var spaced = await cards.GetAsync(user.Id, topic.Id);
+        var questions = topic.Weeks.SelectMany(w => w.Quiz.Select(q => (Week: w.Number, Question: q))).ToDictionary(x => x.Question.Id);
+
+        // Chấm lại từng lần thi cũ (đề dựng lại được từ số lần thi) để biết câu nào sai
+        var wrong = new Dictionary<string, int>();
+        var lastWrong = new Dictionary<string, bool>();
+        foreach (var (quizId, attemptNo, answers) in await attemptRepository.GetAnswersAsync(user.Id, topic.Id))
+        {
+            if (!state.Nodes.Any(n => n.Id == quizId && n.Type != "day")) continue;   // test không còn trong lộ trình
+            foreach (var q in QuizBuilder.Build(topic, quizId, attemptNo))
+            {
+                var bad = !answers.TryGetValue(q.Source.Id, out var chosen) || chosen != q.Correct;
+                if (bad) wrong[q.Source.Id] = wrong.GetValueOrDefault(q.Source.Id) + 1;
+                lastWrong[q.Source.Id] = bad;
+            }
+        }
+
+        // Tuần đã học xong mọi bài thì được ôn cả tuần
+        var learned = state.Nodes.Where(n => n.Type == "day").GroupBy(n => n.Week)
+            .Where(g => g.All(n => n.Status == "done")).Select(g => g.Key).ToHashSet();
+        return questions.Values
+            .Where(x => learned.Contains(x.Week) || lastWrong.ContainsKey(x.Question.Id))
+            .Select(x => new ReviewQuestionResponse(x.Question.Id, x.Week, x.Question.Text, x.Question.Options, x.Question.Correct,
+                x.Question.Explain, wrong.GetValueOrDefault(x.Question.Id), lastWrong.GetValueOrDefault(x.Question.Id),
+                spaced.TryGetValue(x.Question.Id, out var c) ? c.Box : null, spaced.TryGetValue(x.Question.Id, out var d) ? d.Due : null))
+            .ToList();
     }
 
     private static Node FindQuizNode(LearningState state, string quizId) =>

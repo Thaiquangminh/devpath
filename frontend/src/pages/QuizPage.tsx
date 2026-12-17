@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, type Quiz, type QuizResult } from '../api'
+import { confetti } from '../effects'
 import { Markdown } from '../markdown'
-import { Bar, Failed, Loading, Page, useLoad } from '../ui'
+import { Bar, Failed, Loading, Page, useLoad, useTitle } from '../ui'
 
 export default function QuizPage() {
   const { topic = '', quiz = '' } = useParams()
@@ -25,6 +26,8 @@ function Test({ topic, id, quiz, retry }: { topic: string; id: string; quiz: Qui
   const [at, setAt] = useState(() => Math.max(0, quiz.questions.findIndex(q => answers[q.id] === undefined)))
   const advance = useRef(0)
   const answered = Object.keys(answers).length
+  useTitle(quiz.title)
+  const seconds = useElapsed(!result)
   useEffect(() => {
     try {
       if (result) localStorage.removeItem(draftKey)
@@ -34,7 +37,7 @@ function Test({ topic, id, quiz, retry }: { topic: string; id: string; quiz: Qui
 
   async function submit() {
     setBusy(true); setError('')
-    try { setResult(await api.submit(topic, id, quiz.attemptNo, answers)); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+    try { const r = await api.submit(topic, id, quiz.attemptNo, answers); setResult(r); window.scrollTo({ top: 0, behavior: 'smooth' }); if (r.passed) confetti(r.score === r.total ? 160 : 90) }
     catch (e) { setError((e as Error).message) }
     finally { setBusy(false) }
   }
@@ -53,8 +56,12 @@ function Test({ topic, id, quiz, retry }: { topic: string; id: string; quiz: Qui
     if (result) return
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (document.querySelector('dialog[open]') || (e.target as HTMLElement).tagName === 'BUTTON' && e.key === 'Enter') return
       const k = Number(e.key) - 1
       if (k >= 0 && k < (quiz.questions[at]?.options.length ?? 0)) pick(at, k)
+      else if (e.key === 'Enter') { if (answered >= total && !busy) submit(); else if (answers[quiz.questions[at].id] !== undefined) go(at + 1) }
+      else if (e.key === 'ArrowRight') go(at + 1)
+      else if (e.key === 'ArrowLeft') go(at - 1)
     }
     addEventListener('keydown', onKey)
     return () => removeEventListener('keydown', onKey)
@@ -91,13 +98,26 @@ function Test({ topic, id, quiz, retry }: { topic: string; id: string; quiz: Qui
         {result && (
           <div className={`score ${result.passed ? 'pass' : 'fail'}`}>
             <div><h2>{result.passed ? 'Đạt rồi!' : 'Chưa đạt'}</h2><p>Đúng {result.score}/{result.total} câu. {result.passed ? 'Chặng tiếp theo đã mở.' : 'Xem giải thích bên dưới rồi làm đề mới.'}</p>
-              <div className="actions"><Link className="btn" to={`/t/${topic}`}>Về lộ trình</Link>{!result.passed && <button className="btn ghost" onClick={retry}>Làm lại</button>}</div></div>
+              <div className="actions"><Link className="btn" to={`/t/${topic}`}>Về lộ trình</Link>{!result.passed && <button className="btn ghost" onClick={retry}>Làm đề mới</button>}
+                {result.score < result.total && <Link className="btn ghost" to={`/t/${topic}/review`}>Ôn các câu sai</Link>}</div></div>
           </div>
         )}
 
         {result ? quiz.questions.map((_, i) => question(i)) : total > 0 && (
           <>
-            <div className="step"><small>Câu {at + 1} / {total}</small><Bar value={total ? answered / total : 0} /></div>
+            {quiz.history.length > 0 && (
+              <details className="history">
+                <summary>Đã thi {quiz.history.length} lần · cao nhất {Math.max(...quiz.history.map(h => Math.round(h.score * 100 / h.total)))}%</summary>
+                <ul>{quiz.history.map((h, i) => <li key={i}><span>Lần {i + 1}</span><span className={h.passed ? 'good-text' : 'bad-text'}>{h.score}/{h.total} {h.passed ? 'đạt' : 'chưa đạt'}</span><small className="muted">{new Date(h.createdAt).toLocaleString('vi-VN')}</small></li>)}</ul>
+              </details>
+            )}
+            <div className="step"><small>Câu {at + 1} / {total}</small><Bar value={total ? answered / total : 0} /><small className="timer" title="Thời gian làm bài">{clock(seconds)}</small></div>
+            <nav className="dots" aria-label="Chuyển câu">
+              {quiz.questions.map((q, i) => (
+                <button key={q.id} className={`${answers[q.id] !== undefined ? 'on' : ''} ${i === at ? 'here' : ''}`} onClick={() => go(i)}
+                  aria-label={`Câu ${i + 1}${answers[q.id] !== undefined ? ', đã trả lời' : ''}`} aria-current={i === at}>{i + 1}</button>
+              ))}
+            </nav>
             <div key={at} className="fade">{question(at)}</div>
             <div className="submit-bar">
               <button className="btn ghost" disabled={at === 0} onClick={() => go(at - 1)}>Câu trước</button>
@@ -122,3 +142,17 @@ function Test({ topic, id, quiz, retry }: { topic: string; id: string; quiz: Qui
     </Page>
   )
 }
+
+/** Số giây từ lúc mở đề (dừng khi đã nộp). */
+function useElapsed(running: boolean) {
+  const [start] = useState(() => Date.now())
+  const [now, setNow] = useState(start)
+  useEffect(() => {
+    if (!running) return
+    const timer = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [running])
+  return Math.floor((now - start) / 1000)
+}
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`

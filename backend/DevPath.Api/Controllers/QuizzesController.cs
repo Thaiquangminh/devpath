@@ -6,13 +6,20 @@ using Microsoft.AspNetCore.Mvc;
 namespace DevPath.Api.Controllers;
 
 [ApiController]
-[Route("api/topics/{topicId}/quizzes/{quizId}")]
+[Route("api/topics/{topicId}")]
 public class QuizzesController(IQuizService service) : ControllerBase
 {
-    [HttpGet]
+    [HttpGet("quizzes/{quizId}")]
     public Task<QuizResponse> Get(string topicId, string quizId) => service.GetAsync(topicId, quizId);
 
-    [HttpPost]
+    [HttpPost("quizzes/{quizId}")]
     public Task<QuizResultResponse> Submit(string topicId, string quizId, SubmitQuizRequest request) =>
         service.SubmitAsync(topicId, quizId, request);
+
+    [HttpGet("review")]
+    public Task<List<ReviewQuestionResponse>> Review(string topicId) => service.GetReviewAsync(topicId);
+
+    [HttpPost("review/{questionId}")]
+    public Task<ReviewAnswerResponse> AnswerReview(string topicId, string questionId, ReviewAnswerRequest request) =>
+        service.AnswerReviewAsync(topicId, questionId, request);
 }

@@ -28,6 +28,19 @@ export function render(text: string) {
     const lang = /language-([\w#-]+)/.exec(code.className)?.[1] ?? ''
     if (hljs.getLanguage(lang)) code.innerHTML = hljs.highlight(code.textContent ?? '', { language: lang }).value
   })
+  // Khối code có nút chép (bấm được nhờ Html bên dưới bắt sự kiện)
+  holder.content.querySelectorAll('pre').forEach(pre => {
+    const wrap = document.createElement('div')
+    wrap.className = 'code'
+    const button = document.createElement('button')
+    button.className = 'copy'
+    button.type = 'button'
+    button.textContent = 'Chép'
+    pre.replaceWith(wrap)
+    wrap.append(button, pre)
+  })
+  // Link ra ngoài mở tab mới
+  holder.content.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer' })
   holder.content.querySelectorAll('table').forEach(table => {
     const wrap = document.createElement('div')
     wrap.className = 'table'
@@ -37,7 +50,17 @@ export function render(text: string) {
   return { html: holder.innerHTML, headings }
 }
 
-export const Html = ({ html }: { html: string }) => <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+function copyCode(e: React.MouseEvent) {
+  const button = (e.target as Element).closest('button.copy')
+  const code = button?.parentElement?.querySelector('pre')?.textContent
+  if (!button || code == null) return
+  navigator.clipboard.writeText(code).then(() => {
+    button.textContent = 'Đã chép ✓'
+    setTimeout(() => { button.textContent = 'Chép' }, 1500)
+  }, () => { button.textContent = 'Không chép được' })
+}
+
+export const Html = ({ html }: { html: string }) => <div className="prose" onClick={copyCode} dangerouslySetInnerHTML={{ __html: html }} />
 
 export const Markdown = ({ text }: { text: string }) => <Html html={useMemo(() => render(text).html, [text])} />
 
