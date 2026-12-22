@@ -1,6 +1,6 @@
 ---
 title: AWS chuyên sâu
-description: Sẽ mở sau: IAM, networking, serverless, container, IaC.
+description: 32 bài, 8 tuần. IAM, mạng, compute, container, dữ liệu, messaging, bảo mật, IaC và thiết kế kiến trúc. Dự án xuyên suốt: đưa CatHub lên AWS.
 order: 2
-status: soon
+status: ready
 ---
