@@ -1,19 +1,22 @@
 import { Link } from 'react-router-dom'
-import { DataTable, LineChart } from '../../../components/charts'
-import { Miu } from '../../../components/Miu'
-import { Empty, Failed, Loading, Page, ago, useLoad, useTitle } from '../../../components/ui'
-import { clock } from '../../../lib/clock'
-import { setPrefs, usePrefs } from '../../../lib/prefs'
-import { toeic, type ToeicHistory, type ToeicSummary } from './api'
-import { PARTS, allDrafts, modeName } from './meta'
+import { allDrafts, modeName, PARTS } from './meta'
+import { toeicApi, type ToeicHistory, type ToeicSummary } from '@/api/english/toeic'
+import { DataTable, LineChart } from '@/components/charts/charts'
+import { Miu } from '@/components/miu'
+import { Empty, Failed, Loading, Page } from '@/components/ui'
+import { useLoad } from '@/hooks/useLoad'
+import { useTitle } from '@/hooks/useTitle'
+import { setPrefs, usePrefs } from '@/lib/prefs'
+import { clock } from '@/utils/clock'
+import { ago } from '@/utils/date'
 
 const GOALS = [0, 450, 550, 650, 750, 850, 950]
 
 /** Danh sách đề TOEIC: thi đầy đủ, từng phần, luyện từng Part, bài làm dở, lịch sử điểm. */
 export default function ToeicHome() {
   useTitle('Luyện thi TOEIC')
-  const { data: tests, error } = useLoad(toeic.list, [])
-  const { data: history } = useLoad(toeic.history, [])
+  const { data: tests, error } = useLoad(toeicApi.list, [])
+  const { data: history } = useLoad(toeicApi.history, [])
   const { toeicGoal } = usePrefs()
   if (error) return <Failed error={error} back="/en" />
   if (!tests) return <Loading />

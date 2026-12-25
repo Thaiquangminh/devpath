@@ -1,38 +1,50 @@
 import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import Home from '../features/tech/pages/Home'
-import { prefetch, urls } from '../lib/api'
+import { urls } from '@/api/urls'
+import Home from '@/features/tech/home/Home'
+import { prefetch } from '@/lib/http'
 
 // Phần Lập trình. Trang bài học và trang test tải riêng (kéo theo thư viện Markdown, tô màu SQL).
-const loadDay = () => import('../features/tech/pages/DayPage')
-const loadQuiz = () => import('../features/tech/pages/QuizPage')
+const loadDay = () => import('@/features/tech/lessons/DayPage')
+const loadQuiz = () => import('@/features/tech/quizzes/QuizPage')
 const DayPage = lazy(loadDay)
 const QuizPage = lazy(loadQuiz)
-const Roadmap = lazy(() => import('../features/tech/pages/Roadmap'))
-const Library = lazy(() => import('../features/tech/pages/Library'))
-const Stats = lazy(() => import('../features/tech/pages/Stats'))
-const Notes = lazy(() => import('../features/tech/pages/Notes'))
-const Review = lazy(() => import('../features/tech/pages/Review'))
-const Cards = lazy(() => import('../features/tech/pages/Cards'))
-const Mistakes = lazy(() => import('../features/tech/pages/Mistakes'))
-const Mock = lazy(() => import('../features/tech/pages/Mock'))
+const Roadmap = lazy(() => import('@/features/tech/lessons/Roadmap'))
+const Library = lazy(() => import('@/features/tech/library/Library'))
+const Stats = lazy(() => import('@/features/tech/stats/Stats'))
+const Notes = lazy(() => import('@/features/tech/notes/Notes'))
+const Review = lazy(() => import('@/features/tech/quizzes/Review'))
+const Cards = lazy(() => import('@/features/tech/flashcards/Cards'))
+const Mistakes = lazy(() => import('@/features/tech/quizzes/Mistakes'))
+const Interview = lazy(() => import('@/features/tech/interview/Interview'))
+const Mock = lazy(() => import('@/features/tech/quizzes/Mock'))
+
 // Dùng chung
-const Settings = lazy(() => import('../features/settings/Settings'))
+const Today = lazy(() => import('@/features/shared/daily-review/Today'))
+const Profile = lazy(() => import('@/features/shared/profile/Profile'))
+const Leaderboard = lazy(() => import('@/features/shared/leaderboard/Leaderboard'))
+const People = lazy(() => import('@/features/shared/social/People'))
+const Chat = lazy(() => import('@/features/shared/social/Chat'))
+const Settings = lazy(() => import('@/features/shared/settings/Settings'))
+
 // Phần Tiếng Anh
-const EnHome = lazy(() => import('../features/english/pages/EnHome'))
-const Vocab = lazy(() => import('../features/english/pages/Vocab'))
-const ReadingList = lazy(() => import('../features/english/pages/Reading').then(m => ({ default: m.ReadingList })))
-const Reading = lazy(() => import('../features/english/pages/Reading'))
-const Talk = lazy(() => import('../features/english/pages/Talk'))
-const GrammarList = lazy(() => import('../features/english/pages/Grammar').then(m => ({ default: m.GrammarList })))
-const Grammar = lazy(() => import('../features/english/pages/Grammar'))
-const DictationList = lazy(() => import('../features/english/pages/Dictation').then(m => ({ default: m.DictationList })))
-const Dictation = lazy(() => import('../features/english/pages/Dictation'))
-const EnTest = lazy(() => import('../features/english/pages/EnTest'))
-const Progress = lazy(() => import('../features/english/pages/Progress'))
-const ToeicHome = lazy(() => import('../features/english/toeic/ToeicHome'))
-const ToeicExam = lazy(() => import('../features/english/toeic/ToeicExam'))
-const ToeicAttempt = lazy(() => import('../features/english/toeic/ToeicReview'))
+const EnHome = lazy(() => import('@/features/english/home/EnHome'))
+const Vocab = lazy(() => import('@/features/english/vocabulary/Vocab'))
+const ReadingList = lazy(() => import('@/features/english/reading/Reading').then(m => ({ default: m.ReadingList })))
+const Reading = lazy(() => import('@/features/english/reading/Reading'))
+const Talk = lazy(() => import('@/features/english/speaking/Talk'))
+const GrammarList = lazy(() => import('@/features/english/grammar/Grammar').then(m => ({ default: m.GrammarList })))
+const Grammar = lazy(() => import('@/features/english/grammar/Grammar'))
+const DictationList = lazy(() => import('@/features/english/dictation/Dictation').then(m => ({ default: m.DictationList })))
+const Dictation = lazy(() => import('@/features/english/dictation/Dictation'))
+const EnTest = lazy(() => import('@/features/english/quick-test/EnTest'))
+const WritingList = lazy(() => import('@/features/english/writing/Writing').then(m => ({ default: m.WritingList })))
+const Writing = lazy(() => import('@/features/english/writing/Writing'))
+const EnMistakes = lazy(() => import('@/features/shared/daily-review/EnglishMistakes'))
+const Progress = lazy(() => import('@/features/english/progress/Progress'))
+const ToeicHome = lazy(() => import('@/features/english/toeic/ToeicHome'))
+const ToeicExam = lazy(() => import('@/features/english/toeic/ToeicExam'))
+const ToeicAttempt = lazy(() => import('@/features/english/toeic/ToeicReview'))
 
 export function AppRoutes({ path }: { path: string }) {
   return (
@@ -45,9 +57,16 @@ export function AppRoutes({ path }: { path: string }) {
       <Route path="/t/:topic/mock" element={<Mock />} />
       <Route path="/cards" element={<Cards />} />
       <Route path="/mistakes" element={<Mistakes />} />
+      <Route path="/interview" element={<Interview />} />
       <Route path="/notes" element={<Notes />} />
       <Route path="/stats" element={<Stats />} />
       <Route path="/library" element={<Library />} />
+      <Route path="/today" element={<Today />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/leaderboard" element={<Leaderboard />} />
+      <Route path="/people" element={<People />} />
+      <Route path="/chat" element={<Chat />} />
+      <Route path="/chat/:peer" element={<Chat />} />
       <Route path="/settings" element={<Settings />} />
       <Route path="/en" element={<EnHome />} />
       <Route path="/en/vocab" element={<Vocab />} />
@@ -62,6 +81,9 @@ export function AppRoutes({ path }: { path: string }) {
       <Route path="/en/toeic/attempt/:attemptId" element={<ToeicAttempt />} />
       <Route path="/en/toeic/:id/:mode" element={<ToeicExam />} />
       <Route path="/en/test" element={<EnTest />} />
+      <Route path="/en/write" element={<WritingList />} />
+      <Route path="/en/write/:id" element={<Writing />} />
+      <Route path="/en/mistakes" element={<EnMistakes />} />
       <Route path="/en/progress" element={<Progress />} />
       <Route path="*" element={<Home />} />
     </Routes>

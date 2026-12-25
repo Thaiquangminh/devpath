@@ -5,6 +5,7 @@ import { usePrefs } from './prefs'
  * Trình duyệt chỉ cho phát sau khi người dùng đã bấm gì đó trên trang, nên luôn gọi từ một thao tác.
  */
 let ctx: AudioContext | undefined
+
 let enabled = true
 
 function audio() {

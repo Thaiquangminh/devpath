@@ -8,6 +8,11 @@ services:
       test: ["CMD-SHELL", "pg_isready -U devpath -d devpath"]
       interval: 3s
       retries: 20
+  # Hộp thư thử: nhận mọi email app gửi, xem ở http://localhost:8025, không gửi ra ngoài
+  mail:
+    image: axllent/mailpit:v1.21
+    profiles: ["full", "mail"]
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
   app:
     build: .
     profiles: ["full"]
@@ -24,6 +29,14 @@ services:
       Anthropic__PerDay: "${AI_PER_DAY:-500}"
       # Đặt false để không ai tạo thêm tài khoản (người đầu tiên luôn đăng ký được)
       Auth__AllowRegister: "${ALLOW_REGISTER:-true}"
+      # Mặc định gửi vào hộp thư thử ở trên. Gửi email thật: đặt SMTP_* trong file .env (xem docs/cai-dat.md)
+      Email__Host: "${SMTP_HOST:-mail}"
+      Email__Port: "${SMTP_PORT:-1025}"
+      Email__StartTls: "${SMTP_STARTTLS:-false}"
+      Email__User: "${SMTP_USER:-}"
+      Email__Password: "${SMTP_PASSWORD:-}"
+      Email__From: "${SMTP_FROM:-Miu <miu@localhost>}"
+      Email__PublicUrl: "${PUBLIC_URL:-http://localhost:8080}"
     ports: ["127.0.0.1:8080:8080"]
     volumes: ["./content:/content:ro"]
 volumes:

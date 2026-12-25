@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import hljs from 'highlight.js/lib/core'
 import bash from 'highlight.js/lib/languages/bash'
@@ -9,6 +8,7 @@ import javascript from 'highlight.js/lib/languages/javascript'
 import json from 'highlight.js/lib/languages/json'
 import sql from 'highlight.js/lib/languages/sql'
 import yaml from 'highlight.js/lib/languages/yaml'
+import { marked } from 'marked'
 
 for (const [name, language] of Object.entries({ bash, csharp, dockerfile, javascript, json, sql, yaml }))
   hljs.registerLanguage(name, language)

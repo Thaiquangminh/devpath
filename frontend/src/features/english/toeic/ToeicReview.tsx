@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import { Bar, Failed, Loading, Page, Result, Tile, toneOf, useLoad, useTitle } from '../../../components/ui'
-import { usePrefs } from '../../../lib/prefs'
-import { speakLines, stopSpeaking } from '../../../lib/voice'
-import { toeic, type ToeicExam, type ToeicGroup, type ToeicResult } from './api'
-import { clock } from '../../../lib/clock'
-import { PARTS, modeName, script } from './meta'
+import { modeName, PARTS, script } from './meta'
 import { PartTag, ReviewQuestion, Stimulus } from './parts'
+import { toeicApi, type ToeicExam, type ToeicGroup, type ToeicResult } from '@/api/english/toeic'
+import { Bar, Failed, Loading, Page, Result, Tile, toneOf } from '@/components/ui'
+import { useLoad } from '@/hooks/useLoad'
+import { useTitle } from '@/hooks/useTitle'
+import { usePrefs } from '@/lib/prefs'
+import { speakLines, stopSpeaking } from '@/lib/voice'
+import { clock } from '@/utils/clock'
 
 type Filter = 'wrong' | 'all' | 'listening' | 'reading'
 
@@ -15,9 +17,9 @@ export default function ToeicAttempt() {
   const { attemptId = '' } = useParams()
   const state = useLocation().state as { result?: ToeicResult; exam?: ToeicExam } | null
   const id = Number(attemptId)
-  const { data: result, error } = useLoad(() => (state?.result?.id === id ? Promise.resolve(state.result) : toeic.attempt(id)), [id])
+  const { data: result, error } = useLoad(() => (state?.result?.id === id ? Promise.resolve(state.result) : toeicApi.attempt(id)), [id])
   const { data: exam, error: examError } = useLoad<ToeicExam | undefined>(() => !result ? Promise.resolve(undefined)
-    : state?.exam && state.exam.id === result.testId && state.exam.mode === result.mode ? Promise.resolve(state.exam) : toeic.exam(result.testId, result.mode), [result?.id])
+    : state?.exam && state.exam.id === result.testId && state.exam.mode === result.mode ? Promise.resolve(state.exam) : toeicApi.exam(result.testId, result.mode), [result?.id])
   useTitle(result ? `Kết quả ${result.title}` : 'Kết quả TOEIC')
   useEffect(() => () => stopSpeaking(), [])
   if (error || examError) return <Failed error={(error ?? examError)!} back="/en/toeic" />

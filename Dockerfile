@@ -7,8 +7,9 @@ RUN npm run build
 
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS api
 WORKDIR /src
-COPY backend/DevPath.Api/ ./
-RUN dotnet publish -c Release -o /out
+COPY backend/Directory.Build.props ./
+COPY backend/src/ ./src/
+RUN dotnet publish src/DevPath.Api -c Release -o /out
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app

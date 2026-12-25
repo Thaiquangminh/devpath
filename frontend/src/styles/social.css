@@ -1,0 +1,51 @@
+/* Cộng đồng và tin nhắn */
+.count-badge{flex:none;min-width:20px;height:20px;border-radius:10px;padding:0 6px;background:var(--bad-ledge);color:#fff;font:900 .7rem/20px var(--font);text-align:center}
+.side-nav .count-badge,.more-links .count-badge{margin-left:auto}
+.face{position:relative;flex:none;display:inline-grid}
+.online-dot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--ok);border:2px solid var(--card)}
+
+.people-search{display:block;width:100%;margin-bottom:14px}
+.people{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.person{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0}
+.person .grow{min-width:0}.person .grow>b,.person .grow>small{display:block;overflow-wrap:anywhere}
+.person-actions{display:flex;gap:8px;flex:none}
+@media(max-width:600px){.person{flex-wrap:wrap}.person .grow{flex:1 1 60%}.person-actions{flex:1 1 100%}.person-actions .btn{flex:1;text-align:center}}
+
+.messenger{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;height:100dvh;padding-top:20px;padding-bottom:20px}
+.messenger .card{margin:0}
+.chat-list{display:flex;flex-direction:column;min-height:0;padding:14px}
+.chat-list-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 8px}.chat-list-head h1{font-size:1.4rem;margin:0}
+.chat-list ul{list-style:none;margin:0;padding:0;overflow-y:auto;min-height:0}
+.chat-list li a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;color:var(--ink);text-decoration:none}
+.chat-list li a:hover{background:var(--soft)}.chat-list li a.active{background:var(--accent-soft)}
+.chat-list li .grow{min-width:0}.chat-list li .grow>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-list li .grow small{color:var(--muted)}.chat-list .unread .grow small{color:var(--ink);font-weight:800}
+.chat-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}.chat-side small{font-size:.74rem}
+
+.thread{display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;overflow:hidden}
+.thread.none{display:grid;place-items:center}
+.thread>.skeleton{margin:16px}
+.thread-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--line)}
+.thread-head .grow{min-width:0}.thread-head .grow>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread-head .btn{padding:7px 12px;font-size:.85rem}
+.thread-back{display:none}
+.thread-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.thread-older{display:block;margin:0 auto 10px}.thread-empty{text-align:center;margin-top:20%}
+.thread-log{display:flex;flex-direction:column;gap:8px}
+.msg{display:flex;flex-direction:column;align-items:flex-start}.msg.mine{align-items:flex-end}
+.msg p{margin:0;max-width:min(80%,560px);padding:9px 14px;border-radius:18px 18px 18px 6px;background:var(--soft);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.mine p{background:var(--accent-fill);color:#fff;border-radius:18px 18px 6px 18px}
+.msg small{font-size:.72rem;margin:2px 6px 0}
+.msg .msg-day{align-self:center;color:var(--muted);font-weight:800;margin:10px 0}
+.thread-typing{margin:8px 6px 0}
+.thread>.callout{margin:0 12px 10px}
+.composer{display:flex;align-items:flex-end;gap:8px;padding:10px 12px;border-top:2px solid var(--line)}
+.composer textarea{flex:1;min-height:46px;max-height:140px;resize:none;padding:10px 12px;margin:0}
+
+/* Điện thoại: nhường chỗ cho tên; theo dõi thì bấm ở trang Cộng đồng */
+@media(max-width:600px){.thread-head .btn[aria-pressed]{display:none}}
+@media(max-width:1023px){
+  .messenger{grid-template-columns:minmax(0,1fr);gap:0;height:calc(100dvh - 64px - var(--tabbar-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:12px}
+  .messenger .thread.none,.messenger.open .chat-list{display:none}
+  .thread-back{display:grid}
+}

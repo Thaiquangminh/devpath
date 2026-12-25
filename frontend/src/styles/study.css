@@ -39,3 +39,41 @@ mark.hl-pink,.dot.hl-pink,.hl-quote.hl-pink{background:var(--hl-pink)}
 .weekscore .meter{display:block;margin-top:6px}
 .mistake h3{margin:4px 0 8px;font-size:1.02rem}.mistake p{margin:4px 0}
 @media(max-width:600px){.flash{min-height:200px;padding:22px 18px}.ask-form{flex-direction:column}}
+
+/* Buổi luyện trộn nhiều loại câu (features/shared/daily-review/Drill.tsx) */
+.drill-play{margin:10px 0 4px}
+.review-banner small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.two-tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* Hỏi tiếp trong khung "Hỏi Claude" */
+.ask-thread:not(:empty){margin:12px 0}
+.ask-q{margin:12px 0 0;font-weight:800;text-align:right}
+
+/* Phỏng vấn thử */
+.bubble.long{white-space:pre-wrap;overflow-wrap:anywhere}
+.interview-input{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.better-answer{border:2px solid var(--line);border-radius:14px;padding:4px 14px;margin:10px 0}
+.better-answer summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+
+/* Luyện viết */
+.hint-chip{background:var(--soft);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.9rem}
+.writing-box{width:100%;margin-top:14px;line-height:1.7;resize:vertical}
+.writing-text{white-space:pre-wrap;line-height:1.7}
+
+/* Khung chạy SQL */
+.sql-box{margin-top:14px}
+.sql-input{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.5;resize:vertical;overflow:auto;tab-size:2}
+@media(min-width:1024px){.sql-input{font-size:14px}}
+.sql-tables summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+.sql-tables ul{margin:0 0 12px;padding-left:18px}.sql-tables li{overflow-wrap:anywhere}
+.sql-result{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;min-width:0}
+.sql-result.bad{border-color:var(--bad)}
+.sql-result header{display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+.sql-result header code{overflow-wrap:anywhere;font-size:.82rem}
+.sql-result p{margin:8px 0 0}.sql-error{color:var(--bad-text);overflow-wrap:anywhere}
+.sql-scroll{overflow:auto;max-height:420px;margin-top:10px}
+.sql-scroll table{border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}
+.sql-scroll th{position:sticky;top:0;background:var(--card);text-align:left}
+.sql-scroll th,.sql-scroll td{padding:6px 12px;border-bottom:1px solid var(--line);white-space:pre}
+.sql-box .actions,.writing-box+.actions{margin-top:12px}
+main .choices+h3{margin-top:18px}

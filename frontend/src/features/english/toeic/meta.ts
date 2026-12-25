@@ -1,6 +1,6 @@
-import type { Line } from '../../../lib/voice'
-import type { ToeicExam, ToeicGroup } from './api'
 import { ownNames, readOwn, removeOwn, writeOwn } from '../../../lib/own.ts'
+import type { ToeicExam, ToeicGroup } from '@/api/english/toeic'
+import type { Line } from '@/lib/voice'
 
 /** Tên và cách làm từng Part. */
 export const PARTS: Record<number, { name: string; hint: string }> = {
@@ -12,7 +12,9 @@ export const PARTS: Record<number, { name: string; hint: string }> = {
   6: { name: 'Hoàn thành đoạn văn', hint: 'Điền từ, cụm từ hoặc cả câu vào chỗ trống trong đoạn văn.' },
   7: { name: 'Đọc hiểu', hint: 'Đọc một, hai hoặc ba văn bản rồi trả lời câu hỏi.' },
 }
+
 export const LETTERS = 'ABCD'
+
 export const SPEAKER: Record<string, string> = { M: 'Nam', W: 'Nữ', M2: 'Nam 2', W2: 'Nữ 2' }
 
 export const modeName = (mode: string) =>
@@ -20,6 +22,7 @@ export const modeName = (mode: string) =>
 
 /** Giây để đọc trước câu hỏi (trước khi phát) và giây để chọn đáp án (sau khi phát), khi thi như thật. */
 export const PREVIEW: Record<number, number> = { 1: 3, 2: 1, 3: 6, 4: 6 }
+
 export const ANSWER: Record<number, number> = { 1: 5, 2: 5, 3: 24, 4: 24 }
 
 /** Lời đọc của một nhóm câu nghe, theo trình tự đề thật: số câu, câu hỏi, rồi các lựa chọn (Part 1–2) hoặc lời thoại (Part 3–4). */
@@ -61,13 +64,18 @@ export interface Draft {
   /** Đang ở màn nghỉ giữa phần nghe và phần đọc. */
   pause?: boolean
 }
+
 const nameOf = (id: string, mode: string) => `toeic:${id}:${mode}`
+
 export const loadDraft = (id: string, mode: string) => {
   const d = readOwn<Draft>(nameOf(id, mode))
   return d && typeof d.token === 'string' && d.answers && typeof d.answers === 'object' && Array.isArray(d.flags) ? d : null
 }
+
 export const saveDraft = (id: string, mode: string, d: Draft) => writeOwn(nameOf(id, mode), d)
+
 export const clearDraft = (id: string, mode: string) => removeOwn(nameOf(id, mode))
+
 /** Các bài đang làm dở của người đang đăng nhập, mới nhất trước. */
 export function allDrafts(): { id: string; mode: string; draft: Draft }[] {
   return ownNames('toeic:').flatMap(name => {
@@ -76,4 +84,5 @@ export function allDrafts(): { id: string; mode: string; draft: Draft }[] {
     return draft ? [{ id, mode, draft }] : []
   }).sort((a, b) => b.draft.at - a.draft.at)
 }
+
 export const newToken = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`

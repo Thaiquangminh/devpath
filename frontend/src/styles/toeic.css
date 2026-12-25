@@ -10,12 +10,15 @@
 .toeic-test .actions{margin:14px 0 10px}
 .part-chips{display:flex;flex-wrap:wrap;gap:6px}
 .part-chips .chip{text-decoration:none;font-size:.8rem;padding:5px 11px;min-height:32px}
+@media(max-width:1023px){.part-chips .chip{min-height:44px;padding:5px 14px}}
 .toeic-history li a{color:inherit;text-decoration:none;padding:10px 6px;border-radius:12px;gap:12px}
 .toeic-history li a:hover{background:var(--soft)}
 .toeic-history .score-num{min-width:3.6ch;text-align:right}
 .toeic-history small{display:block}
 .toeic-promo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.toeic-promo h3{margin:0 0 2px}
+.toeic-promo h3{margin:0 0 2px}.toeic-promo .grow{min-width:min(220px,55%)}
+@media(max-width:600px){.toeic-promo .btn{width:100%}}
+label.inline:has(select){white-space:nowrap}
 
 /* Màn bắt đầu */
 .toeic-rules li{padding:8px 0;border-top:2px solid var(--line);line-height:1.55}.toeic-rules li:first-child{border-top:0}

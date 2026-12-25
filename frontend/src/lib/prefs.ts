@@ -17,7 +17,9 @@ export interface Prefs {
 }
 
 const defaults: Prefs = { theme: 'system', fontSize: 16, dailyGoal: 2, wide: false, mode: 'tech', enGoal: 20, sound: true, cheer: true, miuWear: '', miuBest: 0, toeicGoal: 0, toeicRate: 1 }
+
 const key = 'devpath:prefs'
+
 const listeners = new Set<() => void>()
 
 let current: Prefs = (() => {
@@ -34,6 +36,7 @@ export function setPrefs(change: Partial<Prefs>) {
 export const usePrefs = () => useSyncExternalStore(l => { listeners.add(l); return () => listeners.delete(l) }, () => current)
 
 const dark = matchMedia('(prefers-color-scheme: dark)')
+
 export const resolvedTheme = () => current.theme === 'system' ? (dark.matches ? 'dark' : 'light') : current.theme
 
 function apply() {
@@ -42,9 +45,12 @@ function apply() {
   root.style.colorScheme = resolvedTheme()
   root.style.setProperty('--read-size', `${current.fontSize}px`)
 }
+
 dark.addEventListener('change', () => { apply(); listeners.forEach(l => l()) })
+
 apply()
 
 /** Bấm nút đổi giao diện: theo máy → sáng → tối → theo máy. */
 export const nextTheme = (t: Prefs['theme']): Prefs['theme'] => t === 'system' ? 'light' : t === 'light' ? 'dark' : 'system'
+
 export const themeName = { system: 'Theo máy', light: 'Sáng', dark: 'Tối' } as const

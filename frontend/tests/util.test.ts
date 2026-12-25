@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { clock } from '../src/lib/clock.ts'
-import { shuffle } from '../src/lib/random.ts'
+import { clock } from '../src/utils/clock.ts'
+import { shuffle } from '../src/utils/random.ts'
 
 test('clock: phút, giờ, số âm và số lẻ', () => {
   assert.equal(clock(0), '0:00')

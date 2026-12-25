@@ -26,14 +26,23 @@ Gọi thử bằng curl:
 
 | Method | Đường dẫn | Việc |
 |---|---|---|
-| GET | /api/auth/me | `{user, hasUsers, canRegister}`; `user` là null nếu chưa đăng nhập; `canRegister` là false khi quản trị viên tắt đăng ký |
-| POST | /api/auth/register | `{username, displayName, password}`; đăng ký xong là đăng nhập; 403 khi đăng ký đang tắt (`Auth:AllowRegister`) |
-| POST | /api/auth/login | `{username, password, remember}` |
+| GET | /api/auth/me | `{user, hasUsers, canRegister, canEmail}`; `user` là null nếu chưa đăng nhập; `canEmail` là false khi máy chủ chưa cấu hình SMTP; `canRegister` là false khi quản trị viên tắt đăng ký |
+| POST | /api/auth/register | `{username, displayName, password, email?}`; có email thì gửi link xác minh; đăng ký xong là đăng nhập; 403 khi đăng ký đang tắt (`Auth:AllowRegister`) |
+| POST | /api/auth/login | `{username, password, remember}`; `username` là tên đăng nhập hoặc email đã xác minh |
 | POST | /api/auth/logout | |
-| PUT | /api/auth/profile | `{displayName}` |
+| POST | /api/auth/logout-others | đăng xuất mọi thiết bị khác, thiết bị này nhận cookie mới |
+| PUT | /api/auth/email | `{email, password}`; `email` rỗng là gỡ; email mới phải xác minh lại |
+| POST | /api/auth/email/resend | gửi lại link xác minh; cách nhau 1 phút, tối đa 6 thư/24 giờ mỗi địa chỉ (429) |
+| POST | /api/auth/email/verify | `{token}`; không cần đăng nhập; 409 nếu tài khoản khác đã xác minh email này |
+| POST | /api/auth/password/forgot | `{account}`; không cần đăng nhập; luôn 204, không cho biết tài khoản có tồn tại không |
+| POST | /api/auth/password/reset | `{token, password}`; không cần đăng nhập; link dùng một lần trong 1 giờ; đăng xuất mọi thiết bị |
+| PUT | /api/auth/avatar | multipart `file`: PNG, JPEG hoặc WebP, tối đa 1 MB và 1024 × 1024 |
+| DELETE | /api/auth/avatar | gỡ ảnh |
+| GET | /api/users/{id}/avatar?v= | ảnh đại diện; 404 nếu chưa có |
+| PUT | /api/auth/profile | `{displayName, bio?}`; `bio` tối đa 160 ký tự, không gửi thì giữ nguyên |
 | PUT | /api/auth/password | `{current, next}`; đăng xuất các phiên khác, phiên này giữ nguyên lựa chọn "ghi nhớ" |
 | DELETE | /api/auth/account | `{password}`; xóa tài khoản và mọi dữ liệu học của nó |
-| GET | /api/leaderboard?offset= | xếp hạng mọi tài khoản theo số việc 7 ngày qua |
+| GET | /api/leaderboard?period=&subject=&offset= | đua top theo điểm test; `period`: week, month, all; `subject`: tech, english hoặc bỏ trống. Trả `{endsAt, players, entries (50 người đầu), me, previous (top 3 kỳ trước)}` |
 | GET | /api/topics | danh sách chủ đề và tiến độ |
 | GET | /api/topics/{topic} | lộ trình, trạng thái từng chặng |
 | GET | /api/topics/{topic}/days/{n} | nội dung một ngày (403 nếu đang khóa) |
@@ -46,6 +55,18 @@ Gọi thử bằng curl:
 | GET | /api/topics/{topic}/days/{n}/comments | 200 bình luận mới nhất dưới bài (403 nếu bài đang khóa) |
 | POST | /api/topics/{topic}/days/{n}/comments | `{body}` (1–2000 ký tự) |
 | DELETE | /api/comments/{id} | người viết hoặc quản trị viên |
+| GET | /api/people?q= | tìm người theo tên hiển thị (không phân biệt dấu) hoặc đúng tên đăng nhập, tối đa 30; bỏ trống `q` thì gợi ý người chưa theo dõi. Không bao giờ trả tên đăng nhập hay email của người khác |
+| GET | /api/people/following, /followers, /blocked | danh sách của tôi |
+| GET | /api/people/{id} | `{id, displayName, bio, avatar, following, followsMe, blocked, canMessage, online, followers}` |
+| PUT/DELETE | /api/people/{id}/follow | theo dõi, bỏ theo dõi; trả lại người đó; 403 nếu đã chặn nhau |
+| PUT/DELETE | /api/people/{id}/block | chặn (gỡ theo dõi cả hai chiều), bỏ chặn |
+| GET | /api/chats | các cuộc trò chuyện: người kia, tin cuối, số tin chưa đọc |
+| GET | /api/chats/unread | `{unread}` |
+| GET | /api/chats/{người}/messages?before=&after= | 50 tin, cũ trước mới sau; `before`/`after` là mã tin để tải trang trước hoặc tải bù |
+| POST | /api/chats/{người}/messages | `{body}` (1–2000 ký tự); 403 nếu đã chặn nhau |
+| PUT | /api/chats/{người}/read | `{upTo}`: đã đọc tới tin này |
+| POST | /api/chats/{người}/typing | báo đang gõ, không lưu |
+| GET | /api/live | WebSocket, xem "Thời gian thực" bên dưới |
 | DELETE | /api/topics/{topic}/progress | xóa tiến độ, lần thi, nhật ký của chủ đề (giữ bài học) |
 | GET | /api/search?q= | tìm trong mọi bài, không phân biệt dấu; bài đang khóa có `locked: true` |
 | GET | /api/stats?offset= | chuỗi ngày học, lịch học, điểm test, huy hiệu, tốc độ học và ngày dự kiến xong từng chủ đề; `offset` = `Date.getTimezoneOffset()` |
@@ -64,6 +85,10 @@ Gọi thử bằng curl:
 | GET | /api/mistakes | mọi câu từng sai ở mọi chủ đề (đang sai và sai nhiều lần đứng trước); ôn lại đúng thì câu hết "đang sai" (`stillWrong`) |
 | GET | /api/ai/status | `{enabled, model}`; `enabled=false` khi server chưa có khóa Anthropic hoặc Gemini |
 | POST | /api/ai/ask | `{topicId, day, selection, mode, question}`; `mode` = `simpler, example, explain, custom`; trả `{answer}` (Markdown) |
+| POST | /api/ai/ask/stream | như trên, thêm `history: [{question, answer}]` (tối đa 6 lượt đã hỏi về cùng đoạn); trả NDJSON gửi dần: nhiều dòng `{"text"}`, dòng cuối `{"done":true}` hoặc `{"error"}`. Lỗi trước khi có chữ đầu tiên vẫn dùng mã HTTP |
+| GET | /api/interview | chủ đề phỏng vấn thử và số câu tối đa: `{tracks:[{id,title,description}], questions}` |
+| POST | /api/interview/turn | `{track, level: junior\|middle\|senior, language: vi\|en, history:[{role:"ai"\|"user", text}]}` → `{reply, fixes, done}`. Lịch sử do trình duyệt giữ, server không lưu |
+| POST | /api/interview/report | cùng body, cần ít nhất 2 câu trả lời → điểm 1–10, nhận xét, câu trả lời gợi ý |
 | POST | /api/ai/grade | `{topicId, day, answer}`: chấm bài tự luận so với đáp án mẫu; trả `{score, verdict, good[], missing[], advice}` |
 | POST | /api/ai/card | `{topicId, day, selection}`: soạn thẻ; trả `{front, back}` (chưa lưu) |
 | GET | /api/backup | tải file JSON chứa dữ liệu học (không gồm bài học, bình luận, tài khoản) |
@@ -73,19 +98,21 @@ Gọi thử bằng curl:
 | GET | /api/library/{topic}/download | tải chủ đề về (`.zip`, hoặc `.md` nếu upload bằng một file); chỉ quản trị viên, vì file có đáp án test |
 | DELETE | /api/library/{topic} | xóa bài học của chủ đề (giữ tiến độ) |
 
-Mọi API trừ `/api/auth/me`, `register`, `login`, `logout` cần đăng nhập (cookie `devpath`), nếu không trả 401. Dữ liệu học (tiến độ, ghi chú, lần thi, nhật ký, sao lưu) là của người đang đăng nhập. Upload, tải về và xóa bài học chỉ dành cho quản trị viên (403 với người khác).
+Mọi API trừ `/api/auth/me`, `register`, `login`, `logout`, `email/verify`, `password/forgot`, `password/reset` cần đăng nhập (cookie `devpath`), nếu không trả 401. Dữ liệu học (tiến độ, ghi chú, lần thi, nhật ký, sao lưu) là của người đang đăng nhập. Upload, tải về và xóa bài học chỉ dành cho quản trị viên (403 với người khác).
 
 Mọi lệnh ghi (không phải GET) cần header `X-DevPath: 1` để chống CSRF (`RequireAppHeaderAttribute`, đăng ký cho mọi controller).
 
 Bảng `activity` ghi lại mỗi phần lý thuyết/thực hành lần đầu tick xong (bỏ tick rồi tick lại không tính thêm) và mỗi lần nộp test; thống kê và chuỗi ngày học tính từ bảng này.
 
-Luật khóa nằm ở `Application/Learning/`, cách ra đề ở `Application/Quizzes/`.
+Luật khóa nằm ở `DevPath.Application/Learning/`, cách ra đề ở `DevPath.Application/Quizzes/`.
 
-Ôn tập ngắt quãng (`Application/Quizzes/Spaced.cs`): đúng thì lên hộp, lần ôn sau cách 1, 2, 4, 7, 15, 30, 60 ngày; sai thì về hộp đầu và đến hạn ngay. Ngày "hôm nay" do trình duyệt gửi (giờ máy người dùng), server chỉ nhận lệch tối đa một ngày so với UTC.
+Thời gian thực (`/api/live`): WebSocket chỉ gửi xuống, mỗi tin một JSON `{type, data}`: `message` `{message, name}`, `read` `{by, peer, upTo}`, `typing` `{id}`, `presence` `{id, online}`, `follow` `{id, name}`, và `ping` mỗi 25 giây (`Live:PingSeconds`). Lệnh ghi vẫn qua API thường. Trang có `Origin` khác `Host` bị từ chối (403). Tin gửi lúc vắng mặt không được giữ lại: nối lại thì tải bù bằng `messages?after=`. Nhắn tin, theo dõi, báo đang gõ tính chung tối đa 120 lần mỗi phút mỗi người (429).
 
-Trợ lý Claude (`Application/Ai/`): server gọi `POST /v1/messages` của Anthropic bằng khóa trong cấu hình `Anthropic` (`ApiKey`, `Model`, `BaseUrl`, `PerHour`, `PerDay`); không có khóa Anthropic mà có khóa Gemini thì gọi Gemini. Chỉ dùng được cho bài đã mở khóa; đoạn chọn tối đa 2500 ký tự, câu hỏi 500, bài làm 6000. Nội dung bài và bài làm được đặt trong thẻ riêng và mô hình được dặn coi là dữ liệu, không làm theo lệnh nằm trong đó. Không có khóa thì trả 503; quá 60 lượt mỗi giờ mỗi người, hoặc 500 lượt mỗi ngày tính chung cả server, thì trả 429; Anthropic lỗi thì 502.
+Ôn tập ngắt quãng (`DevPath.Application/Quizzes/Spaced.cs`): đúng thì lên hộp, lần ôn sau cách 1, 2, 4, 7, 15, 30, 60 ngày; sai thì về hộp đầu và đến hạn ngay. Ngày "hôm nay" do trình duyệt gửi (giờ máy người dùng), server chỉ nhận lệch tối đa một ngày so với UTC.
 
-Thi thử (`Application/Mock/`): đề dựng từ `seed` (xáo câu và đáp án theo `Random(seed)`), nên server không lưu đề; mỗi `(user, topic, seed)` chỉ nộp được một lần. Câu sai ghi vào `review_cards` ở hộp 0 đến hạn hôm nay, nên cũng hiện ở `/api/mistakes`.
+Trợ lý Claude (`DevPath.Application/Ai/`): server gọi `POST /v1/messages` của Anthropic bằng khóa trong cấu hình `Anthropic` (`ApiKey`, `Model`, `BaseUrl`, `PerHour`, `PerDay`); không có khóa Anthropic mà có khóa Gemini thì gọi Gemini. Chỉ dùng được cho bài đã mở khóa; đoạn chọn tối đa 2500 ký tự, câu hỏi 500, bài làm 6000. Nội dung bài và bài làm được đặt trong thẻ riêng và mô hình được dặn coi là dữ liệu, không làm theo lệnh nằm trong đó. Không có khóa thì trả 503; quá 60 lượt mỗi giờ mỗi người, hoặc 500 lượt mỗi ngày tính chung cả server, thì trả 429; Anthropic lỗi thì 502.
+
+Thi thử (`DevPath.Application/Mock/`): đề dựng từ `seed` (xáo câu và đáp án theo `Random(seed)`), nên server không lưu đề; mỗi `(user, topic, seed)` chỉ nộp được một lần. Câu sai ghi vào `review_cards` ở hộp 0 đến hạn hôm nay, nên cũng hiện ở `/api/mistakes`.
 
 Sao lưu (`/api/backup`) gồm `progress`, `attempts`, `activity`, `cards`, `highlights`, lịch ôn câu hỏi (`reviewCards`), thi thử (`mockAttempts`) và phần tiếng Anh (`vocab`, `englishLog`, `englishTests`, `toeic`); file sao lưu cũ thiếu mục nào thì khi khôi phục giữ nguyên dữ liệu của mục đó.
 
@@ -112,6 +139,10 @@ Sao lưu (`/api/backup`) gồm `progress`, `attempts`, `activity`, `cards`, `hig
 | POST | /api/english/test/start | đề thi thử mới: `{seed,minutes,parts:[{kind,title,passage,questions:[{id,text,options,audio}]}]}` |
 | POST | /api/english/test/submit | `{seed,answers:{id:index},seconds}` → điểm từng phần, đáp án, giải thích; nộp lại cùng seed trả 409 |
 | GET | /api/english/test/history | 30 lần thi gần nhất |
+| GET | /api/english/mistakes?today= | câu tiếng Anh từng sai: `{due, total, items}` (tối đa 40 câu đến hạn, có đáp án và giải thích) |
+| POST | /api/english/mistakes/review | `{source, ref, correct, today}`: ghi kết quả ôn, dời lịch |
+| GET | /api/english/writing, /writing/{id} | đề luyện viết (`writing.json`) kèm điểm tốt nhất; một đề kèm gợi ý và bài mẫu |
+| POST | /api/english/writing/{id}/check | `{text}` (từ 15 từ, tối đa 3000 ký tự) → AI chấm: điểm, lỗi, bản viết lại |
 | GET | /api/english/scenarios | tình huống hội thoại |
 | POST | /api/english/define | Claude giải nghĩa một từ theo ngữ cảnh `{word,context}` |
 | POST | /api/english/chat | một lượt hội thoại `{scenario,history}`; trả `reply`, `vi`, `corrections`, `tip`. Lịch sử do trình duyệt giữ (tối đa 16 lượt) |
@@ -119,7 +150,9 @@ Sao lưu (`/api/backup`) gồm `progress`, `attempts`, `activity`, `cards`, `hig
 
 Đề thi thử dựng lại từ seed bằng `EnglishTestBuilder` (8 câu từ vựng, 8 ngữ pháp, 1 bài đọc, 4 câu nghe chọn từ còn thiếu) nên server không lưu đề; điểm từng phần lưu ở bảng `english_tests`. Phần nghe gửi kèm câu gốc (`audio`) để trình duyệt đọc to.
 
-Nhận giọng và đọc to dùng Web Speech API của trình duyệt (`frontend/src/lib/voice.ts`), không qua server. Cần Chrome, Edge hoặc Safari; Firefox chỉ đọc và gõ được. WebView iOS của Capacitor không có nhận giọng, nên dùng bản PWA trong Safari khi cần luyện nói. `define`, `chat` và `chat/report` dùng chung khóa và giới hạn lượt của trợ lý Claude.
+Nhận giọng và đọc to dùng Web Speech API của trình duyệt (`frontend/src/lib/voice.ts`), không qua server. Cần Chrome, Edge hoặc Safari; Firefox chỉ đọc và gõ được. WebView iOS của Capacitor không có nhận giọng, nên dùng bản PWA trong Safari khi cần luyện nói. Các lệnh nộp bài ngữ pháp, bài đọc, kiểm tra nhanh và TOEIC nhận thêm `today` (tùy chọn) để xếp lịch ôn câu sai; câu bỏ trống không được ghi.
+
+`define`, `chat`, `chat/report`, `writing/{id}/check` và `/api/interview` dùng chung khóa và giới hạn lượt của trợ lý Claude.
 
 ## TOEIC
 
