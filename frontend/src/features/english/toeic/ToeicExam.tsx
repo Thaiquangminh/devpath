@@ -1,18 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { toast } from '../../../components/effects'
-import { Miu } from '../../../components/Miu'
-import { Bar, Failed, Loading, Page, ago, useKeys, useLoad, useTitle } from '../../../components/ui'
-import { clock } from '../../../lib/clock'
-import { setPrefs, usePrefs } from '../../../lib/prefs'
-import { canSpeak, castNames, speakLines, stopSpeaking, unlockSpeech } from '../../../lib/voice'
-import { toeic, type ToeicExam } from './api'
-import { ANSWER, PARTS, PREVIEW, clearDraft, loadDraft, modeName, newToken, questionCount, readingPages, saveDraft, script, type Draft } from './meta'
+import { ANSWER, clearDraft, type Draft, loadDraft, modeName, newToken, PARTS, PREVIEW, questionCount, readingPages, saveDraft, script } from './meta'
 import { Navigator, PartTag, QuestionCard, Stimulus } from './parts'
+import { toeicApi, type ToeicExam } from '@/api/english/toeic'
+import { toast } from '@/components/effects'
+import { Miu } from '@/components/miu'
+import { Bar, Failed, Loading, Page } from '@/components/ui'
+import { useKeys } from '@/hooks/useKeys'
+import { useLoad } from '@/hooks/useLoad'
+import { useTitle } from '@/hooks/useTitle'
+import { setPrefs, usePrefs } from '@/lib/prefs'
+import { canSpeak, castNames, speakLines, stopSpeaking, unlockSpeech } from '@/lib/voice'
+import { clock } from '@/utils/clock'
+import { ago } from '@/utils/date'
 
 export default function ToeicExamPage() {
   const { id = '', mode = 'full' } = useParams()
-  const { data, error } = useLoad(() => toeic.exam(id, mode), [id, mode])
+  const { data, error } = useLoad(() => toeicApi.exam(id, mode), [id, mode])
   useTitle(data ? `${data.title}: ${modeName(data.mode)}` : 'Đề TOEIC')
   if (error) return <Failed error={error} back="/en/toeic" />
   if (!data) return <Loading />
@@ -20,6 +24,7 @@ export default function ToeicExamPage() {
 }
 
 type Stage = 'intro' | 'run' | 'pause'
+
 /** Các bước của một nhóm câu nghe: đọc trước câu hỏi, đang phát, chờ chọn (thi thật), phát xong (luyện tập). */
 type Phase = 'preview' | 'audio' | 'answer' | 'idle'
 
@@ -161,7 +166,7 @@ function Runner({ exam }: { exam: ToeicExam }) {
     sent.current = true
     setBusy(true); setError(''); stopSpeaking()
     try {
-      const r = await toeic.submit(exam.id, { mode: exam.mode, token, answers, seconds: elapsed })
+      const r = await toeicApi.submit(exam.id, { mode: exam.mode, token, answers, seconds: elapsed })
       clearDraft(exam.id, exam.mode)
       if (auto) toast('Đã nộp bài', exam.timed && !listening ? 'Hết giờ, bài được nộp tự động.' : 'Hết phần nghe, bài được nộp tự động.', '⏰')
       navigate(`/en/toeic/attempt/${r.id}`, { replace: true, state: { result: r, exam } })

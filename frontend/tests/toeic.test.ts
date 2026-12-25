@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { beforeEach, test } from 'node:test'
-import type { ToeicExam, ToeicGroup } from '../src/features/english/toeic/api.ts'
+import type { ToeicExam, ToeicGroup } from '../src/api/english/toeic.ts'
 import { allDrafts, clearDraft, loadDraft, modeName, newToken, questionCount, readingPages, saveDraft, script, type Draft } from '../src/features/english/toeic/meta.ts'
 import { setOwner } from '../src/lib/own.ts'
 import { MemoryStorage, useMemoryStorage } from './helpers.ts'

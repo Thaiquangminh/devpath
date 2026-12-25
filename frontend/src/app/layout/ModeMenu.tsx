@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Brand } from '../../components/Miu'
-import { setPrefs } from '../../lib/prefs'
-import { subjects, useSubject } from '../subjects'
+import { subjects, useSubject } from '@/app/subjects'
+import { Brand } from '@/components/miu'
+import { setPrefs } from '@/lib/prefs'
 
 const marks: Record<string, string> = { tech: '</>', english: 'Aa' }
 

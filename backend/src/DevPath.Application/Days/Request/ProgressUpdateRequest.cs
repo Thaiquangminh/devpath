@@ -1,0 +1,3 @@
+namespace DevPath.Application.Days.Request;
+
+public record ProgressUpdateRequest(bool? Theory, bool? Practice, string? Note, bool? Bookmarked = null);

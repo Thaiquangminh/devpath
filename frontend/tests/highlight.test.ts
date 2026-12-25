@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { collapse, mapChunks, nthIndex, segments } from '../src/lib/highlight.ts'
+import { collapse, mapChunks, nthIndex, segments } from '../src/features/tech/lessons/highlight.ts'
 
 /** Chữ được tô, theo từng đoạn. */
 const painted = (chunks: string[], marks: { id: number; quote: string; occurrence: number }[]) =>

@@ -1,21 +1,25 @@
 import { Suspense, useEffect, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { BadgeWatcher, Toasts } from '../components/effects'
-import { MiuCheer } from '../components/MiuCheer'
-import { Icon, isTyping, Loading } from '../components/ui'
-import { nextTheme, setPrefs, themeName, usePrefs } from '../lib/prefs'
-import { useSoundPref } from '../lib/sound'
-import { useSession } from './auth'
-import { BottomNav } from './layout/BottomNav'
-import { ModeMenu } from './layout/ModeMenu'
-import { MoreSheet } from './layout/MoreSheet'
-import { Sidebar } from './layout/Sidebar'
-import { ToTop } from './layout/ToTop'
 import { AppRoutes } from './routes'
-import { SearchPalette, ShortcutHelp } from './search'
 import { subjectOfPath, subjects } from './subjects'
+import { BottomNav } from '@/app/layout/BottomNav'
+import { ModeMenu } from '@/app/layout/ModeMenu'
+import { MoreSheet } from '@/app/layout/MoreSheet'
+import { Sidebar } from '@/app/layout/Sidebar'
+import { ToTop } from '@/app/layout/ToTop'
+import { Toasts } from '@/components/effects'
+import { MiuCheer } from '@/components/miu'
+import { Avatar, Icon, Loading } from '@/components/ui'
+import { VerifyBanner } from '@/features/shared/profile'
+import { SearchPalette, ShortcutHelp } from '@/features/shared/search'
+import { SocialWatcher } from '@/features/shared/social'
+import { BadgeWatcher } from '@/features/tech/stats'
+import { isTyping } from '@/hooks/useKeys'
+import { nextTheme, setPrefs, themeName, usePrefs } from '@/lib/prefs'
+import { useSession } from '@/lib/session'
+import { useSoundPref } from '@/lib/sound'
 
-const jumps: Record<string, string> = { h: '/', s: '/stats', n: '/notes', l: '/library', c: '/cards', m: '/mistakes', e: '/en' }
+const jumps: Record<string, string> = { h: '/', s: '/stats', n: '/notes', l: '/library', c: '/cards', m: '/mistakes', e: '/en', o: '/today', b: '/leaderboard', p: '/profile' }
 
 export default function App() {
   const { user } = useSession()
@@ -72,11 +76,12 @@ export default function App() {
                 <Icon name="search" /><span>Tìm bài…</span><kbd>Ctrl K</kbd>
               </button>
               {themeButton}
-              <NavLink to="/settings" className="icon-btn" title="Cài đặt" aria-label="Cài đặt"><Icon name="gear" /></NavLink>
+              <NavLink to="/profile" className="icon-btn" title="Hồ sơ của bạn" aria-label="Hồ sơ của bạn"><Avatar id={user.id} name={user.displayName} version={user.avatar} size={32} /></NavLink>
             </div>
           </div>
         </header>
         <div id="main">
+          <VerifyBanner />
           <Suspense fallback={<Loading />}><AppRoutes path={pathname} /></Suspense>
         </div>
       </div>
@@ -86,6 +91,7 @@ export default function App() {
       <Toasts />
       <MiuCheer />
       <BadgeWatcher userId={user.id} />
+      <SocialWatcher userId={user.id} />
       <SearchPalette open={search} onClose={() => setSearch(false)} />
       <ShortcutHelp open={help} onClose={() => setHelp(false)} />
       <button className="help-btn" onClick={() => setHelp(true)} aria-label="Phím tắt" title="Phím tắt (?)">?</button>

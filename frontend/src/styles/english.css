@@ -1,10 +1,10 @@
 /* Phần Tiếng Anh: từ vựng, đọc to, nói chuyện, ngữ pháp, nghe chép, thi thử, tiến bộ */
 .speak{padding:4px;width:34px;height:34px}.speak .icon{width:19px;height:19px}
 .word-title{font-size:1.3rem;font-weight:900}
-.strip{display:flex;gap:5px;margin:14px 0}
+.strip{display:flex;gap:6px;margin:22px 2px}
 .strip i{flex:1;height:12px;border-radius:99px;background:var(--meter)}
 .strip i.on{background:var(--sun);box-shadow:inset 0 -3px 0 var(--sun-ledge)}
-.strip i.today{outline:2px solid var(--accent);outline-offset:2px}
+.strip i.today{outline:2px solid var(--accent);outline-offset:1px}
 
 /* Từ vựng */
 .word-row{display:flex;gap:8px;align-items:flex-start}.word-row h3{margin:0}.word-row p{margin:2px 0}

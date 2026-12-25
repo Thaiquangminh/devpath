@@ -3,11 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 /* ===== Đọc to (text-to-speech) ===== */
 
 const synth = typeof speechSynthesis === 'undefined' ? null : speechSynthesis
+
 export const canSpeak = !!synth
+
 /** Tăng mỗi lần bắt đầu hoặc dừng đọc, để lượt đọc cũ biết mình đã bị thay. */
 let run = 0
 
 let voiceCache: SpeechSynthesisVoice | null | undefined
+
 function englishVoice() {
   if (!synth) return null
   if (voiceCache) return voiceCache
@@ -16,6 +19,7 @@ function englishVoice() {
   voiceCache = best.map(n => voices.find(v => v.name.includes(n))).find(Boolean) ?? voices.find(v => v.lang === 'en-US') ?? voices[0] ?? null
   return voiceCache
 }
+
 synth?.addEventListener?.('voiceschanged', () => { voiceCache = undefined })
 
 /** Đọc một câu tiếng Anh. Trả Promise xong khi đọc hết (hoặc bị dừng). */
@@ -34,6 +38,7 @@ export function speak(text: string, rate = 0.95): Promise<void> {
     synth.speak(u)
   })
 }
+
 export function stopSpeaking() { run++; synth?.cancel() }
 
 /**
@@ -54,11 +59,15 @@ export interface Line { s: string; t: string }
 
 // Đoán giới tính theo tên giọng (macOS, Windows, Chrome, Edge). Bỏ các giọng hiệu ứng của macOS.
 const MALE = /\b(male|david|mark|alex|daniel|fred|guy|james|george|ryan|aaron|arthur|thomas|rishi|oliver|gordon|christopher|eric|roger|brian|andrew|william|liam|tom|lee|evan|nathan|matthew|justin|joey|russell)\b/i
+
 const FEMALE = /\b(female|samantha|karen|victoria|zira|susan|hazel|libby|moira|tessa|fiona|serena|kate|allison|ava|nicky|aria|jenny|sonia|catherine|emma|olivia|amy|joanna|salli|kimberly|ivy|natasha|michelle|clara|sara|susie|zoe|nora|isha|veena)\b/i
+
 const NOVELTY = /(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|kathy|princess|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)/i
 
 type Cast = Record<string, { voice: SpeechSynthesisVoice | null; pitch: number }>
+
 let castCache: Cast | undefined
+
 synth?.addEventListener?.('voiceschanged', () => { castCache = undefined })
 
 function cast(): Cast {
@@ -88,7 +97,6 @@ function cast(): Cast {
 
 /** Tên giọng sẽ dùng cho mỗi vai, để hiện trong phần thử giọng. */
 export const castNames = () => Object.fromEntries(Object.entries(cast()).map(([k, v]) => [k, v.voice?.name ?? 'Giọng mặc định']))
-
 
 /**
  * Đọc lần lượt nhiều câu, mỗi người nói một giọng. Promise xong khi đọc hết hoặc khi bị dừng (stopSpeaking, speak).
@@ -130,12 +138,15 @@ interface Recognition extends EventTarget {
   onend: (() => void) | null
   onerror: ((e: { error: string }) => void) | null
 }
+
 interface RecognitionEvent { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }
+
 type RecognitionCtor = new () => Recognition
 
 const Ctor = (typeof window === 'undefined' ? undefined
   : (window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor }).SpeechRecognition
     ?? (window as unknown as { webkitSpeechRecognition?: RecognitionCtor }).webkitSpeechRecognition)
+
 export const canListen = !!Ctor
 
 const errorText: Record<string, string> = {
@@ -150,7 +161,7 @@ const errorText: Record<string, string> = {
  * `continuous`: giữ micro mở qua các lần ngắt câu (đọc đoạn văn); tắt thì tự dừng khi người nói ngừng (hội thoại).
  * `final` là phần đã chốt, `interim` là phần đang nhận dở.
  */
-export function useListener({ continuous, onEnd }: { continuous: boolean; onEnd?: (finalText: string) => void }) {
+export function useListener({ continuous, onEnd, lang = 'en-US' }: { continuous: boolean; onEnd?: (finalText: string) => void; lang?: 'en-US' | 'vi-VN' }) {
   const [listening, setListening] = useState(false)
   const [final, setFinal] = useState('')
   const [interim, setInterim] = useState('')
@@ -167,7 +178,7 @@ export function useListener({ continuous, onEnd }: { continuous: boolean; onEnd?
     setError(''); setInterim('')
     finalRef.current = ''; setFinal('')
     const r = new Ctor()
-    r.lang = 'en-US'
+    r.lang = lang
     r.continuous = continuous
     r.interimResults = true
     r.maxAlternatives = 1
@@ -197,7 +208,7 @@ export function useListener({ continuous, onEnd }: { continuous: boolean; onEnd?
     rec.current = r
     wanted.current = true
     try { r.start(); setListening(true) } catch { wanted.current = false; setError('Chưa mở được micro.') }
-  }, [continuous])
+  }, [continuous, lang])
 
   const stop = useCallback(() => {
     wanted.current = false
@@ -212,9 +223,11 @@ export function useListener({ continuous, onEnd }: { continuous: boolean; onEnd?
 
 /** `extra`: từ người học gõ thừa, không có trong bài (chỉ có khi `strict`). */
 export type WordState = 'ok' | 'wrong' | 'missed' | 'pending' | 'extra'
+
 export interface WordResult { text: string; state: WordState; heard?: string }
 
 const small = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+
 export const normalize = (w: string) => {
   const t = w.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]/g, '')
   return /^\d+$/.test(t) && Number(t) < small.length ? small[Number(t)] : t
@@ -227,6 +240,7 @@ function lev(a: string, b: string) {
     for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
   return d[a.length][b.length]
 }
+
 const fuzzy = (a: string, b: string) => a === b || (a.length >= 5 && b.length >= 5 && lev(a, b) <= 1)
 
 /** Từ ghép có gạch nối ("well-known") hay được nhận hoặc gõ thành hai từ: ghép lại cho khớp với bài. */

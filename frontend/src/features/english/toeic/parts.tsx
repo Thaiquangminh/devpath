@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
-import { Icon } from '../../../components/ui'
-import type { ToeicAnswer, ToeicGraphic, ToeicGroup, ToeicQuestion, ToeicText } from './api'
 import { LETTERS, PARTS, SPEAKER } from './meta'
+import type { ToeicAnswer, ToeicGraphic, ToeicGroup, ToeicQuestion, ToeicText } from '@/api/english/toeic'
+import { Icon } from '@/components/ui'
 
 /* Các phần hiển thị dùng chung cho trang làm bài và trang xem lại. */
 

@@ -1,0 +1,3 @@
+namespace DevPath.Application.Quizzes.Request;
+
+public record SubmitQuizRequest(int AttemptNo, Dictionary<string, int>? Answers);

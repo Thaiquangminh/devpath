@@ -4,6 +4,7 @@
  */
 
 let owner = 0
+
 const prefixOf = (id: number) => `devpath:u${id}:`
 
 /** Nháp lưu trước khi tách theo tài khoản: tên khóa cũ → tên mới. */

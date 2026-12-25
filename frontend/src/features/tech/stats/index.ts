@@ -1,0 +1,1 @@
+export { BadgeWatcher } from './BadgeWatcher'

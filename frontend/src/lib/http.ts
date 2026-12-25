@@ -7,6 +7,7 @@ export class ApiError extends Error {
 
 /** Gọi khi server trả 401 (phiên hết hạn, bị đăng xuất ở nơi khác): giao diện quay về màn đăng nhập. */
 let onUnauthorized = () => {}
+
 export const setUnauthorizedHandler = (fn: () => void) => { onUnauthorized = fn }
 
 /** Ngày hôm nay theo giờ máy người dùng, dạng yyyy-MM-dd. */
@@ -18,22 +19,62 @@ const messages: Record<number, string> = {
   429: 'Thử quá nhiều lần. Hãy đợi một phút rồi thử lại.',
 }
 
-export async function send<T>(url: string, init: RequestInit): Promise<T> {
+async function call(url: string, init: RequestInit): Promise<Response> {
   const res = await fetch('/api' + url, init)
-  if (!res.ok) {
-    if (res.status === 401 && !url.startsWith('/auth/')) onUnauthorized()
-    const problem = await res.json().catch(() => null)
-    throw new ApiError(res.status, problem?.detail ?? messages[res.status] ?? (problem?.errors ? 'Dữ liệu gửi lên không hợp lệ.' : `Lỗi máy chủ (${res.status})`))
-  }
+  if (res.ok) return res
+  if (res.status === 401 && !url.startsWith('/auth/')) onUnauthorized()
+  const problem = await res.json().catch(() => null)
+  throw new ApiError(res.status, problem?.detail ?? messages[res.status] ?? (problem?.errors ? 'Dữ liệu gửi lên không hợp lệ.' : `Lỗi máy chủ (${res.status})`))
+}
+
+export async function send<T>(url: string, init: RequestInit): Promise<T> {
+  const res = await call(url, init)
   return res.status === 204 ? (undefined as T) : res.json()
+}
+
+/**
+ * Nhận câu trả lời gửi dần: mỗi dòng một JSON `{text}`, kết thúc bằng `{done}` hoặc `{error}` (NdjsonExtensions ở server).
+ * `onText` được gọi với toàn bộ chữ đã nhận. Đứt giữa chừng thì ném lỗi; phần đã nhận vẫn nằm ở lần gọi `onText` cuối.
+ */
+export async function sendStream(url: string, init: RequestInit, onText: (all: string) => void): Promise<string> {
+  const res = await call(url, init)
+  const reader = res.body!.getReader()
+  const decoder = new TextDecoder()
+  let rest = '', all = '', done = false
+  const line = (raw: string) => {
+    if (!raw.trim()) return
+    const m = JSON.parse(raw) as { text?: string; error?: string; done?: boolean }
+    if (m.error) throw new ApiError(502, m.error)
+    if (m.text) { all += m.text; onText(all) }
+    if (m.done) done = true
+  }
+  try {
+    for (;;) {
+      const { value, done: end } = await reader.read()
+      const lines = (rest + (end ? decoder.decode() : decoder.decode(value, { stream: true }))).split('\n')
+      rest = end ? '' : lines.pop()!
+      lines.forEach(line)
+      if (end) break
+    }
+  } catch (e) {
+    void reader.cancel().catch(() => {})
+    if (e instanceof ApiError || (e as Error).name === 'AbortError') throw e
+    throw new ApiError(0, 'Mất kết nối giữa chừng. Hãy thử lại.')
+  }
+  if (!done) throw new ApiError(0, 'Mất kết nối giữa chừng. Hãy thử lại.')
+  return all
 }
 
 // Nhớ dữ liệu đã tải để chuyển trang không phải chờ.
 const cache = new Map<string, { text: string; data: unknown }>()
+
 const pending = new Map<string, Promise<unknown>>()
+
 // Vừa tải xong thì dùng lại kết quả trong vài giây: vào Thống kê không phải hỏi lại /stats mà thanh huy hiệu vừa hỏi
 const recent = new Map<string, { at: number; request: Promise<unknown> }>()
+
 const FRESH_MS = 2000
+
 export const peek = <T>(key: string) => cache.get(key)?.data as T | undefined
 
 /** Nhiều nơi cùng hỏi một địa chỉ thì chỉ gọi một lần; dữ liệu không đổi thì giữ nguyên đối tượng cũ để React khỏi vẽ lại. */
@@ -57,6 +98,7 @@ export function get<T>(url: string): Promise<T> {
 }
 
 const fetched = new Map<string, number>()
+
 /** Tải trước khi người dùng rê chuột vào link. */
 export function prefetch(url: string) {
   if (Date.now() - (fetched.get(url) ?? 0) < 10000) return
@@ -84,6 +126,6 @@ export async function write<T>(url: string, init: RequestInit, stale?: string): 
 
 // Mọi lệnh ghi đều gửi header này; server từ chối lệnh ghi thiếu nó (chống CSRF)
 export const appHeader = { 'X-DevPath': '1' }
+
 export const json = (method: string, body?: unknown): RequestInit =>
   ({ method, keepalive: method === 'PUT', headers: { ...appHeader, 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
-

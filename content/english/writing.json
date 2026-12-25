@@ -1,0 +1,228 @@
+[
+ {
+  "id": "sick-day",
+  "title": "Xin nghỉ ốm",
+  "level": "B1",
+  "kind": "email",
+  "situation": "Sáng nay bạn bị sốt, không đi làm được. Viết email cho quản lý.",
+  "task": "Write an email to your manager. Say you are ill, how long you expect to be away, and who can cover your urgent work.",
+  "minWords": 50,
+  "maxWords": 90,
+  "hints": [
+   "I am writing to let you know that…",
+   "I should be back on…",
+   "… has agreed to cover…"
+  ],
+  "sample": "Hi Anna,\n\nI am writing to let you know that I woke up with a fever this morning, so I will not be able to work today. I am seeing a doctor this afternoon and expect to be back on Thursday.\n\nThe login bug is almost finished, and Nam has agreed to take over if a customer reports a problem. My notes are in the ticket.\n\nI will check messages once in the evening in case something is urgent.\n\nBest regards,\nLinh"
+ },
+ {
+  "id": "reschedule",
+  "title": "Xin dời lịch họp",
+  "level": "B1",
+  "kind": "email",
+  "situation": "Bạn có cuộc họp với khách hàng lúc 2 giờ chiều mai nhưng bị trùng lịch. Viết email xin dời.",
+  "task": "Write to the client. Apologise, explain briefly why you need to move the meeting, and suggest two other times.",
+  "minWords": 50,
+  "maxWords": 90,
+  "hints": [
+   "Would it be possible to move…",
+   "I apologise for the short notice.",
+   "Would either of these times suit you?"
+  ],
+  "sample": "Dear Mr Clark,\n\nI am sorry, but I need to change the time of our meeting tomorrow at 2 p.m. An urgent issue has come up with one of our servers, and I have to be there while we fix it.\n\nWould it be possible to meet on Wednesday at 10 a.m. or Thursday at 3 p.m. instead? The agenda will stay the same, and I will send you the slides beforehand.\n\nI apologise for the short notice.\n\nKind regards,\nMinh"
+ },
+ {
+  "id": "team-intro",
+  "title": "Giới thiệu bản thân với nhóm mới",
+  "level": "B1",
+  "kind": "message",
+  "situation": "Hôm nay là ngày đầu bạn vào nhóm. Viết tin nhắn chào mọi người trong kênh chat.",
+  "task": "Introduce yourself to your new team: your name, your role, your experience, and one thing you enjoy outside work.",
+  "minWords": 45,
+  "maxWords": 80,
+  "hints": [
+   "I have just joined the team as…",
+   "Before this, I worked…",
+   "In my free time, I…"
+  ],
+  "sample": "Hi everyone! I'm Huy, and I have just joined the team as a backend developer. Before this, I spent three years at a small e-commerce company, where I mostly worked on payments and order tracking.\n\nI am looking forward to learning how things work here, so please expect a lot of questions this week. In my free time, I enjoy running and trying new coffee shops. If you know a good one near the office, tell me!"
+ },
+ {
+  "id": "ask-help",
+  "title": "Nhờ đồng nghiệp giúp đỡ",
+  "level": "B1",
+  "kind": "message",
+  "situation": "Bạn bị kẹt một lỗi suốt hai tiếng. Nhắn cho đồng nghiệp có kinh nghiệm hơn.",
+  "task": "Ask a colleague for help. Describe the problem, what you have already tried, and what you need from them.",
+  "minWords": 50,
+  "maxWords": 90,
+  "hints": [
+   "I am stuck on…",
+   "So far I have tried…",
+   "Do you have ten minutes to…?"
+  ],
+  "sample": "Hi Trang, do you have ten minutes to look at something with me? I am stuck on the report page: it works on my machine, but it returns an empty list on the test server.\n\nSo far I have checked the database connection and compared the settings, and both look fine. The logs show no errors, so I think the filter might be using the wrong time zone, but I am not sure how to confirm that.\n\nAny time before four would be great. Thanks!"
+ },
+ {
+  "id": "weekend",
+  "title": "Kể về cuối tuần vừa rồi",
+  "level": "B1",
+  "kind": "paragraph",
+  "situation": "Kể lại cuối tuần của bạn cho một người bạn nước ngoài.",
+  "task": "Write a paragraph about what you did last weekend. Use past tenses and say how you felt.",
+  "minWords": 60,
+  "maxWords": 110,
+  "hints": [
+   "On Saturday morning, …",
+   "While I was …, …",
+   "It was the first time I had…"
+  ],
+  "sample": "Last weekend was quiet but very pleasant. On Saturday morning, I cleaned my flat and then met two old friends for lunch. We had not seen each other for almost a year, so we talked for hours and forgot about the time. While we were walking home, it started to rain heavily, and we had to wait in a bookshop. I bought a novel there and finished half of it on Sunday. In the evening, I cooked dinner for my parents. I went to bed feeling relaxed and ready for the new week."
+ },
+ {
+  "id": "hotel-complaint",
+  "title": "Phàn nàn về khách sạn",
+  "level": "B1",
+  "kind": "email",
+  "situation": "Phòng khách sạn bạn vừa ở ồn và điều hòa hỏng. Viết email cho khách sạn.",
+  "task": "Write a polite complaint to the hotel. Say when you stayed, describe two problems, and say what you would like them to do.",
+  "minWords": 70,
+  "maxWords": 120,
+  "hints": [
+   "I stayed at your hotel from … to …",
+   "Unfortunately, …",
+   "I would appreciate it if you could…"
+  ],
+  "sample": "Dear Sir or Madam,\n\nI stayed at your hotel from 3 to 5 May in room 412. The staff were friendly, but unfortunately I was disappointed with the room.\n\nFirst, the air conditioning did not work on either night. I reported it to reception twice, but nobody came to repair it. Second, there was building work next door that started at six in the morning, and I had not been told about it when I booked.\n\nI would appreciate it if you could refund the cost of one night. I have attached a copy of my bill.\n\nYours faithfully,\nLan Pham"
+ },
+ {
+  "id": "thank-interview",
+  "title": "Cảm ơn sau phỏng vấn",
+  "level": "B2",
+  "kind": "email",
+  "situation": "Hôm qua bạn phỏng vấn vị trí developer. Viết email cảm ơn người phỏng vấn.",
+  "task": "Thank the interviewer, mention something specific you discussed, and show that you are still interested in the job.",
+  "minWords": 60,
+  "maxWords": 110,
+  "hints": [
+   "Thank you for taking the time to…",
+   "I particularly enjoyed hearing about…",
+   "Please let me know if…"
+  ],
+  "sample": "Dear Ms Evans,\n\nThank you for taking the time to talk to me yesterday about the backend developer position. I particularly enjoyed hearing how your team split the old billing system into smaller services without stopping sales.\n\nOur conversation made me even more interested in the role. At my current company, I worked on a similar project on a smaller scale, and I would be glad to share what we learned from it.\n\nPlease let me know if you need any further information. I look forward to hearing from you.\n\nBest regards,\nQuang"
+ },
+ {
+  "id": "cover-letter",
+  "title": "Thư xin việc ngắn",
+  "level": "B2",
+  "kind": "email",
+  "situation": "Bạn thấy tin tuyển dụng backend developer và muốn ứng tuyển.",
+  "task": "Write a short cover letter. Say which job you are applying for, describe one relevant achievement, and explain why you want to work there.",
+  "minWords": 90,
+  "maxWords": 150,
+  "hints": [
+   "I am writing to apply for…",
+   "In my current role, I am responsible for…",
+   "What attracts me to your company is…"
+  ],
+  "sample": "Dear Hiring Manager,\n\nI am writing to apply for the backend developer position advertised on your website.\n\nIn my current role at a logistics company, I am responsible for the services that calculate delivery times. Last year I noticed that our slowest report took almost a minute to load. I redesigned two database indexes and moved part of the work to a background job, which cut the time to under three seconds. More than two hundred people now use that report every day.\n\nWhat attracts me to your company is your focus on reliability. I have read your engineering blog for some time, and I would love to join a team that writes so openly about its mistakes.\n\nMy CV is attached. I would welcome the chance to discuss the role with you.\n\nYours faithfully,\nThao Nguyen"
+ },
+ {
+  "id": "incident",
+  "title": "Báo cáo sự cố cho khách hàng",
+  "level": "B2",
+  "kind": "email",
+  "situation": "Hệ thống của bạn ngừng 40 phút sáng nay. Viết email giải thích cho khách hàng.",
+  "task": "Explain what happened, how customers were affected, what you did to fix it, and how you will prevent it from happening again.",
+  "minWords": 80,
+  "maxWords": 140,
+  "hints": [
+   "Between 9.10 and 9.50 this morning, …",
+   "The problem was caused by…",
+   "To prevent this from happening again, we will…"
+  ],
+  "sample": "Dear customers,\n\nBetween 9.10 and 9.50 this morning, our service was unavailable. During this time, you could not log in or place orders. No data was lost, and orders placed before the incident were not affected.\n\nThe problem was caused by a configuration change that used up all the available database connections. Our team was alerted within three minutes, reversed the change, and restarted the affected servers.\n\nTo prevent this from happening again, we will test every configuration change on a separate system first and release it to a small group of users before everyone else.\n\nWe are sorry for the trouble this caused. If you still notice any problems, please contact our support team.\n\nKind regards,\nThe Support Team"
+ },
+ {
+  "id": "disagree",
+  "title": "Phản biện lịch sự một đề xuất",
+  "level": "B2",
+  "kind": "email",
+  "situation": "Nhóm trưởng muốn viết lại toàn bộ hệ thống từ đầu. Bạn không đồng ý.",
+  "task": "Write to your team lead. Acknowledge the good points of the idea, explain your concerns, and suggest an alternative.",
+  "minWords": 80,
+  "maxWords": 140,
+  "hints": [
+   "I can see why…",
+   "My main concern is that…",
+   "What if we … instead?"
+  ],
+  "sample": "Hi David,\n\nThank you for sharing the plan to rewrite the system. I can see why it is attractive: the current code is hard to test, and new colleagues need weeks to understand it.\n\nMy main concern is time. A full rewrite would take at least nine months, and during that period we would have to maintain two systems while customers wait for new features. We would also risk losing small fixes that nobody has written down.\n\nWhat if we replaced it step by step instead? We could start with the reporting module, which causes most of our bugs, and measure the results after six weeks. If it goes well, we continue with the next part.\n\nI would be happy to prepare a short plan for Monday.\n\nBest,\nHa"
+ },
+ {
+  "id": "remote-work",
+  "title": "Ý kiến: làm việc từ xa",
+  "level": "B2",
+  "kind": "paragraph",
+  "situation": "Một diễn đàn hỏi: làm việc từ xa có tốt hơn làm ở văn phòng không?",
+  "task": "Give your opinion about remote work. Support it with two reasons and mention one point on the other side.",
+  "minWords": 90,
+  "maxWords": 150,
+  "hints": [
+   "In my opinion, …",
+   "One reason is that…",
+   "On the other hand, …",
+   "Overall, …"
+  ],
+  "sample": "In my opinion, working from home a few days a week is better than being in the office every day. One reason is that it saves a lot of time. In a big city, many people spend two hours a day in traffic, and they could use that time to rest or see their families. Another reason is concentration. Offices are often noisy, while a quiet room at home makes it easier to finish difficult tasks.\n\nOn the other hand, remote work can make people feel lonely, and new employees learn more slowly when they cannot simply ask the person next to them. For this reason, I do not think companies should close their offices completely. Overall, a mix of both seems the most sensible choice, as long as teams agree on which days they meet."
+ },
+ {
+  "id": "describe-chart",
+  "title": "Mô tả số liệu",
+  "level": "B2",
+  "kind": "paragraph",
+  "situation": "Bạn viết phần nhận xét cho biểu đồ: số người dùng ứng dụng tăng từ 2.000 (tháng 1) lên 5.000 (tháng 4), giữ nguyên đến tháng 6, rồi giảm còn 4.200 vào tháng 7.",
+  "task": "Describe the changes in the number of users from January to July and suggest a possible reason for the fall.",
+  "minWords": 60,
+  "maxWords": 110,
+  "hints": [
+   "rose sharply from … to …",
+   "remained stable",
+   "a slight fall",
+   "This may be due to…"
+  ],
+  "sample": "The chart shows the number of people using the app between January and July. At the beginning of the year, there were 2,000 users. The figure then rose sharply and reached 5,000 in April, which means that it more than doubled in three months. Between April and June, the number remained stable at around 5,000. In July, however, there was a noticeable fall to 4,200 users. This may be due to the summer holidays, when many students stop using the app. It would be useful to compare these figures with last year's data before we make any decisions."
+ },
+ {
+  "id": "project-update",
+  "title": "Báo cáo tiến độ dự án",
+  "level": "B2",
+  "kind": "email",
+  "situation": "Dự án của bạn chậm một tuần. Viết email cập nhật cho các bên liên quan.",
+  "task": "Write a project update. Say what is finished, what is late and why, and what happens next.",
+  "minWords": 70,
+  "maxWords": 120,
+  "hints": [
+   "We have completed…",
+   "We are currently one week behind schedule because…",
+   "The next step is to…"
+  ],
+  "sample": "Hi all,\n\nHere is a short update on the mobile app project.\n\nWe have completed the login and profile screens, and both have been tested on iOS and Android. We are currently one week behind schedule because the payment provider changed its API at the end of last month, and we had to rewrite that part.\n\nThe next step is to finish payments by Friday 14 June and start testing with twenty customers the following Monday. As a result, the release date moves from 24 June to 1 July.\n\nPlease let me know by Wednesday if the new date causes problems for your team.\n\nBest regards,\nVy"
+ },
+ {
+  "id": "advice",
+  "title": "Khuyên bạn học lập trình",
+  "level": "B1",
+  "kind": "message",
+  "situation": "Một người bạn muốn bắt đầu học lập trình và hỏi ý kiến bạn.",
+  "task": "Reply to your friend. Give at least three pieces of advice and explain one of them with your own experience.",
+  "minWords": 60,
+  "maxWords": 110,
+  "hints": [
+   "If I were you, I would…",
+   "It is a good idea to…",
+   "When I started, I…"
+  ],
+  "sample": "Hey Tom, great to hear that you want to learn programming! If I were you, I would start with one language, such as Python, and stay with it for at least three months. It is also a good idea to practise a little every day instead of studying for hours at the weekend.\n\nMost importantly, build something small that you actually need. When I started, I watched videos for weeks and remembered almost nothing. Then I wrote a simple program to track my spending, and I learned more in ten days than in the whole month before.\n\nAsk me anything if you get stuck!"
+ }
+]
