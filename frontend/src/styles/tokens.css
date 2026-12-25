@@ -1,0 +1,34 @@
+/* Bảng màu, chữ, bóng. Mọi màu trong app lấy từ đây; giao diện tối chỉ đổi biến. */
+:root{
+  color-scheme:light;
+  --font:'Nunito Variable',system-ui,sans-serif;
+  --bg:#f6f4ff;--card:#fff;--soft:#f0edfb;--ink:#231a3d;--muted:#6b6485;--line:#e6e1f5;--edge:#d3cbeb;
+  /* accent: viền, chữ nhấn, nét biểu đồ; accent-fill: nền nút có chữ trắng (đủ tương phản 4.5:1) */
+  --accent:#6d4aff;--accent-fill:#6d4aff;--accent-dark:#5532e6;--accent-ledge:#4424c4;--accent-soft:#ece7ff;
+  /* màu trạng thái: bản -text dùng cho chữ nhỏ, bản gốc cho mảng màu và chữ lớn */
+  --ok:#17a865;--ok-text:#0d7a46;--ok-ledge:#108a51;--good-bg:#e2f7ec;
+  --bad:#ec3f55;--bad-text:#c4283c;--bad-ledge:#c4283c;--bad-bg:#ffe9ec;
+  --sun:#ffb21e;--sun-text:#8f5300;--sun-ledge:#de8f00;--sun-soft:#fff3d6;--warm:#c2570a;
+  --sky:#1f9ff0;
+  --meter:#e9e4f8;--tabs:#ebe6fa;--code:#efebfa;--glow:#e8e1ff;
+  --h0:#ece8f7;--h1:#d3c7ff;--h2:#ab95ff;--h3:#7d5cff;--h4:#4f2ee0;
+  --hl-yellow:#ffe58f;--hl-green:#bff2d2;--hl-blue:#c9dcff;--hl-pink:#ffd0e4;
+  /* Miu */
+  --miu-fur:#ff9f45;--miu-stripe:#e7772a;--miu-cream:#fff1de;--miu-pink:#ff9db0;--miu-nose:#f2667f;--miu-line:#3a2a4d;--miu-mouth:#c94a62;--miu-spark:#ffc83d;
+  --radius:16px;--ledge:0 3px 0;
+  --shadow:0 3px 0 var(--line);
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --tabbar-h:64px;--read-size:16px;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#15112a;--card:#201a38;--soft:#2a2247;--ink:#f2eeff;--muted:#aaa2c8;--line:#332a55;--edge:#463a70;
+  --accent:#8b6dff;--accent-fill:#6a4be8;--accent-dark:#b7a6ff;--accent-ledge:#4a30c0;--accent-soft:#2f255c;
+  --ok:#36d48a;--ok-text:#36d48a;--ok-ledge:#1c9c60;--good-bg:#14352a;
+  --bad:#ff6b7d;--bad-text:#ff8a98;--bad-ledge:#c63a4c;--bad-bg:#3c1a26;
+  --sun:#ffc552;--sun-text:#ffc552;--sun-ledge:#c98a10;--sun-soft:#3a2e14;--warm:#ff9d4d;
+  --meter:#2d2550;--tabs:#1c1734;--code:#2b2449;--glow:#2a1f5c;
+  --h0:#2a2347;--h1:#3f2f8f;--h2:#5b3fd6;--h3:#8b6dff;--h4:#c6b8ff;
+  --hl-yellow:#7a5b0c;--hl-green:#165a37;--hl-blue:#25407e;--hl-pink:#7a1f4c;
+  --miu-line:#2a1d3b;
+}

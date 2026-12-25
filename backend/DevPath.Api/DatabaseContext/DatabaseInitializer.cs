@@ -86,7 +86,111 @@ public sealed class DatabaseInitializer(NpgsqlDataSource source)
             );
             CREATE INDEX IF NOT EXISTS comments_day ON comments (topic_id, day, created_at);
 
+            -- Thẻ ghi nhớ tự tạo (ôn bằng hộp Leitner như câu hỏi test)
+            CREATE TABLE IF NOT EXISTS cards (
+                id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id    int         NOT NULL,
+                topic_id   text        NOT NULL DEFAULT '',
+                day        int         NOT NULL DEFAULT 0,
+                front      text        NOT NULL,
+                back       text        NOT NULL,
+                box        int,
+                due        date        NOT NULL,
+                created_at timestamptz NOT NULL DEFAULT now()
+            );
+            CREATE INDEX IF NOT EXISTS cards_user_due ON cards (user_id, due);
+            -- Đoạn chữ tô sáng trong bài học
+            CREATE TABLE IF NOT EXISTS highlights (
+                id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id    int         NOT NULL,
+                topic_id   text        NOT NULL,
+                day        int         NOT NULL,
+                quote      text        NOT NULL,
+                occurrence int         NOT NULL DEFAULT 0,
+                color      text        NOT NULL DEFAULT 'yellow',
+                created_at timestamptz NOT NULL DEFAULT now(),
+                UNIQUE (user_id, topic_id, day, quote, occurrence)
+            );
+            -- Tiếng Anh: từ vựng cá nhân (word_key = chữ thường, để không trùng từ)
+            CREATE TABLE IF NOT EXISTS vocab_words (
+                id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id    int         NOT NULL,
+                word       text        NOT NULL,
+                word_key   text        GENERATED ALWAYS AS (lower(word)) STORED,
+                pos        text        NOT NULL DEFAULT '',
+                meaning    text        NOT NULL,
+                example    text        NOT NULL DEFAULT '',
+                source     text        NOT NULL DEFAULT 'manual',
+                box        int,
+                due        date        NOT NULL,
+                created_at timestamptz NOT NULL DEFAULT now(),
+                UNIQUE (user_id, word_key)
+            );
+            -- Nhật ký học tiếng Anh: đọc to, hội thoại, kiểm tra từ... (tính chuỗi ngày và thống kê)
+            CREATE TABLE IF NOT EXISTS english_log (
+                id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id    int         NOT NULL,
+                kind       text        NOT NULL,
+                ref        text        NOT NULL DEFAULT '',
+                score      int         NOT NULL DEFAULT 0,
+                created_at timestamptz NOT NULL DEFAULT now()
+            );
+            CREATE INDEX IF NOT EXISTS english_log_user ON english_log (user_id, created_at);
+            -- Các lần thi thử tiếng Anh (đề dựng lại được từ seed)
+            CREATE TABLE IF NOT EXISTS english_tests (
+                id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id         int         NOT NULL,
+                seed            int         NOT NULL,
+                score           int         NOT NULL,
+                total           int         NOT NULL,
+                vocab_score     int         NOT NULL DEFAULT 0,
+                vocab_total     int         NOT NULL DEFAULT 0,
+                grammar_score   int         NOT NULL DEFAULT 0,
+                grammar_total   int         NOT NULL DEFAULT 0,
+                reading_score   int         NOT NULL DEFAULT 0,
+                reading_total   int         NOT NULL DEFAULT 0,
+                listening_score int         NOT NULL DEFAULT 0,
+                listening_total int         NOT NULL DEFAULT 0,
+                seconds         int         NOT NULL DEFAULT 0,
+                created_at      timestamptz NOT NULL DEFAULT now(),
+                UNIQUE (user_id, seed)
+            );
+            -- Các lần làm đề TOEIC. token do trình duyệt sinh lúc bắt đầu để nộp lại không bị trùng
+            CREATE TABLE IF NOT EXISTS toeic_attempts (
+                id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id    int         NOT NULL,
+                token      text        NOT NULL,
+                test_id    text        NOT NULL,
+                mode       text        NOT NULL,
+                score      int         NOT NULL,
+                total      int         NOT NULL,
+                listening  int,
+                reading    int,
+                parts      jsonb       NOT NULL DEFAULT '[]',
+                answers    jsonb       NOT NULL DEFAULT '{}',
+                seconds    int         NOT NULL DEFAULT 0,
+                created_at timestamptz NOT NULL DEFAULT now(),
+                UNIQUE (user_id, token)
+            );
+            -- Các lần thi thử (đề dựng lại được từ seed)
+            CREATE TABLE IF NOT EXISTS mock_attempts (
+                id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id    int         NOT NULL,
+                topic_id   text        NOT NULL,
+                seed       int         NOT NULL,
+                score      int         NOT NULL,
+                total      int         NOT NULL,
+                seconds    int         NOT NULL,
+                by_week    jsonb       NOT NULL DEFAULT '[]',
+                created_at timestamptz NOT NULL DEFAULT now(),
+                UNIQUE (user_id, topic_id, seed)
+            );
+
             -- Nâng cấp database tạo bởi bản cũ (chưa có tài khoản, đánh dấu)
+            -- Câu sai của lần thi (mảng id câu hỏi). null: lần thi của bản cũ, QuestionIdUpgrade sẽ điền
+            ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS wrong jsonb;
+            -- Lần ôn cuối đúng hay sai. Hộp 0 có hai nghĩa (vừa sai, hoặc đúng lần đầu) nên phải lưu riêng
+            ALTER TABLE review_cards  ADD COLUMN IF NOT EXISTS last_correct boolean;
             ALTER TABLE progress      ADD COLUMN IF NOT EXISTS bookmarked boolean NOT NULL DEFAULT false;
             ALTER TABLE progress      ADD COLUMN IF NOT EXISTS user_id int NOT NULL DEFAULT 0;
             ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS user_id int NOT NULL DEFAULT 0;

@@ -1,0 +1,2459 @@
+[
+  {
+    "id": "present-perfect",
+    "title": "Hiện tại hoàn thành hay quá khứ đơn",
+    "level": "B1",
+    "summary": "Phân biệt việc đã xong ở một thời điểm trong quá khứ với việc còn liên quan đến bây giờ.",
+    "rules": [
+      {
+        "title": "Quá khứ đơn: việc đã xong ở thời điểm xác định",
+        "text": "Dùng khi có mốc thời gian đã qua (yesterday, last week, in 2020, …ago) hoặc câu chuyện đã kết thúc. Cấu trúc: S + V2/V-ed.",
+        "examples": [
+          "I started my first job in 2021.",
+          "We met two years ago."
+        ]
+      },
+      {
+        "title": "Hiện tại hoàn thành: nối quá khứ với hiện tại",
+        "text": "Dùng khi không nói thời điểm cụ thể, khi kết quả còn liên quan đến bây giờ, hoặc với for/since cho việc kéo dài đến nay. Cấu trúc: S + have/has + V3.",
+        "examples": [
+          "I have worked here since March.",
+          "She has already sent the report.",
+          "Have you ever used Docker?"
+        ]
+      },
+      {
+        "title": "Từ hay đi kèm",
+        "text": "Hiện tại hoàn thành: ever, never, already, yet, just, so far, for, since. Quá khứ đơn: yesterday, last…, …ago, when…, in + năm.",
+        "examples": [
+          "I haven't finished the task yet.",
+          "I finished the task yesterday."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "pp1",
+        "type": "choice",
+        "text": "I ___ in this company since 2022.",
+        "options": [
+          "work",
+          "worked",
+          "have worked",
+          "am working"
+        ],
+        "correct": 2,
+        "explain": "Có since + mốc thời gian, việc kéo dài đến nay nên dùng hiện tại hoàn thành: have worked."
+      },
+      {
+        "id": "pp2",
+        "type": "choice",
+        "text": "We ___ the new feature last Friday.",
+        "options": [
+          "have released",
+          "released",
+          "release",
+          "had released"
+        ],
+        "correct": 1,
+        "explain": "Last Friday là mốc thời gian đã qua nên dùng quá khứ đơn: released."
+      },
+      {
+        "id": "pp3",
+        "type": "gap",
+        "text": "She ___ (not reply) to my email yet.",
+        "answers": [
+          "hasn't replied",
+          "has not replied"
+        ],
+        "explain": "Yet trong câu phủ định đi với hiện tại hoàn thành; chủ ngữ she nên dùng has not replied (hasn't replied)."
+      },
+      {
+        "id": "pp4",
+        "type": "choice",
+        "text": "___ you ever ___ a presentation in English?",
+        "options": [
+          "Did / give",
+          "Have / given",
+          "Have / gave",
+          "Do / give"
+        ],
+        "correct": 1,
+        "explain": "Ever hỏi về trải nghiệm tính đến nay: Have you ever + V3 (given)."
+      },
+      {
+        "id": "pp5",
+        "type": "choice",
+        "text": "When ___ you ___ learning English?",
+        "options": [
+          "have / started",
+          "did / start",
+          "do / start",
+          "had / started"
+        ],
+        "correct": 1,
+        "explain": "Câu hỏi When hỏi thời điểm cụ thể nên dùng quá khứ đơn, không dùng hiện tại hoàn thành."
+      },
+      {
+        "id": "pp6",
+        "type": "gap",
+        "text": "I ___ (just / finish) my code review, so you can merge now.",
+        "answers": [
+          "have just finished"
+        ],
+        "explain": "Just = vừa mới, kết quả còn liên quan đến hiện tại: have just finished."
+      },
+      {
+        "id": "pp7",
+        "type": "choice",
+        "text": "They ___ in Da Nang for three years, then they moved to Hanoi.",
+        "options": [
+          "have lived",
+          "lived",
+          "live",
+          "have been living"
+        ],
+        "correct": 1,
+        "explain": "Việc đã kết thúc (sau đó đã chuyển đi) nên dùng quá khứ đơn, dù có for."
+      },
+      {
+        "id": "pp8",
+        "type": "gap",
+        "text": "How long have you ___ (know) your best friend?",
+        "answers": [
+          "known"
+        ],
+        "explain": "How long + hiện tại hoàn thành: have you known. V3 của know là known."
+      }
+    ]
+  },
+  {
+    "id": "future",
+    "title": "Nói về tương lai: will, be going to, hiện tại tiếp diễn",
+    "level": "B1",
+    "summary": "Chọn đúng cách nói về quyết định tức thời, dự định có sẵn và lịch hẹn đã sắp xếp.",
+    "rules": [
+      {
+        "title": "will",
+        "text": "Quyết định ngay lúc nói, dự đoán theo ý kiến, lời hứa, lời đề nghị giúp.",
+        "examples": [
+          "It's cold. I'll close the window.",
+          "I think it will rain later.",
+          "I'll help you with the bug."
+        ]
+      },
+      {
+        "title": "be going to",
+        "text": "Dự định đã có từ trước; dự đoán có dấu hiệu nhìn thấy được.",
+        "examples": [
+          "I'm going to take an IELTS course next month.",
+          "Look at those clouds. It's going to rain."
+        ]
+      },
+      {
+        "title": "Hiện tại tiếp diễn",
+        "text": "Kế hoạch đã sắp xếp xong (có giờ, có hẹn, đã đặt chỗ).",
+        "examples": [
+          "I'm meeting the client at 3 p.m. tomorrow.",
+          "We're flying to Bangkok on Friday."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "fu1",
+        "type": "choice",
+        "text": "A: The printer isn't working. B: Don't worry, I ___ fix it.",
+        "options": [
+          "am going to",
+          "will",
+          "am fixing",
+          "fix"
+        ],
+        "correct": 1,
+        "explain": "Quyết định ngay lúc nói (vừa nghe máy in hỏng) nên dùng will."
+      },
+      {
+        "id": "fu2",
+        "type": "choice",
+        "text": "I've bought the tickets. We ___ see the concert on Saturday.",
+        "options": [
+          "will",
+          "are going to",
+          "see",
+          "would"
+        ],
+        "correct": 1,
+        "explain": "Dự định đã có từ trước (đã mua vé) nên dùng be going to."
+      },
+      {
+        "id": "fu3",
+        "type": "choice",
+        "text": "I ___ the dentist at 10 tomorrow. I booked it last week.",
+        "options": [
+          "will see",
+          "am seeing",
+          "see",
+          "would see"
+        ],
+        "correct": 1,
+        "explain": "Lịch hẹn đã sắp xếp, có giờ cụ thể nên dùng hiện tại tiếp diễn."
+      },
+      {
+        "id": "fu4",
+        "type": "choice",
+        "text": "Be careful! You ___ drop that laptop!",
+        "options": [
+          "will",
+          "are going to",
+          "drop",
+          "are dropping"
+        ],
+        "correct": 1,
+        "explain": "Dự đoán dựa vào dấu hiệu đang thấy trước mắt nên dùng be going to."
+      },
+      {
+        "id": "fu5",
+        "type": "gap",
+        "text": "I promise I ___ (not tell) anyone.",
+        "answers": [
+          "won't tell",
+          "will not tell"
+        ],
+        "explain": "Lời hứa dùng will; phủ định là won't (will not) + V."
+      },
+      {
+        "id": "fu6",
+        "type": "choice",
+        "text": "In my opinion, AI tools ___ how we work.",
+        "options": [
+          "are changing",
+          "will",
+          "will change",
+          "change"
+        ],
+        "correct": 2,
+        "explain": "Dự đoán theo ý kiến (I think, in my opinion) dùng will + V."
+      },
+      {
+        "id": "fu7",
+        "type": "gap",
+        "text": "Look at the traffic! We ___ (be) late.",
+        "answers": [
+          "are going to be",
+          "'re going to be"
+        ],
+        "explain": "Có dấu hiệu rõ ràng (kẹt xe) nên dùng be going to: are going to be."
+      },
+      {
+        "id": "fu8",
+        "type": "choice",
+        "text": "What ___ this weekend? Any plans?",
+        "options": [
+          "will you do",
+          "are you doing",
+          "do you do",
+          "you are doing"
+        ],
+        "correct": 1,
+        "explain": "Hỏi về kế hoạch đã sắp xếp dùng hiện tại tiếp diễn: What are you doing…?"
+      }
+    ]
+  },
+  {
+    "id": "conditionals",
+    "title": "Câu điều kiện loại 0, 1, 2, 3",
+    "level": "B1",
+    "summary": "Nói về sự thật, điều có thể xảy ra, điều không có thật ở hiện tại và trong quá khứ.",
+    "rules": [
+      {
+        "title": "Loại 0 và loại 1",
+        "text": "Loại 0: If + hiện tại đơn, hiện tại đơn (sự thật luôn đúng). Loại 1: If + hiện tại đơn, will + V (có thể xảy ra trong tương lai).",
+        "examples": [
+          "If you heat ice, it melts.",
+          "If it rains tomorrow, we'll stay at home."
+        ]
+      },
+      {
+        "title": "Loại 2: không có thật ở hiện tại",
+        "text": "If + quá khứ đơn, would + V. Với động từ be, dùng were cho mọi ngôi (nhất là trong văn viết).",
+        "examples": [
+          "If I had more time, I would learn Japanese.",
+          "If I were you, I would ask for a raise."
+        ]
+      },
+      {
+        "title": "Loại 3: không có thật trong quá khứ",
+        "text": "If + had + V3, would have + V3. Thường dùng để nói điều đáng tiếc.",
+        "examples": [
+          "If I had tested the code, I wouldn't have broken the build.",
+          "If we had left earlier, we would have caught the train."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "co1",
+        "type": "choice",
+        "text": "If you ___ the button, the machine starts.",
+        "options": [
+          "press",
+          "will press",
+          "pressed",
+          "would press"
+        ],
+        "correct": 0,
+        "explain": "Sự thật luôn đúng: câu điều kiện loại 0, If + hiện tại đơn, hiện tại đơn."
+      },
+      {
+        "id": "co2",
+        "type": "choice",
+        "text": "If I finish work early, I ___ you.",
+        "options": [
+          "call",
+          "would call",
+          "will call",
+          "called"
+        ],
+        "correct": 2,
+        "explain": "Điều có thể xảy ra: loại 1, mệnh đề chính dùng will + V."
+      },
+      {
+        "id": "co3",
+        "type": "choice",
+        "text": "If I ___ rich, I would travel around the world.",
+        "options": [
+          "am",
+          "was being",
+          "were",
+          "will be"
+        ],
+        "correct": 2,
+        "explain": "Điều không có thật ở hiện tại: loại 2, dùng were."
+      },
+      {
+        "id": "co4",
+        "type": "gap",
+        "text": "If she had studied harder, she ___ (pass) the exam.",
+        "answers": [
+          "would have passed",
+          "'d have passed"
+        ],
+        "explain": "Không có thật trong quá khứ: loại 3, mệnh đề chính dùng would have + V3."
+      },
+      {
+        "id": "co5",
+        "type": "choice",
+        "text": "What would you do if you ___ your job?",
+        "options": [
+          "lose",
+          "lost",
+          "will lose",
+          "had lost"
+        ],
+        "correct": 1,
+        "explain": "Giả định ở hiện tại hoặc tương lai: loại 2, If + quá khứ đơn."
+      },
+      {
+        "id": "co6",
+        "type": "gap",
+        "text": "If I ___ (know) about the meeting, I would have come.",
+        "answers": [
+          "had known",
+          "'d known"
+        ],
+        "explain": "Mệnh đề If của loại 3 dùng had + V3: had known."
+      },
+      {
+        "id": "co7",
+        "type": "choice",
+        "text": "We'll miss the bus ___ we hurry.",
+        "options": [
+          "if",
+          "unless",
+          "when",
+          "because"
+        ],
+        "correct": 1,
+        "explain": "Unless = if not: sẽ lỡ xe buýt nếu không nhanh lên."
+      },
+      {
+        "id": "co8",
+        "type": "choice",
+        "text": "If I were you, I ___ that offer.",
+        "options": [
+          "will accept",
+          "accept",
+          "would accept",
+          "accepted"
+        ],
+        "correct": 2,
+        "explain": "If I were you là lời khuyên theo kiểu loại 2, mệnh đề chính dùng would + V."
+      }
+    ]
+  },
+  {
+    "id": "passive",
+    "title": "Câu bị động",
+    "level": "B1",
+    "summary": "Nhấn vào sự việc thay vì người làm: be + V3, chia thì ở động từ be.",
+    "rules": [
+      {
+        "title": "Cấu trúc",
+        "text": "be + V3. Thì nằm ở động từ be: is/are + V3, was/were + V3, has/have been + V3, will be + V3, must/can be + V3.",
+        "examples": [
+          "English is spoken in many countries.",
+          "The bug was fixed yesterday.",
+          "The results will be announced next week."
+        ]
+      },
+      {
+        "title": "Khi nào dùng",
+        "text": "Khi người làm không quan trọng, không rõ là ai, hoặc muốn nhấn vào sự việc. Muốn nói người làm thì thêm by + người.",
+        "examples": [
+          "My bike was stolen last night.",
+          "This app was designed by a team in Hanoi."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "pa1",
+        "type": "choice",
+        "text": "The new office ___ next year.",
+        "options": [
+          "will build",
+          "will be built",
+          "is building",
+          "builds"
+        ],
+        "correct": 1,
+        "explain": "Văn phòng được xây (không tự xây): bị động tương lai, will be + V3."
+      },
+      {
+        "id": "pa2",
+        "type": "choice",
+        "text": "These cars ___ in Japan.",
+        "options": [
+          "make",
+          "are made",
+          "are making",
+          "made"
+        ],
+        "correct": 1,
+        "explain": "Xe được sản xuất ở Nhật (sự thật chung): bị động hiện tại, are made."
+      },
+      {
+        "id": "pa3",
+        "type": "gap",
+        "text": "The email ___ (send) to all staff yesterday.",
+        "answers": [
+          "was sent"
+        ],
+        "explain": "Yesterday nên dùng quá khứ; email là số ít: was sent."
+      },
+      {
+        "id": "pa4",
+        "type": "choice",
+        "text": "My password ___ three times this year.",
+        "options": [
+          "has been changed",
+          "has changed",
+          "was changing",
+          "is changed"
+        ],
+        "correct": 0,
+        "explain": "Tính đến nay (this year) mật khẩu được đổi: bị động hiện tại hoàn thành, has been changed."
+      },
+      {
+        "id": "pa5",
+        "type": "choice",
+        "text": "Mistakes ___ by everyone, so don't worry.",
+        "options": [
+          "make",
+          "are made",
+          "are making",
+          "have made"
+        ],
+        "correct": 1,
+        "explain": "Lỗi được mắc bởi mọi người: are made by."
+      },
+      {
+        "id": "pa6",
+        "type": "gap",
+        "text": "The meeting has ___ (cancel) because the manager is sick.",
+        "answers": [
+          "been cancelled",
+          "been canceled"
+        ],
+        "explain": "Hiện tại hoàn thành bị động: has been + V3 (cancelled hay canceled đều đúng)."
+      },
+      {
+        "id": "pa7",
+        "type": "choice",
+        "text": "Who ___ the telephone invented by?",
+        "options": [
+          "did",
+          "was",
+          "is",
+          "has"
+        ],
+        "correct": 1,
+        "explain": "Câu hỏi bị động ở quá khứ: Who was … invented by?"
+      },
+      {
+        "id": "pa8",
+        "type": "choice",
+        "text": "The documents must ___ before Friday.",
+        "options": [
+          "sign",
+          "be signed",
+          "signed",
+          "being signed"
+        ],
+        "correct": 1,
+        "explain": "Sau động từ khuyết thiếu, bị động là be + V3: must be signed."
+      }
+    ]
+  },
+  {
+    "id": "relative-clauses",
+    "title": "Mệnh đề quan hệ",
+    "level": "B1",
+    "summary": "Nối câu bằng who, which, that, whose, where, when để nói rõ người hoặc vật nào.",
+    "rules": [
+      {
+        "title": "who, which, that",
+        "text": "who cho người, which cho vật; that thay được cho cả hai trong mệnh đề xác định (không có dấu phẩy).",
+        "examples": [
+          "The developer who wrote this code has left.",
+          "I lost the charger which I bought last week.",
+          "This is the book that changed my life."
+        ]
+      },
+      {
+        "title": "whose, where, when",
+        "text": "whose = của người hoặc vật đó (theo sau là danh từ); where = nơi mà; when = lúc mà.",
+        "examples": [
+          "I have a friend whose father is a pilot.",
+          "This is the café where we first met.",
+          "I remember the day when I got my first job."
+        ]
+      },
+      {
+        "title": "Mệnh đề không xác định",
+        "text": "Đặt giữa dấu phẩy, chỉ thêm thông tin phụ; không dùng that.",
+        "examples": [
+          "My manager, who is very kind, helped me a lot.",
+          "Hanoi, which is the capital, is very crowded."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "re1",
+        "type": "choice",
+        "text": "The woman ___ lives next door is a doctor.",
+        "options": [
+          "which",
+          "who",
+          "whose",
+          "where"
+        ],
+        "correct": 1,
+        "explain": "Thay cho người (the woman) làm chủ ngữ: who."
+      },
+      {
+        "id": "re2",
+        "type": "choice",
+        "text": "Is this the laptop ___ you want to buy?",
+        "options": [
+          "who",
+          "whose",
+          "which",
+          "where"
+        ],
+        "correct": 2,
+        "explain": "Thay cho vật (the laptop): which (hoặc that)."
+      },
+      {
+        "id": "re3",
+        "type": "choice",
+        "text": "That's the man ___ car was stolen.",
+        "options": [
+          "who",
+          "whose",
+          "which",
+          "that"
+        ],
+        "correct": 1,
+        "explain": "Chiếc xe của người đàn ông: whose + danh từ."
+      },
+      {
+        "id": "re4",
+        "type": "choice",
+        "text": "This is the restaurant ___ we had our first date.",
+        "options": [
+          "which",
+          "where",
+          "when",
+          "who"
+        ],
+        "correct": 1,
+        "explain": "Chỉ nơi chốn: where."
+      },
+      {
+        "id": "re5",
+        "type": "gap",
+        "text": "My brother, ___ works in Singapore, is visiting us next week.",
+        "answers": [
+          "who"
+        ],
+        "explain": "Mệnh đề có dấu phẩy, chỉ người: who (không dùng that)."
+      },
+      {
+        "id": "re6",
+        "type": "choice",
+        "text": "Da Lat, ___ is famous for flowers, is cool all year.",
+        "options": [
+          "that",
+          "which",
+          "where",
+          "what"
+        ],
+        "correct": 1,
+        "explain": "Mệnh đề không xác định (có dấu phẩy), chỉ vật: which; không dùng that."
+      },
+      {
+        "id": "re7",
+        "type": "gap",
+        "text": "I'll never forget the year ___ I moved to Hanoi.",
+        "answers": [
+          "when",
+          "in which",
+          "that"
+        ],
+        "explain": "Chỉ thời gian: when (in which hoặc that cũng được)."
+      },
+      {
+        "id": "re8",
+        "type": "choice",
+        "text": "The project ___ we are working on is very interesting.",
+        "options": [
+          "who",
+          "which",
+          "whose",
+          "where"
+        ],
+        "correct": 1,
+        "explain": "Thay cho vật (the project) làm tân ngữ: which hoặc that, cũng có thể lược bỏ."
+      }
+    ]
+  },
+  {
+    "id": "reported-speech",
+    "title": "Câu tường thuật",
+    "level": "B2",
+    "summary": "Kể lại lời người khác: lùi thì, đổi đại từ và trạng từ, tường thuật câu hỏi và mệnh lệnh.",
+    "rules": [
+      {
+        "title": "Lùi thì",
+        "text": "Khi động từ tường thuật ở quá khứ (said, told): hiện tại thành quá khứ; quá khứ và hiện tại hoàn thành thành quá khứ hoàn thành; will thành would; can thành could.",
+        "examples": [
+          "\"I am tired.\" → She said (that) she was tired.",
+          "\"I will call you.\" → He said he would call me."
+        ]
+      },
+      {
+        "title": "Đổi thời gian và nơi chốn",
+        "text": "now → then, today → that day, tomorrow → the next day, yesterday → the day before, here → there.",
+        "examples": [
+          "\"I'll do it tomorrow.\" → He said he would do it the next day."
+        ]
+      },
+      {
+        "title": "Câu hỏi và mệnh lệnh",
+        "text": "Câu hỏi: asked + if/whether hoặc từ để hỏi, rồi đưa về trật tự câu kể. Mệnh lệnh: told/asked + người + (not) to V.",
+        "examples": [
+          "\"Where do you live?\" → She asked where I lived.",
+          "\"Don't be late.\" → My boss told me not to be late."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "rs1",
+        "type": "choice",
+        "text": "\"I like coffee.\" → She said she ___ coffee.",
+        "options": [
+          "likes",
+          "liked",
+          "has liked",
+          "is liking"
+        ],
+        "correct": 1,
+        "explain": "Lùi thì: like thành liked."
+      },
+      {
+        "id": "rs2",
+        "type": "choice",
+        "text": "\"I will help you.\" → He said he ___ help me.",
+        "options": [
+          "will",
+          "would",
+          "can",
+          "is going"
+        ],
+        "correct": 1,
+        "explain": "will lùi thành would."
+      },
+      {
+        "id": "rs3",
+        "type": "choice",
+        "text": "\"Are you busy?\" → She asked me ___ busy.",
+        "options": [
+          "are you",
+          "if I was",
+          "was I",
+          "if was I"
+        ],
+        "correct": 1,
+        "explain": "Câu hỏi Yes/No: asked + if + trật tự câu kể (I was)."
+      },
+      {
+        "id": "rs4",
+        "type": "gap",
+        "text": "\"Don't touch the server.\" → He told me ___ touch the server.",
+        "answers": [
+          "not to"
+        ],
+        "explain": "Mệnh lệnh phủ định: told someone not to + V."
+      },
+      {
+        "id": "rs5",
+        "type": "choice",
+        "text": "\"Where is the station?\" → He asked me where the station ___.",
+        "options": [
+          "is it",
+          "was",
+          "was it",
+          "does"
+        ],
+        "correct": 1,
+        "explain": "Câu hỏi có từ để hỏi: đưa về trật tự câu kể, where the station was."
+      },
+      {
+        "id": "rs6",
+        "type": "choice",
+        "text": "\"I finished the report yesterday.\" → She said she had finished the report ___.",
+        "options": [
+          "yesterday",
+          "the day before",
+          "tomorrow",
+          "the next day"
+        ],
+        "correct": 1,
+        "explain": "yesterday đổi thành the day before (hoặc the previous day)."
+      },
+      {
+        "id": "rs7",
+        "type": "gap",
+        "text": "\"I can swim.\" → My son said he ___ swim.",
+        "answers": [
+          "could"
+        ],
+        "explain": "can lùi thành could."
+      },
+      {
+        "id": "rs8",
+        "type": "choice",
+        "text": "\"Please send me the file.\" → My colleague asked me ___ her the file.",
+        "options": [
+          "send",
+          "to send",
+          "sending",
+          "sent"
+        ],
+        "correct": 1,
+        "explain": "Lời nhờ: asked someone to + V."
+      }
+    ]
+  },
+  {
+    "id": "modals",
+    "title": "Động từ khuyết thiếu: must, have to, should, might",
+    "level": "B1",
+    "summary": "Nói về bắt buộc, không cần thiết, lời khuyên và phỏng đoán.",
+    "rules": [
+      {
+        "title": "Bắt buộc và không cần",
+        "text": "must: bắt buộc do người nói thấy cần; have to: bắt buộc do quy định bên ngoài; don't have to: không cần; mustn't: cấm.",
+        "examples": [
+          "I must call my mum tonight.",
+          "We have to wear a badge at the office.",
+          "You don't have to come if you're busy.",
+          "You mustn't share your password."
+        ]
+      },
+      {
+        "title": "Lời khuyên",
+        "text": "should / ought to + V; shouldn't + V.",
+        "examples": [
+          "You should take a break.",
+          "You shouldn't work so late."
+        ]
+      },
+      {
+        "title": "Phỏng đoán",
+        "text": "must: gần như chắc chắn đúng; might, may, could: có thể; can't: chắc chắn không.",
+        "examples": [
+          "He's been coding for 12 hours. He must be tired.",
+          "She might be in a meeting.",
+          "That can't be true!"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "mo1",
+        "type": "choice",
+        "text": "You ___ smoke here. It's against the rules.",
+        "options": [
+          "don't have to",
+          "mustn't",
+          "shouldn't to",
+          "needn't"
+        ],
+        "correct": 1,
+        "explain": "Cấm làm: mustn't."
+      },
+      {
+        "id": "mo2",
+        "type": "choice",
+        "text": "Tomorrow is Sunday, so I ___ get up early.",
+        "options": [
+          "mustn't",
+          "don't have to",
+          "can't",
+          "shouldn't"
+        ],
+        "correct": 1,
+        "explain": "Không cần thiết: don't have to."
+      },
+      {
+        "id": "mo3",
+        "type": "choice",
+        "text": "You look tired. You ___ go to bed early.",
+        "options": [
+          "should",
+          "must to",
+          "might",
+          "can't"
+        ],
+        "correct": 0,
+        "explain": "Lời khuyên: should + V."
+      },
+      {
+        "id": "mo4",
+        "type": "choice",
+        "text": "She has three cars and a big house. She ___ be rich.",
+        "options": [
+          "can't",
+          "must",
+          "should",
+          "mustn't"
+        ],
+        "correct": 1,
+        "explain": "Phỏng đoán gần như chắc chắn: must be."
+      },
+      {
+        "id": "mo5",
+        "type": "gap",
+        "text": "He ___ be at home. I just saw him at the gym.",
+        "answers": [
+          "can't",
+          "cannot",
+          "can not"
+        ],
+        "explain": "Chắc chắn không phải: can't be."
+      },
+      {
+        "id": "mo6",
+        "type": "choice",
+        "text": "Take an umbrella. It ___ rain later.",
+        "options": [
+          "must",
+          "might",
+          "has to",
+          "should to"
+        ],
+        "correct": 1,
+        "explain": "Có thể xảy ra nhưng không chắc: might."
+      },
+      {
+        "id": "mo7",
+        "type": "gap",
+        "text": "In my company, we ___ wear a uniform. It's a rule.",
+        "answers": [
+          "have to",
+          "must"
+        ],
+        "explain": "Bắt buộc theo quy định: have to (must cũng chấp nhận)."
+      },
+      {
+        "id": "mo8",
+        "type": "choice",
+        "text": "___ I open the window?",
+        "options": [
+          "Shall",
+          "Must",
+          "Have",
+          "Should to"
+        ],
+        "correct": 0,
+        "explain": "Đề nghị làm gì giúp người khác: Shall I …?"
+      }
+    ]
+  },
+  {
+    "id": "gerund-infinitive",
+    "title": "V-ing hay to V",
+    "level": "B1",
+    "summary": "Động từ nào đi với V-ing, động từ nào đi với to V, và những động từ đổi nghĩa.",
+    "rules": [
+      {
+        "title": "Động từ + V-ing",
+        "text": "enjoy, finish, avoid, mind, suggest, keep, practise, consider, give up…",
+        "examples": [
+          "I enjoy reading tech blogs.",
+          "Would you mind closing the door?"
+        ]
+      },
+      {
+        "title": "Động từ + to V",
+        "text": "want, decide, plan, hope, agree, refuse, learn, need, would like, afford…",
+        "examples": [
+          "I decided to change my job.",
+          "We can't afford to lose this client."
+        ]
+      },
+      {
+        "title": "Sau giới từ, và động từ đổi nghĩa",
+        "text": "Sau giới từ (in, at, of, about, for, before, after, without) luôn dùng V-ing. stop, remember, forget, try đổi nghĩa: stop doing = thôi làm; stop to do = dừng lại để làm; remember to do = nhớ để làm; remember doing = nhớ là đã làm.",
+        "examples": [
+          "I'm interested in learning Python.",
+          "I stopped drinking coffee.",
+          "I stopped to buy some coffee."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "gi1",
+        "type": "choice",
+        "text": "I enjoy ___ English podcasts on the way to work.",
+        "options": [
+          "listen",
+          "to listen",
+          "listening",
+          "listened"
+        ],
+        "correct": 2,
+        "explain": "enjoy + V-ing."
+      },
+      {
+        "id": "gi2",
+        "type": "choice",
+        "text": "She decided ___ a new laptop.",
+        "options": [
+          "buying",
+          "to buy",
+          "buy",
+          "bought"
+        ],
+        "correct": 1,
+        "explain": "decide + to V."
+      },
+      {
+        "id": "gi3",
+        "type": "gap",
+        "text": "Thank you for ___ (help) me with the project.",
+        "answers": [
+          "helping"
+        ],
+        "explain": "Sau giới từ for dùng V-ing: helping."
+      },
+      {
+        "id": "gi4",
+        "type": "choice",
+        "text": "Remember ___ the door when you leave.",
+        "options": [
+          "locking",
+          "to lock",
+          "lock",
+          "locked"
+        ],
+        "correct": 1,
+        "explain": "remember to do = nhớ để làm một việc chưa làm."
+      },
+      {
+        "id": "gi5",
+        "type": "choice",
+        "text": "I'll never forget ___ the Eiffel Tower for the first time.",
+        "options": [
+          "seeing",
+          "to see",
+          "see",
+          "saw"
+        ],
+        "correct": 0,
+        "explain": "forget doing = quên một việc đã làm (thường là kỷ niệm)."
+      },
+      {
+        "id": "gi6",
+        "type": "gap",
+        "text": "He gave up ___ (smoke) last year.",
+        "answers": [
+          "smoking"
+        ],
+        "explain": "give up + V-ing: smoking."
+      },
+      {
+        "id": "gi7",
+        "type": "choice",
+        "text": "We need ___ the bug before the release.",
+        "options": [
+          "fixing",
+          "to fix",
+          "fix",
+          "fixed"
+        ],
+        "correct": 1,
+        "explain": "need + to V khi chủ ngữ là người làm việc đó."
+      },
+      {
+        "id": "gi8",
+        "type": "choice",
+        "text": "I'm looking forward to ___ you next week.",
+        "options": [
+          "see",
+          "seeing",
+          "to see",
+          "saw"
+        ],
+        "correct": 1,
+        "explain": "look forward to: to ở đây là giới từ nên theo sau là V-ing."
+      }
+    ]
+  },
+  {
+    "id": "articles",
+    "title": "Mạo từ a, an, the",
+    "level": "B1",
+    "summary": "Lỗi người Việt hay gặp nhất: khi nào dùng a/an, khi nào dùng the, khi nào bỏ mạo từ.",
+    "rules": [
+      {
+        "title": "a / an: lần đầu nhắc, một cái bất kỳ",
+        "text": "a trước âm phụ âm, an trước âm nguyên âm. Xét theo cách đọc, không theo chữ cái.",
+        "examples": [
+          "I have a meeting at 9.",
+          "She is an engineer.",
+          "It takes an hour.",
+          "He goes to a university in Hanoi."
+        ]
+      },
+      {
+        "title": "the: cái đã biết hoặc duy nhất",
+        "text": "Đã nhắc trước đó, người nghe biết là cái nào, hoặc chỉ có một.",
+        "examples": [
+          "I bought a book and a pen. The book was expensive.",
+          "Can you close the door?",
+          "The sun rises in the east."
+        ]
+      },
+      {
+        "title": "Không dùng mạo từ",
+        "text": "Danh từ số nhiều hoặc không đếm được nói chung; tên thành phố, phần lớn tên nước (trừ the UK, the USA…); bữa ăn; go to work, school, bed.",
+        "examples": [
+          "I love coffee.",
+          "Dogs are friendly.",
+          "I live in Vietnam.",
+          "Let's have lunch."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ar1",
+        "type": "choice",
+        "text": "She works as ___ engineer at a startup.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "(không có)"
+        ],
+        "correct": 1,
+        "explain": "engineer bắt đầu bằng âm nguyên âm: an."
+      },
+      {
+        "id": "ar2",
+        "type": "choice",
+        "text": "I waited for ___ hour.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "(không có)"
+        ],
+        "correct": 1,
+        "explain": "hour đọc /ˈaʊə/, chữ h câm nên bắt đầu bằng âm nguyên âm: an hour."
+      },
+      {
+        "id": "ar3",
+        "type": "choice",
+        "text": "I saw a cat in the garden. ___ cat was black.",
+        "options": [
+          "A",
+          "An",
+          "The",
+          "(không có)"
+        ],
+        "correct": 2,
+        "explain": "Con mèo đã được nhắc trước đó: the."
+      },
+      {
+        "id": "ar4",
+        "type": "choice",
+        "text": "___ honesty is important in a team.",
+        "options": [
+          "A",
+          "An",
+          "The",
+          "(không có)"
+        ],
+        "correct": 3,
+        "explain": "Danh từ không đếm được nói chung: không dùng mạo từ."
+      },
+      {
+        "id": "ar5",
+        "type": "gap",
+        "text": "He goes to ___ university in Ho Chi Minh City.",
+        "answers": [
+          "a"
+        ],
+        "explain": "university đọc /ˌjuːnɪˈvɜːsəti/, bắt đầu bằng âm phụ âm /j/: a."
+      },
+      {
+        "id": "ar6",
+        "type": "choice",
+        "text": "My sister lives in ___ United States.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "(không có)"
+        ],
+        "correct": 2,
+        "explain": "Tên nước có States, Kingdom, Republic dùng the: the United States."
+      },
+      {
+        "id": "ar7",
+        "type": "choice",
+        "text": "I usually go to ___ bed at 11 p.m.",
+        "options": [
+          "a",
+          "the",
+          "an",
+          "(không có)"
+        ],
+        "correct": 3,
+        "explain": "go to bed, go to work, go to school: không dùng mạo từ."
+      },
+      {
+        "id": "ar8",
+        "type": "gap",
+        "text": "Could you pass me ___ salt, please?",
+        "answers": [
+          "the"
+        ],
+        "explain": "Cả hai người đều biết lọ muối nào (trên bàn): the."
+      }
+    ]
+  },
+  {
+    "id": "past-tenses",
+    "title": "Quá khứ đơn, quá khứ tiếp diễn, quá khứ hoàn thành",
+    "level": "B1",
+    "summary": "Kể chuyện đúng thứ tự: việc chính, việc đang diễn ra và việc đã xong trước đó.",
+    "rules": [
+      {
+        "title": "Quá khứ tiếp diễn: bối cảnh đang diễn ra",
+        "text": "was/were + V-ing. Dùng cho việc đang diễn ra tại một thời điểm trong quá khứ, thường bị một việc ngắn (quá khứ đơn) xen vào.",
+        "examples": [
+          "I was reading when the phone rang.",
+          "At 8 p.m. we were having dinner."
+        ]
+      },
+      {
+        "title": "Quá khứ hoàn thành: việc xảy ra trước một việc khác",
+        "text": "had + V3. Khi kể hai việc trong quá khứ, việc xảy ra trước dùng quá khứ hoàn thành.",
+        "examples": [
+          "The train had left before we arrived.",
+          "She was tired because she hadn't slept."
+        ]
+      },
+      {
+        "title": "when và while",
+        "text": "Sau while thường là việc kéo dài (tiếp diễn); sau when thường là việc ngắn (quá khứ đơn).",
+        "examples": [
+          "While I was cooking, he set the table.",
+          "I was cooking when he came home."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ptes1",
+        "type": "choice",
+        "text": "I ___ a shower when you called me.",
+        "options": [
+          "had had",
+          "was having",
+          "have",
+          "am having"
+        ],
+        "correct": 1,
+        "explain": "Việc đang diễn ra thì cuộc gọi xen vào: was having."
+      },
+      {
+        "id": "ptes2",
+        "type": "choice",
+        "text": "When we got to the cinema, the film ___, so we missed the beginning.",
+        "options": [
+          "has already started",
+          "already starts",
+          "had already started",
+          "was already start"
+        ],
+        "correct": 2,
+        "explain": "Phim bắt đầu trước khi chúng tôi đến: had + V3."
+      },
+      {
+        "id": "ptes3",
+        "type": "gap",
+        "text": "While she ___ (drive) home, it started to rain.",
+        "answers": [
+          "was driving"
+        ],
+        "explain": "Sau while là việc kéo dài: was driving."
+      },
+      {
+        "id": "ptes4",
+        "type": "gap",
+        "text": "I couldn't get in because I ___ (forget) my keys.",
+        "answers": [
+          "had forgotten"
+        ],
+        "explain": "Quên chìa khóa xảy ra trước việc không vào được: had forgotten."
+      },
+      {
+        "id": "ptes5",
+        "type": "choice",
+        "text": "He opened the door, ___ the light and sat down.",
+        "options": [
+          "turns on",
+          "turned on",
+          "had turned on",
+          "was turning on"
+        ],
+        "correct": 1,
+        "explain": "Các việc nối tiếp nhau dùng quá khứ đơn."
+      },
+      {
+        "id": "ptes6",
+        "type": "choice",
+        "text": "What ___ when I rang the doorbell? You took ages to answer.",
+        "options": [
+          "were you doing",
+          "did you do",
+          "are you doing",
+          "had you done"
+        ],
+        "correct": 0,
+        "explain": "Hỏi việc đang diễn ra khi chuông reo: were you doing."
+      },
+      {
+        "id": "ptes7",
+        "type": "gap",
+        "text": "They ___ (not / finish) the report when the manager asked for it.",
+        "answers": [
+          "hadn't finished",
+          "had not finished"
+        ],
+        "explain": "Đến lúc sếp hỏi thì vẫn chưa xong: hadn't finished."
+      },
+      {
+        "id": "ptes8",
+        "type": "choice",
+        "text": "I recognised her immediately because we ___ before.",
+        "options": [
+          "have met",
+          "meet",
+          "were meeting",
+          "had met"
+        ],
+        "correct": 3,
+        "explain": "Gặp nhau trước thời điểm nhận ra: had met."
+      }
+    ]
+  },
+  {
+    "id": "comparisons",
+    "title": "So sánh hơn, so sánh nhất, as…as",
+    "level": "B1",
+    "summary": "So sánh người, vật và cách làm; nhấn mạnh mức độ hơn kém.",
+    "rules": [
+      {
+        "title": "So sánh hơn và so sánh nhất",
+        "text": "Tính từ ngắn: thêm -er / the -est. Tính từ dài: more / the most. Bất quy tắc: good – better – best, bad – worse – worst, far – further – furthest.",
+        "examples": [
+          "This laptop is lighter than mine.",
+          "It's the most useful book I've read."
+        ]
+      },
+      {
+        "title": "as … as",
+        "text": "Bằng nhau: as + tính từ/trạng từ + as. Phủ định not as … as nghĩa là kém hơn.",
+        "examples": [
+          "My room is as big as yours.",
+          "The new app isn't as fast as the old one."
+        ]
+      },
+      {
+        "title": "Nhấn mức độ và so sánh kép",
+        "text": "Dùng much, far, a lot, a bit, slightly trước so sánh hơn (không dùng very). The + so sánh hơn, the + so sánh hơn: càng… càng…",
+        "examples": [
+          "It's much cheaper online.",
+          "The more you practise, the easier it gets."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "cns1",
+        "type": "choice",
+        "text": "The second exam was ___ than the first one.",
+        "options": [
+          "more hard",
+          "hardest",
+          "harder",
+          "the harder"
+        ],
+        "correct": 2,
+        "explain": "hard là tính từ ngắn: harder."
+      },
+      {
+        "id": "cns2",
+        "type": "choice",
+        "text": "This is ___ restaurant in the city.",
+        "options": [
+          "best than",
+          "the best",
+          "the most good",
+          "the better"
+        ],
+        "correct": 1,
+        "explain": "good có dạng so sánh nhất là the best."
+      },
+      {
+        "id": "cns3",
+        "type": "gap",
+        "text": "My phone isn't as expensive ___ yours.",
+        "answers": [
+          "as"
+        ],
+        "explain": "Cấu trúc not as + tính từ + as."
+      },
+      {
+        "id": "cns4",
+        "type": "choice",
+        "text": "Travelling by train is ___ more comfortable than by bus.",
+        "options": [
+          "much",
+          "so",
+          "very",
+          "too"
+        ],
+        "correct": 0,
+        "explain": "Nhấn mạnh so sánh hơn dùng much, không dùng very."
+      },
+      {
+        "id": "cns5",
+        "type": "gap",
+        "text": "The traffic today is ___ (bad) than yesterday.",
+        "answers": [
+          "worse"
+        ],
+        "explain": "bad có dạng so sánh hơn bất quy tắc là worse."
+      },
+      {
+        "id": "cns6",
+        "type": "choice",
+        "text": "The ___ you start, the sooner you will finish.",
+        "options": [
+          "earliest",
+          "early",
+          "earlier",
+          "more early"
+        ],
+        "correct": 2,
+        "explain": "The + so sánh hơn, the + so sánh hơn."
+      },
+      {
+        "id": "cns7",
+        "type": "choice",
+        "text": "She speaks English more ___ than her brother.",
+        "options": [
+          "fluent",
+          "fluenter",
+          "fluency",
+          "fluently"
+        ],
+        "correct": 3,
+        "explain": "Bổ nghĩa cho động từ speaks nên cần trạng từ: more fluently."
+      },
+      {
+        "id": "cns8",
+        "type": "gap",
+        "text": "It was the ___ (interesting) talk of the whole conference.",
+        "answers": [
+          "most interesting"
+        ],
+        "explain": "Tính từ dài, so sánh nhất: the most interesting."
+      }
+    ]
+  },
+  {
+    "id": "quantifiers",
+    "title": "Đếm được, không đếm được và lượng từ",
+    "level": "B1",
+    "summary": "Dùng đúng much, many, a few, a little, some, any và các danh từ hay nhầm.",
+    "rules": [
+      {
+        "title": "Danh từ không đếm được hay nhầm",
+        "text": "information, advice, news, luggage, furniture, equipment, homework, feedback không thêm s và đi với động từ số ít. Muốn đếm thì dùng a piece of.",
+        "examples": [
+          "The information is correct.",
+          "She gave me a piece of advice."
+        ]
+      },
+      {
+        "title": "much, many, a lot of",
+        "text": "many + đếm được số nhiều; much + không đếm được (chủ yếu trong câu hỏi, phủ định); a lot of dùng được cả hai.",
+        "examples": [
+          "How many emails did you get?",
+          "We don't have much time."
+        ]
+      },
+      {
+        "title": "a few / few, a little / little",
+        "text": "a few, a little: có một ít, đủ dùng (nghĩa tích cực). few, little: hầu như không có (nghĩa tiêu cực).",
+        "examples": [
+          "I have a few ideas.",
+          "There is little hope of finding it."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "qrs1",
+        "type": "choice",
+        "text": "Could you give me some ___?",
+        "options": [
+          "an advice",
+          "advices",
+          "advice",
+          "advise"
+        ],
+        "correct": 2,
+        "explain": "advice không đếm được, không thêm s. advise là động từ."
+      },
+      {
+        "id": "qrs2",
+        "type": "choice",
+        "text": "How ___ luggage are you taking?",
+        "options": [
+          "much",
+          "many",
+          "few",
+          "lot"
+        ],
+        "correct": 0,
+        "explain": "luggage không đếm được: how much."
+      },
+      {
+        "id": "qrs3",
+        "type": "choice",
+        "text": "We still have ___ minutes before the meeting, so let's get a coffee.",
+        "options": [
+          "a little",
+          "little",
+          "a few",
+          "few"
+        ],
+        "correct": 2,
+        "explain": "minutes đếm được và còn đủ thời gian: a few."
+      },
+      {
+        "id": "qrs4",
+        "type": "gap",
+        "text": "The news ___ (be) really good this morning.",
+        "answers": [
+          "was",
+          "is"
+        ],
+        "explain": "news trông như số nhiều nhưng đi với động từ số ít."
+      },
+      {
+        "id": "qrs5",
+        "type": "choice",
+        "text": "There is ___ milk left, so we need to buy more.",
+        "options": [
+          "a few",
+          "very few",
+          "many",
+          "very little"
+        ],
+        "correct": 3,
+        "explain": "milk không đếm được và gần như hết: very little."
+      },
+      {
+        "id": "qrs6",
+        "type": "gap",
+        "text": "How ___ people came to the workshop?",
+        "answers": [
+          "many"
+        ],
+        "explain": "people là danh từ số nhiều đếm được: how many."
+      },
+      {
+        "id": "qrs7",
+        "type": "choice",
+        "text": "I don't have ___ questions, thank you.",
+        "options": [
+          "some",
+          "a little",
+          "any",
+          "much"
+        ],
+        "correct": 2,
+        "explain": "Câu phủ định với danh từ số nhiều: any."
+      },
+      {
+        "id": "qrs8",
+        "type": "choice",
+        "text": "She bought two ___ of furniture for the living room.",
+        "options": [
+          "pieces",
+          "furnitures",
+          "few",
+          "numbers"
+        ],
+        "correct": 0,
+        "explain": "furniture không đếm được, muốn đếm dùng pieces of furniture."
+      }
+    ]
+  },
+  {
+    "id": "prepositions",
+    "title": "Giới từ chỉ thời gian và nơi chốn: in, on, at",
+    "level": "B1",
+    "summary": "Chọn đúng in, on, at, by, until, for, since khi nói về thời gian và địa điểm.",
+    "rules": [
+      {
+        "title": "Thời gian: at, on, in",
+        "text": "at + giờ, at night, at the weekend; on + ngày, thứ; in + tháng, năm, mùa, buổi trong ngày.",
+        "examples": [
+          "The class starts at 7.",
+          "See you on Monday.",
+          "We moved here in 2022."
+        ]
+      },
+      {
+        "title": "Nơi chốn: at, on, in",
+        "text": "at: một điểm; on: trên bề mặt, tầng nhà; in: bên trong, thành phố, quốc gia.",
+        "examples": [
+          "I'm at the bus stop.",
+          "Our office is on the third floor.",
+          "She lives in Da Nang."
+        ]
+      },
+      {
+        "title": "by, until, for, since",
+        "text": "by: muộn nhất là lúc đó; until: kéo dài đến lúc đó; for + khoảng thời gian; since + mốc bắt đầu.",
+        "examples": [
+          "Please send it by Friday.",
+          "I'll be here until five.",
+          "We have waited for an hour."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "pns1",
+        "type": "choice",
+        "text": "My birthday is ___ 5 May.",
+        "options": [
+          "on",
+          "at",
+          "by",
+          "in"
+        ],
+        "correct": 0,
+        "explain": "Ngày cụ thể dùng on."
+      },
+      {
+        "id": "pns2",
+        "type": "choice",
+        "text": "Please submit the form ___ Friday at the latest.",
+        "options": [
+          "for",
+          "by",
+          "until",
+          "since"
+        ],
+        "correct": 1,
+        "explain": "Hạn chót, muộn nhất là thứ Sáu: by."
+      },
+      {
+        "id": "pns3",
+        "type": "gap",
+        "text": "The shop is closed ___ night.",
+        "answers": [
+          "at"
+        ],
+        "explain": "Cụm cố định: at night."
+      },
+      {
+        "id": "pns4",
+        "type": "choice",
+        "text": "We stayed at the office ___ midnight to fix the bug.",
+        "options": [
+          "since",
+          "in",
+          "until",
+          "by"
+        ],
+        "correct": 2,
+        "explain": "Việc kéo dài đến nửa đêm: until."
+      },
+      {
+        "id": "pns5",
+        "type": "gap",
+        "text": "I have lived here ___ 2019.",
+        "answers": [
+          "since"
+        ],
+        "explain": "Mốc bắt đầu: since 2019."
+      },
+      {
+        "id": "pns6",
+        "type": "choice",
+        "text": "There's a nice picture ___ the wall.",
+        "options": [
+          "over to",
+          "at",
+          "in",
+          "on"
+        ],
+        "correct": 3,
+        "explain": "Trên bề mặt tường: on."
+      },
+      {
+        "id": "pns7",
+        "type": "gap",
+        "text": "We usually go skiing ___ winter.",
+        "answers": [
+          "in"
+        ],
+        "explain": "Mùa trong năm: in winter."
+      },
+      {
+        "id": "pns8",
+        "type": "choice",
+        "text": "I'll meet you ___ the entrance to the station.",
+        "options": [
+          "until",
+          "on",
+          "at",
+          "since"
+        ],
+        "correct": 2,
+        "explain": "Một điểm hẹn: at the entrance."
+      }
+    ]
+  },
+  {
+    "id": "used-to",
+    "title": "used to, be used to, get used to",
+    "level": "B1",
+    "summary": "Phân biệt thói quen trong quá khứ với việc đã quen hoặc đang tập quen.",
+    "rules": [
+      {
+        "title": "used to + V: ngày xưa hay, giờ không còn",
+        "text": "Nói về thói quen hoặc trạng thái trong quá khứ nay đã thay đổi. Phủ định: didn't use to. Câu hỏi: Did you use to …?",
+        "examples": [
+          "I used to play football every day.",
+          "Did you use to live in Hue?"
+        ]
+      },
+      {
+        "title": "be used to + V-ing / danh từ: đã quen với",
+        "text": "Ở đây used là tính từ, to là giới từ nên theo sau là V-ing hoặc danh từ.",
+        "examples": [
+          "I'm used to getting up early.",
+          "She is used to the noise."
+        ]
+      },
+      {
+        "title": "get used to + V-ing / danh từ: dần quen với",
+        "text": "Nhấn vào quá trình trở nên quen.",
+        "examples": [
+          "You will get used to driving on the left.",
+          "He's getting used to his new job."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "utto1",
+        "type": "choice",
+        "text": "When I was a child, I ___ in the river near my house.",
+        "options": [
+          "am used to swim",
+          "used to swim",
+          "get used to swim",
+          "used to swimming"
+        ],
+        "correct": 1,
+        "explain": "Thói quen trong quá khứ: used to + V nguyên mẫu."
+      },
+      {
+        "id": "utto2",
+        "type": "choice",
+        "text": "She has worked nights for years, so she is used to ___ late.",
+        "options": [
+          "goes to bed",
+          "going to bed",
+          "went to bed",
+          "go to bed"
+        ],
+        "correct": 1,
+        "explain": "be used to + V-ing."
+      },
+      {
+        "id": "utto3",
+        "type": "gap",
+        "text": "Did you ___ to have long hair?",
+        "answers": [
+          "use"
+        ],
+        "explain": "Sau did, động từ về nguyên mẫu: Did you use to…?"
+      },
+      {
+        "id": "utto4",
+        "type": "choice",
+        "text": "It was hard at first, but I'm slowly ___ the cold weather.",
+        "options": [
+          "use to",
+          "getting used to",
+          "used to",
+          "been used to"
+        ],
+        "correct": 1,
+        "explain": "Quá trình dần quen: be getting used to."
+      },
+      {
+        "id": "utto5",
+        "type": "gap",
+        "text": "There ___ to be a cinema here, but they closed it.",
+        "answers": [
+          "used"
+        ],
+        "explain": "Trạng thái trong quá khứ nay không còn: There used to be."
+      },
+      {
+        "id": "utto6",
+        "type": "choice",
+        "text": "He isn't used to ___ in front of many people.",
+        "options": [
+          "speaking",
+          "be spoken",
+          "spoke",
+          "speak"
+        ],
+        "correct": 0,
+        "explain": "be used to + V-ing."
+      },
+      {
+        "id": "utto7",
+        "type": "choice",
+        "text": "We ___ have a car, but now we have two.",
+        "options": [
+          "didn't use to",
+          "don't use to",
+          "didn't used to",
+          "weren't used to"
+        ],
+        "correct": 0,
+        "explain": "Phủ định: didn't use to + V."
+      },
+      {
+        "id": "utto8",
+        "type": "gap",
+        "text": "You'll soon get used to ___ (live) alone.",
+        "answers": [
+          "living"
+        ],
+        "explain": "get used to + V-ing: living."
+      }
+    ]
+  },
+  {
+    "id": "wishes",
+    "title": "wish và if only",
+    "level": "B2",
+    "summary": "Nói điều ước trái với thực tế ở hiện tại, trong quá khứ và lời than phiền.",
+    "rules": [
+      {
+        "title": "Ước cho hiện tại: wish + quá khứ đơn",
+        "text": "Thực tế đang ngược lại. Với be thường dùng were cho mọi ngôi trong văn trang trọng; was cũng phổ biến khi nói.",
+        "examples": [
+          "I wish I had more free time.",
+          "I wish I were taller."
+        ]
+      },
+      {
+        "title": "Tiếc về quá khứ: wish + had + V3",
+        "text": "Việc đã xảy ra, không đổi được nữa.",
+        "examples": [
+          "I wish I had studied harder.",
+          "If only we had left earlier!"
+        ]
+      },
+      {
+        "title": "Than phiền hoặc mong thay đổi: wish + would",
+        "text": "Muốn người khác hoặc hoàn cảnh thay đổi; không dùng I wish I would.",
+        "examples": [
+          "I wish you would listen to me.",
+          "I wish it would stop raining."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "wes1",
+        "type": "choice",
+        "text": "I don't speak French. I wish I ___ French.",
+        "options": [
+          "had spoken",
+          "would spoke",
+          "speak",
+          "spoke"
+        ],
+        "correct": 3,
+        "explain": "Ước trái với hiện tại: quá khứ đơn."
+      },
+      {
+        "id": "wes2",
+        "type": "choice",
+        "text": "I wish I ___ that email. Now my boss is angry.",
+        "options": [
+          "wouldn't send",
+          "don't send",
+          "hadn't sent",
+          "didn't send"
+        ],
+        "correct": 2,
+        "explain": "Tiếc việc đã làm: had + V3, phủ định hadn't sent."
+      },
+      {
+        "id": "wes3",
+        "type": "gap",
+        "text": "I wish my neighbours ___ stop making so much noise.",
+        "answers": [
+          "would"
+        ],
+        "explain": "Than phiền, mong họ thay đổi: would + V."
+      },
+      {
+        "id": "wes4",
+        "type": "choice",
+        "text": "If only I ___ enough money to buy that house!",
+        "options": [
+          "will have",
+          "had",
+          "have had",
+          "have"
+        ],
+        "correct": 1,
+        "explain": "Ước trái với hiện tại: had (quá khứ đơn của have)."
+      },
+      {
+        "id": "wes5",
+        "type": "gap",
+        "text": "She wishes she had ___ (take) the job last year.",
+        "answers": [
+          "taken"
+        ],
+        "explain": "Tiếc về quá khứ: had + V3, take – took – taken."
+      },
+      {
+        "id": "wes6",
+        "type": "choice",
+        "text": "I wish it ___ so hot today.",
+        "options": [
+          "weren't",
+          "hadn't been",
+          "won't be",
+          "isn't"
+        ],
+        "correct": 0,
+        "explain": "Trời đang nóng, ước ngược lại ở hiện tại: weren't (hoặc wasn't)."
+      },
+      {
+        "id": "wes7",
+        "type": "choice",
+        "text": "Tom missed the flight. He wishes he ___ up earlier.",
+        "options": [
+          "got",
+          "would get",
+          "gets",
+          "had got"
+        ],
+        "correct": 3,
+        "explain": "Việc dậy muộn đã xảy ra: had got."
+      },
+      {
+        "id": "wes8",
+        "type": "gap",
+        "text": "I wish I ___ (can) come to your party, but I'm working.",
+        "answers": [
+          "could"
+        ],
+        "explain": "Ước về khả năng ở hiện tại: can chuyển thành could."
+      }
+    ]
+  },
+  {
+    "id": "linking-words",
+    "title": "Từ nối: although, despite, however, therefore",
+    "level": "B2",
+    "summary": "Nối ý tương phản, nguyên nhân, kết quả và mục đích mà không sai cấu trúc.",
+    "rules": [
+      {
+        "title": "Tương phản",
+        "text": "although / even though + mệnh đề; despite / in spite of + danh từ hoặc V-ing; however đứng đầu câu mới, sau nó có dấu phẩy.",
+        "examples": [
+          "Although it rained, we went out.",
+          "Despite the rain, we went out.",
+          "It rained. However, we went out."
+        ]
+      },
+      {
+        "title": "Nguyên nhân và kết quả",
+        "text": "because + mệnh đề; because of / due to + danh từ; so nối hai mệnh đề; therefore / as a result thường mở đầu câu mới.",
+        "examples": [
+          "We stayed in because of the storm.",
+          "The server failed. As a result, users couldn't log in."
+        ]
+      },
+      {
+        "title": "Mục đích",
+        "text": "to / in order to + V; so that + mệnh đề (thường có can, could, will, would).",
+        "examples": [
+          "I'm saving money to buy a car.",
+          "Speak slowly so that everyone can follow."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "lwds1",
+        "type": "choice",
+        "text": "___ he was ill, he went to work.",
+        "options": [
+          "Although",
+          "Because of",
+          "Despite",
+          "However"
+        ],
+        "correct": 0,
+        "explain": "Phía sau là mệnh đề đầy đủ và ý tương phản: Although."
+      },
+      {
+        "id": "lwds2",
+        "type": "choice",
+        "text": "The match was cancelled ___ the heavy rain.",
+        "options": [
+          "so that",
+          "because of",
+          "because",
+          "although"
+        ],
+        "correct": 1,
+        "explain": "Phía sau là cụm danh từ: because of."
+      },
+      {
+        "id": "lwds3",
+        "type": "gap",
+        "text": "___ spite of the high price, the phone sold very well.",
+        "answers": [
+          "in"
+        ],
+        "explain": "Cụm in spite of + danh từ."
+      },
+      {
+        "id": "lwds4",
+        "type": "choice",
+        "text": "She studied hard. ___, she passed the exam easily.",
+        "options": [
+          "Although",
+          "However",
+          "Despite",
+          "As a result"
+        ],
+        "correct": 3,
+        "explain": "Câu sau là kết quả của câu trước."
+      },
+      {
+        "id": "lwds5",
+        "type": "choice",
+        "text": "Despite ___ tired, he finished the marathon.",
+        "options": [
+          "being",
+          "was",
+          "he was",
+          "to be"
+        ],
+        "correct": 0,
+        "explain": "Sau despite là danh từ hoặc V-ing."
+      },
+      {
+        "id": "lwds6",
+        "type": "gap",
+        "text": "I'll write it down so ___ I don't forget.",
+        "answers": [
+          "that"
+        ],
+        "explain": "so that + mệnh đề chỉ mục đích."
+      },
+      {
+        "id": "lwds7",
+        "type": "choice",
+        "text": "The plan is expensive. ___, it could save us money in the long run.",
+        "options": [
+          "Because",
+          "Therefore",
+          "However",
+          "In order to"
+        ],
+        "correct": 2,
+        "explain": "Hai câu tương phản nhau: However."
+      },
+      {
+        "id": "lwds8",
+        "type": "choice",
+        "text": "We left early ___ avoid the traffic.",
+        "options": [
+          "because",
+          "so that",
+          "in order to",
+          "due to"
+        ],
+        "correct": 2,
+        "explain": "in order to + V nguyên mẫu chỉ mục đích."
+      }
+    ]
+  },
+  {
+    "id": "indirect-questions",
+    "title": "Câu hỏi gián tiếp và câu hỏi đuôi",
+    "level": "B2",
+    "summary": "Hỏi lịch sự hơn và xác nhận thông tin tự nhiên như người bản xứ.",
+    "rules": [
+      {
+        "title": "Câu hỏi gián tiếp: trật tự như câu kể",
+        "text": "Sau Could you tell me, Do you know, I wonder: chủ ngữ đứng trước động từ, không dùng do/does/did.",
+        "examples": [
+          "Could you tell me where the station is?",
+          "I wonder what time it starts."
+        ]
+      },
+      {
+        "title": "Câu hỏi có/không: thêm if hoặc whether",
+        "text": "Khi câu gốc không có từ để hỏi.",
+        "examples": [
+          "Do you know if the bank is open?",
+          "I'm not sure whether he agrees."
+        ]
+      },
+      {
+        "title": "Câu hỏi đuôi",
+        "text": "Câu khẳng định thì đuôi phủ định và ngược lại, dùng lại trợ động từ của câu. Let's … dùng shall we? I am dùng aren't I?",
+        "examples": [
+          "You live here, don't you?",
+          "She hasn't left, has she?"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "iqns1",
+        "type": "choice",
+        "text": "Could you tell me where ___?",
+        "options": [
+          "is the toilet",
+          "the toilet is",
+          "does the toilet",
+          "the toilet does"
+        ],
+        "correct": 1,
+        "explain": "Câu hỏi gián tiếp theo trật tự câu kể."
+      },
+      {
+        "id": "iqns2",
+        "type": "choice",
+        "text": "Do you know what time ___?",
+        "options": [
+          "starts the meeting",
+          "the meeting starts",
+          "the meeting start",
+          "does the meeting start"
+        ],
+        "correct": 1,
+        "explain": "Không dùng does trong câu hỏi gián tiếp; động từ chia bình thường."
+      },
+      {
+        "id": "iqns3",
+        "type": "gap",
+        "text": "You're from Canada, ___ you?",
+        "answers": [
+          "aren't"
+        ],
+        "explain": "Câu khẳng định với are: đuôi aren't."
+      },
+      {
+        "id": "iqns4",
+        "type": "choice",
+        "text": "I wonder ___ they will accept our offer.",
+        "options": [
+          "what",
+          "whether",
+          "that",
+          "do"
+        ],
+        "correct": 1,
+        "explain": "Câu hỏi có/không: dùng if hoặc whether."
+      },
+      {
+        "id": "iqns5",
+        "type": "gap",
+        "text": "He doesn't eat meat, ___ he?",
+        "answers": [
+          "does"
+        ],
+        "explain": "Câu phủ định với doesn't: đuôi does."
+      },
+      {
+        "id": "iqns6",
+        "type": "choice",
+        "text": "Let's take a break, ___?",
+        "options": [
+          "will we",
+          "don't we",
+          "do we",
+          "shall we"
+        ],
+        "correct": 3,
+        "explain": "Câu bắt đầu bằng Let's dùng đuôi shall we."
+      },
+      {
+        "id": "iqns7",
+        "type": "choice",
+        "text": "Can you tell me how much ___?",
+        "options": [
+          "this costs",
+          "costs this",
+          "does this cost",
+          "this cost"
+        ],
+        "correct": 0,
+        "explain": "Trật tự câu kể và chia động từ: this costs."
+      },
+      {
+        "id": "iqns8",
+        "type": "gap",
+        "text": "She has finished the course, ___ she?",
+        "answers": [
+          "hasn't"
+        ],
+        "explain": "Trợ động từ has, câu khẳng định: đuôi hasn't."
+      }
+    ]
+  },
+  {
+    "id": "causative",
+    "title": "Nhờ, thuê, bắt ai làm gì: have, get, make, let",
+    "level": "B2",
+    "summary": "Diễn tả việc người khác làm cho mình và việc cho phép, ép buộc.",
+    "rules": [
+      {
+        "title": "have / get something done",
+        "text": "Thuê hoặc nhờ người khác làm, không cần nói ai làm: have/get + vật + V3.",
+        "examples": [
+          "I had my hair cut yesterday.",
+          "We need to get the car repaired."
+        ]
+      },
+      {
+        "title": "have someone do, get someone to do",
+        "text": "have + người + V nguyên mẫu; get + người + to V (thường có ý thuyết phục).",
+        "examples": [
+          "I'll have my assistant call you.",
+          "She got her brother to help."
+        ]
+      },
+      {
+        "title": "make, let, help",
+        "text": "make + người + V: ép buộc; let + người + V: cho phép; help + người + (to) V.",
+        "examples": [
+          "The film made me cry.",
+          "My parents let me travel alone."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "cve1",
+        "type": "choice",
+        "text": "I need to have my laptop ___.",
+        "options": [
+          "to repair",
+          "repair",
+          "repairing",
+          "repaired"
+        ],
+        "correct": 3,
+        "explain": "have + vật + V3."
+      },
+      {
+        "id": "cve2",
+        "type": "choice",
+        "text": "My boss made me ___ the whole report again.",
+        "options": [
+          "to write",
+          "writing",
+          "written",
+          "write"
+        ],
+        "correct": 3,
+        "explain": "make + người + V nguyên mẫu không to."
+      },
+      {
+        "id": "cve3",
+        "type": "gap",
+        "text": "They finally got him ___ (agree) to the plan.",
+        "answers": [
+          "to agree"
+        ],
+        "explain": "get + người + to V."
+      },
+      {
+        "id": "cve4",
+        "type": "choice",
+        "text": "Her parents don't let her ___ out late.",
+        "options": [
+          "stayed",
+          "stay",
+          "staying",
+          "to stay"
+        ],
+        "correct": 1,
+        "explain": "let + người + V nguyên mẫu."
+      },
+      {
+        "id": "cve5",
+        "type": "gap",
+        "text": "We're having the kitchen ___ (paint) next week.",
+        "answers": [
+          "painted"
+        ],
+        "explain": "have + vật + V3: painted."
+      },
+      {
+        "id": "cve6",
+        "type": "choice",
+        "text": "I'll have the technician ___ you back this afternoon.",
+        "options": [
+          "calling to",
+          "to call",
+          "called",
+          "call"
+        ],
+        "correct": 3,
+        "explain": "have + người + V nguyên mẫu."
+      },
+      {
+        "id": "cve7",
+        "type": "choice",
+        "text": "Where did you ___ your passport photo taken?",
+        "options": [
+          "let",
+          "make",
+          "get",
+          "do"
+        ],
+        "correct": 2,
+        "explain": "get something done: nhờ hoặc thuê người khác làm."
+      },
+      {
+        "id": "cve8",
+        "type": "gap",
+        "text": "This song always makes me ___ (feel) happy.",
+        "answers": [
+          "feel"
+        ],
+        "explain": "make + người + V nguyên mẫu."
+      }
+    ]
+  },
+  {
+    "id": "agreement",
+    "title": "Sự hòa hợp giữa chủ ngữ và động từ",
+    "level": "B1",
+    "summary": "Chia động từ số ít hay số nhiều với everyone, each, neither và cụm chủ ngữ dài.",
+    "rules": [
+      {
+        "title": "Luôn số ít",
+        "text": "everyone, someone, nobody, each, every + danh từ, V-ing làm chủ ngữ; khoảng tiền, thời gian, khoảng cách xem như một khối.",
+        "examples": [
+          "Everyone is here.",
+          "Each student has a laptop.",
+          "Two hours is enough."
+        ]
+      },
+      {
+        "title": "Chủ ngữ dài: tìm danh từ chính",
+        "text": "Phần chen giữa (of…, with…, along with…) không quyết định động từ.",
+        "examples": [
+          "The list of names is on the desk.",
+          "The manager, along with two engineers, is coming."
+        ]
+      },
+      {
+        "title": "the number of và a number of; either … or",
+        "text": "the number of + số ít; a number of + số nhiều. either…or, neither…nor: chia theo danh từ gần động từ nhất.",
+        "examples": [
+          "The number of users is growing.",
+          "Neither the boss nor the workers were happy."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ant1",
+        "type": "choice",
+        "text": "Everyone in the office ___ to join the trip.",
+        "options": [
+          "wants",
+          "are wanting",
+          "want",
+          "have wanted"
+        ],
+        "correct": 0,
+        "explain": "everyone đi với động từ số ít."
+      },
+      {
+        "id": "ant2",
+        "type": "choice",
+        "text": "The quality of these products ___ very good.",
+        "options": [
+          "are",
+          "were",
+          "have been",
+          "is"
+        ],
+        "correct": 3,
+        "explain": "Danh từ chính là quality, số ít."
+      },
+      {
+        "id": "ant3",
+        "type": "gap",
+        "text": "A number of students ___ (be) absent today.",
+        "answers": [
+          "are"
+        ],
+        "explain": "a number of (nhiều) + động từ số nhiều."
+      },
+      {
+        "id": "ant4",
+        "type": "choice",
+        "text": "The number of visitors ___ increased this year.",
+        "options": [
+          "has",
+          "have",
+          "are",
+          "is being"
+        ],
+        "correct": 0,
+        "explain": "the number of + động từ số ít: has increased."
+      },
+      {
+        "id": "ant5",
+        "type": "gap",
+        "text": "Learning new languages ___ (take) time.",
+        "answers": [
+          "takes"
+        ],
+        "explain": "V-ing làm chủ ngữ đi với động từ số ít."
+      },
+      {
+        "id": "ant6",
+        "type": "choice",
+        "text": "Neither the teacher nor the students ___ the answer.",
+        "options": [
+          "has known",
+          "is knowing",
+          "knows",
+          "know"
+        ],
+        "correct": 3,
+        "explain": "Chia theo danh từ gần động từ nhất: the students know."
+      },
+      {
+        "id": "ant7",
+        "type": "choice",
+        "text": "Ten kilometres ___ too far to walk in this heat.",
+        "options": [
+          "have been",
+          "is",
+          "were",
+          "are"
+        ],
+        "correct": 1,
+        "explain": "Khoảng cách xem như một khối: số ít."
+      },
+      {
+        "id": "ant8",
+        "type": "gap",
+        "text": "Each of the rooms ___ (have) its own bathroom.",
+        "answers": [
+          "has"
+        ],
+        "explain": "each of + danh từ số nhiều vẫn đi với động từ số ít."
+      }
+    ]
+  }
+]

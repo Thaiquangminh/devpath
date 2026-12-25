@@ -19,6 +19,9 @@ public interface IUserRepository
     /// <summary>Xóa tài khoản và mọi dữ liệu học của nó. Xóa admin cuối cùng thì người cũ nhất còn lại thành admin.</summary>
     Task DeleteAsync(int id);
 
-    /// <summary>Mọi tài khoản cùng thời điểm các việc đã làm từ <paramref name="since"/>.</summary>
-    Task<List<(int Id, string DisplayName, List<DateTime> Activity)>> ActivitySinceAsync(DateTime since);
+    /// <summary>
+    /// Mọi tài khoản: số việc làm từ <paramref name="week"/>, và các ngày có học từ <paramref name="since"/>
+    /// tính theo giờ UTC cộng <paramref name="offset"/>.
+    /// </summary>
+    Task<List<(int Id, string DisplayName, int Week, HashSet<DateOnly> Days)>> ActivitySinceAsync(DateTime since, DateTime week, TimeSpan offset);
 }

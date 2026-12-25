@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Threading.RateLimiting;
 using DevPath.Api.Application;
 using DevPath.Api.Application.Auth;
+using DevPath.Api.Application.Quizzes;
 using DevPath.Api.Data.Catalog;
 using DevPath.Api.Data.Repository;
 using DevPath.Api.DatabaseContext;
@@ -16,11 +17,16 @@ using Microsoft.Extensions.Options;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+// File riêng trên máy để dán khóa API (không đưa lên git): xem .gitignore
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: false);
 
 // Mọi lệnh ghi phải có header X-DevPath (chống trang web khác gửi lệnh thay người dùng)
-builder.Services.AddControllers(o => o.Filters.Add<RequireAppHeaderAttribute>());
+builder.Services.AddControllers(o => o.Filters.Add<RequireAppHeaderAttribute>())
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new CleanStringConverter()));
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<BaseExceptionHandler>();
+// BaseExceptionHandler tự ghi log lỗi lạ; tắt log mặc định vì nó coi cả lỗi nghiệp vụ (403, 409…) là sự cố
+builder.Logging.AddFilter("Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware", LogLevel.None);
 builder.Services.AddResponseCompression(o => o.EnableForHttps = true);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddDevPathServices(builder.Configuration);
@@ -78,7 +84,9 @@ await app.Services.GetRequiredService<DatabaseInitializer>().InitAsync();
 var seedDir = Path.GetFullPath(builder.Configuration["ContentDir"] ?? "../../content", builder.Environment.ContentRootPath);
 await app.Services.GetRequiredService<ContentSeeder>().SeedAsync(seedDir);
 await app.Services.GetRequiredService<ITopicCatalog>().ReloadAsync();
+await app.Services.GetRequiredService<QuestionIdUpgrade>().RunAsync();
 
+app.UseSecurityHeaders();
 app.UseExceptionHandler();
 app.UseResponseCompression();
 app.UseSpaFiles();

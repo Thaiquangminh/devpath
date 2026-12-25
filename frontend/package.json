@@ -1,14 +1,20 @@
 {
-  "name": "devpath-web",
+  "name": "miu-web",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "test": "node --test tests/*.test.ts",
+    "preview": "vite preview",
+    "cap:sync": "vite build && cap sync",
+    "cap:assets": "capacitor-assets generate --iconBackgroundColor '#6d4aff' --splashBackgroundColor '#6d4aff' --splashBackgroundColorDark '#15112a'",
+    "cap:ios": "cap open ios",
+    "cap:android": "cap open android"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.2",
+    "@capacitor/core": "^7.6.0",
+    "@fontsource-variable/nunito": "^5.3.1",
     "dompurify": "^3.5.1",
     "highlight.js": "^11.12.0",
     "marked": "^18.4.1",
@@ -17,6 +23,10 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@capacitor/android": "^7.6.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.0",
+    "@capacitor/ios": "^7.6.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

@@ -2,13 +2,14 @@ using System.IO.Compression;
 using System.Text;
 using System.Text.RegularExpressions;
 using DevPath.Api.Application.Library.Response;
+using DevPath.Api.Application.Quizzes;
 using DevPath.Api.Data.Catalog;
 using DevPath.Api.Data.Repository;
 using DevPath.Api.Exceptions;
 
 namespace DevPath.Api.Application.Library;
 
-public sealed partial class LibraryService(IContentRepository repository, ITopicCatalog catalog) : ILibraryService
+public sealed partial class LibraryService(IContentRepository repository, ITopicCatalog catalog, QuestionIdUpgrade upgrade) : ILibraryService
 {
     [GeneratedRegex("^[a-z0-9][a-z0-9-]{0,60}$")]
     private static partial Regex TopicId();
@@ -53,7 +54,7 @@ public sealed partial class LibraryService(IContentRepository repository, ITopic
         var added = changes.Keys.Count(p => !existing.ContainsKey(p));
         var updated = changes.Count(c => existing.TryGetValue(c.Key, out var old) && old != c.Value);
         await repository.SaveAsync(id, changes);
-        await catalog.ReloadAsync();
+        await ReloadAsync();
         return new UploadResponse(id, topic.Title, added, updated, changes.Count - added - updated,
             topic.Weeks.Count, topic.Weeks.Sum(w => w.Days.Count), existing.Count > 0);
     }
@@ -74,7 +75,7 @@ public sealed partial class LibraryService(IContentRepository repository, ITopic
             throw new BadRequestException("Đã có chủ đề trùng tên. Hãy đổi tên ở dòng '# ...' đầu file.");
 
         await repository.SaveAsync(id, files, replace: true);
-        await catalog.ReloadAsync();
+        await ReloadAsync();
         var days = topic.Weeks.Sum(w => w.Days.Count);
         return new UploadResponse(id, topic.Title, 0, 0, 0, topic.Weeks.Count, days, existing.Count > 0);
     }
@@ -102,6 +103,13 @@ public sealed partial class LibraryService(IContentRepository repository, ITopic
     {
         if (!await repository.DeleteTopicAsync(topicId)) throw new NotFoundException();
         await catalog.ReloadAsync();
+    }
+
+    // Bài vừa đưa lên có thể là chủ đề mà lịch sử học của bản cũ đang chờ
+    private async Task ReloadAsync()
+    {
+        await catalog.ReloadAsync();
+        await upgrade.RunAsync();
     }
 
     // File lẻ "day-005.md" được ghép vào đúng tuần đang chứa nó.

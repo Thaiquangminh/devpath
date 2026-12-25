@@ -9,15 +9,15 @@ public sealed class TopicService(ITopicCatalog catalog, ILearningStateService le
 {
     public async Task<List<TopicSummaryResponse>> GetAllAsync()
     {
+        var states = await learning.GetAllAsync();
         var result = new List<TopicSummaryResponse>();
         foreach (var t in catalog.All)
         {
             var total = 0;
             var done = 0;
             Node? next = null;
-            if (t.Status == "ready")
+            if (states.TryGetValue(t.Id, out var state))
             {
-                var state = await learning.GetAsync(t);
                 total = state.Nodes.Count;
                 done = state.Nodes.Count(n => n.Status == "done");
                 next = state.Nodes.FirstOrDefault(n => n.Status != "done");
@@ -34,7 +34,7 @@ public sealed class TopicService(ITopicCatalog catalog, ILearningStateService le
         var weeks = topic.Weeks
             .Select(w => new WeekResponse(w.Number, w.Title, w.Focus, state.Nodes.Where(n => n.Week == w.Number).ToList()))
             .ToList();
-        var best = state.Attempts.GroupBy(a => a.QuizId).ToDictionary(g => g.Key, g => g.Max(a => a.Score * 100 / a.Total));
+        var best = state.Attempts.GroupBy(a => a.QuizId).ToDictionary(g => g.Key, g => g.Max(a => a.Total == 0 ? 0 : a.Score * 100 / a.Total));
         return new TopicDetailResponse(topic.Id, topic.Title, topic.Description, weeks, best);
     }
 }

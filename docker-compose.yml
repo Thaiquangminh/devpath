@@ -16,6 +16,14 @@ services:
       ConnectionStrings__Default: "Host=db;Port=5432;Database=devpath;Username=devpath;Password=devpath"
       ContentDir: /content
       Urls: "http://0.0.0.0:8080"
+      # Trợ lý Claude (tùy chọn): đặt khóa trong biến môi trường của shell hoặc file .env
+      Anthropic__ApiKey: "${ANTHROPIC_API_KEY:-}"
+      Anthropic__Model: "${ANTHROPIC_MODEL:-claude-haiku-5-5}"
+      Gemini__ApiKey: "${GEMINI_API_KEY:-}"
+      Gemini__Model: "${GEMINI_MODEL:-gemini-3.5-flash-lite}"
+      Anthropic__PerDay: "${AI_PER_DAY:-500}"
+      # Đặt false để không ai tạo thêm tài khoản (người đầu tiên luôn đăng ký được)
+      Auth__AllowRegister: "${ALLOW_REGISTER:-true}"
     ports: ["127.0.0.1:8080:8080"]
     volumes: ["./content:/content:ro"]
 volumes:

@@ -29,10 +29,7 @@ public sealed class DayService(ITopicCatalog catalog, ILearningStateService lear
 
     public async Task SaveProgressAsync(string topicId, int number, ProgressUpdateRequest request)
     {
-        var topic = catalog.GetReady(topicId);
-        var state = await learning.GetAsync(topic);
-        var node = state.Nodes.FirstOrDefault(n => n.Id == $"day-{number}") ?? throw new NotFoundException();
-        if (node.Status == "locked") throw new LockedException();
+        var (topic, _) = await learning.RequireOpenAsync(catalog, topicId, number);
         if (request.Note is { Length: > MaxNoteLength })
             throw new BadRequestException($"Ghi chú tối đa {MaxNoteLength} ký tự.");
 

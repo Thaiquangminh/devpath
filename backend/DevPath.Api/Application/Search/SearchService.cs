@@ -20,6 +20,7 @@ public sealed class SearchService(ITopicCatalog catalog, ILearningStateService l
         if (terms.Length == 0 || terms.Sum(t => t.Length) < 2) return [];
 
         var hits = new List<(int Score, SearchHitResponse Hit)>();
+        Dictionary<string, LearningState>? states = null;   // chỉ hỏi database khi có bài khớp
         foreach (var topic in catalog.All.Where(t => t.Status == "ready"))
         {
             List<(int, SearchHitResponse)> found = [];
@@ -40,7 +41,8 @@ public sealed class SearchService(ITopicCatalog catalog, ILearningStateService l
                     TextSearch.Snippet(plain, terms), false)));
             }
             if (found.Count == 0) continue;
-            var state = await learning.GetAsync(topic);
+            states ??= await learning.GetAllAsync();
+            if (!states.TryGetValue(topic.Id, out var state)) continue;   // vừa bị xóa
             var locked = state.Nodes.Where(n => n.Status == "locked" && n.Day is not null).Select(n => n.Day!.Value).ToHashSet();
             hits.AddRange(found.Select(f => (f.Item1, f.Item2 with { Locked = locked.Contains(f.Item2.Day) })));
         }

@@ -1,0 +1,49 @@
+import { useLocation } from 'react-router-dom'
+import type { Icon } from '../components/ui'
+import { usePrefs, type Prefs } from '../lib/prefs'
+
+type IconName = Parameters<typeof Icon>[0]['name']
+export type Link = readonly [to: string, name: string, icon: IconName]
+
+export interface Subject {
+  id: Prefs['mode']
+  name: string
+  description: string
+  home: string
+  /** Thanh bên trên máy tính */
+  menu: Link[]
+  /** Thanh đáy trên điện thoại (4 mục, mục thứ 5 là "Thêm") */
+  tabs: Link[]
+  /** Các trang còn lại, hiện trong tấm "Thêm" trên điện thoại */
+  more: Link[]
+}
+
+/**
+ * Danh sách môn học. Thêm môn mới: thêm một mục ở đây, một giá trị cho `Prefs['mode']`
+ * và các route trong `routes.tsx`.
+ */
+export const subjects: Subject[] = [
+  {
+    id: 'tech', name: 'Lập trình', description: 'Lộ trình 6 tháng, bài học, thi thử', home: '/',
+    menu: [['/', 'Trang chủ', 'home'], ['/cards', 'Thẻ ghi nhớ', 'cards'], ['/mistakes', 'Câu sai của tôi', 'target'], ['/notes', 'Ghi chú', 'note'], ['/stats', 'Thống kê', 'chart'], ['/library', 'Bài học', 'book'], ['/settings', 'Cài đặt', 'gear']],
+    tabs: [['/', 'Trang chủ', 'home'], ['/cards', 'Thẻ', 'cards'], ['/mistakes', 'Câu sai', 'target'], ['/notes', 'Ghi chú', 'note']],
+    more: [['/stats', 'Thống kê', 'chart'], ['/library', 'Bài học', 'book'], ['/settings', 'Cài đặt', 'gear']],
+  },
+  {
+    id: 'english', name: 'Tiếng Anh', description: 'Từ vựng TOEIC, đề thi 200 câu, ngữ pháp, nói với AI', home: '/en',
+    menu: [['/en', 'Trang chủ', 'home'], ['/en/vocab', 'Từ vựng', 'abc'], ['/en/toeic', 'Luyện thi TOEIC', 'trophy'], ['/en/grammar', 'Ngữ pháp', 'book'], ['/en/read', 'Đọc to', 'mic'], ['/en/dictation', 'Nghe chép', 'ear'], ['/en/talk', 'Nói chuyện AI', 'chat'], ['/en/test', 'Kiểm tra nhanh', 'exam'], ['/en/progress', 'Tiến bộ', 'chart'], ['/settings', 'Cài đặt', 'gear']],
+    tabs: [['/en', 'Trang chủ', 'home'], ['/en/vocab', 'Từ vựng', 'abc'], ['/en/toeic', 'TOEIC', 'trophy'], ['/en/talk', 'Nói AI', 'chat']],
+    more: [['/en/grammar', 'Ngữ pháp', 'book'], ['/en/read', 'Đọc to', 'mic'], ['/en/dictation', 'Nghe chép', 'ear'], ['/en/test', 'Kiểm tra nhanh', 'exam'], ['/en/progress', 'Tiến bộ', 'chart'], ['/settings', 'Cài đặt', 'gear']],
+  },
+]
+
+export const subjectOfPath = (pathname: string): Prefs['mode'] | undefined =>
+  pathname.startsWith('/en') ? 'english' : pathname.startsWith('/settings') ? undefined : 'tech'
+
+/** Môn đang học: suy ra từ đường dẫn; trang dùng chung (cài đặt) giữ môn đã chọn. */
+export function useSubject(): Subject {
+  const { pathname } = useLocation()
+  const { mode } = usePrefs()
+  const id = subjectOfPath(pathname) ?? mode
+  return subjects.find(s => s.id === id) ?? subjects[0]
+}

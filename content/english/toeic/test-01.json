@@ -1,0 +1,4197 @@
+{
+ "id": "test-01",
+ "title": "Đề 1",
+ "description": "Đề luyện đầy đủ 200 câu: văn phòng, mua bán, du lịch, nhà hàng.",
+ "groups": [
+  {
+   "id": "g1",
+   "part": 1,
+   "intro": null,
+   "scene": "Một người phụ nữ ngồi ở bàn làm việc cạnh cửa sổ, hai tay đặt trên bàn phím máy tính xách tay.",
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "She's closing a window.",
+      "She's putting on her glasses.",
+      "She's carrying a computer.",
+      "She's typing on a laptop."
+     ],
+     "answer": 3,
+     "explain": "Cô ấy đang gõ máy tính. 'closing a window' bắt bẫy từ window có trong ảnh.",
+     "num": 1
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "part": 1,
+   "intro": null,
+   "scene": "Hai người đàn ông đang khiêng một thùng các-tông lên thùng xe tải đang mở cửa sau.",
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "They're loading a box onto a truck.",
+      "They're stacking some chairs.",
+      "They're opening a cardboard box.",
+      "They're driving a truck."
+     ],
+     "answer": 0,
+     "explain": "Hai người đang chất thùng lên xe (load onto). Không ai lái xe hay mở thùng.",
+     "num": 2
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "part": 1,
+   "intro": null,
+   "scene": "Một quầy trái cây ngoài trời không có người, táo và cam được xếp gọn trong các giỏ.",
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "Oranges are being peeled.",
+      "Some fruit has been arranged in baskets.",
+      "A vendor is weighing some apples.",
+      "Some baskets are being carried."
+     ],
+     "answer": 1,
+     "explain": "Ảnh không có người nên các câu 'is being + V3' (đang được làm) đều sai. Trái cây đã được xếp sẵn: has been arranged.",
+     "num": 3
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "part": 1,
+   "intro": null,
+   "scene": "Một người đàn ông cầm bình tưới nước cho mấy chậu cây trên ban công.",
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "He's watering some plants.",
+      "He's planting a tree.",
+      "He's pouring a drink.",
+      "He's sweeping the balcony."
+     ],
+     "answer": 0,
+     "explain": "Đang tưới cây: watering plants. 'pouring a drink' bắt bẫy hành động rót.",
+     "num": 4
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "part": 1,
+   "intro": null,
+   "scene": "Phòng họp trống, ghế được kê quanh một bàn dài, máy chiếu gắn trên trần.",
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "A projector is being installed.",
+      "People are sitting at a table.",
+      "Chairs have been placed around a table.",
+      "A presentation is being given."
+     ],
+     "answer": 2,
+     "explain": "Phòng trống nên không có ai thuyết trình hay ngồi. Ghế đã được kê: have been placed.",
+     "num": 5
+    }
+   ]
+  },
+  {
+   "id": "g6",
+   "part": 1,
+   "intro": null,
+   "scene": "Vài người đứng chờ ở trạm xe buýt, một người phụ nữ đang nhìn đồng hồ đeo tay.",
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "Some people are getting off a bus.",
+      "A woman is checking her watch.",
+      "A man is buying a ticket.",
+      "A woman is repairing a clock."
+     ],
+     "answer": 1,
+     "explain": "Người phụ nữ đang xem đồng hồ (checking her watch). Không có xe buýt dừng hay ai mua vé.",
+     "num": 6
+    }
+   ]
+  },
+  {
+   "id": "g7",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "When is the new employee orientation?",
+     "options": [
+      "Next Monday at nine.",
+      "Yes, she's a new employee.",
+      "In the main conference room."
+     ],
+     "answer": 0,
+     "explain": "Hỏi When → trả lời thời gian.",
+     "num": 7
+    }
+   ]
+  },
+  {
+   "id": "g8",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Where can I find more printer paper?",
+     "options": [
+      "I'll print it for you.",
+      "Twenty copies, please.",
+      "In the supply cabinet."
+     ],
+     "answer": 2,
+     "explain": "Hỏi Where → nơi chốn. 'print' là bẫy âm.",
+     "num": 8
+    }
+   ]
+  },
+  {
+   "id": "g9",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Who's leading the training session?",
+     "options": [
+      "It starts at two o'clock.",
+      "Ms. Kim from Human Resources.",
+      "On the train to Busan."
+     ],
+     "answer": 1,
+     "explain": "Hỏi Who → người. 'train' là bẫy âm của training.",
+     "num": 9
+    }
+   ]
+  },
+  {
+   "id": "g10",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why was the flight delayed?",
+     "options": [
+      "About two hours long.",
+      "From gate twelve.",
+      "Because of the storm."
+     ],
+     "answer": 2,
+     "explain": "Hỏi Why → lý do.",
+     "num": 10
+    }
+   ]
+  },
+  {
+   "id": "g11",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Would you like coffee or tea?",
+     "options": [
+      "At the café downstairs.",
+      "Yes, I would.",
+      "Just water, thanks."
+     ],
+     "answer": 2,
+     "explain": "Câu hỏi lựa chọn không trả lời Yes/No. Chọn thứ khác vẫn là câu trả lời hợp lý.",
+     "num": 11
+    }
+   ]
+  },
+  {
+   "id": "g12",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Have you finished the sales report?",
+     "options": [
+      "I'm still waiting for the final figures.",
+      "The sale ends on Friday.",
+      "It's twenty pages long."
+     ],
+     "answer": 0,
+     "explain": "Trả lời gián tiếp: còn chờ số liệu nghĩa là chưa xong.",
+     "num": 12
+    }
+   ]
+  },
+  {
+   "id": "g13",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "How do I get to the convention center?",
+     "options": [
+      "It was a great convention.",
+      "About five hundred people.",
+      "Take the subway to Central Station."
+     ],
+     "answer": 2,
+     "explain": "Hỏi How (cách đi) → chỉ đường.",
+     "num": 13
+    }
+   ]
+  },
+  {
+   "id": "g14",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "You've met our new director, haven't you?",
+     "options": [
+      "It's a new office building.",
+      "Turn right at the corner.",
+      "Yes, at last week's meeting."
+     ],
+     "answer": 2,
+     "explain": "Câu hỏi đuôi xác nhận đã gặp. 'Turn right' bẫy nghĩa direction.",
+     "num": 14
+    }
+   ]
+  },
+  {
+   "id": "g15",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Could you help me move these boxes?",
+     "options": [
+      "The box office is closed.",
+      "Sure, where do they go?",
+      "She moved to Chicago."
+     ],
+     "answer": 1,
+     "explain": "Lời nhờ → đồng ý và hỏi thêm.",
+     "num": 15
+    }
+   ]
+  },
+  {
+   "id": "g16",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Which hotel are you staying at?",
+     "options": [
+      "The one near the airport.",
+      "Yes, I'll stay late.",
+      "For three nights."
+     ],
+     "answer": 0,
+     "explain": "Hỏi Which → chọn một cái cụ thể.",
+     "num": 16
+    }
+   ]
+  },
+  {
+   "id": "g17",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why don't we order lunch from the new Thai restaurant?",
+     "options": [
+      "I had lunch at noon.",
+      "That's a good idea.",
+      "In the order they arrived."
+     ],
+     "answer": 1,
+     "explain": "'Why don't we...' là lời rủ, không hỏi lý do.",
+     "num": 17
+    }
+   ]
+  },
+  {
+   "id": "g18",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "How often do you visit the Singapore office?",
+     "options": [
+      "It's an hour by plane.",
+      "Yes, I often do.",
+      "About twice a year."
+     ],
+     "answer": 2,
+     "explain": "Hỏi How often → tần suất.",
+     "num": 18
+    }
+   ]
+  },
+  {
+   "id": "g19",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The budget meeting has been moved to Thursday.",
+     "options": [
+      "Thanks for letting me know.",
+      "About fifty thousand dollars.",
+      "We moved to a bigger office."
+     ],
+     "answer": 0,
+     "explain": "Câu thông báo → cảm ơn đã báo.",
+     "num": 19
+    }
+   ]
+  },
+  {
+   "id": "g20",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Is this seat taken?",
+     "options": [
+      "No, go ahead.",
+      "It took an hour.",
+      "I'll take two, please."
+     ],
+     "answer": 0,
+     "explain": "Hỏi chỗ có người chưa → 'No, go ahead' (chưa, cứ ngồi).",
+     "num": 20
+    }
+   ]
+  },
+  {
+   "id": "g21",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Who should I send the invoice to?",
+     "options": [
+      "About three hundred dollars.",
+      "The accounting department.",
+      "Yes, it was sent yesterday."
+     ],
+     "answer": 1,
+     "explain": "Hỏi Who → bộ phận nhận.",
+     "num": 21
+    }
+   ]
+  },
+  {
+   "id": "g22",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Didn't you order more toner last week?",
+     "options": [
+      "In the order form.",
+      "Yes, it should arrive today.",
+      "Print it in color, please."
+     ],
+     "answer": 1,
+     "explain": "Câu hỏi phủ định vẫn trả lời như câu thường: Yes, đã đặt.",
+     "num": 22
+    }
+   ]
+  },
+  {
+   "id": "g23",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What time does the museum close on weekends?",
+     "options": [
+      "At six o'clock.",
+      "It's close to the station.",
+      "On the second floor."
+     ],
+     "answer": 0,
+     "explain": "Hỏi giờ đóng cửa. 'close to' (gần) là bẫy.",
+     "num": 23
+    }
+   ]
+  },
+  {
+   "id": "g24",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Should I book the meeting room for Friday or Monday?",
+     "options": [
+      "About ten people.",
+      "Friday works better for the team.",
+      "Yes, the book is on my desk."
+     ],
+     "answer": 1,
+     "explain": "Câu hỏi lựa chọn → chọn một.",
+     "num": 24
+    }
+   ]
+  },
+  {
+   "id": "g25",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Where did you put the client's contract?",
+     "options": [
+      "It's on your desk.",
+      "We signed it last month.",
+      "The client is from Seoul."
+     ],
+     "answer": 0,
+     "explain": "Hỏi Where → vị trí.",
+     "num": 25
+    }
+   ]
+  },
+  {
+   "id": "g26",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Can you recommend a good accountant?",
+     "options": [
+      "Mr. Lee did my taxes last year.",
+      "Yes, the account is open.",
+      "I'll count them again."
+     ],
+     "answer": 0,
+     "explain": "Trả lời gián tiếp bằng cách giới thiệu người.",
+     "num": 26
+    }
+   ]
+  },
+  {
+   "id": "g27",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "When will the renovation be finished?",
+     "options": [
+      "It was painted white.",
+      "The contractor said by the end of May.",
+      "In the lobby."
+     ],
+     "answer": 1,
+     "explain": "Hỏi When → mốc thời gian.",
+     "num": 27
+    }
+   ]
+  },
+  {
+   "id": "g28",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why is the parking lot closed today?",
+     "options": [
+      "They're repainting the lines.",
+      "It's close to the park.",
+      "Yes, it's open now."
+     ],
+     "answer": 0,
+     "explain": "Hỏi Why → lý do.",
+     "num": 28
+    }
+   ]
+  },
+  {
+   "id": "g29",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Would you mind reviewing my presentation slides?",
+     "options": [
+      "It has a great view.",
+      "I'd be happy to.",
+      "She presented last week."
+     ],
+     "answer": 1,
+     "explain": "'Would you mind...' là lời nhờ → nhận lời.",
+     "num": 29
+    }
+   ]
+  },
+  {
+   "id": "g30",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "How much does express delivery cost?",
+     "options": [
+      "By courier.",
+      "It arrives tomorrow.",
+      "It's twenty dollars extra."
+     ],
+     "answer": 2,
+     "explain": "Hỏi How much → giá.",
+     "num": 30
+    }
+   ]
+  },
+  {
+   "id": "g31",
+   "part": 2,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "I can't log in to the company website.",
+     "options": [
+      "Yes, the site is near here.",
+      "A new logbook.",
+      "Did you try resetting your password?"
+     ],
+     "answer": 2,
+     "explain": "Nêu vấn đề → gợi ý cách xử lý.",
+     "num": 31
+    }
+   ]
+  },
+  {
+   "id": "g32",
+   "part": 3,
+   "intro": "Questions 32 through 34 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Hi, this is Anna Lopez from Brightway Consulting. I'm calling about the order of office supplies we received this morning."
+    },
+    {
+     "s": "M",
+     "t": "Thanks for calling, Ms. Lopez. Is there a problem with it?"
+    },
+    {
+     "s": "W",
+     "t": "Yes. We ordered black folders, but the box we got is full of blue ones. We need them for a client presentation tomorrow."
+    },
+    {
+     "s": "M",
+     "t": "I'm very sorry about that. I can send the black folders by express courier today, at no extra charge."
+    },
+    {
+     "s": "W",
+     "t": "That would be great. Do I need to send the blue ones back?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, but there's no rush. I'll e-mail you a return label, so just print it out and attach it to the box."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why is the woman calling?",
+     "options": [
+      "She is late for a presentation.",
+      "She cannot find an invoice.",
+      "She received the wrong items.",
+      "She wants to place a new order."
+     ],
+     "answer": 2,
+     "explain": "Đặt bìa đen nhưng nhận bìa xanh: nhận nhầm hàng.",
+     "num": 32
+    },
+    {
+     "text": "What does the man offer to do?",
+     "options": [
+      "Cancel the order",
+      "Give the woman a discount",
+      "Send a replacement quickly for free",
+      "Visit the woman's office"
+     ],
+     "answer": 2,
+     "explain": "Gửi bìa đen bằng chuyển phát nhanh, không tính thêm phí.",
+     "num": 33
+    },
+    {
+     "text": "What will the man send by e-mail?",
+     "options": [
+      "A product catalog",
+      "A meeting schedule",
+      "A receipt for payment",
+      "A return label"
+     ],
+     "answer": 3,
+     "explain": "I'll e-mail you a return label.",
+     "num": 34
+    }
+   ]
+  },
+  {
+   "id": "g35",
+   "part": 3,
+   "intro": "Questions 35 through 37 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Jenny, are you busy at three this afternoon? I have a dentist appointment and need to leave early."
+    },
+    {
+     "s": "W",
+     "t": "I don't think so. What do you need?"
+    },
+    {
+     "s": "M",
+     "t": "Mr. Davis from Harbor Foods is calling at three to go over the new contract. Could you take the call for me?"
+    },
+    {
+     "s": "W",
+     "t": "Sure. Is there anything I should know before I talk to him?"
+    },
+    {
+     "s": "M",
+     "t": "He wants to change the delivery schedule. I've put my notes in the shared folder, so you can read them before the call."
+    },
+    {
+     "s": "W",
+     "t": "OK, I'll take a look at them after lunch."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What does the man ask the woman to do?",
+     "options": [
+      "Take a phone call for him",
+      "Change a contract",
+      "Visit a client",
+      "Book an appointment"
+     ],
+     "answer": 0,
+     "explain": "Could you take the call for me?",
+     "num": 35
+    },
+    {
+     "text": "Why does the man need to leave early?",
+     "options": [
+      "He has a dentist appointment.",
+      "He is going on vacation.",
+      "He is meeting a client.",
+      "He has to pick up a package."
+     ],
+     "answer": 0,
+     "explain": "I have a dentist appointment.",
+     "num": 36
+    },
+    {
+     "text": "What will the woman do after lunch?",
+     "options": [
+      "Print a contract",
+      "Read the man's notes",
+      "Update a delivery schedule",
+      "Call Mr. Davis"
+     ],
+     "answer": 1,
+     "explain": "I'll take a look at them (the notes) after lunch.",
+     "num": 37
+    }
+   ]
+  },
+  {
+   "id": "g38",
+   "part": 3,
+   "intro": "Questions 38 through 40 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Good afternoon. I have a reservation under the name Sara Kim."
+    },
+    {
+     "s": "M",
+     "t": "Welcome, Ms. Kim. I see you're staying with us for three nights. Unfortunately, your room isn't ready yet. Check-in time is at three o'clock."
+    },
+    {
+     "s": "W",
+     "t": "Oh, my flight arrived early. I was hoping to rest a little before my meeting this evening."
+    },
+    {
+     "s": "M",
+     "t": "I understand. We can keep your luggage at the front desk, and here's a voucher for a free drink at our café while you wait."
+    },
+    {
+     "s": "W",
+     "t": "Thank you. Could you also tell me how to get to the Westfield Building? That's where my meeting is."
+    },
+    {
+     "s": "M",
+     "t": "Of course. It's a ten-minute walk. I'll mark it on this map for you."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Where does the conversation most likely take place?",
+     "options": [
+      "At an airport",
+      "At a café",
+      "At a hotel",
+      "At an office building"
+     ],
+     "answer": 2,
+     "explain": "Đặt phòng, giờ nhận phòng, quầy lễ tân: khách sạn.",
+     "num": 38
+    },
+    {
+     "text": "What problem does the woman have?",
+     "options": [
+      "She lost her luggage.",
+      "Her room is not ready.",
+      "She missed a meeting.",
+      "Her flight was cancelled."
+     ],
+     "answer": 1,
+     "explain": "Your room isn't ready yet.",
+     "num": 39
+    },
+    {
+     "text": "What does the man give the woman?",
+     "options": [
+      "A meal coupon for dinner",
+      "A train ticket",
+      "A room key",
+      "A voucher for a drink"
+     ],
+     "answer": 3,
+     "explain": "Here's a voucher for a free drink at our café.",
+     "num": 40
+    }
+   ]
+  },
+  {
+   "id": "g41",
+   "part": 3,
+   "intro": "Questions 41 through 43 refer to the following conversation with three speakers.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Let's talk about the launch event for our new smartwatch. Linda, how many people have registered so far?"
+    },
+    {
+     "s": "W",
+     "t": "Almost four hundred, and registration is open for two more weeks."
+    },
+    {
+     "s": "M2",
+     "t": "That's a lot of people. The room we booked at the Grand Hotel only holds three hundred."
+    },
+    {
+     "s": "M",
+     "t": "Then we need a bigger place. Didn't the city convention center call us last month?"
+    },
+    {
+     "s": "W",
+     "t": "Yes, they said they have a large hall available in June."
+    },
+    {
+     "s": "M2",
+     "t": "I'll call them this afternoon and ask about the price."
+    },
+    {
+     "s": "M",
+     "t": "Good. Let's decide by Friday so we can send out the invitations."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What are the speakers mainly discussing?",
+     "options": [
+      "Plans for a product launch",
+      "Hiring new staff",
+      "Results of a customer survey",
+      "A hotel booking for a trip"
+     ],
+     "answer": 0,
+     "explain": "Bàn về sự kiện ra mắt đồng hồ thông minh mới.",
+     "num": 41
+    },
+    {
+     "text": "What does the man imply when he says, \"That's a lot of people\"?",
+     "options": [
+      "Registration should close early.",
+      "The event will be very profitable.",
+      "He is surprised the event is popular.",
+      "The current venue is too small."
+     ],
+     "answer": 3,
+     "explain": "Ngay sau đó anh nói phòng chỉ chứa 300 người: địa điểm hiện tại quá nhỏ.",
+     "num": 42
+    },
+    {
+     "text": "What will the second man do this afternoon?",
+     "options": [
+      "Send out invitations",
+      "Cancel a hotel reservation",
+      "Contact the convention center",
+      "Register for the event"
+     ],
+     "answer": 2,
+     "explain": "I'll call them (convention center) this afternoon.",
+     "num": 43
+    }
+   ]
+  },
+  {
+   "id": "g44",
+   "part": 3,
+   "intro": "Questions 44 through 46 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Hello, Mr. Tanaka? This is Grace from the HR department at Lumen Software. We enjoyed meeting you last week, and we'd like to invite you to a second interview."
+    },
+    {
+     "s": "M",
+     "t": "That's great news. Thank you!"
+    },
+    {
+     "s": "W",
+     "t": "This time you'll meet the head of the design team. Are you available on Wednesday morning?"
+    },
+    {
+     "s": "M",
+     "t": "Wednesday works for me. Can I ask a question about the position? The job ad mentioned working from home some days."
+    },
+    {
+     "s": "W",
+     "t": "Yes, designers can work remotely two days a week after their first three months."
+    },
+    {
+     "s": "M",
+     "t": "That sounds perfect. I'll see you on Wednesday, then."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why is the woman calling?",
+     "options": [
+      "To offer the man a job",
+      "To cancel a meeting",
+      "To ask for a reference",
+      "To arrange a second interview"
+     ],
+     "answer": 3,
+     "explain": "We'd like to invite you to a second interview.",
+     "num": 44
+    },
+    {
+     "text": "Who will the man meet on Wednesday?",
+     "options": [
+      "The head of the design team",
+      "An HR assistant",
+      "Another job applicant",
+      "The company president"
+     ],
+     "answer": 0,
+     "explain": "You'll meet the head of the design team.",
+     "num": 45
+    },
+    {
+     "text": "What does the man ask about?",
+     "options": [
+      "Working from home",
+      "Training for new staff",
+      "The company's location",
+      "The salary"
+     ],
+     "answer": 0,
+     "explain": "Anh hỏi về làm việc tại nhà (working from home).",
+     "num": 46
+    }
+   ]
+  },
+  {
+   "id": "g47",
+   "part": 3,
+   "intro": "Questions 47 through 49 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Hi, I'd like to book a table for twelve people next Friday evening. It's for our team dinner."
+    },
+    {
+     "s": "W",
+     "t": "Let me check. We have a private room available at seven o'clock. Would that work?"
+    },
+    {
+     "s": "M",
+     "t": "Perfect. Also, three people in our group don't eat meat. Do you have vegetarian dishes?"
+    },
+    {
+     "s": "W",
+     "t": "Yes, we have a full vegetarian menu. For groups of ten or more, we ask for a deposit of fifty dollars."
+    },
+    {
+     "s": "M",
+     "t": "No problem. Can I pay it now by credit card?"
+    },
+    {
+     "s": "W",
+     "t": "Certainly. I'll just need your name and a phone number first."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the man planning?",
+     "options": [
+      "A cooking class",
+      "A birthday party at home",
+      "A team dinner",
+      "A business trip"
+     ],
+     "answer": 2,
+     "explain": "It's for our team dinner.",
+     "num": 47
+    },
+    {
+     "text": "What does the man ask about?",
+     "options": [
+      "Parking",
+      "Opening hours",
+      "Live music",
+      "Vegetarian dishes"
+     ],
+     "answer": 3,
+     "explain": "Do you have vegetarian dishes?",
+     "num": 48
+    },
+    {
+     "text": "Why does the woman mention fifty dollars?",
+     "options": [
+      "It is a discount for groups.",
+      "It is the price of a meal.",
+      "It is a required deposit.",
+      "It is a fee for the private room only."
+     ],
+     "answer": 2,
+     "explain": "Nhóm từ 10 người phải đặt cọc 50 đô.",
+     "num": 49
+    }
+   ]
+  },
+  {
+   "id": "g50",
+   "part": 3,
+   "intro": "Questions 50 through 52 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Excuse me, Helen. I can't open any files on the shared drive. Is something wrong with the network?"
+    },
+    {
+     "s": "W",
+     "t": "Oh, the server is down for maintenance this morning. Didn't you see the e-mail from IT?"
+    },
+    {
+     "s": "M",
+     "t": "No, I must have missed it. When will it be working again?"
+    },
+    {
+     "s": "W",
+     "t": "Around noon. If you need a file urgently, you can use the cloud folder. Everything was copied there last night."
+    },
+    {
+     "s": "M",
+     "t": "Great, I just need last month's sales figures for a report."
+    },
+    {
+     "s": "W",
+     "t": "Then you'll find them in the folder called Finance."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What problem does the man have?",
+     "options": [
+      "He forgot his password.",
+      "He cannot open some files.",
+      "His computer is broken.",
+      "He lost a report."
+     ],
+     "answer": 1,
+     "explain": "Không mở được file trên ổ chung.",
+     "num": 50
+    },
+    {
+     "text": "According to the woman, what will happen around noon?",
+     "options": [
+      "A meeting will start.",
+      "The server will work again.",
+      "New software will be installed.",
+      "An e-mail will be sent."
+     ],
+     "answer": 1,
+     "explain": "Server bảo trì, khoảng trưa hoạt động lại.",
+     "num": 51
+    },
+    {
+     "text": "What does the man need?",
+     "options": [
+      "A meeting room",
+      "A client's phone number",
+      "Sales figures",
+      "A new computer"
+     ],
+     "answer": 2,
+     "explain": "I just need last month's sales figures.",
+     "num": 52
+    }
+   ]
+  },
+  {
+   "id": "g53",
+   "part": 3,
+   "intro": "Questions 53 through 55 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Hi, I reserved a compact car for four days. The confirmation number is R-2048."
+    },
+    {
+     "s": "M",
+     "t": "Thank you. Yes, I have it here. Actually, we have an SUV available for just ten dollars more per day. Would you like to upgrade?"
+    },
+    {
+     "s": "W",
+     "t": "Hmm, I'm driving to the mountains with three colleagues, so more space would be useful. OK, I'll take it."
+    },
+    {
+     "s": "M",
+     "t": "Great. Would you also like full insurance? It covers any damage to the vehicle."
+    },
+    {
+     "s": "W",
+     "t": "No, thanks. My company's insurance already covers rental cars."
+    },
+    {
+     "s": "M",
+     "t": "All right. Please return the car with a full tank of fuel. Here are your keys."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Where most likely are the speakers?",
+     "options": [
+      "At a parking garage",
+      "At a gas station",
+      "At a car rental counter",
+      "At a travel agency"
+     ],
+     "answer": 2,
+     "explain": "Đặt xe, nâng cấp xe, bảo hiểm, trả xe: quầy thuê xe.",
+     "num": 53
+    },
+    {
+     "text": "Why does the woman accept the upgrade?",
+     "options": [
+      "It is free of charge.",
+      "She needs more space.",
+      "Her car is too old.",
+      "She wants a faster car."
+     ],
+     "answer": 1,
+     "explain": "Đi cùng ba đồng nghiệp nên cần chỗ rộng hơn.",
+     "num": 54
+    },
+    {
+     "text": "Why does the woman decline the insurance?",
+     "options": [
+      "It is too expensive.",
+      "She will return the car early.",
+      "She is only driving a short distance.",
+      "Her company already provides coverage."
+     ],
+     "answer": 3,
+     "explain": "My company's insurance already covers rental cars.",
+     "num": 55
+    }
+   ]
+  },
+  {
+   "id": "g56",
+   "part": 3,
+   "intro": "Questions 56 through 58 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Ruth, have you seen the sales report for the third quarter? Sales of our sports drinks dropped by fifteen percent."
+    },
+    {
+     "s": "W",
+     "t": "Yes, I read it this morning. I wouldn't worry too much, though. Sales always go down when summer ends."
+    },
+    {
+     "s": "M",
+     "t": "Maybe, but fifteen percent is more than usual. I think we should look at the customer survey results too."
+    },
+    {
+     "s": "W",
+     "t": "Good point. The survey asked customers about our new bottle design."
+    },
+    {
+     "s": "M",
+     "t": "Let's go through the results together and present what we find to Mr. Grant on Monday."
+    },
+    {
+     "s": "W",
+     "t": "OK. I'll book a meeting room for tomorrow afternoon."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What are the speakers discussing?",
+     "options": [
+      "A drop in sales",
+      "A product recall",
+      "Hiring a manager",
+      "A new advertising campaign"
+     ],
+     "answer": 0,
+     "explain": "Doanh số nước uống thể thao giảm 15%.",
+     "num": 56
+    },
+    {
+     "text": "Why does the woman say, \"I wouldn't worry too much, though\"?",
+     "options": [
+      "She believes the report is wrong.",
+      "She thinks the change is normal for the season.",
+      "She thinks the bottle design is popular.",
+      "She plans to solve the problem herself."
+     ],
+     "answer": 1,
+     "explain": "Cô giải thích doanh số luôn giảm khi hết mùa hè: thay đổi bình thường.",
+     "num": 57
+    },
+    {
+     "text": "What does the woman say she will do?",
+     "options": [
+      "Reserve a meeting room",
+      "Design a new bottle",
+      "Contact Mr. Grant",
+      "Write a survey"
+     ],
+     "answer": 0,
+     "explain": "I'll book a meeting room for tomorrow afternoon.",
+     "num": 58
+    }
+   ]
+  },
+  {
+   "id": "g59",
+   "part": 3,
+   "intro": "Questions 59 through 61 refer to the following conversation.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Hi, I'm here to pick up a prescription for Daniel Brooks."
+    },
+    {
+     "s": "W",
+     "t": "Let me check... Your doctor sent it this morning, but we're still preparing it. It'll be ready in about an hour."
+    },
+    {
+     "s": "M",
+     "t": "Oh, I have to go back to work. Could someone deliver it to my home?"
+    },
+    {
+     "s": "W",
+     "t": "We offer free delivery for orders over thirty dollars. Yours is twenty-five, so there would be a five-dollar fee."
+    },
+    {
+     "s": "M",
+     "t": "That's fine. My address should be in your system."
+    },
+    {
+     "s": "W",
+     "t": "Yes, I see it. And could I see your insurance card, please? I need to update your file."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the man picking up?",
+     "options": [
+      "An insurance card",
+      "A prescription",
+      "A delivery package",
+      "Test results"
+     ],
+     "answer": 1,
+     "explain": "I'm here to pick up a prescription.",
+     "num": 59
+    },
+    {
+     "text": "Why will the man pay a fee?",
+     "options": [
+      "He lives far from the pharmacy.",
+      "He needs the medicine urgently.",
+      "His order is below the free delivery amount.",
+      "His insurance has expired."
+     ],
+     "answer": 2,
+     "explain": "Miễn phí giao hàng cho đơn trên 30 đô; đơn của anh 25 đô.",
+     "num": 60
+    },
+    {
+     "text": "What does the woman ask the man for?",
+     "options": [
+      "His doctor's name",
+      "His home address",
+      "His insurance card",
+      "His phone number"
+     ],
+     "answer": 2,
+     "explain": "Could I see your insurance card, please?",
+     "num": 61
+    }
+   ]
+  },
+  {
+   "id": "g62",
+   "part": 3,
+   "intro": "Questions 62 through 64 refer to the following conversation and table.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Excuse me. I'm here for the marketing conference. I wanted to attend Dr. Patel's talk on social media, but the room was empty."
+    },
+    {
+     "s": "M",
+     "t": "Oh, her session was moved. She asked for a room with a larger screen, so she's now in the room where the e-mail marketing workshop was going to be."
+    },
+    {
+     "s": "W",
+     "t": "I see. And when does it start?"
+    },
+    {
+     "s": "M",
+     "t": "At the same time as before. You still have ten minutes."
+    },
+    {
+     "s": "W",
+     "t": "Thanks. Is there somewhere I can get a coffee on the way?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, there's a coffee stand next to the elevators."
+    }
+   ],
+   "texts": null,
+   "graphic": {
+    "title": "Conference Schedule — Afternoon",
+    "columns": [
+     "Time",
+     "Session",
+     "Room"
+    ],
+    "rows": [
+     [
+      "1:00",
+      "Social Media Trends (Dr. Patel)",
+      "Room 101"
+     ],
+     [
+      "1:00",
+      "E-mail Marketing Workshop",
+      "Room 204"
+     ],
+     [
+      "2:30",
+      "Brand Building",
+      "Room 305"
+     ],
+     [
+      "2:30",
+      "Customer Data",
+      "Room 410"
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "text": "What does the woman want to do?",
+     "options": [
+      "Register for the conference",
+      "Attend a talk",
+      "Find a lost item",
+      "Give a presentation"
+     ],
+     "answer": 1,
+     "explain": "Cô muốn nghe bài nói của Dr. Patel.",
+     "num": 62
+    },
+    {
+     "text": "Look at the graphic. Which room will the woman go to?",
+     "options": [
+      "Room 101",
+      "Room 204",
+      "Room 410",
+      "Room 305"
+     ],
+     "answer": 1,
+     "explain": "Bài của Dr. Patel chuyển sang phòng dự định cho buổi E-mail Marketing: Room 204.",
+     "num": 63
+    },
+    {
+     "text": "What does the man say is next to the elevators?",
+     "options": [
+      "A coffee stand",
+      "A registration desk",
+      "A gift shop",
+      "A restroom"
+     ],
+     "answer": 0,
+     "explain": "There's a coffee stand next to the elevators.",
+     "num": 64
+    }
+   ]
+  },
+  {
+   "id": "g65",
+   "part": 3,
+   "intro": "Questions 65 through 67 refer to the following conversation and table.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Hello, I'd like to order some brochures for our bakery. We're opening a second location next month."
+    },
+    {
+     "s": "W",
+     "t": "Congratulations! How many would you like?"
+    },
+    {
+     "s": "M",
+     "t": "Five hundred, please. Full color, on both sides."
+    },
+    {
+     "s": "W",
+     "t": "All right. Do you need them by a certain date?"
+    },
+    {
+     "s": "M",
+     "t": "The opening is on the fifteenth, so I'd like to have them a week before that."
+    },
+    {
+     "s": "W",
+     "t": "That's no problem. And because this is your first order with us, you'll get ten percent off. I'll e-mail you a proof of the design tomorrow."
+    }
+   ],
+   "texts": null,
+   "graphic": {
+    "title": "Print Express — Brochure Prices (full color)",
+    "columns": [
+     "Quantity",
+     "One side",
+     "Both sides"
+    ],
+    "rows": [
+     [
+      "250",
+      "$80",
+      "$110"
+     ],
+     [
+      "500",
+      "$130",
+      "$180"
+     ],
+     [
+      "1,000",
+      "$220",
+      "$300"
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "text": "Why does the man want to order brochures?",
+     "options": [
+      "His business is opening a new location.",
+      "He is changing his business name.",
+      "He is having a sale.",
+      "He is attending a trade show."
+     ],
+     "answer": 0,
+     "explain": "We're opening a second location next month.",
+     "num": 65
+    },
+    {
+     "text": "Look at the graphic. What is the regular price of the man's order?",
+     "options": [
+      "$180",
+      "$130",
+      "$110",
+      "$300"
+     ],
+     "answer": 0,
+     "explain": "500 tờ, in màu hai mặt: $180 (trước khi giảm 10%).",
+     "num": 66
+    },
+    {
+     "text": "What will the woman send tomorrow?",
+     "options": [
+      "An invoice",
+      "A discount coupon",
+      "The brochures",
+      "A proof of the design"
+     ],
+     "answer": 3,
+     "explain": "I'll e-mail you a proof of the design tomorrow.",
+     "num": 67
+    }
+   ]
+  },
+  {
+   "id": "g68",
+   "part": 3,
+   "intro": "Questions 68 through 70 refer to the following conversation and table.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Hi, I have a two o'clock appointment with Dr. Chen, but I'm not sure where her office is."
+    },
+    {
+     "s": "M",
+     "t": "Dr. Chen is a dentist, right? All the dental offices are in this building."
+    },
+    {
+     "s": "W",
+     "t": "Yes. I was told she moved to a new office last month."
+    },
+    {
+     "s": "M",
+     "t": "That's right. She used to be on the third floor, but now she shares an office with the other dentists. You can take the elevator on your left."
+    },
+    {
+     "s": "W",
+     "t": "Thank you. Is there a place to park? I left my car on the street."
+    },
+    {
+     "s": "M",
+     "t": "There's a parking garage behind the building. Your dentist can stamp your ticket so parking is free."
+    }
+   ],
+   "texts": null,
+   "graphic": {
+    "title": "Riverside Medical Building — Directory",
+    "columns": [
+     "Floor",
+     "Offices"
+    ],
+    "rows": [
+     [
+      "1",
+      "Pharmacy, Reception"
+     ],
+     [
+      "2",
+      "Eye Care Center"
+     ],
+     [
+      "3",
+      "Family Doctors"
+     ],
+     [
+      "4",
+      "Dental Clinic"
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "text": "Why is the woman at the building?",
+     "options": [
+      "She is picking up medicine.",
+      "She has an appointment.",
+      "She is delivering a package.",
+      "She is looking for a job."
+     ],
+     "answer": 1,
+     "explain": "I have a two o'clock appointment with Dr. Chen.",
+     "num": 68
+    },
+    {
+     "text": "Look at the graphic. Which floor will the woman go to?",
+     "options": [
+      "Floor 2",
+      "Floor 3",
+      "Floor 1",
+      "Floor 4"
+     ],
+     "answer": 3,
+     "explain": "Dr. Chen nay ở chung với các nha sĩ khác: Dental Clinic, tầng 4.",
+     "num": 69
+    },
+    {
+     "text": "According to the man, how can the woman park for free?",
+     "options": [
+      "By parking on the street",
+      "By showing a membership card",
+      "By arriving before noon",
+      "By getting her ticket stamped"
+     ],
+     "answer": 3,
+     "explain": "Nha sĩ đóng dấu vé thì gửi xe miễn phí.",
+     "num": 70
+    }
+   ]
+  },
+  {
+   "id": "g71",
+   "part": 4,
+   "intro": "Questions 71 through 73 refer to the following telephone message.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Hello, this is a message for Mr. Oliver Grant from Smile Dental Clinic. I'm calling to remind you about your appointment this Thursday at ten thirty. Since this is your first visit, please arrive fifteen minutes early to fill out a patient form. Also, please bring your insurance card with you. If you need to change the time, call us at 555-0182 before Wednesday at noon. Thank you, and we look forward to seeing you."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the purpose of the message?",
+     "options": [
+      "To ask for a payment",
+      "To remind the listener of an appointment",
+      "To announce a new clinic",
+      "To explain test results"
+     ],
+     "answer": 1,
+     "explain": "Gọi để nhắc lịch hẹn thứ Năm.",
+     "num": 71
+    },
+    {
+     "text": "Why should the listener arrive early?",
+     "options": [
+      "To fill out a form",
+      "To find parking",
+      "To pay a fee",
+      "To meet a new dentist"
+     ],
+     "answer": 0,
+     "explain": "Lần đầu đến nên đến sớm 15 phút để điền phiếu.",
+     "num": 72
+    },
+    {
+     "text": "What should the listener do to change the appointment?",
+     "options": [
+      "Call before Wednesday at noon",
+      "Ask his insurance company",
+      "Visit the clinic",
+      "Send an e-mail"
+     ],
+     "answer": 0,
+     "explain": "Call us ... before Wednesday at noon.",
+     "num": 73
+    }
+   ]
+  },
+  {
+   "id": "g74",
+   "part": 4,
+   "intro": "Questions 74 through 76 refer to the following announcement.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Attention, shoppers. This weekend only, all winter coats and boots are thirty percent off. And if you're a member of our Fashion Club, you can take an extra ten percent off at the register. Not a member yet? Joining is free. Just ask any cashier for a form. Also, please remember that the store will close early this Sunday, at six P.M., for our annual inventory count. Thank you for shopping at Bellmont's."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is being announced?",
+     "options": [
+      "A sale on winter clothing",
+      "A change in management",
+      "A fashion show",
+      "A new store location"
+     ],
+     "answer": 0,
+     "explain": "Áo khoác và bốt mùa đông giảm 30%.",
+     "num": 74
+    },
+    {
+     "text": "How can listeners join the Fashion Club?",
+     "options": [
+      "By visiting a Web site",
+      "By spending a certain amount",
+      "By paying a small fee",
+      "By asking a cashier for a form"
+     ],
+     "answer": 3,
+     "explain": "Just ask any cashier for a form.",
+     "num": 75
+    },
+    {
+     "text": "Why will the store close early on Sunday?",
+     "options": [
+      "To prepare for a holiday",
+      "To repair the building",
+      "To count its inventory",
+      "To hold a staff meeting"
+     ],
+     "answer": 2,
+     "explain": "Đóng cửa sớm để kiểm kê hàng năm (inventory count).",
+     "num": 76
+    }
+   ]
+  },
+  {
+   "id": "g77",
+   "part": 4,
+   "intro": "Questions 77 through 79 refer to the following radio broadcast.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Good morning. This is Lisa Park with the eight o'clock traffic update. If you're driving downtown, expect delays on Highway 9. A truck has broken down near the Hamilton Bridge, and two lanes are closed. Police expect the road to be cleared in about an hour. Until then, drivers are advised to take Route 15 instead. Trains are running on schedule this morning, so public transportation is a good option. I'll be back with another update at eight thirty."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What has caused the delays?",
+     "options": [
+      "A bridge is being repaired.",
+      "There is heavy snow.",
+      "A truck has broken down.",
+      "There is a parade downtown."
+     ],
+     "answer": 2,
+     "explain": "A truck has broken down near the Hamilton Bridge.",
+     "num": 77
+    },
+    {
+     "text": "What are drivers advised to do?",
+     "options": [
+      "Park outside the city",
+      "Drive more slowly",
+      "Use a different route",
+      "Leave home later"
+     ],
+     "answer": 2,
+     "explain": "Drivers are advised to take Route 15 instead.",
+     "num": 78
+    },
+    {
+     "text": "When will the next update be given?",
+     "options": [
+      "At 8:30",
+      "At 8:00",
+      "At 9:00",
+      "In two hours"
+     ],
+     "answer": 0,
+     "explain": "I'll be back with another update at eight thirty.",
+     "num": 79
+    }
+   ]
+  },
+  {
+   "id": "g80",
+   "part": 4,
+   "intro": "Questions 80 through 82 refer to the following tour information.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Welcome to the National History Museum. My name is Tom, and I'll be your guide this morning. Our tour will last about ninety minutes. We'll start with the dinosaur exhibit on the first floor and finish in the new gallery of ancient coins. Please feel free to take pictures, but don't use your flash, because bright light can damage some of the objects. At the end of the tour, I'll give each of you a discount coupon for our gift shop. OK, please follow me."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "How long will the tour last?",
+     "options": [
+      "About one hour",
+      "About ninety minutes",
+      "About thirty minutes",
+      "About two hours"
+     ],
+     "answer": 1,
+     "explain": "Our tour will last about ninety minutes.",
+     "num": 80
+    },
+    {
+     "text": "What are listeners asked not to do?",
+     "options": [
+      "Use a camera flash",
+      "Leave the group",
+      "Touch the exhibits",
+      "Eat in the galleries"
+     ],
+     "answer": 0,
+     "explain": "Chụp ảnh được nhưng không dùng đèn flash.",
+     "num": 81
+    },
+    {
+     "text": "What will listeners receive at the end of the tour?",
+     "options": [
+      "A free poster",
+      "A museum map",
+      "A discount coupon",
+      "A ticket for another tour"
+     ],
+     "answer": 2,
+     "explain": "Mỗi người nhận một phiếu giảm giá cửa hàng quà tặng.",
+     "num": 82
+    }
+   ]
+  },
+  {
+   "id": "g83",
+   "part": 4,
+   "intro": "Questions 83 through 85 refer to the following excerpt from a meeting.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Before we finish, I have one more thing to tell you. Starting next month, we'll use new software to record our working hours. Instead of filling out paper time sheets, you'll just log in and click a button when you start and finish work. The IT department will hold short training sessions next week. Please sign up for one on the sheet outside my office. I know learning a new system can be stressful, but it won't take long. Most people learn it in about fifteen minutes."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the speaker mainly talking about?",
+     "options": [
+      "A change in working hours",
+      "New time-tracking software",
+      "An office move",
+      "A new IT manager"
+     ],
+     "answer": 1,
+     "explain": "Phần mềm mới ghi giờ làm thay cho bảng giấy.",
+     "num": 83
+    },
+    {
+     "text": "What are listeners asked to do?",
+     "options": [
+      "Fill out a time sheet",
+      "Talk to their manager",
+      "Install the software",
+      "Sign up for a training session"
+     ],
+     "answer": 3,
+     "explain": "Please sign up for one on the sheet outside my office.",
+     "num": 84
+    },
+    {
+     "text": "Why does the speaker say, \"it won't take long\"?",
+     "options": [
+      "To ask listeners to finish their work quickly",
+      "To reassure listeners that the system is easy to learn",
+      "To suggest that the software is fast",
+      "To explain that the meeting will end soon"
+     ],
+     "answer": 1,
+     "explain": "Cô trấn an: hầu hết mọi người học xong trong khoảng 15 phút.",
+     "num": 85
+    }
+   ]
+  },
+  {
+   "id": "g86",
+   "part": 4,
+   "intro": "Questions 86 through 88 refer to the following introduction.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Good evening, everyone, and thank you for coming to the Westport Business Awards dinner. It's my pleasure to introduce our first speaker, Ms. Maria Gonzalez. Ten years ago, Ms. Gonzalez opened a small café with just three tables. Today, her company, Green Bean Coffee, has twenty-five cafés across the state and employs over four hundred people. Last year, she also started a program that trains young people to become baristas. Tonight, she'll talk about how to grow a business without losing its personal touch. Please welcome Ms. Gonzalez."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Where is the introduction taking place?",
+     "options": [
+      "At a job fair",
+      "At an awards dinner",
+      "At a training workshop",
+      "At a café opening"
+     ],
+     "answer": 1,
+     "explain": "Thank you for coming to the Westport Business Awards dinner.",
+     "num": 86
+    },
+    {
+     "text": "What is mentioned about Ms. Gonzalez's company?",
+     "options": [
+      "It has four hundred locations.",
+      "It sells coffee machines.",
+      "It was founded last year.",
+      "It has twenty-five cafés."
+     ],
+     "answer": 3,
+     "explain": "Có 25 quán cà phê trên toàn bang.",
+     "num": 87
+    },
+    {
+     "text": "What will Ms. Gonzalez talk about?",
+     "options": [
+      "Finding investors",
+      "Making good coffee",
+      "Growing a business",
+      "Hiring managers"
+     ],
+     "answer": 2,
+     "explain": "Cách phát triển doanh nghiệp mà không mất nét riêng.",
+     "num": 88
+    }
+   ]
+  },
+  {
+   "id": "g89",
+   "part": 4,
+   "intro": "Questions 89 through 91 refer to the following announcement.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Attention, passengers on Sky Air flight 302 to Tokyo. This flight will now depart from gate 18 instead of gate 12. Because of a late-arriving aircraft, the departure time has also changed to four fifteen. We're sorry for the delay. Passengers on this flight can pick up a meal voucher at the Sky Air service desk near gate 15. The voucher can be used at any restaurant in this terminal. Boarding will begin at three forty-five."
+    }
+   ],
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What has changed about the flight?",
+     "options": [
+      "The destination",
+      "The gate and the departure time",
+      "The aircraft size",
+      "The airline"
+     ],
+     "answer": 1,
+     "explain": "Đổi cổng 12 sang 18 và đổi giờ khởi hành sang 4:15.",
+     "num": 89
+    },
+    {
+     "text": "Where can passengers get a meal voucher?",
+     "options": [
+      "At gate 18",
+      "At a service desk",
+      "From a flight attendant",
+      "At the check-in counter"
+     ],
+     "answer": 1,
+     "explain": "Pick up a meal voucher at the Sky Air service desk near gate 15.",
+     "num": 90
+    },
+    {
+     "text": "When will boarding begin?",
+     "options": [
+      "At 4:45",
+      "At 3:15",
+      "At 4:15",
+      "At 3:45"
+     ],
+     "answer": 3,
+     "explain": "Boarding will begin at three forty-five.",
+     "num": 91
+    }
+   ]
+  },
+  {
+   "id": "g92",
+   "part": 4,
+   "intro": "Questions 92 through 94 refer to the following talk and table.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Good morning, everyone, and welcome to our company retreat. I hope you all slept well. I have a quick change to today's schedule. The weather forecast says it will rain this afternoon, so we're moving the outdoor team-building games to the morning. That means the leadership workshop will take its place in the afternoon. Lunch will be served at the usual time. Also, a photographer will be here today to take pictures for our company Web site, so please wear your name tags."
+    }
+   ],
+   "texts": null,
+   "graphic": {
+    "title": "Retreat Schedule — Saturday",
+    "columns": [
+     "Time",
+     "Activity"
+    ],
+    "rows": [
+     [
+      "9:00",
+      "Leadership workshop"
+     ],
+     [
+      "12:00",
+      "Lunch"
+     ],
+     [
+      "1:30",
+      "Outdoor team-building games"
+     ],
+     [
+      "4:00",
+      "Free time"
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "text": "Why is the schedule changing?",
+     "options": [
+      "Lunch will be early.",
+      "A room is not available.",
+      "A speaker is late.",
+      "Rain is expected."
+     ],
+     "answer": 3,
+     "explain": "Dự báo chiều nay mưa.",
+     "num": 92
+    },
+    {
+     "text": "Look at the graphic. What time will the leadership workshop start?",
+     "options": [
+      "12:00",
+      "9:00",
+      "4:00",
+      "1:30"
+     ],
+     "answer": 3,
+     "explain": "Hội thảo đổi chỗ với trò chơi ngoài trời, nên chuyển sang 1:30.",
+     "num": 93
+    },
+    {
+     "text": "Why are listeners asked to wear name tags?",
+     "options": [
+      "Guests will visit.",
+      "Security will check them.",
+      "New staff will join.",
+      "Photos will be taken."
+     ],
+     "answer": 3,
+     "explain": "Có thợ ảnh chụp cho trang web công ty.",
+     "num": 94
+    }
+   ]
+  },
+  {
+   "id": "g95",
+   "part": 4,
+   "intro": "Questions 95 through 97 refer to the following excerpt from a meeting and table.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "W",
+     "t": "Let's look at the sales figures for the first half of the year. As you can see, all four regions did well, but one region really stood out. Sales there were almost twice as high as in the region with the lowest sales. The team there started selling our products to hotels in January, and that worked very well. I've asked their manager, Kevin Moore, to share his ideas with the other teams at our next meeting. In the meantime, please send me your sales plans for the second half of the year by the end of the month."
+    }
+   ],
+   "texts": null,
+   "graphic": {
+    "title": "Sales by Region — January to June",
+    "columns": [
+     "Region",
+     "Sales"
+    ],
+    "rows": [
+     [
+      "North",
+      "$410,000"
+     ],
+     [
+      "South",
+      "$380,000"
+     ],
+     [
+      "East",
+      "$760,000"
+     ],
+     [
+      "West",
+      "$520,000"
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "text": "Look at the graphic. Which region does Kevin Moore most likely manage?",
+     "options": [
+      "East",
+      "West",
+      "South",
+      "North"
+     ],
+     "answer": 0,
+     "explain": "Vùng nổi bật có doanh số gần gấp đôi vùng thấp nhất (South $380,000): East $760,000.",
+     "num": 95
+    },
+    {
+     "text": "According to the speaker, what helped increase sales?",
+     "options": [
+      "Selling to hotels",
+      "Hiring more staff",
+      "Lower prices",
+      "A new Web site"
+     ],
+     "answer": 0,
+     "explain": "The team there started selling our products to hotels.",
+     "num": 96
+    },
+    {
+     "text": "What are listeners asked to send?",
+     "options": [
+      "Their travel expenses",
+      "Customer feedback",
+      "Their sales plans",
+      "A list of hotels"
+     ],
+     "answer": 2,
+     "explain": "Please send me your sales plans for the second half of the year.",
+     "num": 97
+    }
+   ]
+  },
+  {
+   "id": "g98",
+   "part": 4,
+   "intro": "Questions 98 through 100 refer to the following telephone message and table.",
+   "scene": null,
+   "lines": [
+    {
+     "s": "M",
+     "t": "Hi, Ms. Rivera. This is Paul from the Greenville Tourist Office, returning your call about getting from the airport to the Lakeside Hotel. Your flight lands at ten, so I'd suggest the airport shuttle bus. It goes straight to the city center, and the hotel is right across the street from the last stop. The ride takes about forty minutes. The earlier bus leaves too soon for you, so take the next one after that. Tickets can be bought from the driver, but they only accept cash. Have a great trip!"
+    }
+   ],
+   "texts": null,
+   "graphic": {
+    "title": "Airport Shuttle — Departures from Terminal A",
+    "columns": [
+     "Bus",
+     "Departs"
+    ],
+    "rows": [
+     [
+      "Bus 1",
+      "10:15"
+     ],
+     [
+      "Bus 2",
+      "10:45"
+     ],
+     [
+      "Bus 3",
+      "11:15"
+     ],
+     [
+      "Bus 4",
+      "11:45"
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "text": "Who most likely is the speaker?",
+     "options": [
+      "A hotel receptionist",
+      "A bus driver",
+      "A tourist office worker",
+      "An airline agent"
+     ],
+     "answer": 2,
+     "explain": "This is Paul from the Greenville Tourist Office.",
+     "num": 98
+    },
+    {
+     "text": "Look at the graphic. Which bus does the speaker suggest?",
+     "options": [
+      "Bus 2",
+      "Bus 1",
+      "Bus 4",
+      "Bus 3"
+     ],
+     "answer": 0,
+     "explain": "Máy bay hạ cánh lúc 10 giờ, chuyến 10:15 quá sớm, nên đi chuyến sau: Bus 2 (10:45).",
+     "num": 99
+    },
+    {
+     "text": "What does the speaker say about the tickets?",
+     "options": [
+      "They include a hotel discount.",
+      "They must be paid for in cash.",
+      "They can be bought online.",
+      "They are free for hotel guests."
+     ],
+     "answer": 1,
+     "explain": "Mua vé từ tài xế, chỉ nhận tiền mặt.",
+     "num": 100
+    }
+   ]
+  },
+  {
+   "id": "g101",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Ms. Ito will ------- the quarterly results at Friday's meeting.",
+     "options": [
+      "presented",
+      "presenting",
+      "presentation",
+      "present"
+     ],
+     "answer": 3,
+     "explain": "Sau will là động từ nguyên mẫu.",
+     "num": 101
+    }
+   ]
+  },
+  {
+   "id": "g102",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "All employees must submit their expense reports ------- the end of the month.",
+     "options": [
+      "since",
+      "until",
+      "during",
+      "by"
+     ],
+     "answer": 3,
+     "explain": "by + mốc thời gian: hạn chót. until dùng cho hành động kéo dài.",
+     "num": 102
+    }
+   ]
+  },
+  {
+   "id": "g103",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The new software has made it much ------- for staff to share files.",
+     "options": [
+      "ease",
+      "easier",
+      "easy",
+      "easily"
+     ],
+     "answer": 1,
+     "explain": "much + so sánh hơn: much easier.",
+     "num": 103
+    }
+   ]
+  },
+  {
+   "id": "g104",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Because of the heavy rain, the outdoor concert was ------- until next Saturday.",
+     "options": [
+      "performed",
+      "postponed",
+      "located",
+      "attended"
+     ],
+     "answer": 1,
+     "explain": "postpone until: hoãn đến.",
+     "num": 104
+    }
+   ]
+  },
+  {
+   "id": "g105",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Customers who sign up for our newsletter ------- a 10 percent discount on their first order.",
+     "options": [
+      "to receive",
+      "receiving",
+      "receive",
+      "receives"
+     ],
+     "answer": 2,
+     "explain": "Chủ ngữ số nhiều Customers → receive.",
+     "num": 105
+    }
+   ]
+  },
+  {
+   "id": "g106",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Mr. Hassan has worked in the finance department ------- 2015.",
+     "options": [
+      "for",
+      "at",
+      "since",
+      "from"
+     ],
+     "answer": 2,
+     "explain": "Thì hiện tại hoàn thành + since + mốc thời gian.",
+     "num": 106
+    }
+   ]
+  },
+  {
+   "id": "g107",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Please read the instructions ------- before installing the printer.",
+     "options": [
+      "care",
+      "carefully",
+      "careful",
+      "cared"
+     ],
+     "answer": 1,
+     "explain": "Bổ nghĩa cho động từ read → trạng từ.",
+     "num": 107
+    }
+   ]
+  },
+  {
+   "id": "g108",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The signed contracts are kept ------- a locked cabinet in Ms. Reed's office.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "by"
+     ],
+     "answer": 0,
+     "explain": "Bên trong tủ → in.",
+     "num": 108
+    }
+   ]
+  },
+  {
+   "id": "g109",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Neither the manager ------- her assistant was available to answer questions.",
+     "options": [
+      "nor",
+      "and",
+      "but",
+      "or"
+     ],
+     "answer": 0,
+     "explain": "Cặp neither ... nor.",
+     "num": 109
+    }
+   ]
+  },
+  {
+   "id": "g110",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Our company offers ------- benefits, including health insurance and paid vacation.",
+     "options": [
+      "competitive",
+      "compete",
+      "competitively",
+      "competition"
+     ],
+     "answer": 0,
+     "explain": "Trước danh từ benefits cần tính từ.",
+     "num": 110
+    }
+   ]
+  },
+  {
+   "id": "g111",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "If the shipment ------- late again, we will look for another supplier.",
+     "options": [
+      "will arrive",
+      "arrived",
+      "arriving",
+      "arrives"
+     ],
+     "answer": 3,
+     "explain": "Câu điều kiện loại 1: If + hiện tại đơn, will + V.",
+     "num": 111
+    }
+   ]
+  },
+  {
+   "id": "g112",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The hotel's restaurant is popular ------- both local residents and tourists.",
+     "options": [
+      "about",
+      "with",
+      "onto",
+      "at"
+     ],
+     "answer": 1,
+     "explain": "popular with somebody: được ai yêu thích.",
+     "num": 112
+    }
+   ]
+  },
+  {
+   "id": "g113",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Ms. Chen asked that all reports ------- in English.",
+     "options": [
+      "be written",
+      "writing",
+      "written",
+      "are written"
+     ],
+     "answer": 0,
+     "explain": "Sau ask that dùng động từ nguyên mẫu (giả định): be written.",
+     "num": 113
+    }
+   ]
+  },
+  {
+   "id": "g114",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Applicants must have at least three years of ------- in a similar position.",
+     "options": [
+      "experienced",
+      "experiences",
+      "experience",
+      "experiencing"
+     ],
+     "answer": 2,
+     "explain": "years of experience: kinh nghiệm là danh từ không đếm được ở nghĩa này.",
+     "num": 114
+    }
+   ]
+  },
+  {
+   "id": "g115",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The new branch will open ------- the renovation work is completed.",
+     "options": [
+      "because of",
+      "during",
+      "despite",
+      "once"
+     ],
+     "answer": 3,
+     "explain": "Cần liên từ nối mệnh đề: once (ngay khi). during, despite, because of đi với danh từ.",
+     "num": 115
+    }
+   ]
+  },
+  {
+   "id": "g116",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Mr. Park was ------- for his excellent work on the Harrison project.",
+     "options": [
+      "recognizing",
+      "recognizable",
+      "recognized",
+      "recognition"
+     ],
+     "answer": 2,
+     "explain": "Bị động: was + V3.",
+     "num": 116
+    }
+   ]
+  },
+  {
+   "id": "g117",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The seminar is free, but space is limited, so please register in -------.",
+     "options": [
+      "place",
+      "front",
+      "advance",
+      "case"
+     ],
+     "answer": 2,
+     "explain": "in advance: trước.",
+     "num": 117
+    }
+   ]
+  },
+  {
+   "id": "g118",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The board of directors ------- the proposal at its next meeting.",
+     "options": [
+      "reviewing",
+      "will review",
+      "has reviewed",
+      "reviewed"
+     ],
+     "answer": 1,
+     "explain": "at its next meeting → tương lai.",
+     "num": 118
+    }
+   ]
+  },
+  {
+   "id": "g119",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Ms. Yoon is responsible ------- training all new employees.",
+     "options": [
+      "to",
+      "of",
+      "with",
+      "for"
+     ],
+     "answer": 3,
+     "explain": "be responsible for: chịu trách nhiệm về.",
+     "num": 119
+    }
+   ]
+  },
+  {
+   "id": "g120",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Sales have increased ------- since the company launched its online store.",
+     "options": [
+      "significant",
+      "significantly",
+      "significance",
+      "signify"
+     ],
+     "answer": 1,
+     "explain": "Bổ nghĩa cho động từ increased → trạng từ.",
+     "num": 120
+    }
+   ]
+  },
+  {
+   "id": "g121",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The factory is located ------- the river, about five kilometers from the city center.",
+     "options": [
+      "between",
+      "throughout",
+      "among",
+      "along"
+     ],
+     "answer": 3,
+     "explain": "along the river: dọc bờ sông. between cần hai vật.",
+     "num": 121
+    }
+   ]
+  },
+  {
+   "id": "g122",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Please contact our customer service team ------- you have any questions about your order.",
+     "options": [
+      "if",
+      "unless",
+      "whereas",
+      "so that"
+     ],
+     "answer": 0,
+     "explain": "if: nếu có câu hỏi.",
+     "num": 122
+    }
+   ]
+  },
+  {
+   "id": "g123",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The CEO thanked the staff for ------- hard work during the busy season.",
+     "options": [
+      "them",
+      "they",
+      "their",
+      "theirs"
+     ],
+     "answer": 2,
+     "explain": "Trước danh từ hard work cần tính từ sở hữu.",
+     "num": 123
+    }
+   ]
+  },
+  {
+   "id": "g124",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "------- visitors must wear a safety helmet in the construction area.",
+     "options": [
+      "Every",
+      "Each of",
+      "All",
+      "Much"
+     ],
+     "answer": 2,
+     "explain": "All + danh từ số nhiều. Every đi với danh từ số ít; Each of cần the.",
+     "num": 124
+    }
+   ]
+  },
+  {
+   "id": "g125",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The annual report contains ------- information about the company's financial performance.",
+     "options": [
+      "detailing",
+      "detailed",
+      "details",
+      "detail"
+     ],
+     "answer": 1,
+     "explain": "Trước danh từ information cần tính từ: detailed.",
+     "num": 125
+    }
+   ]
+  },
+  {
+   "id": "g126",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Our new laptop is lighter and more ------- than previous models.",
+     "options": [
+      "durable",
+      "endure",
+      "durability",
+      "durably"
+     ],
+     "answer": 0,
+     "explain": "more + tính từ (so sánh hơn): more durable.",
+     "num": 126
+    }
+   ]
+  },
+  {
+   "id": "g127",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The meeting was so productive that it ended ------- than expected.",
+     "options": [
+      "earlier",
+      "earliest",
+      "more early",
+      "early"
+     ],
+     "answer": 0,
+     "explain": "Có than → so sánh hơn: earlier.",
+     "num": 127
+    }
+   ]
+  },
+  {
+   "id": "g128",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Mr. Lim, ------- has been with the company for twenty years, will retire next month.",
+     "options": [
+      "which",
+      "whom",
+      "whose",
+      "who"
+     ],
+     "answer": 3,
+     "explain": "Đại từ quan hệ chỉ người làm chủ ngữ: who.",
+     "num": 128
+    }
+   ]
+  },
+  {
+   "id": "g129",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "The price of the tour ------- hotel accommodation, meals, and transportation.",
+     "options": [
+      "inclusion",
+      "includes",
+      "include",
+      "including"
+     ],
+     "answer": 1,
+     "explain": "Chủ ngữ số ít The price → includes.",
+     "num": 129
+    }
+   ]
+  },
+  {
+   "id": "g130",
+   "part": 5,
+   "intro": null,
+   "scene": null,
+   "lines": null,
+   "texts": null,
+   "graphic": null,
+   "questions": [
+    {
+     "text": "------- the high cost of materials, the company decided to raise its prices.",
+     "options": [
+      "Due to",
+      "Although",
+      "Even if",
+      "In order that"
+     ],
+     "answer": 0,
+     "explain": "Sau chỗ trống là cụm danh từ → giới từ Due to.",
+     "num": 130
+    }
+   ]
+  },
+  {
+   "id": "g131",
+   "part": 6,
+   "intro": "Questions 131-134 refer to the following e-mail.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "e-mail",
+     "title": null,
+     "body": "To: All staff\nFrom: Facilities Department\nDate: April 3\nSubject: Office renovation\n\nPlease be aware that renovation work on the fifth floor will begin on Monday, April 10. The work is expected to [[131]] about three weeks. During this time, employees on the fifth floor will work in the training rooms on the second floor. [[132]]\n\nWe know this may be inconvenient, and we [[133]] your patience. The new office will have more meeting rooms and a larger kitchen.\n\nIf you have any questions, please contact Ben Russo at extension 4417. He is the person [[134]] for the project."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "spend",
+      "pass",
+      "last",
+      "hold"
+     ],
+     "answer": 2,
+     "explain": "last + khoảng thời gian: kéo dài.",
+     "num": 131
+    },
+    {
+     "text": null,
+     "options": [
+      "The kitchen will be closed for cleaning next month.",
+      "Thank you for attending the meeting.",
+      "The training sessions will be held on Tuesdays.",
+      "Please pack your personal items in the boxes provided by Friday."
+     ],
+     "answer": 3,
+     "explain": "Nhân viên phải chuyển chỗ nên cần đóng gói đồ cá nhân.",
+     "num": 132
+    },
+    {
+     "text": null,
+     "options": [
+      "appreciated",
+      "appreciating",
+      "appreciate",
+      "will be appreciated"
+     ],
+     "answer": 2,
+     "explain": "Chủ ngữ we + động từ chủ động hiện tại: we appreciate your patience.",
+     "num": 133
+    },
+    {
+     "text": null,
+     "options": [
+      "responsible",
+      "responsibly",
+      "responsive",
+      "responsibility"
+     ],
+     "answer": 0,
+     "explain": "the person responsible for: người phụ trách.",
+     "num": 134
+    }
+   ]
+  },
+  {
+   "id": "g135",
+   "part": 6,
+   "intro": "Questions 135-138 refer to the following advertisement.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "advertisement",
+     "title": "Fit Zone Gym: Grand Opening",
+     "body": "Fit Zone is opening its newest location at 225 Maple Street on June 1. To celebrate, we are offering new members a [[135]] deal: sign up before June 15 and pay no joining fee.\n\nOur modern facility features the latest exercise equipment, a swimming pool, and [[136]] group classes such as yoga and dance. [[137]]\n\nVisit our Web site to book a free tour. Our staff will show you around and answer any questions you [[138]] have."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "specialty",
+      "specially",
+      "specialize",
+      "special"
+     ],
+     "answer": 3,
+     "explain": "Trước danh từ deal cần tính từ: special.",
+     "num": 135
+    },
+    {
+     "text": null,
+     "options": [
+      "vary",
+      "various",
+      "variously",
+      "variety"
+     ],
+     "answer": 1,
+     "explain": "Trước danh từ group classes cần tính từ: various.",
+     "num": 136
+    },
+    {
+     "text": null,
+     "options": [
+      "Our sales have increased steadily over the past year.",
+      "The pool will be closed for repairs until further notice.",
+      "Please return the equipment after your class.",
+      "Personal trainers are also available to help you reach your goals."
+     ],
+     "answer": 3,
+     "explain": "Đoạn đang liệt kê tiện ích của phòng tập, nên câu về huấn luyện viên cá nhân hợp nhất.",
+     "num": 137
+    },
+    {
+     "text": null,
+     "options": [
+      "ought",
+      "may",
+      "should have",
+      "must to"
+     ],
+     "answer": 1,
+     "explain": "any questions you may have: câu hỏi bạn có thể có.",
+     "num": 138
+    }
+   ]
+  },
+  {
+   "id": "g139",
+   "part": 6,
+   "intro": "Questions 139-142 refer to the following article.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "article",
+     "title": "Local Company Wins Design Award",
+     "body": "CANTON (May 12) — Hartley Furniture, a family-owned business based in Canton, has won this year's National Design Award for its Willow chair. The chair, which is made [[139]] recycled wood, was praised by the judges for its simple, elegant shape.\n\nHartley Furniture was founded in 1985 by Tom Hartley. [[140]], the company had only five employees. Today, it employs more than 200 people and sells its products in twelve countries.\n\n\"We are very proud of this award,\" said Ana Hartley, the company's current president and Tom Hartley's daughter. [[141]]\n\nThe Willow chair is available in stores now. The company [[142]] to release a matching table later this year."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "by",
+      "into",
+      "over",
+      "from"
+     ],
+     "answer": 3,
+     "explain": "made from + nguyên liệu.",
+     "num": 139
+    },
+    {
+     "text": null,
+     "options": [
+      "After all",
+      "At first",
+      "Even so",
+      "Instead"
+     ],
+     "answer": 1,
+     "explain": "So sánh lúc đầu (5 nhân viên) với hiện nay: At first.",
+     "num": 140
+    },
+    {
+     "text": null,
+     "options": [
+      "It shows that our customers care about good design and the environment.",
+      "Tickets for the ceremony can be purchased online.",
+      "The company was founded by her grandfather.",
+      "She plans to retire from the judging panel next year."
+     ],
+     "answer": 0,
+     "explain": "Câu tiếp lời bà Hartley về giải thưởng. Công ty do cha bà lập, không phải ông.",
+     "num": 141
+    },
+    {
+     "text": null,
+     "options": [
+      "plans",
+      "to plan",
+      "plan",
+      "planning"
+     ],
+     "answer": 0,
+     "explain": "Chủ ngữ số ít The company → plans.",
+     "num": 142
+    }
+   ]
+  },
+  {
+   "id": "g143",
+   "part": 6,
+   "intro": "Questions 143-146 refer to the following e-mail.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "e-mail",
+     "title": null,
+     "body": "Dear Mr. Novak,\n\nThank you for your recent order from Clearview Electronics. We are writing to let you know that the wireless headphones you ordered are [[143]] out of stock. We expect to receive more at the end of this month.\n\nWe can send the headphones as soon as they arrive. [[144]], you may choose a different model or cancel your order for a full refund. [[145]]\n\nPlease reply to this e-mail to let us know which option you prefer. We apologize for any [[146]] this may cause.\n\nSincerely,\nKara Wells\nCustomer Service, Clearview Electronics"
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": null,
+     "options": [
+      "recently",
+      "previously",
+      "currently",
+      "lately"
+     ],
+     "answer": 2,
+     "explain": "are currently out of stock: hiện đang hết hàng.",
+     "num": 143
+    },
+    {
+     "text": null,
+     "options": [
+      "Similarly",
+      "Alternatively",
+      "Therefore",
+      "For example"
+     ],
+     "answer": 1,
+     "explain": "Đưa ra lựa chọn khác: Alternatively.",
+     "num": 144
+    },
+    {
+     "text": null,
+     "options": [
+      "If you choose a different model, we will pay for faster shipping.",
+      "Thank you for completing our customer survey.",
+      "We are hiring new customer service staff.",
+      "Your headphones were delivered yesterday."
+     ],
+     "answer": 0,
+     "explain": "Tiếp nối các lựa chọn vừa nêu. Hàng chưa giao nên câu 'delivered yesterday' sai.",
+     "num": 145
+    },
+    {
+     "text": null,
+     "options": [
+      "inconveniently",
+      "inconvenient",
+      "inconvenience",
+      "inconvenienced"
+     ],
+     "answer": 2,
+     "explain": "Sau any cần danh từ: inconvenience.",
+     "num": 146
+    }
+   ]
+  },
+  {
+   "id": "g147",
+   "part": 7,
+   "intro": "Questions 147-148 refer to the following notice.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "notice",
+     "title": "NOTICE: Elm Street Parking Garage",
+     "body": "The garage will be closed on Saturday, October 14, from 7:00 A.M. to 5:00 P.M. so that the floors can be cleaned and repainted.\n\nMonthly pass holders may park free of charge at the City Hall garage on Pine Avenue during this time. Simply show your pass to the attendant.\n\nWe apologize for the inconvenience."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why will the garage be closed?",
+     "options": [
+      "To install new pay machines",
+      "For a city event",
+      "For maintenance work",
+      "Because of a holiday"
+     ],
+     "answer": 2,
+     "explain": "Đóng cửa để lau và sơn lại sàn: bảo trì.",
+     "num": 147
+    },
+    {
+     "text": "What should monthly pass holders do on October 14?",
+     "options": [
+      "Show their pass at another garage",
+      "Pay a reduced fee",
+      "Call the city office",
+      "Park on Elm Street"
+     ],
+     "answer": 0,
+     "explain": "Đỗ miễn phí ở bãi City Hall, chỉ cần đưa thẻ.",
+     "num": 148
+    }
+   ]
+  },
+  {
+   "id": "g149",
+   "part": 7,
+   "intro": "Questions 149-150 refer to the following text-message chain.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "text-message chain",
+     "title": null,
+     "body": "Mia Chen (9:12 A.M.): Hi David, are you still at the printing shop?\nDavid Ruiz (9:14 A.M.): Yes, the posters for the trade show are almost ready.\nMia Chen (9:15 A.M.): Great. Could you also pick up 200 business cards for Mr. Ford? He called this morning.\nDavid Ruiz (9:17 A.M.): No problem. Are they already paid for?\nMia Chen (9:18 A.M.): Yes, I paid online yesterday.\nDavid Ruiz (9:19 A.M.): Got it. I'll be back by eleven."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why did Ms. Chen write to Mr. Ruiz?",
+     "options": [
+      "To ask about the location of a trade show",
+      "To change the design of some posters",
+      "To ask him to collect an additional order",
+      "To cancel an order"
+     ],
+     "answer": 2,
+     "explain": "Nhờ lấy thêm 200 danh thiếp cho Mr. Ford.",
+     "num": 149
+    },
+    {
+     "text": "At 9:18 A.M., what does Ms. Chen mean when she writes, \"Yes, I paid online yesterday\"?",
+     "options": [
+      "The posters cost more than expected.",
+      "Mr. Ruiz does not need to pay for the business cards.",
+      "She prefers to order online.",
+      "Mr. Ford has sent her the money."
+     ],
+     "answer": 1,
+     "explain": "Trả lời câu hỏi đã thanh toán chưa: Mr. Ruiz không phải trả tiền nữa.",
+     "num": 150
+    }
+   ]
+  },
+  {
+   "id": "g151",
+   "part": 7,
+   "intro": "Questions 151-152 refer to the following coupon.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "coupon",
+     "title": "Sunrise Bakery",
+     "body": "Fresh bread and pastries baked every morning since 1998\n\nGet one FREE coffee with any purchase of two pastries!\nValid Monday to Friday, 7:00 to 10:00 A.M.\nNot valid with other offers. Expires November 30.\nShow this coupon at the counter.\n\n12 River Road, www.sunrisebakery.com"
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is being offered?",
+     "options": [
+      "Free delivery",
+      "A free drink",
+      "A discount on bread",
+      "A baking class"
+     ],
+     "answer": 1,
+     "explain": "Tặng một ly cà phê miễn phí.",
+     "num": 151
+    },
+    {
+     "text": "What is a condition of the offer?",
+     "options": [
+      "It can be used only on weekends.",
+      "Customers must be members.",
+      "It is only for online orders.",
+      "It can be used only on weekday mornings."
+     ],
+     "answer": 3,
+     "explain": "Áp dụng thứ Hai đến thứ Sáu, 7 đến 10 giờ sáng.",
+     "num": 152
+    }
+   ]
+  },
+  {
+   "id": "g153",
+   "part": 7,
+   "intro": "Questions 153-154 refer to the following Web page.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "Web page",
+     "title": "Lakeview Community College: Evening Courses",
+     "body": "Introduction to Accounting (ACC 101)\nTuesdays and Thursdays, 6:30 to 8:30 P.M.\nStarts January 9. Length: 10 weeks\nFee: $240 (textbook included)\n\nThis course is designed for small business owners and anyone who wants to understand basic bookkeeping. No previous experience is needed. Students who attend at least 18 of the 20 classes will receive a certificate.\n\nRegister by December 20 to receive a 10% discount."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Who is the course intended for?",
+     "options": [
+      "People without accounting experience",
+      "Professional accountants",
+      "College teachers",
+      "Bank managers"
+     ],
+     "answer": 0,
+     "explain": "Dành cho chủ doanh nghiệp nhỏ, không cần kinh nghiệm.",
+     "num": 153
+    },
+    {
+     "text": "What is true about the course?",
+     "options": [
+      "All students receive a certificate.",
+      "It meets three times a week.",
+      "It is held in the morning.",
+      "The textbook is included in the fee."
+     ],
+     "answer": 3,
+     "explain": "Fee: $240 (textbook included). Chỉ ai dự đủ 18/20 buổi mới có chứng chỉ.",
+     "num": 154
+    }
+   ]
+  },
+  {
+   "id": "g155",
+   "part": 7,
+   "intro": "Questions 155-157 refer to the following e-mail.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "e-mail",
+     "title": null,
+     "body": "To: Rachel Adams\nFrom: Peter Wong\nDate: March 2\nSubject: Visit to Osaka office\n\nHi Rachel,\n\nThank you for agreeing to visit our Osaka office next week. I've booked a room for you at the Riverside Hotel from March 8 to March 11. The hotel is a five-minute walk from our office, and breakfast is included.\n\nOn March 9, you'll meet our sales team in the morning and give your presentation on the new pricing system in the afternoon. On March 10, our manager, Mr. Sato, would like to take you to visit two of our largest customers.\n\nPlease send me your flight details when you have them so that I can arrange for a driver to pick you up at the airport.\n\nBest regards,\nPeter"
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why did Mr. Wong write the e-mail?",
+     "options": [
+      "To confirm a job offer",
+      "To ask for presentation slides",
+      "To give details about a business trip",
+      "To invite Ms. Adams to a party"
+     ],
+     "answer": 2,
+     "explain": "Thông tin khách sạn, lịch làm việc ở Osaka.",
+     "num": 155
+    },
+    {
+     "text": "What will Ms. Adams do on March 9?",
+     "options": [
+      "Fly to Osaka",
+      "Visit some customers",
+      "Give a presentation",
+      "Have dinner with Mr. Sato"
+     ],
+     "answer": 2,
+     "explain": "Ngày 9: gặp nhóm bán hàng và thuyết trình buổi chiều.",
+     "num": 156
+    },
+    {
+     "text": "What does Mr. Wong ask Ms. Adams to send?",
+     "options": [
+      "Her flight information",
+      "Her presentation",
+      "Her hotel reservation",
+      "A list of customers"
+     ],
+     "answer": 0,
+     "explain": "Please send me your flight details.",
+     "num": 157
+    }
+   ]
+  },
+  {
+   "id": "g158",
+   "part": 7,
+   "intro": "Questions 158-160 refer to the following article.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "article",
+     "title": "Riverside Market to Expand",
+     "body": "By Joan Miller\n\nGREENFIELD — Riverside Market, the popular farmers' market held every Sunday in Greenfield Park, will soon be open on Wednesdays as well. The change will start on May 3.\n\nThe market, which began ten years ago with just eight sellers, now has more than sixty. \"Many people told us they couldn't come on Sundays because of family plans or work,\" said market organizer Luis Ortega. \"A weekday market will give more people a chance to buy fresh local food.\"\n\nThe Wednesday market will run from 3:00 to 7:00 P.M. so that people can stop by after work. Sellers who want a space on Wednesdays must apply on the market's Web site by April 15."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the article mainly about?",
+     "options": [
+      "A market adding another day",
+      "A market moving to a new location",
+      "A food festival",
+      "The opening of a new park"
+     ],
+     "answer": 0,
+     "explain": "Chợ mở thêm ngày thứ Tư.",
+     "num": 158
+    },
+    {
+     "text": "According to Mr. Ortega, why is the change being made?",
+     "options": [
+      "The park is too crowded on Sundays.",
+      "Some people cannot come on Sundays.",
+      "The city requested it.",
+      "Sellers asked for more days."
+     ],
+     "answer": 1,
+     "explain": "Nhiều người không đến được Chủ nhật vì gia đình hoặc công việc.",
+     "num": 159
+    },
+    {
+     "text": "What must sellers do to get a space on Wednesdays?",
+     "options": [
+      "Attend a meeting",
+      "Apply online by a certain date",
+      "Pay a fee in advance",
+      "Call Mr. Ortega"
+     ],
+     "answer": 1,
+     "explain": "Đăng ký trên trang web trước 15/4.",
+     "num": 160
+    }
+   ]
+  },
+  {
+   "id": "g161",
+   "part": 7,
+   "intro": "Questions 161-163 refer to the following memo.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "memo",
+     "title": "MEMO",
+     "body": "To: All employees\nFrom: Sandra Okafor, Office Manager\nDate: August 21\nSubject: New recycling program\n\nStarting September 1, our office will begin a new recycling program. Blue bins for paper and green bins for plastic bottles and cans will be placed in the kitchen on each floor. Please do not put food waste in these bins.\n\nThe cleaning staff will empty the bins every Tuesday and Friday evening. Last year, our office threw away more than two tons of paper. With your help, we hope to cut our waste in half by the end of next year.\n\nIf you have suggestions for other ways to reduce waste, please send them to me."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the purpose of the memo?",
+     "options": [
+      "To report on last year's sales",
+      "To introduce a new cleaning company",
+      "To announce a new program",
+      "To ask staff to work late"
+     ],
+     "answer": 2,
+     "explain": "Thông báo chương trình tái chế mới.",
+     "num": 161
+    },
+    {
+     "text": "Where will the bins be placed?",
+     "options": [
+      "In the lobby",
+      "Outside the building",
+      "In the kitchens",
+      "Next to each desk"
+     ],
+     "answer": 2,
+     "explain": "Placed in the kitchen on each floor.",
+     "num": 162
+    },
+    {
+     "text": "What does Ms. Okafor ask employees to do?",
+     "options": [
+      "Buy reusable bottles",
+      "Send her ideas for reducing waste",
+      "Attend a training session",
+      "Empty the bins every Friday"
+     ],
+     "answer": 1,
+     "explain": "If you have suggestions ... please send them to me.",
+     "num": 163
+    }
+   ]
+  },
+  {
+   "id": "g164",
+   "part": 7,
+   "intro": "Questions 164-167 refer to the following letter.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "letter",
+     "title": null,
+     "body": "Dear Ms. Bauer,\n\nThank you for choosing Pinecrest Apartments as your new home. We are pleased to confirm that your lease for apartment 4B will begin on July 1. [1]\n\nYour keys will be ready for pickup at the management office on June 30 between 9:00 A.M. and 5:00 P.M. Please bring a photo ID with you. [2]\n\nAs mentioned in your lease, the monthly rent of $1,150 is due on the first day of each month. You can pay online through our resident Web site or by check at the office. Water and trash collection are included in the rent, but you will need to set up your own electricity account. [3]\n\nIf you have any questions before you move in, please call me at 555-0137. [4]\n\nSincerely,\nCarl Jensen\nProperty Manager"
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the main purpose of the letter?",
+     "options": [
+      "To announce a rent increase",
+      "To advertise available apartments",
+      "To give information to a new tenant",
+      "To request a late rent payment"
+     ],
+     "answer": 2,
+     "explain": "Xác nhận hợp đồng thuê và hướng dẫn người thuê mới.",
+     "num": 164
+    },
+    {
+     "text": "What should Ms. Bauer bring when she picks up her keys?",
+     "options": [
+      "A form of identification",
+      "A check for the deposit",
+      "An electricity bill",
+      "A copy of her lease"
+     ],
+     "answer": 0,
+     "explain": "Please bring a photo ID.",
+     "num": 165
+    },
+    {
+     "text": "What is included in the rent?",
+     "options": [
+      "Internet access",
+      "A parking space",
+      "Electricity",
+      "Water service"
+     ],
+     "answer": 3,
+     "explain": "Water and trash collection are included.",
+     "num": 166
+    },
+    {
+     "text": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"The local power company, Brightline Energy, can be reached at 555-0190.\"",
+     "options": [
+      "[1]",
+      "[2]",
+      "[3]",
+      "[4]"
+     ],
+     "answer": 2,
+     "explain": "Câu về công ty điện nối tiếp ý tự mở tài khoản điện ở vị trí [3].",
+     "num": 167
+    }
+   ]
+  },
+  {
+   "id": "g168",
+   "part": 7,
+   "intro": "Questions 168-171 refer to the following online chat discussion.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "online chat discussion",
+     "title": null,
+     "body": "Kevin Shaw [10:02 A.M.]: Hi team. The client from Norton Hotels wants to move our meeting from Thursday to Wednesday. Is everyone free on Wednesday afternoon?\nAmy Lin [10:04 A.M.]: I have a training session until 2:00, but I'm free after that.\nRaj Patel [10:05 A.M.]: Wednesday is fine for me.\nKevin Shaw [10:07 A.M.]: Great. Let's say 3:00, then. Amy, can you finish the cost estimate by Tuesday?\nAmy Lin [10:08 A.M.]: That's a little tight. I'm still waiting for prices from two suppliers.\nRaj Patel [10:10 A.M.]: I can call them this morning to speed things up.\nAmy Lin [10:11 A.M.]: Thanks, Raj. That would help a lot.\nKevin Shaw [10:12 A.M.]: Perfect. I'll let the client know about the new time."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "Why did Mr. Shaw start the discussion?",
+     "options": [
+      "He needs to book a training room.",
+      "A project has been canceled.",
+      "A client wants to change a meeting date.",
+      "A supplier has raised its prices."
+     ],
+     "answer": 2,
+     "explain": "Khách muốn dời cuộc họp từ thứ Năm sang thứ Tư.",
+     "num": 168
+    },
+    {
+     "text": "When will the meeting with the client most likely take place?",
+     "options": [
+      "On Wednesday at 2:00 P.M.",
+      "On Wednesday at 3:00 P.M.",
+      "On Tuesday morning",
+      "On Thursday at 3:00 P.M."
+     ],
+     "answer": 1,
+     "explain": "Let's say 3:00 (chiều thứ Tư).",
+     "num": 169
+    },
+    {
+     "text": "At 10:08 A.M., what does Ms. Lin most likely mean when she writes, \"That's a little tight\"?",
+     "options": [
+      "The budget is limited.",
+      "She disagrees with a price.",
+      "The meeting room is too small.",
+      "She may not have enough time to finish a task."
+     ],
+     "answer": 3,
+     "explain": "Cô còn chờ giá từ hai nhà cung cấp nên có thể không kịp hạn thứ Ba.",
+     "num": 170
+    },
+    {
+     "text": "What will Mr. Patel most likely do next?",
+     "options": [
+      "Call the client",
+      "Prepare a presentation",
+      "Contact some suppliers",
+      "Attend a training session"
+     ],
+     "answer": 2,
+     "explain": "I can call them (the suppliers) this morning.",
+     "num": 171
+    }
+   ]
+  },
+  {
+   "id": "g172",
+   "part": 7,
+   "intro": "Questions 172-175 refer to the following article.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "article",
+     "title": "Bike-Sharing Program Grows in Popularity",
+     "body": "PORTVILLE (September 5) — Just one year after it began, Portville's bike-sharing program has become a common sight on city streets. [1] According to the city's transportation office, riders have taken more than 300,000 trips since the program started last September.\n\nThe program allows users to rent a bicycle from one of 45 stations around the city and return it to any other station. Users pay $2 for each 30 minutes, or they can buy a yearly membership for $60. [2]\n\nThe program's success has led the city to plan 20 more stations for next spring, mostly near train stations and universities. [3] \"We want to make it easy for people to combine cycling with public transportation,\" said transportation director Helen Brooks.\n\nSome local business owners are also pleased. [4] Owners of several cafés near the stations say they have had more customers since the program began."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the article mainly about?",
+     "options": [
+      "A new train line",
+      "A cycling race",
+      "The opening of a bicycle shop",
+      "The success of a transportation program"
+     ],
+     "answer": 3,
+     "explain": "Chương trình xe đạp công cộng thành công sau một năm.",
+     "num": 172
+    },
+    {
+     "text": "What is indicated about the bicycles?",
+     "options": [
+      "They are free for students.",
+      "They must be returned within 30 minutes.",
+      "They can be returned to any station.",
+      "They are available only in summer."
+     ],
+     "answer": 2,
+     "explain": "Return it to any other station.",
+     "num": 173
+    },
+    {
+     "text": "Where will most of the new stations be located?",
+     "options": [
+      "Near train stations and universities",
+      "Next to cafés",
+      "In shopping areas",
+      "In city parks"
+     ],
+     "answer": 0,
+     "explain": "Mostly near train stations and universities.",
+     "num": 174
+    },
+    {
+     "text": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"Members can ride for up to 45 minutes at a time at no extra cost.\"",
+     "options": [
+      "[1]",
+      "[2]",
+      "[3]",
+      "[4]"
+     ],
+     "answer": 1,
+     "explain": "Câu nói về quyền lợi hội viên, đặt ngay sau câu nhắc đến gói hội viên năm: vị trí [2].",
+     "num": 175
+    }
+   ]
+  },
+  {
+   "id": "g176",
+   "part": 7,
+   "intro": "Questions 176-180 refer to the following e-mail and invoice.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "e-mail",
+     "title": null,
+     "body": "To: orders@deskmate.com\nFrom: lhoward@koraldesign.com\nDate: February 14\nSubject: Order #58213\n\nHello,\n\nI received my order of office furniture today, but there is a problem. I ordered four ergonomic chairs in black, but one of the chairs that arrived is gray. Also, the standing desk was missing its instruction manual.\n\nCould you please send a black chair to replace the gray one and arrange for the gray chair to be picked up? I would also appreciate it if you could e-mail me the manual for the desk.\n\nThank you,\nLaura Howard\nKoral Design"
+    },
+    {
+     "kind": "invoice",
+     "title": "DeskMate Office Furniture: Invoice for Order #58213",
+     "body": "Customer: Koral Design (Laura Howard)\nOrder date: February 7\n\n| Item | Quantity | Unit price | Total |\n| Ergonomic chair (black) | 4 | $180 | $720 |\n| Standing desk (oak) | 1 | $450 | $450 |\n| Desk lamp | 2 | $35 | $70 |\n| Delivery | | | $0 |\n| Total | | | $1,240 |\n\nFree delivery on orders over $1,000. Returns accepted within 30 days."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the purpose of the e-mail?",
+     "options": [
+      "To ask for a catalog",
+      "To complain about a late delivery",
+      "To place a new order",
+      "To report problems with an order"
+     ],
+     "answer": 3,
+     "explain": "Nhận sai màu ghế và thiếu sách hướng dẫn.",
+     "num": 176
+    },
+    {
+     "text": "What did Ms. Howard receive that she did not order?",
+     "options": [
+      "A black desk",
+      "An extra chair",
+      "A gray chair",
+      "A desk lamp"
+     ],
+     "answer": 2,
+     "explain": "Một chiếc ghế màu xám thay vì màu đen.",
+     "num": 177
+    },
+    {
+     "text": "What does Ms. Howard ask DeskMate to e-mail her?",
+     "options": [
+      "A discount code",
+      "A refund form",
+      "A new invoice",
+      "An instruction manual"
+     ],
+     "answer": 3,
+     "explain": "E-mail me the manual for the desk.",
+     "num": 178
+    },
+    {
+     "text": "How much did each chair cost?",
+     "options": [
+      "$180",
+      "$35",
+      "$450",
+      "$720"
+     ],
+     "answer": 0,
+     "explain": "Đơn giá ghế (Unit price): $180.",
+     "num": 179
+    },
+    {
+     "text": "Why was Ms. Howard not charged for delivery?",
+     "options": [
+      "Her order cost more than $1,000.",
+      "She picked up the order herself.",
+      "There was a holiday sale.",
+      "She is a regular customer."
+     ],
+     "answer": 0,
+     "explain": "Free delivery on orders over $1,000; tổng đơn $1,240.",
+     "num": 180
+    }
+   ]
+  },
+  {
+   "id": "g181",
+   "part": 7,
+   "intro": "Questions 181-185 refer to the following advertisement and e-mail.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "advertisement",
+     "title": "Join Our Team at Coastline Hotels!",
+     "body": "Coastline Hotels is looking for a Front Desk Supervisor for our new hotel in Bayview, opening in May.\n\nResponsibilities:\n- Supervise a team of eight front desk staff\n- Handle guest complaints and special requests\n- Create weekly work schedules\n\nRequirements:\n- At least two years of experience in hotel customer service\n- Excellent communication skills\n- Ability to work evenings and weekends\n- Knowledge of a second language is a plus\n\nTo apply, send your résumé and a cover letter to Martin Cole at mcole@coastlinehotels.com by March 31."
+    },
+    {
+     "kind": "e-mail",
+     "title": null,
+     "body": "To: Martin Cole\nFrom: Yuki Mori\nDate: March 18\nSubject: Front Desk Supervisor position\n\nDear Mr. Cole,\n\nI am writing to apply for the position of Front Desk Supervisor at your new Bayview hotel, which I saw advertised on your Web site. I have attached my résumé and a cover letter.\n\nFor the past three years, I have worked at the front desk of the Harbor Inn, where I train new employees and help prepare staff schedules. I speak English, Japanese, and Spanish, which has been very useful with our international guests.\n\nI am available for an interview at any time, although I will be out of the country from April 2 to April 9.\n\nSincerely,\nYuki Mori"
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is indicated about Coastline Hotels?",
+     "options": [
+      "It is opening a new hotel.",
+      "It is looking for a chef.",
+      "It is closing one of its hotels.",
+      "It has eight hotels."
+     ],
+     "answer": 0,
+     "explain": "Tuyển cho khách sạn mới ở Bayview, khai trương tháng Năm.",
+     "num": 181
+    },
+    {
+     "text": "What is NOT mentioned as a responsibility of the position?",
+     "options": [
+      "Supervising staff",
+      "Handling complaints",
+      "Creating schedules",
+      "Training new employees"
+     ],
+     "answer": 3,
+     "explain": "Quảng cáo không ghi việc đào tạo nhân viên mới.",
+     "num": 182
+    },
+    {
+     "text": "How did Ms. Mori learn about the position?",
+     "options": [
+      "From a friend",
+      "At a job fair",
+      "From a newspaper",
+      "From a Web site"
+     ],
+     "answer": 3,
+     "explain": "Which I saw advertised on your Web site.",
+     "num": 183
+    },
+    {
+     "text": "What qualification does Ms. Mori have that the advertisement describes as a plus?",
+     "options": [
+      "She has five years of experience.",
+      "She can work on weekends.",
+      "She speaks more than one language.",
+      "She has a degree in hotel management."
+     ],
+     "answer": 2,
+     "explain": "Biết ngoại ngữ thứ hai là lợi thế; cô nói ba thứ tiếng.",
+     "num": 184
+    },
+    {
+     "text": "What does Ms. Mori mention about early April?",
+     "options": [
+      "She will move to Bayview.",
+      "She will be traveling abroad.",
+      "She will finish a training course.",
+      "She will start a new job."
+     ],
+     "answer": 1,
+     "explain": "Out of the country from April 2 to April 9.",
+     "num": 185
+    }
+   ]
+  },
+  {
+   "id": "g186",
+   "part": 7,
+   "intro": "Questions 186-190 refer to the following Web page, e-mail, and online review.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "Web page",
+     "title": "Bella Vista Catering: Packages",
+     "body": "Silver Package: $25 per person\nSandwiches, salad, fruit, and soft drinks. Minimum 20 people.\n\nGold Package: $40 per person\nHot buffet with two main dishes, salad, dessert, and soft drinks. Minimum 30 people.\n\nPlatinum Package: $60 per person\nThree-course served meal, dessert, coffee, and tea. Servers included. Minimum 40 people.\n\nAll packages include plates, cups, and napkins. Please book at least two weeks in advance. A 20% deposit is required to confirm your booking."
+    },
+    {
+     "kind": "e-mail",
+     "title": null,
+     "body": "To: events@bellavistacatering.com\nFrom: Nora Fields\nDate: June 2\nSubject: Company picnic\n\nHello,\n\nI'm organizing a picnic for our company on June 24 at Lakeside Park. We expect about 35 employees. We would like a hot buffet with dessert, and we'd prefer to have at least one vegetarian main dish.\n\nCould you let me know if you are available on that date? If so, I'd like to pay the deposit this week.\n\nBest,\nNora Fields\nOffice Manager, Tilden Engineering"
+    },
+    {
+     "kind": "online review",
+     "title": null,
+     "body": "Bella Vista Catering: 5 stars\nReviewed by Nora F., June 27\n\nBella Vista provided the food for our company picnic last weekend, and everyone loved it. The vegetarian pasta was so popular that it was gone in twenty minutes! The staff arrived early and set up everything quickly. My only suggestion is to bring more cold drinks on a hot day. We will definitely use Bella Vista again for our holiday party."
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is indicated about all the packages?",
+     "options": [
+      "They include plates and napkins.",
+      "They include servers.",
+      "They require at least 40 people.",
+      "They include coffee."
+     ],
+     "answer": 0,
+     "explain": "All packages include plates, cups, and napkins.",
+     "num": 186
+    },
+    {
+     "text": "Which package will Ms. Fields most likely choose?",
+     "options": [
+      "Silver",
+      "A custom package",
+      "Platinum",
+      "Gold"
+     ],
+     "answer": 3,
+     "explain": "Cần buffet nóng có tráng miệng cho 35 người: gói Gold (tối thiểu 30 người).",
+     "num": 187
+    },
+    {
+     "text": "What does Ms. Fields ask in her e-mail?",
+     "options": [
+      "Whether the caterer is free on a certain date",
+      "Where Lakeside Park is",
+      "Whether there is a group discount",
+      "How much servers cost"
+     ],
+     "answer": 0,
+     "explain": "Could you let me know if you are available on that date?",
+     "num": 188
+    },
+    {
+     "text": "What does the review indicate about the picnic?",
+     "options": [
+      "It started late.",
+      "It was moved to another date.",
+      "It was held indoors.",
+      "A vegetarian dish was served."
+     ],
+     "answer": 3,
+     "explain": "The vegetarian pasta was so popular...",
+     "num": 189
+    },
+    {
+     "text": "What does Ms. Fields suggest that Bella Vista do?",
+     "options": [
+      "Lower its prices",
+      "Provide more cold drinks",
+      "Offer more desserts",
+      "Arrive earlier"
+     ],
+     "answer": 1,
+     "explain": "My only suggestion is to bring more cold drinks.",
+     "num": 190
+    }
+   ]
+  },
+  {
+   "id": "g191",
+   "part": 7,
+   "intro": "Questions 191-195 refer to the following schedule, e-mail, and memo.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "schedule",
+     "title": "Northgate Business Conference: Day 2 (Friday, October 6)",
+     "body": "| Time | Session | Speaker | Room |\n| 9:00 | Leading Remote Teams | Grace Lee | Hall A |\n| 10:30 | Smart Ways to Cut Costs | Omar Haddad | Hall B |\n| 1:00 | Social Media for Small Business | Jin Park | Hall A |\n| 2:30 | Planning for Growth | Elena Rossi | Hall B |"
+    },
+    {
+     "kind": "e-mail",
+     "title": null,
+     "body": "To: Conference attendees\nFrom: Northgate Conference Team\nDate: October 4\nSubject: Schedule change\n\nDear attendees,\n\nPlease note that Omar Haddad's train will arrive later than expected on Friday morning, so his session will switch places with Elena Rossi's afternoon session. Both sessions will stay in the same room.\n\nAlso, lunch on Friday will be served in the Garden Room instead of the main dining hall, which is being repaired.\n\nWe look forward to seeing you!"
+    },
+    {
+     "kind": "memo",
+     "title": "MEMO",
+     "body": "To: Sales team\nFrom: Diane Clark\nDate: October 5\nSubject: Conference tomorrow\n\nHi all,\n\nAs you know, several of us will attend the second day of the Northgate Business Conference tomorrow. Since our department needs to reduce spending this year, I'd like everyone to attend the session on cutting costs. Please take notes so that we can discuss the ideas at our team meeting on Monday.\n\nRemember to bring your name badges, which you received on the first day.\n\nDiane"
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "What is the purpose of the e-mail?",
+     "options": [
+      "To recommend a restaurant",
+      "To ask attendees to register",
+      "To invite new speakers",
+      "To announce changes to a schedule"
+     ],
+     "answer": 3,
+     "explain": "Thông báo đổi lịch và đổi chỗ ăn trưa.",
+     "num": 191
+    },
+    {
+     "text": "Why was a session moved?",
+     "options": [
+      "More people registered.",
+      "A speaker will arrive late.",
+      "A room is being repaired.",
+      "A speaker is ill."
+     ],
+     "answer": 1,
+     "explain": "Tàu của Omar Haddad đến muộn.",
+     "num": 192
+    },
+    {
+     "text": "What time will the session that Ms. Clark wants her team to attend begin?",
+     "options": [
+      "10:30",
+      "2:30",
+      "1:00",
+      "9:00"
+     ],
+     "answer": 1,
+     "explain": "Phiên cắt giảm chi phí của Omar Haddad đổi chỗ với phiên 2:30.",
+     "num": 193
+    },
+    {
+     "text": "Where will lunch be served on Friday?",
+     "options": [
+      "In the Garden Room",
+      "In the main dining hall",
+      "In Hall A",
+      "In Hall B"
+     ],
+     "answer": 0,
+     "explain": "Lunch on Friday will be served in the Garden Room.",
+     "num": 194
+    },
+    {
+     "text": "What are sales team members asked to bring?",
+     "options": [
+      "Their laptops",
+      "Their name badges",
+      "Their conference tickets",
+      "Business cards"
+     ],
+     "answer": 1,
+     "explain": "Remember to bring your name badges.",
+     "num": 195
+    }
+   ]
+  },
+  {
+   "id": "g196",
+   "part": 7,
+   "intro": "Questions 196-200 refer to the following notice, form, and e-mail.",
+   "scene": null,
+   "lines": null,
+   "texts": [
+    {
+     "kind": "notice",
+     "title": "Westbrook Public Library: Meeting Rooms",
+     "body": "Library meeting rooms are available free of charge to local nonprofit groups. Businesses may also book rooms for a fee of $30 per hour.\n\nRoom A: up to 12 people, with a TV screen\nRoom B: up to 25 people, with a projector\nRoom C: up to 50 people, with a projector and microphones\n\nRooms can be booked for a maximum of three hours. To book a room, fill out a request form at the front desk or on our Web site at least five days in advance."
+    },
+    {
+     "kind": "form",
+     "title": "Meeting Room Request Form",
+     "body": "Name: Victor Hale\nOrganization: Westbrook Gardening Club (nonprofit)\nDate requested: Saturday, May 20\nTime: 10:00 A.M. to 12:00 P.M.\nNumber of people: 30\nEquipment needed: projector, microphones\nPurpose: Monthly meeting with a guest speaker on growing vegetables"
+    },
+    {
+     "kind": "e-mail",
+     "title": null,
+     "body": "To: Victor Hale\nFrom: Westbrook Public Library\nDate: May 12\nSubject: Your room request\n\nDear Mr. Hale,\n\nThank you for your request. Unfortunately, the room you need is already booked on the morning of May 20. However, it is available that afternoon from 1:00 to 4:00 P.M. Please let us know by May 15 if you would like to book it for that time.\n\nBest regards,\nEllen Marsh\nLibrary Services"
+    }
+   ],
+   "graphic": null,
+   "questions": [
+    {
+     "text": "According to the notice, who must pay to use a meeting room?",
+     "options": [
+      "Nonprofit groups",
+      "Students",
+      "Businesses",
+      "Library members"
+     ],
+     "answer": 2,
+     "explain": "Businesses may also book rooms for a fee of $30 per hour.",
+     "num": 196
+    },
+    {
+     "text": "What is indicated about the meeting rooms?",
+     "options": [
+      "They are available only on weekdays.",
+      "They all have TV screens.",
+      "They must be booked a month ahead.",
+      "They can be booked for up to three hours."
+     ],
+     "answer": 3,
+     "explain": "Maximum of three hours.",
+     "num": 197
+    },
+    {
+     "text": "Which room did Mr. Hale most likely request?",
+     "options": [
+      "Room C",
+      "Room B",
+      "The front desk area",
+      "Room A"
+     ],
+     "answer": 0,
+     "explain": "30 người, cần micro: chỉ Room C (tối đa 50, có micro).",
+     "num": 198
+    },
+    {
+     "text": "What is suggested about the Westbrook Gardening Club?",
+     "options": [
+      "It meets every week.",
+      "It will not be charged for a room.",
+      "It is a business.",
+      "It has 50 members."
+     ],
+     "answer": 1,
+     "explain": "Câu lạc bộ phi lợi nhuận nên được dùng phòng miễn phí.",
+     "num": 199
+    },
+    {
+     "text": "What does Ms. Marsh ask Mr. Hale to do?",
+     "options": [
+      "Pay a fee",
+      "Reply by a certain date",
+      "Bring his own projector",
+      "Choose a smaller room"
+     ],
+     "answer": 1,
+     "explain": "Please let us know by May 15.",
+     "num": 200
+    }
+   ]
+  }
+ ]
+}

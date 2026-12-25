@@ -1,0 +1,41 @@
+/* Công cụ học: tô sáng, hỏi Claude, thẻ ghi nhớ, chấm tự luận, câu sai */
+mark.hl{color:inherit;border-radius:4px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl-yellow,.dot.hl-yellow,.hl-quote.hl-yellow{background:var(--hl-yellow)}
+mark.hl-green,.dot.hl-green,.hl-quote.hl-green{background:var(--hl-green)}
+mark.hl-blue,.dot.hl-blue,.hl-quote.hl-blue{background:var(--hl-blue)}
+mark.hl-pink,.dot.hl-pink,.hl-quote.hl-pink{background:var(--hl-pink)}
+.hl-quote{margin:8px 0 0;padding:10px 14px;border-radius:12px;border:0;color:var(--ink)}
+[data-theme=dark] mark.hl,[data-theme=dark] .hl-quote{color:#fff}
+
+.sel-tools{position:fixed;z-index:60;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;background:var(--ink);color:var(--card);border-radius:14px;box-shadow:0 12px 32px -8px #0008;animation:pop-in .15s var(--ease)}
+.sel-tools button{font:800 .85rem var(--font);background:none;border:0;color:inherit;padding:8px 11px;border-radius:10px;cursor:pointer;min-height:36px}
+.sel-tools button:hover{background:#ffffff26}
+.sel-colors{display:flex;gap:6px;padding:0 8px 0 6px;border-right:1px solid #ffffff40;margin-right:2px}
+.sel-tools .dot{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff6}
+.sel-tools .dot:hover{background:revert;transform:scale(1.15)}
+.sel-tools .dot.hl-yellow{background:#ffd84d}.sel-tools .dot.hl-green{background:#6fe3a5}.sel-tools .dot.hl-blue{background:#8fb8ff}.sel-tools .dot.hl-pink{background:#ff9cc7}
+@media(max-width:1023px){
+  .sel-tools{left:50%!important;top:auto!important;bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+  .sel-tools button{min-height:44px}.sel-tools .dot{width:30px;height:30px;min-height:0}
+}
+
+.ask-form{display:flex;gap:8px}.ask-form .input{flex:1}
+.answer-box{margin-top:12px;padding:12px 14px;background:var(--soft);border-radius:14px;font-size:.95rem}
+.answer-box .prose>:first-child{margin-top:0}.answer-box .prose>:last-child{margin-bottom:0}
+.card-form{display:grid;gap:10px}.card-form label{display:grid;gap:4px;font-weight:800;font-size:.88rem}.card-form textarea{font-weight:500;resize:vertical;width:100%}
+
+.grader textarea{width:100%;resize:vertical}
+.grader .actions{margin-top:10px;align-items:center}
+.grade{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--soft);border-left:5px solid var(--edge)}
+.grade.pass{border-color:var(--ok)}.grade.mid{border-color:var(--sun)}.grade.fail{border-color:var(--bad)}
+.grade-head{display:flex;align-items:baseline;gap:4px}.grade-head b{font-size:2.3rem;font-weight:900;line-height:1}.grade-head em{margin-left:10px;font-style:normal;font-weight:900}
+.grade h3{margin:12px 0 4px;font-size:.95rem}.grade ul{margin:0;padding-left:20px}.grade .missing li::marker{color:var(--bad)}
+
+.flash{padding:28px clamp(18px,4vw,36px);margin:16px 0;min-height:240px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;animation:flip-in .35s var(--ease)}
+@keyframes flip-in{from{opacity:0;transform:perspective(800px) rotateX(-12deg) translateY(10px)}}
+.flash h2{margin:0;font-size:1.35rem;line-height:1.4}
+.flash-answer{margin:0;padding:14px 16px;background:var(--soft);border-radius:14px;white-space:pre-wrap;width:100%}
+.flash-back{white-space:pre-wrap;margin:4px 0 0}.flash-item h3{margin:2px 0}
+.weekscore .meter{display:block;margin-top:6px}
+.mistake h3{margin:4px 0 8px;font-size:1.02rem}.mistake p{margin:4px 0}
+@media(max-width:600px){.flash{min-height:200px;padding:22px 18px}.ask-form{flex-direction:column}}

@@ -1,9 +1,14 @@
+using DevPath.Api.Models.Learning;
+
 namespace DevPath.Api.Data.Repository;
 
 public interface IReviewCardRepository
 {
-    /// <summary>question id → (hộp, ngày đến hạn) của một người ở một chủ đề.</summary>
-    Task<Dictionary<string, (int Box, DateOnly Due)>> GetAsync(int user, string topic);
+    /// <summary>Lịch ôn câu hỏi của một người; <paramref name="topic"/> null là mọi chủ đề.</summary>
+    Task<List<ReviewCard>> GetAsync(int user, string? topic = null);
 
-    Task SaveAsync(int user, string topic, string question, int box, DateOnly due);
+    Task SaveAsync(int user, string topic, string question, int box, DateOnly due, bool correct);
+
+    /// <summary>Đưa các câu vừa làm sai về hộp 0, đến hạn ngay <paramref name="today"/>.</summary>
+    Task SaveWrongAsync(int user, string topic, IReadOnlyCollection<string> questions, DateOnly today);
 }

@@ -1,0 +1,706 @@
+[
+ {
+  "id": "remote-work",
+  "title": "Working from home",
+  "level": "B1",
+  "text": "Many people now work from home at least part of the week. The biggest advantage is time. You do not spend an hour on the bus or in traffic, so you can sleep a little longer or start your day with exercise. Some people also say they concentrate better because the house is quiet.\n\nHowever, working from home is not always easy. It can be difficult to separate work from private life. When your laptop is always on the kitchen table, it is tempting to answer one more email at night. Others feel lonely because they do not see their colleagues every day.\n\nTo make it work, experts suggest a simple routine. Start and finish at the same time every day, take short breaks, and talk to your team often, even about things that are not related to work.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "What is the main advantage mentioned in the text?",
+    "options": [
+     "Higher salary",
+     "Saving time on travel",
+     "Better equipment",
+     "Fewer meetings"
+    ],
+    "correct": 1,
+    "explain": "Đoạn nói bạn không mất một tiếng trên xe buýt hoặc kẹt xe."
+   },
+   {
+    "id": "q2",
+    "text": "Why can it be hard to stop working at home?",
+    "options": [
+     "The internet is slow",
+     "Children make noise",
+     "Work and private life are mixed together",
+     "Managers call late"
+    ],
+    "correct": 2,
+    "explain": "Laptop để ngay trên bàn bếp nên dễ trả lời thêm email vào buổi tối."
+   },
+   {
+    "id": "q3",
+    "text": "What do experts recommend?",
+    "options": [
+     "Working only at night",
+     "A simple daily routine",
+     "Avoiding colleagues",
+     "Buying a bigger desk"
+    ],
+    "correct": 1,
+    "explain": "Họ khuyên đặt giờ làm cố định, nghỉ ngắn và trò chuyện với đồng đội."
+   }
+  ]
+ },
+ {
+  "id": "sleep",
+  "title": "Why sleep matters",
+  "level": "B1",
+  "text": "Most adults need between seven and nine hours of sleep every night, but many of us sleep much less. When we do not get enough sleep, our body and brain suffer. We find it harder to remember things, we make more mistakes, and we feel angry or sad more easily.\n\nThere are a few simple ways to sleep better. First, go to bed and wake up at the same time every day, even at the weekend. Second, avoid looking at your phone for an hour before bed, because the bright screen tells your brain that it is still daytime. Finally, keep your bedroom cool, dark and quiet.\n\nIt may take a few weeks to see a difference, but good sleep is one of the cheapest ways to improve your health.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "How much sleep do most adults need?",
+    "options": [
+     "Five to six hours",
+     "Six to seven hours",
+     "Seven to nine hours",
+     "Ten hours or more"
+    ],
+    "correct": 2,
+    "explain": "Văn bản nêu rõ bảy đến chín giờ."
+   },
+   {
+    "id": "q2",
+    "text": "Why should you avoid your phone before bed?",
+    "options": [
+     "It uses too much battery",
+     "The screen makes your brain think it is daytime",
+     "It makes the room warm",
+     "It is expensive"
+    ],
+    "correct": 1,
+    "explain": "Màn hình sáng khiến não nghĩ vẫn còn ban ngày."
+   },
+   {
+    "id": "q3",
+    "text": "What does the writer say about good sleep?",
+    "options": [
+     "It is a cheap way to improve health",
+     "It takes only one night",
+     "It is only for old people",
+     "It needs special medicine"
+    ],
+    "correct": 0,
+    "explain": "Câu cuối: giấc ngủ tốt là một trong những cách rẻ nhất để cải thiện sức khỏe."
+   }
+  ]
+ },
+ {
+  "id": "first-job",
+  "title": "A developer's first month",
+  "level": "B1-B2",
+  "text": "Last spring, Linh started her first job as a junior developer at a small software company. On the first day she felt nervous because everyone seemed to know so much. Her manager, Tom, gave her a simple task: fix a small bug in the login page.\n\nShe worked on it for two hours but could not find the problem. At first she did not want to ask for help because she was afraid of looking stupid. Finally, she sent a message to a senior colleague. To her surprise, he explained the problem in five minutes and said that he had made the same mistake in his first week.\n\nAfter that, Linh changed her attitude. She learned that asking questions is not a weakness; it is the fastest way to grow. By the end of the month she was reviewing small pull requests, and she even helped a new intern find his way around the code.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "How did Linh feel on her first day?",
+    "options": [
+     "Bored",
+     "Nervous",
+     "Angry",
+     "Relaxed"
+    ],
+    "correct": 1,
+    "explain": "Cô ấy lo lắng vì mọi người có vẻ biết rất nhiều."
+   },
+   {
+    "id": "q2",
+    "text": "Why didn't she ask for help at first?",
+    "options": [
+     "She was too busy",
+     "She did not have a colleague",
+     "She was afraid of looking stupid",
+     "She found the bug quickly"
+    ],
+    "correct": 2,
+    "explain": "Cô sợ trông ngốc nghếch."
+   },
+   {
+    "id": "q3",
+    "text": "What did she learn?",
+    "options": [
+     "Asking questions helps you grow",
+     "Seniors never make mistakes",
+     "Bugs are not important",
+     "Interns do not need help"
+    ],
+    "correct": 0,
+    "explain": "Hỏi là cách nhanh nhất để tiến bộ."
+   }
+  ]
+ },
+ {
+  "id": "plastic",
+  "title": "The problem with plastic",
+  "level": "B2",
+  "text": "Plastic is cheap, light and strong, which is why it is used in almost everything from phones to food packaging. The same qualities, however, make it a serious environmental problem. A plastic bottle can stay in nature for hundreds of years, and much of it ends up in rivers and oceans, where it harms animals and, eventually, people.\n\nGovernments have started to react. Several countries have banned single-use plastic bags, and many supermarkets now charge customers for them. Some companies are also developing packaging made from plants, which breaks down much faster.\n\nStill, experts argue that real change will require everyone to change their habits. Carrying a reusable bottle or choosing products with less packaging may seem small, but millions of small decisions can add up to a big difference.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "Why is plastic used so widely?",
+    "options": [
+     "It is cheap, light and strong",
+     "It is natural",
+     "It disappears quickly",
+     "It is rare"
+    ],
+    "correct": 0,
+    "explain": "Ba tính chất: rẻ, nhẹ, bền."
+   },
+   {
+    "id": "q2",
+    "text": "What have some governments done?",
+    "options": [
+     "Made plastic cheaper",
+     "Banned single-use plastic bags",
+     "Stopped recycling",
+     "Closed supermarkets"
+    ],
+    "correct": 1,
+    "explain": "Một số nước cấm túi nhựa dùng một lần."
+   },
+   {
+    "id": "q3",
+    "text": "What is the writer's main message?",
+    "options": [
+     "Only governments can solve it",
+     "Small personal choices matter",
+     "Plastic is not a real problem",
+     "Plants cannot make packaging"
+    ],
+    "correct": 1,
+    "explain": "Hàng triệu quyết định nhỏ cộng lại tạo ra khác biệt lớn."
+   }
+  ]
+ },
+ {
+  "id": "interview",
+  "title": "How to prepare for a job interview",
+  "level": "B2",
+  "text": "A job interview is not only a test of your skills; it is also a conversation in which both sides decide whether they want to work together. The best candidates prepare in three ways.\n\nFirst, they research the company. They read its website, understand its products and know what problems it is trying to solve. Second, they practise answering common questions out loud, such as \"Tell me about yourself\" or \"Describe a difficult situation and how you handled it\". Saying the words aloud helps you sound natural instead of memorised.\n\nThird, they prepare their own questions. Asking about the team, the way of working or the opportunities to learn shows genuine interest. Finally, remember that being nervous is normal. Take a deep breath, speak slowly, and if you do not understand a question, politely ask the interviewer to repeat it.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "What does the text say about an interview?",
+    "options": [
+     "It is only a skills test",
+     "It is a two-way conversation",
+     "It is always very short",
+     "It does not need preparation"
+    ],
+    "correct": 1,
+    "explain": "Hai bên cùng quyết định có muốn làm việc với nhau không."
+   },
+   {
+    "id": "q2",
+    "text": "Why practise answers out loud?",
+    "options": [
+     "To sound natural, not memorised",
+     "To make the interview shorter",
+     "To avoid research",
+     "To learn new words"
+    ],
+    "correct": 0,
+    "explain": "Nói thành tiếng giúp nghe tự nhiên hơn."
+   },
+   {
+    "id": "q3",
+    "text": "What should you do if you don't understand a question?",
+    "options": [
+     "Guess the answer",
+     "Stay silent",
+     "Politely ask for it to be repeated",
+     "Change the subject"
+    ],
+    "correct": 2,
+    "explain": "Lịch sự nhờ người phỏng vấn nhắc lại."
+   }
+  ]
+ },
+ {
+  "id": "ai-tools",
+  "title": "AI tools at work",
+  "level": "B2",
+  "text": "Artificial intelligence tools are quickly becoming part of everyday work. Developers use them to write and explain code, designers use them to create first drafts, and managers use them to summarise long documents. Supporters say that these tools save time and allow people to concentrate on more creative tasks.\n\nCritics, on the other hand, point out several risks. AI can produce answers that sound confident but are wrong, so every result must be checked by a human. There are also concerns about privacy, because employees may paste private company data into a public tool without thinking.\n\nMost experts agree on a balanced approach: use AI as an assistant, not as a replacement for your own judgement. Learn what it does well, check what it produces, and never share information that should stay confidential.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "How do supporters see AI tools?",
+    "options": [
+     "As a waste of time",
+     "As a way to save time",
+     "As too expensive",
+     "As only for managers"
+    ],
+    "correct": 1,
+    "explain": "Họ nói các công cụ này tiết kiệm thời gian."
+   },
+   {
+    "id": "q2",
+    "text": "What is one risk mentioned?",
+    "options": [
+     "The tools are too slow",
+     "They never make mistakes",
+     "Answers can be wrong but sound confident",
+     "They only work in English"
+    ],
+    "correct": 2,
+    "explain": "AI có thể trả lời nghe tự tin nhưng sai."
+   },
+   {
+    "id": "q3",
+    "text": "What do most experts recommend?",
+    "options": [
+     "Ban AI completely",
+     "Trust AI without checking",
+     "Use AI as an assistant and keep your own judgement",
+     "Only use AI at home"
+    ],
+    "correct": 2,
+    "explain": "Cách tiếp cận cân bằng."
+   }
+  ]
+ },
+ {
+  "id": "morning-market",
+  "title": "A morning at the market",
+  "level": "B1",
+  "text": "Every Saturday, Lan wakes up at five and rides her bicycle to the market near the river. She could buy the same vegetables at the supermarket, but she prefers the market because the food is fresher and she knows the people who sell it.\n\nHer favourite seller is an old woman called Mrs Hoa, who grows herbs in her own garden. Mrs Hoa always remembers what Lan bought the week before and asks how the meal turned out. Sometimes she adds a few extra leaves for free.\n\nBy seven o'clock the market is crowded and noisy, so Lan is already on her way home. She says that those two hours are the most relaxing part of her week, even though she has to get up earlier than on a working day.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "Why does Lan prefer the market to the supermarket?",
+    "options": [
+     "The prices never change",
+     "It opens later",
+     "It is closer to her home",
+     "The food is fresher and she knows the sellers"
+    ],
+    "correct": 3,
+    "explain": "Đoạn 1: đồ tươi hơn và cô quen người bán."
+   },
+   {
+    "id": "q2",
+    "text": "What does Mrs Hoa sometimes do?",
+    "options": [
+     "She cooks a meal for Lan",
+     "She visits Lan's garden",
+     "She gives Lan some extra herbs",
+     "She closes the stall early"
+    ],
+    "correct": 2,
+    "explain": "Đoạn 2: đôi khi bà thêm vài lá miễn phí."
+   },
+   {
+    "id": "q3",
+    "text": "What is surprising about Lan's opinion?",
+    "options": [
+     "She would rather sleep longer",
+     "She finds it relaxing although she gets up very early",
+     "She thinks the market is too quiet",
+     "She dislikes talking to people"
+    ],
+    "correct": 1,
+    "explain": "Đoạn cuối: phải dậy sớm hơn ngày đi làm mà vẫn thấy thư giãn nhất tuần."
+   }
+  ]
+ },
+ {
+  "id": "lost-phone",
+  "title": "The lost phone",
+  "level": "B1",
+  "text": "Last month Daniel left his phone on a bus. He only noticed when he got to the office and wanted to check his messages. At first he panicked, because the phone contained hundreds of family photos and he had never made a copy of them.\n\nHe used a colleague's phone to call his own number. After a few rings, a young man answered. He was a student who had found the phone on a seat and was waiting for someone to call. They agreed to meet at a café at lunchtime.\n\nDaniel offered him some money, but the student refused and asked only for a coffee. That evening Daniel finally did something he had been putting off for years: he set up automatic backups for all his photos.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "When did Daniel realise his phone was missing?",
+    "options": [
+     "In the evening",
+     "While he was on the bus",
+     "At lunchtime",
+     "When he arrived at work"
+    ],
+    "correct": 3,
+    "explain": "Đoạn 1: khi đến văn phòng và muốn xem tin nhắn."
+   },
+   {
+    "id": "q2",
+    "text": "How did Daniel get his phone back?",
+    "options": [
+     "He called it and met the person who had found it",
+     "He went to the bus station",
+     "The police returned it",
+     "A colleague found it"
+    ],
+    "correct": 0,
+    "explain": "Đoạn 2: gọi vào số của mình rồi hẹn gặp người nhặt được."
+   },
+   {
+    "id": "q3",
+    "text": "What does \"putting off\" mean in the last paragraph?",
+    "options": [
+     "enjoying",
+     "delaying",
+     "forgetting forever",
+     "paying for"
+    ],
+    "correct": 1,
+    "explain": "put off nghĩa là trì hoãn."
+   }
+  ]
+ },
+ {
+  "id": "first-marathon",
+  "title": "Training for a first marathon",
+  "level": "B1",
+  "text": "When Mai turned thirty, she decided to run a marathon, although she had never run more than three kilometres. Her friends thought she was joking. She found a training plan for beginners and stuck it on the fridge.\n\nFor the first two months the plan was surprisingly gentle: three short runs a week and plenty of rest. The difficult part was not the running itself but going out when it was raining or when she was tired after work. She solved this by joining a local running group. Once other people were waiting for her, she stopped finding excuses.\n\nEight months later she finished the race in just under five hours. She was not fast, and her legs hurt for a week, but she had already signed up for the next one before the pain disappeared.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "What was the hardest part of training for Mai?",
+    "options": [
+     "Understanding the plan",
+     "Buying the right shoes",
+     "Finding the motivation to go out",
+     "Running too fast"
+    ],
+    "correct": 2,
+    "explain": "Đoạn 2: khó nhất là chịu ra ngoài khi trời mưa hoặc mệt."
+   },
+   {
+    "id": "q2",
+    "text": "How did the running group help her?",
+    "options": [
+     "They paid for the race",
+     "She did not want to let others down",
+     "They ran more slowly",
+     "They changed her plan"
+    ],
+    "correct": 1,
+    "explain": "Khi có người đang chờ, cô không còn viện cớ nữa."
+   },
+   {
+    "id": "q3",
+    "text": "How did Mai feel about the marathon afterwards?",
+    "options": [
+     "She regretted it",
+     "She was disappointed with her time",
+     "She wanted to do another one",
+     "She decided to stop running"
+    ],
+    "correct": 2,
+    "explain": "Cô đăng ký giải tiếp theo khi chân còn chưa hết đau."
+   }
+  ]
+ },
+ {
+  "id": "code-review",
+  "title": "How to give a good code review",
+  "level": "B1-B2",
+  "text": "A code review is a conversation, not an exam. The goal is to improve the code and share knowledge, so the way you write your comments matters as much as what you notice.\n\nStart by understanding the purpose of the change. Read the description first and ask yourself whether the solution fits the problem. If the overall approach is wrong, there is no point in commenting on variable names. After that, look for mistakes that could affect users, such as missing checks, security problems or slow queries.\n\nWhen you suggest something, explain the reason. \"This could fail if the list is empty\" is far more helpful than \"Wrong\". It is also a good idea to say which comments are important and which are only personal preferences. Finally, mention what you liked. Developers learn from praise too, and they will be more open to your next suggestion.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "What should a reviewer do first?",
+    "options": [
+     "Praise the author",
+     "Understand the purpose of the change",
+     "Look for slow queries",
+     "Check the variable names"
+    ],
+    "correct": 1,
+    "explain": "Đoạn 2: bắt đầu bằng việc hiểu mục đích của thay đổi."
+   },
+   {
+    "id": "q2",
+    "text": "Why is \"This could fail if the list is empty\" a better comment?",
+    "options": [
+     "It is more polite to the manager",
+     "It explains the problem",
+     "It is shorter",
+     "It avoids disagreement"
+    ],
+    "correct": 1,
+    "explain": "Nó nêu lý do, giúp người viết hiểu lỗi ở đâu."
+   },
+   {
+    "id": "q3",
+    "text": "According to the text, why should reviewers mention good points?",
+    "options": [
+     "It hides the mistakes",
+     "It makes the review faster",
+     "It helps developers learn and accept suggestions",
+     "It is required by most companies"
+    ],
+    "correct": 2,
+    "explain": "Đoạn cuối: lời khen cũng giúp học và dễ đón nhận góp ý hơn."
+   }
+  ]
+ },
+ {
+  "id": "four-day-week",
+  "title": "The four-day working week",
+  "level": "B2",
+  "text": "For more than half a century, working five days a week has seemed as natural as the weekend itself. Recently, however, a growing number of companies have tested a four-day week in which employees work fewer hours but keep the same salary.\n\nSupporters argue that people waste a surprising amount of time at work. When hours are limited, meetings become shorter and staff concentrate on what really matters. Many companies that took part in trials reported that workers were less stressed and less likely to resign, while results stayed about the same.\n\nCritics point out that such trials often involve office-based businesses that volunteered because they already liked the idea. In a hospital, a restaurant or a factory, a nurse or a cook cannot simply do five days of work in four. Someone else has to cover the missing day, and that costs money. The four-day week may well spread, but it is unlikely to look the same in every industry.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "In the trials described, what happened to employees' pay?",
+    "options": [
+     "It increased",
+     "It was cut by one fifth",
+     "It stayed the same",
+     "It depended on results"
+    ],
+    "correct": 2,
+    "explain": "Đoạn 1: làm ít giờ hơn nhưng giữ nguyên lương."
+   },
+   {
+    "id": "q2",
+    "text": "Why do critics question the results of the trials?",
+    "options": [
+     "The trials lasted too long",
+     "The companies were not typical of all workplaces",
+     "The workers were too stressed",
+     "The companies hid their profits"
+    ],
+    "correct": 1,
+    "explain": "Các công ty tham gia chủ yếu là văn phòng và tự nguyện vì đã thích ý tưởng này."
+   },
+   {
+    "id": "q3",
+    "text": "What is the writer's conclusion?",
+    "options": [
+     "It may spread, but in different forms",
+     "It is only a passing fashion",
+     "It should be banned in hospitals",
+     "It will soon replace the five-day week everywhere"
+    ],
+    "correct": 0,
+    "explain": "Câu cuối: có thể lan rộng nhưng khó giống nhau ở mọi ngành."
+   }
+  ]
+ },
+ {
+  "id": "memory",
+  "title": "Why we forget, and how to remember",
+  "level": "B2",
+  "text": "Most of what we learn disappears quickly. In the 1880s the German psychologist Hermann Ebbinghaus tested his own memory by learning lists of meaningless syllables. He found that he forgot a large part of them within a day, and that the rate of forgetting then slowed down.\n\nHe also noticed something encouraging. Each time he went back to a list, he needed less time to learn it again, and the memory lasted longer. This is the idea behind spaced repetition: reviewing information at increasing intervals, for example after one day, then three days, then a week.\n\nTesting yourself is another powerful method. Reading your notes again feels comfortable, but it often creates a false sense of knowledge. Trying to recall the answer without looking is harder, and that effort is precisely what strengthens the memory. In other words, if studying feels a little difficult, it is probably working.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "What did Ebbinghaus discover about forgetting?",
+    "options": [
+     "It happens at a constant speed",
+     "It only affects meaningful words",
+     "It is fastest soon after learning",
+     "It starts after a week"
+    ],
+    "correct": 2,
+    "explain": "Quên nhiều trong ngày đầu, sau đó tốc độ quên chậm lại."
+   },
+   {
+    "id": "q2",
+    "text": "What does \"spaced repetition\" involve?",
+    "options": [
+     "Learning several subjects together",
+     "Reviewing at longer and longer intervals",
+     "Studying for many hours in one day",
+     "Reading in a large room"
+    ],
+    "correct": 1,
+    "explain": "Đoạn 2: ôn lại với khoảng cách tăng dần."
+   },
+   {
+    "id": "q3",
+    "text": "Why can rereading notes be misleading?",
+    "options": [
+     "It is only useful for lists",
+     "It takes too much effort",
+     "It makes us feel we know more than we do",
+     "It damages our memory"
+    ],
+    "correct": 2,
+    "explain": "\"a false sense of knowledge\": tưởng là đã biết."
+   }
+  ]
+ },
+ {
+  "id": "night-shift",
+  "title": "The city that works at night",
+  "level": "B1-B2",
+  "text": "While most of the city is asleep, Minh is just starting work. He drives a rubbish truck from ten at night until five in the morning. When he took the job, he thought the smell would be the worst part. In fact, he got used to that in a few days. What he still finds difficult is sleeping during the day, when his neighbours are awake and the sun is shining.\n\nThe job has advantages, though. The streets are empty, the air is cooler, and the pay is better than for day shifts. He also enjoys the friendship within his small team. They have breakfast together after every shift, usually noodles from the same street stall.\n\nMinh wishes people would think a little more about what they throw away. Broken glass in an ordinary bag has injured two of his colleagues this year. \"Just wrap it in newspaper and write 'glass' on it,\" he says. \"It takes ten seconds.\"",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "What does Minh find hardest about his job?",
+    "options": [
+     "Working alone",
+     "Driving in heavy traffic",
+     "The smell of rubbish",
+     "Sleeping in the daytime"
+    ],
+    "correct": 3,
+    "explain": "Đoạn 1: đến giờ vẫn khó ngủ ban ngày."
+   },
+   {
+    "id": "q2",
+    "text": "Which is NOT mentioned as an advantage of the job?",
+    "options": [
+     "Longer holidays",
+     "Good friendships",
+     "Cooler air",
+     "Better pay"
+    ],
+    "correct": 0,
+    "explain": "Bài nêu đường vắng, mát, lương cao hơn và tình đồng đội; không nói đến ngày nghỉ."
+   },
+   {
+    "id": "q3",
+    "text": "What does Minh ask people to do?",
+    "options": [
+     "Put rubbish out earlier",
+     "Throw away less food",
+     "Wrap broken glass and label it",
+     "Recycle newspapers"
+    ],
+    "correct": 2,
+    "explain": "Đoạn cuối: bọc thủy tinh vỡ bằng giấy báo và ghi chữ \"glass\"."
+   }
+  ]
+ },
+ {
+  "id": "passwords",
+  "title": "Why your password is not enough",
+  "level": "B2",
+  "text": "Security experts have repeated the same advice for years: use a long password, and never use it twice. Yet many people still protect their email, bank and shopping accounts with the same few words. When one website is attacked, criminals try the stolen passwords on hundreds of other sites, and it works more often than it should.\n\nA password manager solves part of the problem. It creates a different random password for each account and remembers them all, so you only need to remember one. Some people worry about keeping everything in one place, but for most users the risk is much smaller than that of reusing a weak password.\n\nThe second step is to turn on two-factor authentication, which asks for something you have, such as your phone, as well as something you know. Codes sent by text message are better than nothing, although an app or a physical key is safer. No system is perfect, but criminals usually look for easy targets, and these two steps mean that you are no longer one of them.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "Why is reusing a password dangerous?",
+    "options": [
+     "It is hard to remember",
+     "One attack can open several accounts",
+     "Websites do not allow it",
+     "It makes computers slower"
+    ],
+    "correct": 1,
+    "explain": "Đoạn 1: kẻ xấu thử mật khẩu lộ trên hàng trăm trang khác."
+   },
+   {
+    "id": "q2",
+    "text": "What is the writer's view of password managers?",
+    "options": [
+     "They are too risky to use",
+     "They are only for experts",
+     "They are safer than reusing weak passwords",
+     "They replace two-factor authentication"
+    ],
+    "correct": 2,
+    "explain": "Đoạn 2: với đa số người dùng, rủi ro nhỏ hơn nhiều so với dùng lại mật khẩu yếu."
+   },
+   {
+    "id": "q3",
+    "text": "Which second factor does the text describe as less safe?",
+    "options": [
+     "Text message codes",
+     "None of them",
+     "A physical key",
+     "An app"
+    ],
+    "correct": 0,
+    "explain": "\"better than nothing, although an app or a physical key is safer\"."
+   }
+  ]
+ },
+ {
+  "id": "slow-travel",
+  "title": "The case for slow travel",
+  "level": "B2",
+  "text": "A typical holiday today looks like a race: four cities in six days, with a photograph at every famous building. Travellers return home with full phones and empty batteries, in both senses of the word. Slow travel is a reaction to this. Instead of seeing as much as possible, you stay longer in one place and try to live a little like the people there.\n\nThis does not necessarily mean spending more. Renting a room for two weeks is often cheaper per night than a hotel, and cooking food from a local market costs less than eating in tourist restaurants. Fewer flights also mean less pollution.\n\nSlow travel is not for everyone. People with only a few days off may reasonably want to make the most of them. Still, even a short trip can be planned differently: choose one neighbourhood rather than the whole country, leave an afternoon free, and allow yourself to get lost. The moments people remember years later are rarely the ones on the schedule.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "What does the writer mean by \"empty batteries, in both senses of the word\"?",
+    "options": [
+     "Travellers forgot their chargers",
+     "Both the phones and the travellers are exhausted",
+     "The phones are old",
+     "Hotels have no electricity"
+    ],
+    "correct": 1,
+    "explain": "Chơi chữ: điện thoại hết pin và người cũng kiệt sức."
+   },
+   {
+    "id": "q2",
+    "text": "Why might slow travel be cheaper?",
+    "options": [
+     "Longer stays and home cooking cost less",
+     "Locals pay for the food",
+     "Flights are free",
+     "Museums give discounts"
+    ],
+    "correct": 0,
+    "explain": "Đoạn 2: thuê dài ngày rẻ hơn theo đêm và tự nấu tiết kiệm hơn."
+   },
+   {
+    "id": "q3",
+    "text": "What advice is given for short trips?",
+    "options": [
+     "Avoid travelling at all",
+     "Focus on one area and leave some free time",
+     "Visit as many places as possible",
+     "Plan every hour carefully"
+    ],
+    "correct": 1,
+    "explain": "Đoạn cuối: chọn một khu, để trống một buổi chiều."
+   }
+  ]
+ },
+ {
+  "id": "bees",
+  "title": "Small insects, big business",
+  "level": "B2",
+  "text": "Bees are best known for honey, but their most valuable work is something we hardly notice. As they fly from flower to flower, they carry pollen that allows plants to produce fruit and seeds. Apples, almonds, coffee and many vegetables depend at least partly on bees and other insects.\n\nIn many regions the number of wild bees has fallen. There is no single cause. Farmland has replaced the wild flowers they feed on, some chemicals harm them, and diseases spread quickly between colonies. A warmer climate can also make flowers open before the bees are active.\n\nFarmers in some countries now pay beekeepers to bring hives to their fields, which shows how much a service that used to be free is really worth. Ordinary people can help as well. A few pots of flowering plants on a balcony, or a corner of a garden left untidy, can provide food and shelter. Bees, it turns out, do not mind a mess.",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "What is the bees' most valuable work, according to the text?",
+    "options": [
+     "Cleaning the air",
+     "Producing honey",
+     "Killing harmful insects",
+     "Carrying pollen between plants"
+    ],
+    "correct": 3,
+    "explain": "Đoạn 1: việc đáng giá nhất là thụ phấn, không phải mật ong."
+   },
+   {
+    "id": "q2",
+    "text": "What does the text say about the fall in bee numbers?",
+    "options": [
+     "It has already stopped",
+     "It has several causes",
+     "It affects only one country",
+     "It is caused only by chemicals"
+    ],
+    "correct": 1,
+    "explain": "\"There is no single cause\": có nhiều nguyên nhân."
+   },
+   {
+    "id": "q3",
+    "text": "Why does the writer mention farmers paying beekeepers?",
+    "options": [
+     "To explain how honey is sold",
+     "To complain about food prices",
+     "To advertise a new job",
+     "To show the real value of pollination"
+    ],
+    "correct": 3,
+    "explain": "Dịch vụ trước đây miễn phí nay phải trả tiền, cho thấy giá trị thật của nó."
+   }
+  ]
+ }
+]

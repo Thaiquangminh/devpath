@@ -5,15 +5,18 @@ namespace DevPath.Api.Data.Repository;
 
 public sealed class CommentRepository(NpgsqlDataSource source) : ICommentRepository
 {
-    public async Task<List<Comment>> GetAsync(string topic, int day)
+    public async Task<List<Comment>> GetAsync(string topic, int day, int limit)
     {
         await using var cmd = source.CreateCommand("""
-            SELECT c.id, c.user_id, u.display_name, c.body, c.created_at
-            FROM comments c JOIN users u ON u.id = c.user_id
-            WHERE c.topic_id = $1 AND c.day = $2 ORDER BY c.created_at
+            SELECT * FROM (
+                SELECT c.id, c.user_id, u.display_name, c.body, c.created_at
+                FROM comments c JOIN users u ON u.id = c.user_id
+                WHERE c.topic_id = $1 AND c.day = $2 ORDER BY c.created_at DESC, c.id DESC LIMIT $3
+            ) latest ORDER BY created_at, id
             """);
         cmd.Parameters.AddWithValue(topic);
         cmd.Parameters.AddWithValue(day);
+        cmd.Parameters.AddWithValue(limit);
         await using var r = await cmd.ExecuteReaderAsync();
         var result = new List<Comment>();
         while (await r.ReadAsync()) result.Add(new Comment(r.GetInt64(0), r.GetInt32(1), r.GetString(2), r.GetString(3), r.GetDateTime(4)));
@@ -48,15 +51,5 @@ public sealed class CommentRepository(NpgsqlDataSource source) : ICommentReposit
         await using var cmd = source.CreateCommand("DELETE FROM comments WHERE id = $1");
         cmd.Parameters.AddWithValue(id);
         await cmd.ExecuteNonQueryAsync();
-    }
-
-    public async Task<Dictionary<int, int>> CountAsync(string topic)
-    {
-        await using var cmd = source.CreateCommand("SELECT day, count(*)::int FROM comments WHERE topic_id = $1 GROUP BY day");
-        cmd.Parameters.AddWithValue(topic);
-        await using var r = await cmd.ExecuteReaderAsync();
-        var result = new Dictionary<int, int>();
-        while (await r.ReadAsync()) result[r.GetInt32(0)] = r.GetInt32(1);
-        return result;
     }
 }

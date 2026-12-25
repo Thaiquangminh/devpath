@@ -1,0 +1,65 @@
+/* Miu: chuyển động. Chỉ dùng transform và opacity. */
+.miu{display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.miu *{transform-box:fill-box}
+.miu-tail{transform-origin:0% 60%;animation:miu-tail 2.6s ease-in-out infinite}
+@keyframes miu-tail{50%{transform:rotate(-14deg)}}
+.miu-eyes{transform-origin:center;animation:miu-blink 5s infinite}
+@keyframes miu-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.miu-ear-r{transform-origin:20% 90%;animation:miu-ear 7s infinite}
+@keyframes miu-ear{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(12deg)}94%{transform:rotate(-4deg)}}
+.miu-head{transform-origin:50% 90%}
+.miu-idle .miu-head{animation:miu-breathe 4s ease-in-out infinite}
+@keyframes miu-breathe{50%{transform:translateY(1.5px) rotate(-1.5deg)}}
+.miu-happy .miu-all{transform-origin:50% 100%;animation:miu-hop .8s var(--spring) infinite}
+@keyframes miu-hop{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-8px) scale(.97,1.03)}60%{transform:translateY(0) scale(1.04,.96)}}
+.miu-cheer .miu-all{transform-origin:50% 100%;animation:miu-jump 1s var(--spring) infinite}
+@keyframes miu-jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(-3deg)}70%{transform:translateY(0) scale(1.05,.95)}}
+.miu-arm-l{transform-origin:100% 100%;animation:miu-wave-l .5s ease-in-out infinite alternate}
+.miu-arm-r{transform-origin:0% 100%;animation:miu-wave-r .5s ease-in-out infinite alternate}
+@keyframes miu-wave-l{to{transform:rotate(-25deg) translateY(-3px)}}
+@keyframes miu-wave-r{to{transform:rotate(25deg) translateY(-3px)}}
+.miu-wave .miu-arm-l{animation:none}
+.miu-wave .miu-head{animation:miu-tilt 2.4s ease-in-out infinite}
+.miu-spark{animation:miu-twinkle 1s ease-in-out infinite alternate;transform-origin:center}
+@keyframes miu-twinkle{from{opacity:.4;transform:scale(.8)}to{opacity:1;transform:scale(1.1)}}
+.miu-sleep .miu-head{animation:miu-breathe 3.6s ease-in-out infinite}
+.miu-sleep .miu-tail{animation-duration:6s}
+.miu-zzz text{animation:miu-z 2.4s ease-in-out infinite;opacity:0}
+.miu-zzz text+text{animation-delay:1.2s}
+@keyframes miu-z{0%{opacity:0;transform:translate(0,4px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+.miu-think .miu-head{animation:miu-tilt 3s ease-in-out infinite}
+@keyframes miu-tilt{50%{transform:rotate(-6deg)}}
+.miu-dots circle{animation:miu-dot 1.4s ease-in-out infinite;opacity:.25}
+.miu-dots circle:nth-child(2){animation-delay:.2s}.miu-dots circle:nth-child(3){animation-delay:.4s}
+@keyframes miu-dot{40%{opacity:1}}
+.miu-sad .miu-ear-l{transform-origin:80% 90%;transform:rotate(-14deg)}.miu-sad .miu-ear-r{animation:none;transform:rotate(14deg)}
+.miu-sad .miu-tail{animation-duration:5s}
+.miu-mouth-talk{transform-origin:center;animation:miu-mouth .28s ease-in-out infinite alternate}
+@keyframes miu-mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+.miu-poke .miu-all{animation:miu-boing .6s var(--spring)}
+@keyframes miu-boing{30%{transform:translateY(-12px) scale(1.05)}60%{transform:translateY(0) scale(1.08,.92)}}
+
+/* Miu và bóng thoại */
+.miu-says{display:flex;align-items:flex-end;gap:12px}
+.miu-says .miu{flex:none}
+.bubble-say{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:0 3px 0 var(--line);font-weight:700;margin-bottom:18px;animation:say .45s var(--spring) both .15s}
+.bubble-say::before{content:'';position:absolute;left:-10px;bottom:16px;width:16px;height:16px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);border-radius:0 0 0 4px}
+@keyframes say{from{opacity:0;transform:translateX(-8px) scale(.9)}}
+.miu-says.center{flex-direction:column;align-items:center;text-align:center}
+.miu-says.center .bubble-say{margin:0}
+.miu-says.center .bubble-say::before{left:calc(50% - 8px);top:-10px;bottom:auto;transform:rotate(135deg)}
+.miu-enter{animation:miu-enter .7s var(--spring) both}
+@keyframes miu-enter{from{opacity:0;transform:translateY(24px) scale(.8)}}
+.miu-loading{display:flex;flex-direction:column;align-items:center;gap:8px;padding:48px 0;color:var(--muted);font-weight:800}
+.hello .date{display:block;margin-top:4px;font-weight:700;font-size:.8rem}
+
+/* Miu cổ vũ: ló ra từ mép phải màn hình rồi thụt vào */
+.cheer-pop{position:fixed;right:-6px;bottom:calc(var(--tabbar-h) + 88px + env(safe-area-inset-bottom));z-index:85;display:flex;align-items:flex-end;gap:4px;pointer-events:none;animation:cheer-in 1.7s var(--ease) both}
+.cheer-pop.combo{animation-duration:2.6s}
+.cheer-pop .bubble-say{margin-bottom:26px;animation:none;font-size:.95rem;white-space:nowrap;padding:8px 14px}
+.cheer-pop .bubble-say::before{left:auto;right:-10px;transform:rotate(225deg)}
+.cheer-pop.combo .bubble-say{background:var(--sun);border-color:var(--sun-ledge);color:#3b2600;box-shadow:0 3px 0 var(--sun-ledge)}
+.cheer-pop.combo .bubble-say::before{background:var(--sun);border-color:var(--sun-ledge)}
+@keyframes cheer-in{0%{transform:translateX(110%)}12%,84%{transform:translateX(0)}100%{transform:translateX(115%)}}
+@media(min-width:1024px){.cheer-pop{bottom:24px}}
+@media(prefers-reduced-motion:reduce){.cheer-pop{animation:none!important}}

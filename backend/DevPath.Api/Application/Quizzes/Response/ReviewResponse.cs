@@ -16,3 +16,6 @@ public record ReviewAnswerResponse(int Box, DateOnly Due);
 /// <param name="Due">Số câu đã ôn trước đây và đến hạn hôm nay.</param>
 /// <param name="Fresh">Số câu chưa ôn lần nào.</param>
 public record ReviewSummaryResponse(string TopicId, string Title, int Due, int Fresh);
+
+/// <summary>Câu từng làm sai, kèm chủ đề (trang "Câu sai của tôi" gộp mọi chủ đề).</summary>
+public record MistakeResponse(string TopicId, string TopicTitle, ReviewQuestionResponse Question);

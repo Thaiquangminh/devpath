@@ -25,17 +25,19 @@ public sealed class StatsService(ITopicCatalog catalog, ILearningStateService le
         var topics = new List<TopicStatsResponse>();
         var titles = new Dictionary<(string, string), string>();
         var allAttempts = new List<Attempt>();
-        foreach (var topic in catalog.All.Where(t => t.Status == "ready"))
+        var states = await learning.GetAllAsync();
+        var byTopic = activity.ToLookup(a => a.TopicId);
+        foreach (var topic in catalog.All)
         {
-            var state = await learning.GetAsync(topic);
+            if (!states.TryGetValue(topic.Id, out var state)) continue;
             foreach (var n in state.Nodes) titles[(topic.Id, n.Id)] = n.Day is null ? n.Title : $"Ngày {n.Day}. {n.Title}";
             allAttempts.AddRange(state.Attempts);
             var lessons = state.Nodes.Where(n => n.Type == "day").ToList();
-            var last = activity.LastOrDefault(a => a.TopicId == topic.Id)?.CreatedAt;
+            var last = byTopic[topic.Id].LastOrDefault()?.CreatedAt;
             var doneHere = lessons.Count(n => n.Status == "done");
             // Tốc độ: số bài khác nhau có tick trong 14 ngày qua, quy ra mỗi tuần
             var since = DateTime.UtcNow.AddDays(-14);
-            var perWeek = activity.Where(a => a.TopicId == topic.Id && a.Kind != "quiz" && a.CreatedAt >= since)
+            var perWeek = byTopic[topic.Id].Where(a => a.Kind != "quiz" && a.CreatedAt >= since)
                 .Select(a => a.Ref).Distinct().Count() / 2.0;
             var remaining = lessons.Count - doneHere;
             DateOnly? finish = perWeek > 0 && remaining > 0 ? today.AddDays((int)Math.Ceiling(remaining / perWeek * 7)) : null;
@@ -67,16 +69,9 @@ public sealed class StatsService(ITopicCatalog catalog, ILearningStateService le
         var now = DateTime.UtcNow;
         var today = DateOnly.FromDateTime(now + offset);
         // Chuỗi ngày dài nhất có thể tính được trong 400 ngày là đủ cho bảng xếp hạng
-        var rows = await users.ActivitySinceAsync(now.AddDays(-400));
+        var rows = await users.ActivitySinceAsync(now.AddDays(-400), now.AddDays(-7), offset);
         return rows
-            .Select(r =>
-            {
-                var days = r.Activity.Select(a => DateOnly.FromDateTime(a + offset)).ToHashSet();
-                return (r.Id, r.DisplayName,
-                    Week: r.Activity.Count(a => a >= now.AddDays(-7)),
-                    Streak: Streaks(days, today).Current,
-                    Active: days.Count(d => d > today.AddDays(-30)));
-            })
+            .Select(r => (r.Id, r.DisplayName, r.Week, Streak: Streaks(r.Days, today).Current, Active: r.Days.Count(d => d > today.AddDays(-30))))
             .OrderByDescending(x => x.Week).ThenByDescending(x => x.Streak).ThenByDescending(x => x.Active).ThenBy(x => x.Id)
             .Select((x, i) => new LeaderboardEntryResponse(i + 1, x.DisplayName, x.Week, x.Streak, x.Active, x.Id == user.Id))
             .ToList();

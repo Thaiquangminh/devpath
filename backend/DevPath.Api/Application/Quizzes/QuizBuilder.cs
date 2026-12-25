@@ -13,11 +13,7 @@ public static class QuizBuilder
     {
         var (pool, take) = Pool(topic, quizId);
         var random = new Random(StableHash($"{topic.Id}|{quizId}|{attempt}"));
-        return pool.OrderBy(_ => random.Next()).Take(take).Select(q =>
-        {
-            var order = Enumerable.Range(0, q.Options.Count).OrderBy(_ => random.Next()).ToList();
-            return new ShuffledQuestion(q, order.Select(i => q.Options[i]).ToList(), order.IndexOf(q.Correct));
-        }).ToList();
+        return pool.OrderBy(_ => random.Next()).Take(take).Select(q => ShuffledQuestion.From(q, random)).ToList();
     }
 
     private static (List<Question> Pool, int Take) Pool(Topic topic, string quizId)

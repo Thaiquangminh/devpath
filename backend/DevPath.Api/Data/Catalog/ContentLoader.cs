@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
 using DevPath.Api.Models.Catalog;
 
@@ -88,11 +90,18 @@ public static class ContentLoader
             var correct = options.FindIndex(l => l.StartsWith("- [x]"));
             if (options.Count < 2 || correct < 0)
                 throw new FormatException($"{file}: câu '{lines[0]}' thiếu lựa chọn hoặc chưa đánh dấu [x]");
+            if (options.Any(o => o.Length <= 6)) throw new FormatException($"{file}: câu '{lines[0]}' có đáp án để trống");
             var explain = string.Join(" ", lines.Where(l => l.StartsWith("> ")).Select(l => l[2..]));
-            list.Add(new Question($"w{week}-{list.Count + 1}", lines[0], options.Select(o => o[6..]).ToList(), correct, explain));
+            var texts = options.Select(o => o[6..]).ToList();
+            // Mã câu theo nội dung, không theo vị trí: thêm, bớt, đổi chỗ câu khác không làm lệch lịch sử thi và lịch ôn
+            var id = $"w{week}-q{Hash($"{lines[0]}\n{texts[correct]}")}";
+            var same = list.Count(q => q.Id == id || q.Id.StartsWith(id + "-"));
+            list.Add(new Question(same == 0 ? id : $"{id}-{same + 1}", lines[0], texts, correct, explain));
         }
         return list;
     }
+
+    private static string Hash(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)), 0, 4).ToLowerInvariant();
 
     private static (Dictionary<string, string> Meta, string Body) Parse(IReadOnlyDictionary<string, string> files, string file)
     {

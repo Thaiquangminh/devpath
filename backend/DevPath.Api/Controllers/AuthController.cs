@@ -57,7 +57,9 @@ public class AuthController(IAuthService service) : ControllerBase
     public async Task<UserResponse> Password(PasswordRequest request)
     {
         var user = await service.ChangePasswordAsync(request);
-        await SignInAsync(user, remember: true);
+        // Giữ lựa chọn "ghi nhớ" lúc đăng nhập
+        var session = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        await SignInAsync(user, session.Properties?.IsPersistent ?? false);
         return service.ToResponse(user);
     }
 

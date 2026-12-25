@@ -1,0 +1,197 @@
+[
+  {
+    "id": "daily",
+    "title": "Đời sống hằng ngày",
+    "level": "B1",
+    "sentences": [
+      "I usually take the bus to work, but today I walked.",
+      "Could you remind me to buy some milk on the way home?",
+      "My neighbour has a small garden full of tomatoes.",
+      "We had dinner at a new restaurant near the river last night.",
+      "I try to go to bed before eleven, but it rarely happens.",
+      "The supermarket is closed on Sunday mornings.",
+      "She spends most of her weekends with her family.",
+      "If the weather is nice, we will have a picnic in the park."
+    ]
+  },
+  {
+    "id": "work",
+    "title": "Công việc và văn phòng",
+    "level": "B1",
+    "sentences": [
+      "Let's schedule a short meeting to discuss the new requirements.",
+      "I'm afraid I can't finish the report by Friday.",
+      "Could you send me the latest version of the presentation?",
+      "Our team is responsible for the mobile version of the app.",
+      "The deadline has been moved to the end of next month.",
+      "Please let me know if you have any questions.",
+      "I have been working on this feature since Monday.",
+      "We need to reduce costs without affecting quality."
+    ]
+  },
+  {
+    "id": "tech",
+    "title": "Công nghệ",
+    "level": "B1",
+    "sentences": [
+      "Remember to back up your files before installing the update.",
+      "The website was slow because the database was overloaded.",
+      "I prefer using keyboard shortcuts instead of the mouse.",
+      "Can you check whether the server is still running?",
+      "Many companies now store their data in the cloud.",
+      "This bug only happens when the user is offline.",
+      "Artificial intelligence is changing the way we write software.",
+      "Turn off notifications if you want to focus on your work."
+    ]
+  },
+  {
+    "id": "travel",
+    "title": "Du lịch",
+    "level": "B1",
+    "sentences": [
+      "Excuse me, how do I get to the nearest subway station?",
+      "I'd like to book a double room for three nights.",
+      "Our flight was delayed for two hours because of the storm.",
+      "Is breakfast included in the price of the room?",
+      "We rented a motorbike and explored the countryside.",
+      "Please keep your passport with you at all times.",
+      "The museum is within walking distance of our hotel.",
+      "I always try some local food when I visit a new city."
+    ]
+  },
+  {
+    "id": "opinion",
+    "title": "Nêu ý kiến",
+    "level": "B2",
+    "sentences": [
+      "In my opinion, working from home saves a lot of time.",
+      "I see your point, but I don't completely agree.",
+      "One advantage of living in a big city is the variety of jobs.",
+      "Social media can be useful, but it can also be addictive.",
+      "I believe everyone should learn at least one foreign language.",
+      "On the other hand, online courses require a lot of self-discipline.",
+      "It depends on the situation and the people involved.",
+      "To be honest, I think the price is too high for what it offers."
+    ]
+  },
+  {
+    "id": "restaurant",
+    "title": "Nhà hàng và gọi món",
+    "level": "B1",
+    "sentences": [
+      "Could we have a table for four by the window, please?",
+      "I'd like the grilled fish with a green salad.",
+      "Is this dish very spicy, or is it suitable for children?",
+      "My soup is a bit cold; could you warm it up?",
+      "Would you like to see the dessert menu?",
+      "We're still waiting for our drinks.",
+      "Could we have the bill, please?",
+      "The food was delicious, but the service was quite slow."
+    ]
+  },
+  {
+    "id": "health",
+    "title": "Sức khỏe và đi khám",
+    "level": "B1",
+    "sentences": [
+      "I've had a headache since yesterday morning.",
+      "How often do you take this medicine?",
+      "You should drink more water and get some rest.",
+      "The doctor told me to avoid coffee for a week.",
+      "I'd like to make an appointment for Thursday afternoon.",
+      "Are you allergic to anything?",
+      "Regular exercise helps you sleep better at night.",
+      "My back hurts when I sit for too long."
+    ]
+  },
+  {
+    "id": "shopping",
+    "title": "Mua sắm và đổi trả",
+    "level": "B1",
+    "sentences": [
+      "Excuse me, do you have this shirt in a larger size?",
+      "I'm just looking around, thank you.",
+      "This jacket was much cheaper online.",
+      "Can I pay by card, or do you only accept cash?",
+      "I'd like to return these shoes because they don't fit.",
+      "Do you still have the receipt?",
+      "The discount ends on Sunday night.",
+      "Everything on this shelf is half price."
+    ]
+  },
+  {
+    "id": "phone",
+    "title": "Gọi điện và nhắn tin",
+    "level": "B1",
+    "sentences": [
+      "Hello, could I speak to Anna, please?",
+      "I'm afraid she's in a meeting at the moment.",
+      "Would you like to leave a message?",
+      "Sorry, the line is bad; could you say that again?",
+      "I'll call you back in about ten minutes.",
+      "Please send me the address by text message.",
+      "You have probably dialled the wrong number.",
+      "Thanks for calling, and have a nice day."
+    ]
+  },
+  {
+    "id": "standup",
+    "title": "Họp hằng ngày của đội phần mềm",
+    "level": "B1-B2",
+    "sentences": [
+      "Yesterday I finished the login page and fixed two small bugs.",
+      "Today I'm going to write tests for the payment service.",
+      "I'm blocked because I don't have access to the database.",
+      "Can someone review my pull request before lunch?",
+      "The build failed again, so I'm looking into it.",
+      "We should move this task to the next sprint.",
+      "Let's discuss the details after the meeting.",
+      "I think we can release the new version on Thursday."
+    ]
+  },
+  {
+    "id": "job-interview",
+    "title": "Phỏng vấn xin việc",
+    "level": "B2",
+    "sentences": [
+      "Could you tell me a little about your previous experience?",
+      "I've been working as a backend developer for three years.",
+      "What I enjoy most is solving difficult problems with a team.",
+      "I once had to deal with a very demanding customer.",
+      "I'm looking for a role where I can keep learning.",
+      "How do you usually handle pressure and tight deadlines?",
+      "What would my first few months look like?",
+      "We'll get back to you by the end of next week."
+    ]
+  },
+  {
+    "id": "news",
+    "title": "Bản tin ngắn",
+    "level": "B2",
+    "sentences": [
+      "Heavy rain has caused flooding in several parts of the city.",
+      "The government plans to build two new hospitals by 2030.",
+      "Scientists have discovered a new species of frog in the mountains.",
+      "Ticket prices are expected to rise at the beginning of next year.",
+      "Thousands of people took part in the charity run on Sunday.",
+      "The company has denied reports that it will close the factory.",
+      "Police are asking anyone with information to contact them.",
+      "Temperatures will drop sharply over the next few days."
+    ]
+  },
+  {
+    "id": "environment",
+    "title": "Môi trường",
+    "level": "B2",
+    "sentences": [
+      "Many cities are trying to reduce the number of cars on the road.",
+      "Planting trees can make streets cooler in summer.",
+      "We throw away far more food than we realise.",
+      "Solar energy has become much cheaper over the last ten years.",
+      "Rising sea levels threaten people who live near the coast.",
+      "Reusing things is usually better than recycling them.",
+      "If everyone made small changes, the result would be huge.",
+      "Clean water should never be taken for granted."
+    ]
+  }
+]

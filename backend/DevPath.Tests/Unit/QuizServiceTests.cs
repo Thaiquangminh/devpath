@@ -1,0 +1,203 @@
+using DevPath.Api.Application.Quizzes.Request;
+using DevPath.Api.Application.Quizzes.Response;
+using DevPath.Api.Exceptions;
+using DevPath.Api.Models.Learning;
+using DevPath.Tests.Support;
+
+namespace DevPath.Tests.Unit;
+
+public class QuizServiceTests
+{
+    private const string T = Sample.TopicId;
+    private static World New() => new(Sample.Topic());
+
+    [Theory]
+    [InlineData(7, true)]
+    [InlineData(6, false)]
+    public async Task Test_tuan_dat_tu_70_phan_tram(int right, bool passed)
+    {
+        var world = New().Finish(1, 2);
+        var result = await world.TakeAsync("week-1", right);
+        Assert.Equal((right, 10, passed), (result.Score, result.Total, result.Passed));
+    }
+
+    [Theory]
+    [InlineData(8, true)]
+    [InlineData(7, false)]
+    public async Task Thi_vuot_can_80_phan_tram(int right, bool passed)
+    {
+        var world = New();
+        var quiz = await world.Quizzes.GetAsync(T, "week-1");
+        Assert.True(quiz.TestOut);
+        Assert.Equal(80, quiz.PassPercent);
+        Assert.Equal(passed, (await world.TakeAsync("week-1", right)).Passed);
+    }
+
+    [Theory]
+    [InlineData("week-2")]
+    [InlineData("big-4")]
+    [InlineData("final")]
+    public async Task Khong_vuot_duoc_tuan_sau_test_lon_va_test_cuoi(string quizId)
+    {
+        var world = New();
+        await Assert.ThrowsAsync<LockedException>(() => world.Quizzes.GetAsync(T, quizId));
+        await Assert.ThrowsAsync<LockedException>(() => world.Quizzes.SubmitAsync(T, quizId, new SubmitQuizRequest(1, new())));
+        Assert.Empty(world.Attempts);
+    }
+
+    [Theory]
+    [InlineData("day-1")]
+    [InlineData("week-9")]
+    [InlineData("linh-tinh")]
+    public async Task Ma_test_khong_co_thi_404(string quizId) =>
+        await Assert.ThrowsAsync<NotFoundException>(() => New().Quizzes.GetAsync(T, quizId));
+
+    [Fact]
+    public async Task Nop_lai_de_cu_bi_tu_choi_va_de_moi_co_so_lan_ke_tiep()
+    {
+        var world = New().Finish(1, 2);
+        await world.TakeAsync("week-1", 3);
+        await Assert.ThrowsAsync<ConflictException>(() => world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(1, new())));
+        await Assert.ThrowsAsync<ConflictException>(() => world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(5, new())));
+        Assert.Equal(2, (await world.Quizzes.GetAsync(T, "week-1")).AttemptNo);
+    }
+
+    [Fact]
+    public async Task Bo_trong_tinh_la_sai_va_dap_an_la_khong_duoc_diem()
+    {
+        var world = New().Finish(1, 2);
+        var result = await world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(1, new() { ["w1-1"] = 99, ["khong-co"] = 0 }));
+        Assert.Equal(0, result.Score);
+        Assert.False(result.Passed);
+    }
+
+    [Fact]
+    public async Task On_tap_chi_gom_tuan_da_hoc_xong_hoac_da_thi()
+    {
+        Assert.Empty(await New().Quizzes.GetReviewAsync(T));
+        var pool = await New().Finish(1, 2).Quizzes.GetReviewAsync(T);
+        Assert.Equal(12, pool.Count);
+        Assert.All(pool, q => Assert.Equal(1, q.Week));
+    }
+
+    [Fact]
+    public async Task Cau_sai_khi_thi_vao_danh_sach_cau_sai()
+    {
+        var world = New().Finish(1, 2);
+        await world.TakeAsync("week-1", 7);
+        var mistakes = await world.Quizzes.GetMistakesAsync();
+        Assert.Equal(3, mistakes.Count);
+        Assert.All(mistakes, m => Assert.True(m.Question.StillWrong));
+    }
+
+    [Fact]
+    public async Task On_dung_thi_len_hop_on_sai_thi_ve_hop_0()
+    {
+        var world = New().Finish(1, 2);
+        var right = await world.Quizzes.AnswerReviewAsync(T, "w1-1", new ReviewAnswerRequest(true, World.Today));
+        Assert.Equal((0, World.Today.AddDays(1)), (right.Box, right.Due));
+        Assert.Equal(1, (await world.Quizzes.AnswerReviewAsync(T, "w1-1", new ReviewAnswerRequest(true, World.Today))).Box);
+        var wrong = await world.Quizzes.AnswerReviewAsync(T, "w1-1", new ReviewAnswerRequest(false, World.Today));
+        Assert.Equal((0, World.Today), (wrong.Box, wrong.Due));
+    }
+
+    [Fact]
+    public async Task Khong_on_duoc_cau_cua_tuan_chua_hoc()
+    {
+        var world = New().Finish(1, 2);
+        await Assert.ThrowsAsync<NotFoundException>(() => world.Quizzes.AnswerReviewAsync(T, "w2-1", new ReviewAnswerRequest(true, World.Today)));
+        await Assert.ThrowsAsync<BadRequestException>(() => world.Quizzes.AnswerReviewAsync(T, "w1-1", new ReviewAnswerRequest(true, World.Today.AddDays(5))));
+    }
+
+    [Fact]
+    public async Task On_lai_dung_thi_cau_roi_khoi_muc_dang_sai()
+    {
+        var world = New().Finish(1, 2);
+        await world.TakeAsync("week-1", 9);
+        var id = Assert.Single(await world.Quizzes.GetMistakesAsync()).Question.Id;
+        await world.Quizzes.AnswerReviewAsync(T, id, new ReviewAnswerRequest(true, World.Today));
+        Assert.DoesNotContain(await world.Quizzes.GetMistakesAsync(), m => m.Question.StillWrong);
+    }
+
+    [Fact]
+    public async Task Cau_on_lai_dung_van_o_danh_sach_nhung_khong_con_dang_sai_sai_lai_thi_quay_lai()
+    {
+        var world = New().Finish(1, 2);
+        await world.TakeAsync("week-1", 9);
+        var id = Assert.Single(await world.Quizzes.GetMistakesAsync()).Question.Id;
+        await world.Quizzes.AnswerReviewAsync(T, id, new ReviewAnswerRequest(true, World.Today));
+        Assert.False(Assert.Single(await world.Quizzes.GetMistakesAsync()).Question.StillWrong);
+        await world.Quizzes.AnswerReviewAsync(T, id, new ReviewAnswerRequest(false, World.Today));
+        Assert.True(Assert.Single(await world.Quizzes.GetMistakesAsync()).Question.StillWrong);
+    }
+
+    [Fact]
+    public async Task On_dung_roi_thi_lai_sai_thi_tinh_theo_lan_thi_moi_hon()
+    {
+        var world = New().Finish(1, 2);
+        await world.Quizzes.AnswerReviewAsync(T, "w1-1", new ReviewAnswerRequest(true, World.Today));
+        Assert.Empty(await world.Quizzes.GetMistakesAsync());
+        await world.TakeAsync("week-1", 0);
+        var question = (await world.Quizzes.GetReviewAsync(T)).Single(q => q.Id == "w1-1");
+        Assert.Equal(world.Attempts[0].Wrong.Contains("w1-1"), question.StillWrong);
+    }
+
+    [Fact]
+    public async Task Cau_bo_trong_khi_thi_cung_la_cau_sai()
+    {
+        var world = New().Finish(1, 2);
+        await world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(1, new()));
+        Assert.Equal(10, (await world.Quizzes.GetMistakesAsync()).Count);
+    }
+
+    [Fact]
+    public async Task Cau_moi_on_sai_chua_tung_thi_van_vao_danh_sach_cau_sai()
+    {
+        var world = New().Finish(1, 2);
+        await world.Quizzes.AnswerReviewAsync(T, "w1-3", new ReviewAnswerRequest(false, World.Today));
+        var mistake = Assert.Single(await world.Quizzes.GetMistakesAsync());
+        Assert.Equal(("w1-3", 1, true), (mistake.Question.Id, mistake.Question.Wrong, mistake.Question.StillWrong));
+    }
+
+    /// <summary>Dòng lịch ôn ghi bởi bản cũ không có last_correct.</summary>
+    [Theory]
+    [InlineData(1, false)]
+    [InlineData(0, true)]
+    public async Task Lich_on_ban_cu_hop_0_khong_ro_dung_sai_thi_coi_la_sai(int box, bool stillWrong)
+    {
+        var world = New().Finish(1, 2);
+        world.Cards["w1-2"] = new ReviewCard(T, "w1-2", box, World.Today, null, world.Tick());
+        Assert.Equal(stillWrong, (await world.Quizzes.GetReviewAsync(T)).Single(q => q.Id == "w1-2").StillWrong);
+    }
+
+    [Fact]
+    public async Task So_lan_thi_bi_nhay_thi_lan_ke_tiep_la_lon_nhat_cong_1()
+    {
+        var world = New().Finish(1, 2);
+        world.Attempts.Add(("week-1", 7, 1, 10, false, new(), [], world.Tick()));
+        Assert.Equal(8, (await world.Quizzes.GetAsync(T, "week-1")).AttemptNo);
+        await world.TakeAsync("week-1", 10);
+        Assert.Equal(9, (await world.Quizzes.GetAsync(T, "week-1")).AttemptNo);
+    }
+
+    [Fact]
+    public async Task Chi_luu_dap_an_cua_cau_co_trong_de()
+    {
+        var world = New().Finish(1, 2);
+        var quiz = await world.Quizzes.GetAsync(T, "week-1");
+        var answers = World.Answer(quiz.Questions, 10);
+        for (var i = 0; i < 500; i++) answers[$"rac-{i}"] = i;
+        await world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(1, answers));
+        Assert.Equal(10, world.Attempts[0].Answers.Count);
+    }
+
+    [Fact]
+    public async Task Tong_ket_on_tap_dem_cau_den_han()
+    {
+        var world = New().Finish(1, 2);
+        await world.Quizzes.AnswerReviewAsync(T, "w1-1", new ReviewAnswerRequest(false, World.Today));
+        await world.Quizzes.AnswerReviewAsync(T, "w1-2", new ReviewAnswerRequest(true, World.Today));
+        var due = Assert.Single(await world.Quizzes.GetReviewSummaryAsync(World.Today));
+        Assert.Equal((1, 10), (due.Due, due.Fresh));
+    }
+}

@@ -19,5 +19,13 @@ public sealed class ConflictException(string message) : BaseException(StatusCode
 public sealed class UnauthorizedException(string? message = null)
     : BaseException(StatusCodes.Status401Unauthorized, message ?? "Bạn cần đăng nhập.");
 
-public sealed class ForbiddenException()
-    : BaseException(StatusCodes.Status403Forbidden, "Bạn không có quyền làm việc này.");
+public sealed class ForbiddenException(string? message = null)
+    : BaseException(StatusCodes.Status403Forbidden, message ?? "Bạn không có quyền làm việc này.");
+
+public sealed class TooManyRequestsException(string message) : BaseException(StatusCodes.Status429TooManyRequests, message);
+
+/// <summary>Tính năng cần cấu hình thêm (ví dụ chưa có khóa API của trợ lý).</summary>
+public sealed class UnavailableException(string message) : BaseException(StatusCodes.Status503ServiceUnavailable, message);
+
+/// <summary>Dịch vụ bên ngoài (Anthropic) lỗi hoặc trả về thứ không đọc được.</summary>
+public sealed class UpstreamException(string message) : BaseException(StatusCodes.Status502BadGateway, message);

@@ -1,0 +1,19 @@
+---
+title: Bài test lớn: thiết kế và bắt lỗi mạng
+---
+
+<!-- exercise -->
+Thời gian 90 phút. Viết câu trả lời, vẽ sơ đồ khi cần.
+1. Thiết kế mạng cho CatHub trên một VPC: 2 AZ, load balancer, ứng dụng chạy container (tối đa 400 pod, mỗi pod một IP), PostgreSQL, Redis, gọi ra một cổng thanh toán. Nêu CIDR từng subnet, bảng định tuyến và luật tường lửa.
+2. Người dùng báo "web chậm". Bạn chỉ có `curl`, `dig`, `mtr`. Viết các lệnh theo thứ tự và cách kết luận từ mỗi kết quả.
+3. Giải thích toàn bộ gói tin từ lúc gõ `https://cathub.vn/cats` tới byte HTML đầu tiên, có đếm RTT, cho hai trường hợp: lần đầu và lần thứ hai sau 10 giây.
+4. Ứng dụng gọi API đối tác qua NAT Gateway. Giờ cao điểm lỗi `Cannot assign requested address` hoặc hết giờ khi mở kết nối. Chẩn đoán và sửa.
+5. Bạn phải chuyển `api.cathub.vn` sang nhà cung cấp khác, không gián đoạn. Viết kế hoạch theo giờ.
+
+<!-- answer -->
+Tự chấm 20 điểm, mỗi câu 4 điểm, đạt từ 14.
+1. Ứng dụng: ít nhất /23 mỗi AZ, tốt hơn /22 (400 pod có thể dồn về một AZ khi AZ kia hỏng, cộng thêm lúc phát hành). Công khai /26 trở lên cho load balancer và NAT. Dữ liệu /26, không có đường ra Internet. Mỗi AZ một NAT. Luật tham chiếu theo security group. Không chồng dải với mạng khác.
+2. `dig` (DNS nhanh, đúng IP không) → `curl -w` tách giai đoạn → nếu `connect` lâu thì `mtr`; nếu `appconnect` lâu thì TLS; nếu `starttransfer` lâu thì server; nếu `total` lâu thì kích thước hoặc băng thông. So từ hai mạng khác nhau.
+3. Lần đầu: DNS, 1 RTT TCP, 1 RTT TLS 1.3, 1 RTT request, tức 3 RTT cộng DNS và thời gian server. Lần hai: DNS còn cache, kết nối còn mở, chỉ 1 RTT; nếu có `Cache-Control` còn hiệu lực thì 0. Có nêu ARP và gateway thì cộng điểm.
+4. Cạn cổng nguồn do mở kết nối mới liên tục. Kiểm tra số `TIME_WAIT` (`ss -s`) và chỉ số `ErrorPortAllocation` của NAT Gateway. Sửa: dùng lại kết nối (`IHttpClientFactory`), bật keepalive, HTTP/2; thêm IP cho NAT Gateway là tạm.
+5. Có: hạ TTL trước ít nhất một TTL cũ, kiểm tra bằng `--resolve`, chứng chỉ sẵn ở nơi mới, chạy song song, đồng bộ dữ liệu, tiêu chí và cách quay lui, giữ nơi cũ nhiều ngày, theo dõi lưu lượng còn sót.

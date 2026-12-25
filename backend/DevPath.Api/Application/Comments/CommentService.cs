@@ -12,20 +12,20 @@ namespace DevPath.Api.Application.Comments;
 public sealed class CommentService(ITopicCatalog catalog, ILearningStateService learning, ICommentRepository repository, ICurrentUser user)
     : ICommentService
 {
-    private const int MaxLength = 2000;
+    private const int MaxLength = 2000, MaxShown = 200;
 
     public async Task<List<CommentResponse>> GetAsync(string topicId, int day)
     {
-        var topic = await RequireOpenAsync(topicId, day);
-        return (await repository.GetAsync(topic, day)).Select(ToResponse).ToList();
+        var (topic, _) = await learning.RequireOpenAsync(catalog, topicId, day);
+        return (await repository.GetAsync(topic.Id, day, MaxShown)).Select(ToResponse).ToList();
     }
 
     public async Task<CommentResponse> AddAsync(string topicId, int day, string? body)
     {
-        var topic = await RequireOpenAsync(topicId, day);
+        var (topic, _) = await learning.RequireOpenAsync(catalog, topicId, day);
         var text = (body ?? "").Trim();
         if (text.Length is 0 or > MaxLength) throw new BadRequestException($"Bình luận dài 1–{MaxLength} ký tự.");
-        return ToResponse(await repository.AddAsync(user.Id, topic, day, text));
+        return ToResponse(await repository.AddAsync(user.Id, topic.Id, day, text));
     }
 
     public async Task DeleteAsync(long id)
@@ -33,14 +33,6 @@ public sealed class CommentService(ITopicCatalog catalog, ILearningStateService 
         var found = await repository.FindAsync(id) ?? throw new NotFoundException();
         if (found.UserId != user.Id && !user.IsAdmin) throw new ForbiddenException();
         await repository.DeleteAsync(id);
-    }
-
-    private async Task<string> RequireOpenAsync(string topicId, int day)
-    {
-        var topic = catalog.GetReady(topicId);
-        var node = (await learning.GetAsync(topic)).Nodes.FirstOrDefault(n => n.Id == $"day-{day}") ?? throw new NotFoundException();
-        if (node.Status == "locked") throw new LockedException();
-        return topic.Id;
     }
 
     private CommentResponse ToResponse(Comment c) =>

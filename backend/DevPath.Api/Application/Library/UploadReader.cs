@@ -37,7 +37,8 @@ public static partial class UploadReader
                 buffer.Write(chunk, 0, n);
             }
             if (raw.Count >= MaxFiles) throw new BadRequestException($"Quá nhiều file (tối đa {MaxFiles}).");
-            try { raw[path] = new UTF8Encoding(false, true).GetString(buffer.ToArray()).TrimStart('\uFEFF'); }
+            // PostgreSQL không lưu được ký tự \0
+            try { if (!raw.TryAdd(path, new UTF8Encoding(false, true).GetString(buffer.ToArray()).TrimStart('\uFEFF').Replace("\0", ""))) throw Duplicate(path); }
             catch (DecoderFallbackException) { throw new BadRequestException($"{path}: file phải lưu dạng UTF-8."); }
         }
 
@@ -77,8 +78,15 @@ public static partial class UploadReader
         if (raw.Keys.Count(p => p == "topic.md" || p.EndsWith("/topic.md")) > 1)
             throw new BadRequestException("Mỗi lần chỉ upload một chủ đề (zip có nhiều file topic.md).");
 
-        var files = raw.ToDictionary(p => p.Key.StartsWith(root) ? p.Key[root.Length..] : p.Key, p => p.Value);
+        var files = new Dictionary<string, string>();
+        foreach (var (path, body) in raw)
+        {
+            var inside = path.StartsWith(root, StringComparison.Ordinal) ? path[root.Length..] : path;
+            if (!files.TryAdd(inside, body)) throw Duplicate(inside);
+        }
         var folder = root.TrimEnd('/').Split('/').Last();
         return new Result(folder.Length == 0 ? null : folder, files);
     }
+
+    private static BadRequestException Duplicate(string path) => new($"{path}: có hai file cùng đường dẫn.");
 }

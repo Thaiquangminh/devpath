@@ -1,4 +1,3 @@
-using DevPath.Api.Models.Learning;
 using Npgsql;
 using NpgsqlTypes;
 
@@ -6,25 +5,13 @@ namespace DevPath.Api.Data.Repository;
 
 public sealed class ProgressRepository(NpgsqlDataSource source) : IProgressRepository
 {
-    public async Task<Dictionary<int, Progress>> GetAsync(int user, string topic)
-    {
-        await using var cmd = source.CreateCommand("SELECT day, theory_done, practice_done, note, bookmarked FROM progress WHERE user_id = $1 AND topic_id = $2");
-        cmd.Parameters.AddWithValue(user);
-        cmd.Parameters.AddWithValue(topic);
-        await using var r = await cmd.ExecuteReaderAsync();
-        var result = new Dictionary<int, Progress>();
-        while (await r.ReadAsync()) result[r.GetInt32(0)] = new Progress(r.GetBoolean(1), r.GetBoolean(2), r.GetString(3), r.GetBoolean(4));
-        return result;
-    }
-
     /// <summary>Tham số null nghĩa là giữ nguyên giá trị cũ.</summary>
     public async Task SaveAsync(int user, string topic, int day, bool? theory, bool? practice, string? note, bool? bookmarked = null)
     {
-        // Một câu lệnh: cập nhật tiến độ, và ghi nhật ký cho phần vừa chuyển từ chưa xong sang xong
-        // (old đọc ảnh chụp trước khi cập nhật vì mọi phần của WITH dùng chung một ảnh chụp).
+        // Một câu lệnh: cập nhật tiến độ, và ghi nhật ký cho phần vừa xong. Mỗi phần chỉ được ghi một lần,
+        // để bỏ tick rồi tick lại không làm tăng thống kê và điểm xếp hạng.
         await using var cmd = source.CreateCommand("""
-            WITH old AS (SELECT theory_done, practice_done FROM progress WHERE user_id = $7 AND topic_id = $1 AND day = $2),
-            up AS (
+            WITH up AS (
                 INSERT INTO progress (user_id, topic_id, day, theory_done, practice_done, note, bookmarked)
                 VALUES ($7, $1, $2, COALESCE($3, false), COALESCE($4, false), COALESCE($5, ''), COALESCE($6, false))
                 ON CONFLICT (user_id, topic_id, day) DO UPDATE SET
@@ -37,11 +24,9 @@ public sealed class ProgressRepository(NpgsqlDataSource source) : IProgressRepos
             )
             INSERT INTO activity (user_id, topic_id, kind, ref)
             SELECT $7, $1, k.kind, 'day-' || $2
-            FROM up LEFT JOIN old ON true
-            CROSS JOIN LATERAL (VALUES
-                ('theory',   up.theory_done   AND NOT COALESCE(old.theory_done, false)),
-                ('practice', up.practice_done AND NOT COALESCE(old.practice_done, false))) AS k(kind, fresh)
-            WHERE k.fresh
+            FROM up CROSS JOIN LATERAL (VALUES ('theory', $3 AND up.theory_done), ('practice', $4 AND up.practice_done)) AS k(kind, ticked)
+            WHERE k.ticked AND NOT EXISTS (
+                SELECT 1 FROM activity a WHERE a.user_id = $7 AND a.topic_id = $1 AND a.kind = k.kind AND a.ref = 'day-' || $2)
             """);
         cmd.Parameters.AddWithValue(topic);
         cmd.Parameters.AddWithValue(day);

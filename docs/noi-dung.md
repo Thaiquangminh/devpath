@@ -22,9 +22,11 @@ Trang **Bài học** có nút **Tải file mẫu** và ô gõ trực tiếp.
 
 Bài tập, đáp án, test đều không bắt buộc. Mỗi phần Test kết thúc một tuần; không có Test thì cứ 7 bài thành một tuần. Upload lại file cùng tên chủ đề sẽ thay toàn bộ nội dung cũ, giữ tiến độ theo số thứ tự bài.
 
+Chỉ quản trị viên thêm, sửa, xóa và tải file bài học.
+
 ## Cách đầy đủ: nhiều file
 
-Bài học nằm trong database. Thêm hoặc sửa bằng trang **Quản lý bài học**, có hiệu lực ngay, không cần khởi động lại. Sửa file trong `content/` trên máy **không** làm đổi bài đã nạp: hãy upload lại.
+Bài học nằm trong database. Thêm hoặc sửa bằng trang **Bài học**, có hiệu lực ngay, không cần khởi động lại. Sửa file trong `content/` trên máy **không** làm đổi bài đã nạp: hãy upload lại.
 
 Upload được:
 - một file `.zip` chứa thư mục chủ đề (tên thư mục là mã chủ đề: chữ thường không dấu, số, gạch ngang);
@@ -85,7 +87,7 @@ Bài lab SQL đặt cạnh file ngày, phải có đủ cặp đề và đáp á
     - [ ] Sai
     > Giải thích
 
-Vị trí đáp án được xáo khi ra đề.
+Vị trí đáp án được xáo khi ra đề. Không để đáp án trống. Lịch sử thi và lịch ôn gắn với **nội dung** câu hỏi, nên thêm, bớt hay đổi chỗ câu đều an toàn; sửa chữ trong câu thì app coi là câu mới, kết quả cũ của câu đó không còn tính.
 
 ## Thêm chủ đề mới
 Tạo thư mục theo cấu trúc trên, nén thành zip rồi upload; đánh số tuần liên tục từ 1 và số ngày không trùng nhau.

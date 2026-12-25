@@ -16,4 +16,7 @@ public interface IQuizService
 
     /// <summary>Số câu cần ôn hôm nay ở từng chủ đề (chỉ chủ đề có câu).</summary>
     Task<List<ReviewSummaryResponse>> GetReviewSummaryAsync(DateOnly today);
+
+    /// <summary>Mọi câu từng làm sai ở mọi chủ đề, câu đang sai và sai nhiều lần đứng trước.</summary>
+    Task<List<MistakeResponse>> GetMistakesAsync();
 }

@@ -3,3 +3,5 @@
 **/obj
 **/dist
 **/.DS_Store
+**/appsettings.Local.json
+.env

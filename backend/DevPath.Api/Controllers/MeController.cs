@@ -28,6 +28,10 @@ public class MeController(ISearchService search, IStatsService stats, INoteServi
     public Task<List<Application.Quizzes.Response.ReviewSummaryResponse>> ReviewSummary([FromQuery] DateOnly today,
         [FromServices] Application.Quizzes.IQuizService quizzes) => quizzes.GetReviewSummaryAsync(today);
 
+    [HttpGet("mistakes")]
+    public Task<List<Application.Quizzes.Response.MistakeResponse>> Mistakes([FromServices] Application.Quizzes.IQuizService quizzes) =>
+        quizzes.GetMistakesAsync();
+
     [HttpGet("notes")]
     public Task<List<NoteResponse>> Notes() => notes.GetAllAsync();
 

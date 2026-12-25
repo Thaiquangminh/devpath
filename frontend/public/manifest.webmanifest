@@ -1,15 +1,16 @@
 {
-  "name": "DevPath · Học theo lộ trình",
-  "short_name": "DevPath",
-  "description": "Học lập trình theo lộ trình, mỗi ngày một bài.",
+  "name": "Miu · Học lập trình và tiếng Anh",
+  "short_name": "Miu",
+  "description": "Học lập trình theo lộ trình và tiếng Anh có trợ lý AI, cùng chú mèo Miu.",
   "lang": "vi",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f4f6fa",
-  "theme_color": "#4f46e5",
+  "background_color": "#f6f4ff",
+  "theme_color": "#6d4aff",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

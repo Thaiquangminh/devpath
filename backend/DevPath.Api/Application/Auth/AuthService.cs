@@ -4,10 +4,12 @@ using DevPath.Api.Application.Auth.Response;
 using DevPath.Api.Data.Repository;
 using DevPath.Api.Exceptions;
 using DevPath.Api.Models.Auth;
+using Microsoft.Extensions.Options;
 
 namespace DevPath.Api.Application.Auth;
 
-public sealed partial class AuthService(IUserRepository users, ICurrentUser current) : IAuthService
+public sealed partial class AuthService(IUserRepository users, ICurrentUser current, IOptions<AuthOptions> options, LoginThrottle throttle)
+    : IAuthService
 {
     [GeneratedRegex("^[a-z0-9_.-]{3,32}$")]
     private static partial Regex UsernameRule();
@@ -15,7 +17,8 @@ public sealed partial class AuthService(IUserRepository users, ICurrentUser curr
     public async Task<AuthStateResponse> StateAsync(int? userId)
     {
         var user = userId is { } id ? await users.GetAsync(id) : null;
-        return new AuthStateResponse(user is null ? null : ToResponse(user), user is not null || await users.AnyAsync());
+        var any = user is not null || await users.AnyAsync();
+        return new AuthStateResponse(user is null ? null : ToResponse(user), any, !any || options.Value.AllowRegister);
     }
 
     public async Task<User> RegisterAsync(RegisterRequest request)
@@ -23,16 +26,26 @@ public sealed partial class AuthService(IUserRepository users, ICurrentUser curr
         var username = Username(request.Username);
         var name = DisplayName(request.DisplayName ?? username);
         var password = NewPassword(request.Password);
+        if (!options.Value.AllowRegister && await users.AnyAsync()) throw new ForbiddenException("Máy chủ này không mở đăng ký. Hãy hỏi người quản trị.");
         return await users.CreateAsync(username, name, PasswordHasher.Hash(password))
                ?? throw new ConflictException("Tên đăng nhập này đã có người dùng.");
     }
 
     public async Task<User> LoginAsync(LoginRequest request)
     {
-        var user = await users.FindAsync((request.Username ?? "").Trim().ToLowerInvariant());
+        var username = (request.Username ?? "").Trim().ToLowerInvariant();
+        if (!UsernameRule().IsMatch(username)) username = "";   // không thể có tài khoản nào tên như vậy
+        throttle.Check(username);
+        var user = await users.FindAsync(username);
         // Luôn kiểm tra băm (kể cả khi không có tài khoản) để thời gian trả lời không tiết lộ tên nào tồn tại
         var ok = PasswordHasher.Verify(request.Password ?? "", user?.PasswordHash ?? PasswordHasher.Dummy);
-        return ok && user is not null ? user : throw new UnauthorizedException("Sai tên đăng nhập hoặc mật khẩu.");
+        if (!ok || user is null)
+        {
+            if (username.Length > 0) throttle.Fail(username);
+            throw new UnauthorizedException("Sai tên đăng nhập hoặc mật khẩu.");
+        }
+        throttle.Clear(username);
+        return user;
     }
 
     public async Task<User> UpdateProfileAsync(ProfileRequest request)
@@ -57,9 +70,6 @@ public sealed partial class AuthService(IUserRepository users, ICurrentUser curr
             throw new BadRequestException("Mật khẩu không đúng.");
         await users.DeleteAsync(user.Id);
     }
-
-    public async Task<bool> IsSessionValidAsync(int userId, int stamp) =>
-        await users.GetAsync(userId) is { } user && user.SessionStamp == stamp;
 
     public UserResponse ToResponse(User user) => new(user.Id, user.Username, user.DisplayName, user.IsAdmin, user.CreatedAt);
 

@@ -1,0 +1,10 @@
+/* Thứ tự: biến → nền → thành phần → Miu → khung (có các luật cho điện thoại, phải đứng sau thành phần) → từng phần của app */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './miu.css';
+@import './layout.css';
+@import './pages.css';
+@import './study.css';
+@import './english.css';
+@import './toeic.css';

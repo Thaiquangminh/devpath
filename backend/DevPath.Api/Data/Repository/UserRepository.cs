@@ -80,6 +80,13 @@ public sealed class UserRepository(NpgsqlDataSource source) : IUserRepository
                      "DELETE FROM activity WHERE user_id = $1",
                      "DELETE FROM review_cards WHERE user_id = $1",
                      "DELETE FROM comments WHERE user_id = $1",
+                     "DELETE FROM cards WHERE user_id = $1",
+                     "DELETE FROM highlights WHERE user_id = $1",
+                     "DELETE FROM vocab_words WHERE user_id = $1",
+                     "DELETE FROM english_log WHERE user_id = $1",
+                     "DELETE FROM english_tests WHERE user_id = $1",
+                     "DELETE FROM toeic_attempts WHERE user_id = $1",
+                     "DELETE FROM mock_attempts WHERE user_id = $1",
                      "DELETE FROM users WHERE id = $1",
                      "UPDATE users SET is_admin = true WHERE id = (SELECT min(id) FROM users) AND NOT EXISTS (SELECT 1 FROM users WHERE is_admin)",
                  })
@@ -91,17 +98,20 @@ public sealed class UserRepository(NpgsqlDataSource source) : IUserRepository
         await batch.ExecuteNonQueryAsync();
     }
 
-    public async Task<List<(int Id, string DisplayName, List<DateTime> Activity)>> ActivitySinceAsync(DateTime since)
+    public async Task<List<(int Id, string DisplayName, int Week, HashSet<DateOnly> Days)>> ActivitySinceAsync(DateTime since, DateTime week, TimeSpan offset)
     {
         await using var cmd = source.CreateCommand("""
-            SELECT u.id, u.display_name, COALESCE(array_agg(a.created_at ORDER BY a.created_at) FILTER (WHERE a.id IS NOT NULL), '{}')
+            SELECT u.id, u.display_name, count(a.id) FILTER (WHERE a.created_at >= $2)::int,
+                COALESCE(array_agg(DISTINCT ((a.created_at AT TIME ZONE 'UTC') + $3)::date) FILTER (WHERE a.id IS NOT NULL), '{}')
             FROM users u LEFT JOIN activity a ON a.user_id = u.id AND a.created_at >= $1
             GROUP BY u.id ORDER BY u.id
             """);
         cmd.Parameters.AddWithValue(since);
+        cmd.Parameters.AddWithValue(week);
+        cmd.Parameters.AddWithValue(offset);
         await using var r = await cmd.ExecuteReaderAsync();
-        var result = new List<(int, string, List<DateTime>)>();
-        while (await r.ReadAsync()) result.Add((r.GetInt32(0), r.GetString(1), r.GetFieldValue<DateTime[]>(2).ToList()));
+        var result = new List<(int, string, int, HashSet<DateOnly>)>();
+        while (await r.ReadAsync()) result.Add((r.GetInt32(0), r.GetString(1), r.GetInt32(2), r.GetFieldValue<DateOnly[]>(3).ToHashSet()));
         return result;
     }
 

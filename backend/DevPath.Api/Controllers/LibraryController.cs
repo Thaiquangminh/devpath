@@ -19,7 +19,9 @@ public class LibraryController(ILibraryService service) : ControllerBase
     public Task<UploadResponse> Upload([FromForm] List<IFormFile> files, [FromForm] string? topicId) =>
         service.UploadAsync(files, topicId);
 
+    /// <summary>Tải cả chủ đề. File có đáp án test và cả bài đang khóa nên chỉ dành cho quản trị viên.</summary>
     [HttpGet("{topicId}/download")]
+    [Authorize(Roles = AuthNames.Admin)]
     public async Task<IActionResult> Download(string topicId)
     {
         var (content, type, name) = await service.ExportAsync(topicId);
