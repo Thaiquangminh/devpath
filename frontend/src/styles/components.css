@@ -104,7 +104,8 @@ select:hover{border-color:var(--accent)}select:disabled{opacity:.5;cursor:not-al
 /* Câu hỏi trắc nghiệm */
 .step{display:flex;align-items:center;gap:14px;margin:22px 0 4px}.step small{white-space:nowrap;font-weight:800;font-size:.92rem}
 .question{margin:14px 0 18px;padding:8px 24px 24px;min-width:0}
-.question h3{font-size:1.2rem;margin:18px 0 14px}
+.question h3{font-size:1.2rem;margin:18px 0 14px}.question-body{margin-bottom:16px}.question-body .prose>:first-child{margin-top:0}
+.question h3 code,.option code,.mistake code,.callout code{background:var(--code);border-radius:6px;padding:1px 5px;font-size:.9em;overflow-wrap:anywhere}
 .option{display:flex;gap:12px;align-items:center;border:2px solid var(--edge);border-radius:14px;padding:11px 14px;margin-top:10px;cursor:pointer;background:var(--card);box-shadow:0 3px 0 var(--edge);font-weight:700;
   transition:transform .08s,box-shadow .08s,border-color .15s,background-color .15s}
 .option:hover{background:var(--soft)}.option:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge)}

@@ -12,9 +12,9 @@ public class QuizBuilderTests
         string.Join("\n", quiz.Select(q => $"{q.Source.Id}:{string.Join("|", q.Options)}:{q.Correct}"));
 
     [Theory]
-    [InlineData("week-2", 10)]
-    [InlineData("big-4", 30)]
-    [InlineData("final", 40)]
+    [InlineData("week-2", 20)]
+    [InlineData("big-4", 50)]
+    [InlineData("final", 60)]
     public void Dung_so_cau_khong_lap_va_lap_lai_duoc(string quizId, int count)
     {
         var quiz = QuizBuilder.Build(Sample.Topic(), quizId, 1);
@@ -44,7 +44,7 @@ public class QuizBuilderTests
     [Fact]
     public void Cach_xao_khong_duoc_doi_giua_cac_phien_ban()
     {
-        var first = QuizBuilder.Build(Sample.Topic(), "week-1", 1).Take(3).Select(q => $"{q.Source.Id}/{q.Correct}");
+        var first = QuizBuilder.Build(Sample.Topic(questions: 12), "week-1", 1).Take(3).Select(q => $"{q.Source.Id}/{q.Correct}");
         Assert.Equal("w1-10/2 w1-8/0 w1-6/3", string.Join(" ", first));
     }
 

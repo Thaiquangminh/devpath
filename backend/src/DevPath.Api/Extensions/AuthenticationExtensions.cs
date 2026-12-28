@@ -46,7 +46,7 @@ public static class AuthenticationExtensions
                     await c.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
                     return;
                 }
-                if (user.IsAdmin != principal.IsInRole(AuthNames.Admin))   // vừa được nhận quyền admin
+                if (user.IsAdmin != principal.IsInRole(AuthNames.Admin))   // vừa được cấp hoặc bị thu quyền admin trong DB
                 {
                     var identity = new ClaimsIdentity(principal.Claims.Where(x => x.Type != ClaimTypes.Role), principal.Identity!.AuthenticationType);
                     if (user.IsAdmin) identity.AddClaim(new Claim(ClaimTypes.Role, AuthNames.Admin));

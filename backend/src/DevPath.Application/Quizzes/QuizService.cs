@@ -19,24 +19,27 @@ public sealed class QuizService(ITopicCatalog catalog, ILearningStateService lea
     {
         var topic = catalog.GetReady(topicId);
         var state = await learning.GetAsync(topic);
-        var node = FindQuizNode(state, quizId);
+        var node = FindQuizNode(topic, state, quizId);
         var testOut = CanTestOut(state.Nodes, node);
         if (node.Status == "locked" && !testOut) throw new LockedException();
 
         var attemptNo = state.NextAttempt(quizId);
         var exam = node.Type is "big" or "final" ? topic.Weeks.First(w => w.Number == node.Week).Exam : null;
         var questions = QuizBuilder.Build(topic, quizId, attemptNo)
-            .Select(q => new QuestionResponse(q.Source.Id, q.Source.Text, q.Options))
+            .Select(q => new QuestionResponse(q.Source.Id, q.Source.Text, q.Options, q.Source.Body))
             .ToList();
-        return new QuizResponse(exam?.Title ?? node.Title, attemptNo, node.Status == "locked", PassPercent(node),
-            node.Status == "done", exam, questions, state.Attempts.Where(a => a.QuizId == quizId).ToList());
+        var history = state.Attempts.Where(a => a.QuizId == quizId).ToList();
+        // Ngày "đã xong" là do tick, không phải do làm trắc nghiệm, nên phải nhìn vào các lần làm
+        var done = node.Type == "day" ? history.Any(a => a.Passed) : node.Status == "done";
+        var title = node.Type == "day" ? $"Trắc nghiệm ngày {node.Day}: {node.Title}" : exam?.Title ?? node.Title;
+        return new QuizResponse(title, attemptNo, node.Status == "locked", PassPercent(node), done, exam, questions, history);
     }
 
     public async Task<QuizResultResponse> SubmitAsync(string topicId, string quizId, SubmitQuizRequest request)
     {
         var topic = catalog.GetReady(topicId);
         var state = await learning.GetAsync(topic);
-        var node = FindQuizNode(state, quizId);
+        var node = FindQuizNode(topic, state, quizId);
         if (node.Status == "locked" && !CanTestOut(state.Nodes, node)) throw new LockedException();
         if (request.AttemptNo != state.NextAttempt(quizId))
             throw new ConflictException("Đề này đã được nộp. Hãy tải lại đề mới.");
@@ -127,7 +130,7 @@ public sealed class QuizService(ITopicCatalog catalog, ILearningStateService lea
             {
                 var card = spaced.GetValueOrDefault(x.Q.Id);
                 return new ReviewQuestionResponse(x.Q.Id, x.Week, x.Q.Text, x.Q.Options, x.Q.Correct, x.Q.Explain,
-                    wrong.GetValueOrDefault(x.Q.Id), StillWrong(last.TryGetValue(x.Q.Id, out var l) ? l : null, card), card?.Box, card?.Due);
+                    wrong.GetValueOrDefault(x.Q.Id), StillWrong(last.TryGetValue(x.Q.Id, out var l) ? l : null, card), card?.Box, card?.Due, x.Q.Body);
             })
             .ToList();
     }
@@ -140,8 +143,10 @@ public sealed class QuizService(ITopicCatalog catalog, ILearningStateService lea
         return card.LastCorrect is { } correct ? !correct : card.Box == 0 && (attempt?.Wrong ?? true);
     }
 
-    private static Node FindQuizNode(LearningState state, string quizId) =>
-        state.Nodes.FirstOrDefault(n => n.Id == quizId && n.Type != "day") ?? throw new NotFoundException();
+    /// <summary>Chặng có bài test: tuần, lớn, cuối khóa, và ngày nào có trắc nghiệm riêng.</summary>
+    private static Node FindQuizNode(Topic topic, LearningState state, string quizId) =>
+        state.Nodes.FirstOrDefault(n => n.Id == quizId && (n.Type != "day" || topic.Weeks.SelectMany(w => w.Days).Any(d => d.Number == n.Day && d.Quiz.Count > 0)))
+        ?? throw new NotFoundException();
 
     // Thi vượt: chỉ áp dụng cho test tuần của tuần đang học dở.
     private static bool CanTestOut(List<Node> nodes, Node node) =>

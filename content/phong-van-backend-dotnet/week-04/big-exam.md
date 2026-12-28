@@ -12,6 +12,58 @@ Nhờ một người bạn hỏi, hoặc tự ghi âm. Mỗi câu nói tối đa
 6. Vẽ luồng xử lý ảnh tải lên: API, lưu trữ, hàng đợi, worker, trạng thái.
 7. Đọc đoạn mã này và nêu mọi vấn đề: `public async void Pay(int id) { var o = _db.Orders.First(x => x.Id == id); _http.PostAsync(_url, null).Wait(); o.Paid = true; _db.SaveChanges(); }`
 
+Bảy câu trên là phần A. Các phần dưới đây làm thêm trong 65 phút, chấm riêng 10 điểm.
+
+**Phần B: đọc mã, tìm lỗi (30 phút).** Mỗi đoạn: nêu lỗi, hậu quả khi chạy thật, cách sửa.
+
+8.
+```csharp
+services.AddSingleton<ReportCache>();          // ReportCache(AppDbContext db)
+services.AddDbContext<AppDbContext>(o => o.UseNpgsql(cs));
+```
+
+9.
+```csharp
+foreach (var order in await db.Orders.ToListAsync())
+    total += (await db.Lines.Where(l => l.OrderId == order.Id).ToListAsync()).Sum(l => l.Price);
+```
+
+10.
+```csharp
+private static readonly Dictionary<int, User> Cache = new();
+public User Get(int id)
+{
+    if (!Cache.ContainsKey(id)) Cache[id] = _repo.LoadAsync(id).Result;
+    return Cache[id];
+}
+```
+
+11.
+```sql
+SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders);  -- orders.customer_id cho phép NULL
+```
+
+12.
+```csharp
+var sql = $"SELECT * FROM products WHERE name ILIKE '%{term}%' ORDER BY {sort}";
+```
+
+**Phần C: tính toán (20 phút).** Ghi cả phép tính.
+
+13. 3.000 request mỗi giây, mỗi request mất 40 ms và giữ kết nối database trong 10 ms. Trung bình bao nhiêu request đang xử lý, bao nhiêu kết nối đang bận?
+14. Máy 8 lõi, thread pool 8 luồng, mỗi request chặn luồng 500 ms. Thông lượng tối đa?
+15. 10.000 lượt đọc mỗi giây, tỉ lệ trúng cache 95%. Database nhận bao nhiêu? Trúng tụt còn 90% thì sao?
+16. Bốn thành phần nối tiếp, mỗi cái 99,9%. Mỗi tháng ngừng tối đa khoảng bao lâu?
+
+**Phần D: đúng hay sai, giải thích một câu (15 phút).**
+
+17. `struct` luôn nằm trên stack.
+18. `async` làm một request chạy nhanh hơn.
+19. Repeatable Read của PostgreSQL chặn được write skew.
+20. Index `(a, b)` phục vụ tốt truy vấn chỉ lọc theo `b`.
+21. Cookie `HttpOnly` chặn được XSS.
+22. `lock` bảo vệ được tài nguyên dùng chung giữa hai máy chủ.
+
 <!-- answer -->
 Tự chấm 10 điểm, đạt khi từ 7 điểm.
 1. (1 điểm) Đủ DNS, TCP, TLS, cân bằng tải, Kestrel, middleware, action, pool kết nối, truy vấn; nêu được một chỗ có thể chậm.
@@ -21,3 +73,26 @@ Tự chấm 10 điểm, đạt khi từ 7 điểm.
 5. (2 điểm) `UPDATE ... WHERE stock > 0` nguyên tử; khóa `FOR UPDATE`; cột phiên bản kèm thử lại; giữ chỗ có thời hạn. So sánh theo mức tranh chấp.
 6. (1 điểm) Lưu file, ghi trạng thái "đang xử lý", gửi thông điệp qua outbox, trả 202; worker idempotent, có dead-letter queue.
 7. (2 điểm) `async void`; `.Wait()` chặn luồng; không kiểm tra mã trả về; đã thanh toán nhưng lưu có thể hỏng; gọi hai lần trả tiền hai lần (thiếu idempotency key, không kiểm tra `Paid`); không kiểm tra đơn của ai; `First` ném lỗi khi không có; dùng API đồng bộ của EF; thiếu `CancellationToken`. Nêu được 5 ý là đủ điểm.
+
+**Chấm phần bổ sung: 10 điểm riêng, đạt khi từ 7.**
+
+**Phần B** (4 điểm, mỗi câu 0,8):
+8. Captive dependency: singleton giữ `DbContext` mãi, dữ liệu cũ, lỗi thao tác đồng thời. Development báo lỗi ngay, Production thì im lặng. Sửa: `ReportCache` nhận `IServiceScopeFactory` hoặc `IDbContextFactory`.
+9. N+1 và tải thừa: mỗi đơn một truy vấn. Sửa: `await db.Lines.SumAsync(l => l.Price)`, một truy vấn (nếu cần lọc theo đơn thì lọc trong cùng câu).
+10. `Dictionary` không an toàn đa luồng; `.Result` chặn luồng; cache không hạn, không giới hạn; sửa hồ sơ xong vẫn trả dữ liệu cũ. Sửa: `IMemoryCache` hoặc `HybridCache`, hàm async.
+11. Một `customer_id` NULL làm kết quả **rỗng**. Dùng `NOT EXISTS`.
+12. SQL injection ở cả `term` và `sort`. `term` đưa vào tham số (`ILIKE '%' || $1 || '%'`), `sort` chọn từ danh sách cho phép.
+
+**Phần C** (3 điểm, mỗi câu 0,75):
+13. 3.000 × 0,04 = **120** request; 3.000 × 0,01 = **30** kết nối.
+14. 8 × (1 ÷ 0,5) = **16** request mỗi giây.
+15. 5% của 10.000 = **500**; 10% = **1.000**, gấp đôi.
+16. 0,999⁴ ≈ 99,6%, khoảng 0,4% của 43.800 phút, gần **3 giờ**.
+
+**Phần D** (3 điểm, mỗi câu 0,5): cả sáu đều **sai**.
+17. Tùy thứ chứa nó: trường của class hay phần tử mảng thì ở heap.
+18. Một request không nhanh hơn; server phục vụ được nhiều request hơn.
+19. Phải dùng Serializable hoặc khóa các dòng đã đọc.
+20. Index sắp theo `a` trước.
+21. Nó chỉ ngăn đọc trộm cookie; mã độc vẫn gửi request được.
+22. `lock` chỉ trong một tiến trình.

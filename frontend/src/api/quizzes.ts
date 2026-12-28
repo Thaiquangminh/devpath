@@ -3,13 +3,13 @@ import { json, localDate, send, write } from '@/lib/http'
 export interface Quiz {
   title: string; attemptNo: number; testOut: boolean; passPercent: number; done: boolean
   exam: { exercise: string; answer: string } | null
-  questions: { id: string; text: string; options: string[] }[]
+  questions: { id: string; text: string; options: string[]; body: string }[]
   history: { score: number; total: number; passed: boolean; createdAt: string }[]
 }
 
 export interface QuizResult { score: number; total: number; passed: boolean; results: { id: string; chosen: number; correct: number; explain: string }[] }
 
-export interface ReviewQuestion { id: string; week: number; text: string; options: string[]; correct: number; explain: string; wrong: number; stillWrong: boolean; box: number | null; due: string | null }
+export interface ReviewQuestion { id: string; week: number; text: string; options: string[]; correct: number; explain: string; wrong: number; stillWrong: boolean; box: number | null; due: string | null; body: string }
 
 export interface ReviewSummary { topicId: string; title: string; due: number; fresh: number }
 

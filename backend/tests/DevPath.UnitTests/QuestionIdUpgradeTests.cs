@@ -17,10 +17,10 @@ public class QuestionIdUpgradeTests
     public async Task Cham_lai_lan_thi_cu_va_doi_ma_cau()
     {
         // Bản cũ dựng đề giống hệt, chỉ khác mã câu
-        var quiz = QuizBuilder.Build(topic, "week-1", 1);
+        var quiz = QuizBuilder.Build(topic, "week-1", 1).Take(10).ToList();   // hồi đó đề tuần có 10 câu
         string Old(string id) => $"w1-{topic.Weeks[0].Quiz.FindIndex(q => q.Id == id) + 1}";
         var answers = quiz.Take(9).Select((q, i) => (Id: Old(q.Source.Id), Choice: i < 6 ? q.Correct : (q.Correct + 1) % 4)).ToDictionary(x => x.Id, x => x.Choice);
-        var repository = new Fake(new OldAttempt(5, topic.Id, "week-1", 1, answers));
+        var repository = new Fake(new OldAttempt(5, topic.Id, "week-1", 1, answers, 10));
         await new QuestionIdUpgrade(new One(topic), repository).RunAsync();
 
         var (id, saved, wrong) = Assert.Single(repository.Saved);
@@ -28,13 +28,13 @@ public class QuestionIdUpgradeTests
         Assert.Equal(quiz.Take(9).Select(q => q.Source.Id).Order(), saved.Keys.Order());
         Assert.Equal(quiz.Skip(6).Select(q => q.Source.Id).Order(), wrong.Order());   // 3 câu sai và 1 câu bỏ trống
         Assert.Contains((topic.Id, "w1-1", topic.Weeks[0].Quiz[0].Id), repository.Renamed);
-        Assert.Equal(60, repository.Renamed.Count);
+        Assert.Equal(120, repository.Renamed.Count);
     }
 
     [Fact]
     public async Task Bai_test_khong_con_trong_chu_de_thi_de_nguyen()
     {
-        var repository = new Fake(new OldAttempt(1, topic.Id, "week-9", 1, new()), new OldAttempt(2, topic.Id, "linh-tinh", 1, new()));
+        var repository = new Fake(new OldAttempt(1, topic.Id, "week-9", 1, new(), 10), new OldAttempt(2, topic.Id, "linh-tinh", 1, new(), 10));
         await new QuestionIdUpgrade(new One(topic), repository).RunAsync();
         Assert.Empty(repository.Saved);
     }

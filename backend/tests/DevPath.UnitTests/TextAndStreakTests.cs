@@ -145,7 +145,18 @@ public class UploadReaderTests
         Assert.Equal("Xong", topic.Weeks[1].Days[1].Answer);
     }
 
+    [Fact]
+    public void Mot_file_md_co_trac_nghiem_tung_bai()
+    {
+        var (id, files) = SingleFile.Convert("# Tên\n## Bài: A\nx\n### Đáp án\nXong\n### Trắc nghiệm\n#### Câu 1?\n- [x] a\n- [ ] b\n> vì\n#### Câu 2?\n- [ ] a\n- [x] b\n## Bài: B\ny\n");
+        var days = DevPath.Application.Library.ContentLoader.LoadTopic(id, files).Weeks[0].Days;
+        Assert.Equal(["Câu 1?", "Câu 2?"], days[0].Quiz.Select(q => q.Text));
+        Assert.Equal("Xong", days[0].Answer);
+        Assert.Empty(days[1].Quiz);
+    }
+
     [Theory]
+    [InlineData("# Tên\n## Bài: A\nx\n### Trắc nghiệm\nkhông có câu")]
     [InlineData("không có tiêu đề")]
     [InlineData("# Tên\nkhông có bài")]
     [InlineData("# Tên\n## Test\n### A?\n- [x] a\n- [ ] b")]

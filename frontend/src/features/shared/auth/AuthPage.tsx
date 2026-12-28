@@ -53,7 +53,7 @@ export function AuthPage({ firstUser, canRegister, canEmail, notice, onDone }: P
         <div className="auth-mobile-brand"><Miu mood="wave" size={96} /></div>
         <h1>{title}</h1>
         {firstUser && mode === 'register' && (
-          <p className="callout">Bạn là người đầu tiên: tài khoản này sẽ là <b>quản trị viên</b> (được thêm bài học) và nhận toàn bộ tiến độ đang có trong app.</p>
+          <p className="callout">Bạn là người đầu tiên: tài khoản này nhận toàn bộ tiến độ đang có trong app. Quyền quản trị viên phải cấp trong database.</p>
         )}
         {canRegister && mode !== 'forgot' && <div className="seg auth-tabs" role="tablist">
           <button type="button" role="tab" aria-selected={mode === 'login'} onClick={() => switchTo('login')}>Đăng nhập</button>

@@ -25,6 +25,40 @@ Làm trong 90 phút, ghi âm hoặc nhờ người hỏi. Không nhìn tài li�
 **Phần D: hành vi (10 phút)**
 12. Kể một quyết định kỹ thuật bạn từng làm mà sau này thấy sai.
 
+Các phần dưới đây làm thêm trong 60 phút, chấm riêng 10 điểm.
+
+**Phần E: đọc mã (25 phút).** Đoán kết quả, rồi giải thích.
+
+13.
+```csharp
+var actions = new List<Func<int>>();
+for (var i = 0; i < 3; i++) actions.Add(() => i);
+Console.WriteLine(string.Join(",", actions.Select(a => a())));
+```
+
+14.
+```csharp
+record Cart(List<string> Items);
+var a = new Cart(["cá"]);
+var b = a with { };
+b.Items.Add("sữa");
+Console.WriteLine($"{a.Items.Count} {a == b} {a == new Cart(["cá", "sữa"])}");
+```
+
+15. Người dùng gõ `abba` vào hàm tìm chuỗi con dài nhất không lặp ký tự dưới đây. Kết quả là gì, sai ở đâu?
+```csharp
+if (last.TryGetValue(s[i], out var seen)) start = seen + 1;
+```
+
+**Phần F: tìm lỗi trong thiết kế (20 phút).**
+
+16. "Thanh toán: API kiểm tra trong bảng xem đơn đã trả chưa, chưa thì gọi cổng thanh toán, xong thì đánh dấu đã trả. Gọi lỗi thì thử lại 5 lần liền." Nêu ít nhất ba lỗ hổng và thiết kế lại.
+17. "Liveness probe gọi database và ba dịch vụ phụ thuộc, để Kubernetes biết hệ thống có khỏe không." Chuyện gì xảy ra khi database chậm?
+
+**Phần G: ước lượng (15 phút).**
+
+18. Ứng dụng chat: 5 triệu người mỗi ngày, mỗi người gửi 50 tin, mỗi tin 300 byte. Tính tin mỗi giây, đỉnh gấp 4, dung lượng một năm chưa tính bản sao.
+
 <!-- answer -->
 Tự chấm 30 điểm, đạt khi từ 21 điểm.
 
@@ -55,3 +89,17 @@ Tự chấm 30 điểm, đạt khi từ 21 điểm.
 - Đánh đổi: chấp nhận bán thiếu vài món còn hơn bán quá.
 
 **Phần D** (4 điểm): nhận trách nhiệm, nêu bối cảnh lúc quyết định, hậu quả, cách sửa và bài học. Nói "tôi chưa từng quyết định sai" được 0 điểm.
+
+**Chấm phần bổ sung: 10 điểm riêng, đạt khi từ 7.**
+
+**Phần E** (3 điểm):
+13. `3,3,3`: ba lambda dùng chung một biến `i`.
+14. `2 True False`: `with` chép nông nên chung danh sách; dòng cuối là hai danh sách khác nhau dù nội dung giống.
+15. Ra **3**, đúng phải là 2. Mốc trái bị kéo lùi. Thêm điều kiện `seen >= start`.
+
+**Phần F** (5 điểm):
+16. (3 điểm) Kiểm tra rồi mới làm: hai request cùng lúc trả tiền hai lần. Không có idempotency key gửi sang cổng. Thử lại liền nhau, không chờ, không jitter. Gọi thành công mà đánh dấu lỗi thì mất dấu. Thiết kế lại: khóa idempotency với `UNIQUE`; lưu trạng thái "đang xử lý" và commit; gọi cổng kèm khóa, thử lại có chờ lũy thừa; cập nhật trạng thái; nhận webhook idempotent; đối soát định kỳ.
+17. (2 điểm) Database chậm làm mọi pod rớt liveness và bị khởi động lại cùng lúc; khởi động lại lại dồn kết nối vào database. Liveness chỉ kiểm tra tiến trình còn sống; phụ thuộc ngoài đưa vào readiness, và cân nhắc kỹ vì mọi pod cùng rớt thì không còn ai phục vụ.
+
+**Phần G** (2 điểm):
+18. 250 triệu tin mỗi ngày ÷ 100.000 ≈ **2.500 mỗi giây**, đỉnh **10.000**. 250 triệu × 300 byte = 75 GB mỗi ngày, khoảng **27 TB mỗi năm**.

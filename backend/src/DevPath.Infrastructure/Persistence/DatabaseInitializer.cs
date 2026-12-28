@@ -23,6 +23,7 @@ public sealed class DatabaseInitializer(NpgsqlDataSource source)
                 username       text        NOT NULL UNIQUE,
                 display_name   text        NOT NULL,
                 password_hash  text        NOT NULL,
+                -- Quản trị viên: chỉ sửa tay bằng SQL, không có code nào được ghi cột này
                 is_admin       boolean     NOT NULL DEFAULT false,
                 -- Tăng lên khi đổi mật khẩu: mọi phiên đăng nhập cũ hết hiệu lực
                 session_stamp  int         NOT NULL DEFAULT 1,
@@ -298,7 +299,7 @@ public sealed class DatabaseInitializer(NpgsqlDataSource source)
                     created_at
                 FROM (
                     SELECT user_id, 'tech' AS subject, 'quiz:' || topic_id || ':' || quiz_id AS ref, score, total,
-                        CASE WHEN quiz_id = 'final' THEN 500.0 WHEN quiz_id LIKE 'big-%' THEN 300 ELSE 100 END AS max, created_at FROM quiz_attempts
+                        CASE WHEN quiz_id = 'final' THEN 500.0 WHEN quiz_id LIKE 'big-%' THEN 300 WHEN quiz_id LIKE 'day-%' THEN 20 ELSE 100 END AS max, created_at FROM quiz_attempts
                     UNION ALL
                     SELECT user_id, 'tech', 'mock:' || topic_id || ':' || to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD'), score, total,
                         100.0 * least(total, 20) / 20, created_at FROM mock_attempts

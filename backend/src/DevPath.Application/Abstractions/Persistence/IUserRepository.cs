@@ -10,7 +10,7 @@ public interface IUserRepository
     Task<User?> FindByEmailAsync(string email);
     Task<bool> AnyAsync();
 
-    /// <summary>Tạo tài khoản. Tài khoản đầu tiên là admin và nhận dữ liệu học có từ trước (user_id = 0). Null nếu tên đã có người dùng.</summary>
+    /// <summary>Tạo tài khoản. Không bao giờ là admin (cột is_admin chỉ sửa tay trong DB). Tài khoản đầu tiên nhận dữ liệu học có từ trước (user_id = 0). Null nếu tên đã có người dùng.</summary>
     Task<User?> CreateAsync(string username, string displayName, string passwordHash, string? email);
 
     Task UpdateProfileAsync(int id, string displayName, string bio);
@@ -27,6 +27,6 @@ public interface IUserRepository
     /// <summary>Đổi mật khẩu và tăng session_stamp để đăng xuất mọi phiên cũ.</summary>
     Task<int> UpdatePasswordAsync(int id, string passwordHash);
 
-    /// <summary>Xóa tài khoản và mọi dữ liệu học của nó. Xóa admin cuối cùng thì người cũ nhất còn lại thành admin.</summary>
+    /// <summary>Xóa tài khoản và mọi dữ liệu học của nó.</summary>
     Task DeleteAsync(int id);
 }

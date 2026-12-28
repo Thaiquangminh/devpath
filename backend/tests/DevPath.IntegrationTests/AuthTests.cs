@@ -25,8 +25,9 @@ public class AuthTests(ApiFixture api)
     }
 
     [DbFact]
-    public async Task Nguoi_dau_la_quan_tri_nguoi_sau_khong_sua_duoc_bai()
+    public async Task Quyen_quan_tri_chi_cap_bang_DB_va_nguoi_thuong_khong_sua_duoc_bai()
     {
+        Assert.False(api.FirstUserWasAdmin);
         Assert.True((bool)(await api.Admin.Get("/api/auth/me"))["user"]!["isAdmin"]!);
         var user = await api.RegisterAsync();
         Assert.False((bool)(await user.Get("/api/auth/me"))["user"]!["isAdmin"]!);

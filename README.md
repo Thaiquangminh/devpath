@@ -64,7 +64,8 @@ Web đã dùng tốt trên điện thoại (thanh điều hướng dưới đáy
 
 ## Tài khoản
 - Mỗi người có tài khoản riêng (đăng ký bằng tên đăng nhập và mật khẩu); tiến độ, ghi chú, kết quả test tách riêng theo từng người.
-- **Người đăng ký đầu tiên là quản trị viên**: là người duy nhất được thêm, sửa, xóa và tải file bài học (file có đáp án test), và nhận toàn bộ tiến độ có từ trước khi app có tài khoản.
+- **Quản trị viên** được thêm, sửa, xóa và tải file bài học (file có đáp án test), và mở được mọi bài, không bị khóa theo thứ tự. Quyền này chỉ cấp bằng tay ở cột `users.is_admin` trong database, xem [docs/cai-dat.md](docs/cai-dat.md#cấp-quyền-quản-trị-viên).
+- Người đăng ký đầu tiên nhận toàn bộ tiến độ có từ trước khi app có tài khoản.
 - Phiên đăng nhập lưu bằng cookie 30 ngày. Đổi mật khẩu thì các thiết bị khác bị đăng xuất. Đăng nhập/đăng ký bị giới hạn 20 lần mỗi phút; sai mật khẩu 10 lần thì tên đó phải đợi 15 phút.
 - Muốn đóng đăng ký: đặt `Auth__AllowRegister=false`.
 - Nhiều người dùng chung một máy thì bài làm dở của ai người nấy thấy.
@@ -101,9 +102,10 @@ Web đã dùng tốt trên điện thoại (thanh điều hướng dưới đáy
 
 ## Luật học
 - Một ngày xong khi tick cả **Lý thuyết** và **Thực hành**. Chưa xong thì các bài sau bị khóa (server chặn, không chỉ ẩn trên giao diện).
-- Hết 7 ngày có **test tuần**: 10 câu, đạt từ 70%.
-- Sau mỗi 4 tuần có **test lớn**: 30 câu trộn của 4 tuần, đạt từ 70%, kèm phần thực hành tự chấm có đáp án.
-- Sau tuần 26 có **test cuối khóa**: 40 câu.
+- Bài nào có **trắc nghiệm ngày** thì làm ngay dưới bài học, chấm điểm, đạt từ 70%, làm lại thoải mái. Không bắt buộc để mở bài sau; câu sai vào lịch ôn.
+- Hết 7 ngày có **test tuần**: 20 câu, đạt từ 70%.
+- Sau mỗi 4 tuần có **test lớn**: 50 câu trộn của 4 tuần, đạt từ 70%, kèm phần thực hành tự chấm có đáp án.
+- Sau tuần 26 có **test cuối khóa**: 60 câu.
 - **Thi vượt**: đã học rồi thì thi test của tuần hiện tại, đạt từ 80% thì cả tuần được tính là xong.
 
 ## Tài liệu

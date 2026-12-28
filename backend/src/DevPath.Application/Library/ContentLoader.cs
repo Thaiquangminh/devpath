@@ -37,8 +37,12 @@ public static class ContentLoader
         if (!files.ContainsKey(weekFile)) throw new FormatException($"Thiếu file {weekFile}");
         var (meta, _) = Parse(files, weekFile);
         var number = Number(Required(meta, "week", weekFile), weekFile);
-        var days = files.Keys.Where(p => p.StartsWith($"{dir}/day-") && p.EndsWith(".md"))
-            .Select(p => LoadDay(files, p)).OrderBy(d => d.Number).ToList();
+        // Kho câu của tuần: quiz.md đứng trước (QuestionIdUpgrade dựa vào thứ tự này), rồi tới trắc nghiệm từng ngày
+        var quiz = new List<Question>();
+        var quizFile = $"{dir}/quiz.md";
+        if (files.ContainsKey(quizFile)) AddQuestions(quiz, Parse(files, quizFile).Body, quizFile, number);
+        var days = files.Keys.Where(p => p.StartsWith($"{dir}/day-") && p.EndsWith(".md")).Order(StringComparer.Ordinal)
+            .Select(p => LoadDay(files, p, number, quiz)).OrderBy(d => d.Number).ToList();
         if (days.Count == 0) throw new FormatException($"{dir}: chưa có file day-NNN.md nào");
 
         Exam? exam = null;
@@ -49,12 +53,10 @@ public static class ContentLoader
             var s = Sections(body);
             exam = new Exam(Required(m, "title", examFile), s.GetValueOrDefault("exercise", ""), s.GetValueOrDefault("answer", ""));
         }
-        var quizFile = $"{dir}/quiz.md";
-        var quiz = files.ContainsKey(quizFile) ? LoadQuiz(files, quizFile, number) : [];
         return new Week(number, Required(meta, "title", weekFile), meta.GetValueOrDefault("focus", ""), days, quiz, exam);
     }
 
-    private static Day LoadDay(IReadOnlyDictionary<string, string> files, string file)
+    private static Day LoadDay(IReadOnlyDictionary<string, string> files, string file, int week, List<Question> pool)
     {
         var (meta, body) = Parse(files, file);
         var s = Sections(body);
@@ -67,9 +69,10 @@ public static class ContentLoader
                 files.TryGetValue($"{stem}.{id}.answer.sql", out var answer))
                 labs.Add(new Lab(id, title, task, answer));
         }
+        var quiz = s.TryGetValue("quiz", out var questions) ? AddQuestions(pool, questions, file, week) : [];
         return new Day(Number(Required(meta, "day", file), file), Required(meta, "title", file),
             meta.GetValueOrDefault("goal", ""), meta.GetValueOrDefault("output", ""),
-            s["theory"], s.GetValueOrDefault("exercise", ""), s.GetValueOrDefault("answer", ""), labs);
+            s["theory"], s.GetValueOrDefault("exercise", ""), s.GetValueOrDefault("answer", ""), labs, quiz);
     }
 
     private static string Required(Dictionary<string, string> meta, string key, string file) =>
@@ -78,27 +81,58 @@ public static class ContentLoader
     private static int Number(string value, string file) =>
         int.TryParse(value, out var n) ? n : throw new FormatException($"{file}: '{value}' không phải số");
 
-    // Định dạng: "## câu hỏi", các dòng "- [x] đúng" / "- [ ] sai", dòng "> giải thích".
-    private static List<Question> LoadQuiz(IReadOnlyDictionary<string, string> files, string file, int week)
+    /// <summary>
+    /// Đọc các câu trong <paramref name="body"/>, thêm vào kho câu của tuần và trả về riêng các câu vừa đọc.
+    /// Định dạng: "## câu hỏi", phần thêm tùy ý (đoạn code, bảng), các dòng "- [x] đúng" / "- [ ] sai", dòng "> giải thích".
+    /// Dòng nằm trong khối ``` luôn là phần thêm, nên code chứa "## " hay "- [" không bị hiểu nhầm.
+    /// </summary>
+    private static List<Question> AddQuestions(List<Question> pool, string body, string file, int week)
     {
-        var (_, body) = Parse(files, file);
-        var list = new List<Question>();
-        foreach (var block in Regex.Split(body, @"^## ", RegexOptions.Multiline).Skip(1))
+        var added = new List<Question>();
+        foreach (var lines in Blocks(body))
         {
-            var lines = block.Split('\n').Select(l => l.TrimEnd()).ToList();
-            var options = lines.Where(l => l.StartsWith("- [")).ToList();
+            var options = new List<string>();
+            var explain = new List<string>();
+            var extra = new List<string>();
+            var inCode = false;
+            foreach (var line in lines.Skip(1))
+            {
+                var fence = line.StartsWith("```");
+                if (!inCode && !fence && line.StartsWith("- [")) options.Add(line);
+                else if (!inCode && !fence && line.StartsWith("> ")) explain.Add(line[2..]);
+                else if (options.Count == 0) extra.Add(line);
+                if (fence) inCode = !inCode;
+            }
+            if (inCode) throw new FormatException($"{file}: câu '{lines[0]}' có khối ``` chưa đóng");
             var correct = options.FindIndex(l => l.StartsWith("- [x]"));
             if (options.Count < 2 || correct < 0)
                 throw new FormatException($"{file}: câu '{lines[0]}' thiếu lựa chọn hoặc chưa đánh dấu [x]");
             if (options.Any(o => o.Length <= 6)) throw new FormatException($"{file}: câu '{lines[0]}' có đáp án để trống");
-            var explain = string.Join(" ", lines.Where(l => l.StartsWith("> ")).Select(l => l[2..]));
             var texts = options.Select(o => o[6..]).ToList();
-            // Mã câu theo nội dung, không theo vị trí: thêm, bớt, đổi chỗ câu khác không làm lệch lịch sử thi và lịch ôn
-            var id = $"w{week}-q{Hash($"{lines[0]}\n{texts[correct]}")}";
-            var same = list.Count(q => q.Id == id || q.Id.StartsWith(id + "-"));
-            list.Add(new Question(same == 0 ? id : $"{id}-{same + 1}", lines[0], texts, correct, explain));
+            var more = string.Join("\n", extra).Trim();
+            // Mã câu theo nội dung, không theo vị trí: thêm, bớt, đổi chỗ câu khác không làm lệch lịch sử thi và lịch ôn.
+            // Câu không có phần thêm phải băm y như cũ
+            var id = $"w{week}-q{Hash($"{lines[0]}\n{texts[correct]}{(more.Length > 0 ? $"\n{more}" : "")}")}";
+            var same = pool.Count(q => q.Id == id || q.Id.StartsWith(id + "-"));
+            var question = new Question(same == 0 ? id : $"{id}-{same + 1}", lines[0], texts, correct, string.Join(" ", explain), more);
+            pool.Add(question);
+            added.Add(question);
         }
-        return list;
+        return added;
+    }
+
+    /// <summary>Cắt thành từng câu, dòng đầu là chữ sau "## ".</summary>
+    private static List<List<string>> Blocks(string body)
+    {
+        var blocks = new List<List<string>>();
+        var inCode = false;
+        foreach (var line in body.Split('\n').Select(l => l.TrimEnd()))
+        {
+            if (line.StartsWith("```")) inCode = !inCode;
+            if (!inCode && line.StartsWith("## ")) blocks.Add([line[3..]]);
+            else blocks.LastOrDefault()?.Add(line);
+        }
+        return blocks;
     }
 
     private static string Hash(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)), 0, 4).ToLowerInvariant();
@@ -119,7 +153,7 @@ public static class ContentLoader
 
     private static Dictionary<string, string> Sections(string body)
     {
-        var parts = Regex.Split(body, @"^<!-- (theory|exercise|answer) -->$", RegexOptions.Multiline);
+        var parts = Regex.Split(body, @"^<!-- (theory|exercise|answer|quiz) -->$", RegexOptions.Multiline);
         var result = new Dictionary<string, string>();
         for (var i = 1; i + 1 < parts.Length; i += 2) result[parts[i]] = parts[i + 1].Trim();
         return result;

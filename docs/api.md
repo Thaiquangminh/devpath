@@ -47,7 +47,7 @@ Gọi thử bằng curl:
 | GET | /api/topics/{topic} | lộ trình, trạng thái từng chặng |
 | GET | /api/topics/{topic}/days/{n} | nội dung một ngày (403 nếu đang khóa) |
 | PUT | /api/topics/{topic}/days/{n}/progress | `{theory?, practice?, note?, bookmarked?}` |
-| GET | /api/topics/{topic}/quizzes/{id} | đề thi: `week-1`, `big-4`, `final` |
+| GET | /api/topics/{topic}/quizzes/{id} | đề thi: `day-3` (trắc nghiệm ngày, 404 nếu bài chưa có), `week-1`, `big-4`, `final`. Mỗi câu có `body` (Markdown, có thể trống) |
 | POST | /api/topics/{topic}/quizzes/{id} | `{attemptNo, answers}`; trả điểm và giải thích; 409 khi đề đã nộp (tải lại để lấy đề mới) |
 | GET | /api/topics/{topic}/review | câu hỏi để ôn (tuần đã học xong hoặc đã thi), kèm đáp án, số lần sai, hộp nhớ và ngày đến hạn |
 | POST | /api/topics/{topic}/review/{questionId} | `{correct, today}`: ghi kết quả ôn một câu; trả `{box, due}` (hộp nhớ và ngày ôn lần sau) |

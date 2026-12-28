@@ -35,6 +35,42 @@ public class ContentLoaderTests
     }
 
     [Fact]
+    public void Trac_nghiem_ngay_vao_kho_cau_cua_tuan_va_dung_sau_quiz_md()
+    {
+        var files = Sample.Files(weeks: 1);
+        var before = ContentLoader.LoadTopic("demo", files).Weeks[0].Quiz.Select(q => q.Id).ToList();
+        files["week-01/day-002.md"] += "\n<!-- quiz -->\n" + Sample.DayQuiz(2, 3);
+        var week = ContentLoader.LoadTopic("demo", files).Weeks[0];
+        Assert.Equal(before, week.Quiz.Take(before.Count).Select(q => q.Id));
+        Assert.Empty(week.Days[0].Quiz);
+        Assert.Equal(week.Days[1].Quiz, week.Quiz.Skip(before.Count));
+        Assert.Equal("Đáp án", week.Days[1].Answer);
+    }
+
+    [Fact]
+    public void Code_trong_cau_hoi_khong_bi_hieu_la_cau_moi_hay_dap_an()
+    {
+        var files = Sample.Files(weeks: 1);
+        files["week-01/quiz.md"] = Head + Sample.DayQuiz(1, 2);
+        var questions = ContentLoader.LoadTopic("demo", files).Weeks[0].Quiz;
+        Assert.Equal(2, questions.Count);
+        Assert.Equal((3, 1, "Vì thế"), (questions[0].Options.Count, questions[0].Correct, questions[0].Explain));
+        Assert.Equal("```csharp\n## không phải câu mới 1\n- [x] không phải đáp án\n```", questions[0].Body);
+
+        files["week-01/quiz.md"] = Head + "## A?\n```\ncode\n- [x] a\n- [ ] b\n";
+        Assert.Contains("chưa đóng", Assert.Throws<FormatException>(() => ContentLoader.LoadTopic("demo", files)).Message);
+    }
+
+    [Fact]
+    public void Cung_cau_hoi_khac_doan_code_thi_khac_ma_con_cau_thuong_giu_ma_cu()
+    {
+        var ids = Ids(Q("Kết quả?") + Q("Kết quả?").Replace("- [ ] sai", "`x = 1`\n- [ ] sai") + Q("Kết quả?").Replace("- [ ] sai", "`x = 2`\n- [ ] sai"));
+        Assert.Equal(3, ids.Distinct().Count());
+        Assert.All(ids, id => Assert.Matches("^w1-q[0-9a-f]{8}$", id));
+        Assert.Equal("w1-q" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData("Kết quả?\nđúng"u8), 0, 4).ToLowerInvariant(), ids[0]);
+    }
+
+    [Fact]
     public void Cau_trung_het_nhau_van_co_ma_rieng()
     {
         var ids = Ids(Q("A?") + Q("A?") + Q("A?"));

@@ -9,6 +9,8 @@ export interface DayResponse {
   progress: { theory: boolean; practice: boolean; note: string; bookmarked: boolean }
   node: Node
   next: Node | null
+  /** Trắc nghiệm riêng của ngày; null nếu bài chưa có. best là phần trăm cao nhất. */
+  quiz: { count: number; best: number | null; passed: boolean } | null
 }
 
 export const lessonsApi = {

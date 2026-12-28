@@ -19,10 +19,10 @@ public sealed class LearningStateService(ILearningDataRepository repository, ITo
         return catalog.All.Where(t => t.Status == "ready").ToDictionary(t => t.Id, t => Build(t, data.GetValueOrDefault(t.Id)));
     }
 
-    private static LearningState Build(Topic topic, LearningData? data)
+    private LearningState Build(Topic topic, LearningData? data)
     {
         var (progress, attempts) = data ?? new LearningData(new(), []);
         var passed = attempts.Where(a => a.Passed).Select(a => a.QuizId).ToHashSet();
-        return new LearningState(LearningPath.Build(topic, progress, passed), attempts, progress);
+        return new LearningState(LearningPath.Build(topic, progress, passed, openAll: user.IsAdmin), attempts, progress);
     }
 }

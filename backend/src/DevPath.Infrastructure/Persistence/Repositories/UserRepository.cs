@@ -29,9 +29,13 @@ public sealed class UserRepository(NpgsqlDataSource source) : IUserRepository
         await using (var lockCmd = new NpgsqlCommand("LOCK TABLE users IN SHARE ROW EXCLUSIVE MODE", connection, tx))
             await lockCmd.ExecuteNonQueryAsync();
 
+        bool first;
+        await using (var none = new NpgsqlCommand("SELECT NOT EXISTS (SELECT 1 FROM users)", connection, tx))
+            first = (bool)(await none.ExecuteScalarAsync())!;
+
         await using var insert = new NpgsqlCommand($"""
-            INSERT INTO users (username, display_name, password_hash, email, is_admin)
-            VALUES ($1, $2, $3, $4, NOT EXISTS (SELECT 1 FROM users))
+            INSERT INTO users (username, display_name, password_hash, email)
+            VALUES ($1, $2, $3, $4)
             ON CONFLICT (username) DO NOTHING
             RETURNING {Columns}
             """, connection, tx);
@@ -44,7 +48,7 @@ public sealed class UserRepository(NpgsqlDataSource source) : IUserRepository
             user = await r.ReadAsync() ? Read(r) : null;
         if (user is null) return null;
 
-        if (user.IsAdmin)
+        if (first)
         {
             await using var claim = new NpgsqlBatch(connection, tx);
             foreach (var table in new[] { "progress", "quiz_attempts", "activity" })
@@ -111,7 +115,6 @@ public sealed class UserRepository(NpgsqlDataSource source) : IUserRepository
                      "DELETE FROM email_tokens WHERE user_id = $1",
                      "DELETE FROM user_avatars WHERE user_id = $1",
                      "DELETE FROM users WHERE id = $1",
-                     "UPDATE users SET is_admin = true WHERE id = (SELECT min(id) FROM users) AND NOT EXISTS (SELECT 1 FROM users WHERE is_admin)",
                  })
         {
             var c = new NpgsqlBatchCommand(sql);

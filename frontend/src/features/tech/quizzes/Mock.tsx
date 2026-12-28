@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { mockApi, type MockOptions, type MockResult, type MockStart } from '@/api/mock'
 import { topicsApi } from '@/api/topics'
 import { Markdown } from '@/components/markdown'
+import { Inline, QuestionText } from '@/components/Question'
 import { Bar, Failed, Loading, Page, Result, toneOf } from '@/components/ui'
 import { useKeys } from '@/hooks/useKeys'
 import { useLoad } from '@/hooks/useLoad'
@@ -169,11 +170,11 @@ function Exam({ topic, stage, onDone, onCancel }: { topic: string; stage: Extrac
       </div>
       <fieldset key={q.id} className="question fade">
         <legend className="sr">Câu {at + 1}</legend>
-        <h3>{q.text}</h3>
+        <QuestionText text={q.text} body={q.body} />
         {orders[at].map((o, k) => (
           <label key={o} className="option">
             <input type="radio" name="mock" disabled={over} checked={answers[q.id] === o} onChange={() => pick(o)} />
-            <kbd aria-hidden>{k + 1}</kbd><span>{q.options[o]}</span>
+            <kbd aria-hidden>{k + 1}</kbd><span><Inline text={q.options[o]} /></span>
           </label>
         ))}
       </fieldset>
@@ -226,9 +227,10 @@ function ResultView({ topic, stage, onAgain }: { topic: string; stage: Extract<S
             const q = stage.questions.find(q => q.id === x.id)
             return (
               <div key={x.id} className="explain callout">
-                <b>{q?.text}</b>
-                {x.chosen >= 0 && <p className="bad-text">✗ Bạn chọn: {q?.options[x.chosen]}</p>}
-                <p className="good-text">✓ Đáp án: {q?.options[x.correct]}</p>
+                <b><Inline text={q?.text ?? ''} /></b>
+                {q?.body && <Markdown text={q.body} />}
+                {x.chosen >= 0 && <p className="bad-text">✗ Bạn chọn: <Inline text={q?.options[x.chosen] ?? ''} /></p>}
+                <p className="good-text">✓ Đáp án: <Inline text={q?.options[x.correct] ?? ''} /></p>
                 {x.explain && <Markdown text={x.explain} />}
               </div>
             )

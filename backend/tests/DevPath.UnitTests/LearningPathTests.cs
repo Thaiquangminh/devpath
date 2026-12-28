@@ -23,6 +23,14 @@ public class LearningPathTests
     }
 
     [Fact]
+    public void Quan_tri_vien_khong_bi_khoa_chang_nao()
+    {
+        var nodes = LearningPath.Build(Sample.Topic(), new Dictionary<int, Progress> { [1] = Done }, new HashSet<string>(), openAll: true);
+        Assert.Equal("done", nodes[0].Status);
+        Assert.All(nodes.Skip(1), n => Assert.Equal("open", n.Status));
+    }
+
+    [Fact]
     public void Xong_bai_truoc_thi_mo_dung_mot_bai_tiep()
     {
         var nodes = Build([1]);

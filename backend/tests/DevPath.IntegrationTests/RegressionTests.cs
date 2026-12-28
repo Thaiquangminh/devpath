@@ -28,7 +28,7 @@ public class RegressionTests(ApiFixture api)
     public async Task Sao_luu_phai_gom_lich_on_cau_hoi()
     {
         var user = await api.RegisterAsync();
-        await user.TakeQuiz("week-1", 10);
+        await user.TakeQuiz("week-1", 20);
         var id = (string)(await user.Get($"{T}/review"))[0]!["id"]!;
         await user.Ok(HttpMethod.Post, $"{T}/review/{id}", new { correct = true, today = Client.Today });
         var backup = await user.Get("/api/backup");
@@ -58,7 +58,7 @@ public class RegressionTests(ApiFixture api)
     {
         var user = await api.RegisterAsync();
         await user.Status(HttpMethod.Post, "/api/backup", Backup(Attempt(2, 1, 10)));
-        await user.TakeQuiz("week-1", 5);
+        await user.TakeQuiz("week-1", 10);
     }
 
     [DbFact]

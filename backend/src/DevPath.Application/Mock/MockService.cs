@@ -33,7 +33,7 @@ public sealed class MockService(ITopicCatalog catalog, ILearningStateService lea
         var questions = MockBuilder.Build(topic, weeks, count, seed);
         // Khoảng 1,5 phút mỗi câu, ít nhất 5 phút
         return new MockStartResponse(seed, Math.Max(5, (int)Math.Ceiling(questions.Count * 1.5)),
-            questions.Select(x => new QuestionResponse(x.Question.Source.Id, x.Question.Source.Text, x.Question.Options)).ToList());
+            questions.Select(x => new QuestionResponse(x.Question.Source.Id, x.Question.Source.Text, x.Question.Options, x.Question.Source.Body)).ToList());
     }
 
     public async Task<MockResultResponse> SubmitAsync(string topicId, SubmitMockRequest request)

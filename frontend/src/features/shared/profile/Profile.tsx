@@ -172,7 +172,7 @@ function Danger() {
           if (!confirm('Xóa vĩnh viễn tài khoản cùng toàn bộ tiến độ, ghi chú và kết quả test? Không thể hoàn tác.')) return
           run(async () => { await authApi.deleteAccount(password); location.assign('/'); return '' })
         }}>
-          <p className="muted small">Toàn bộ dữ liệu học, ảnh và điểm xếp hạng của bạn bị xóa vĩnh viễn. Nên tải bản sao lưu ở trang Cài đặt trước.{user.isAdmin && ' Nếu bạn là quản trị viên duy nhất, người đăng ký sớm nhất còn lại sẽ thành quản trị viên.'}</p>
+          <p className="muted small">Toàn bộ dữ liệu học, ảnh và điểm xếp hạng của bạn bị xóa vĩnh viễn. Nên tải bản sao lưu ở trang Cài đặt trước.{user.isAdmin && ' Nếu bạn là quản trị viên duy nhất, phải cấp quyền cho người khác trong database.'}</p>
           <PasswordField label="Nhập mật khẩu để xác nhận" value={password} onChange={setPassword} />
           {note}
           <div><button className="btn ghost danger" disabled={busy || !password}>Xóa tài khoản</button></div>

@@ -6,6 +6,7 @@ namespace DevPath.Application.Quizzes;
 /// <summary>Chọn câu và xáo đáp án. Cùng (topic, quiz, lần thi) luôn ra cùng một đề nên server không cần lưu đề.</summary>
 public static class QuizBuilder
 {
+    public const int WeekCount = 20, BigCount = 50, FinalCount = 60;
     public const int WeekPass = 70;
     public const int TestOutPass = 80;
 
@@ -18,12 +19,18 @@ public static class QuizBuilder
 
     private static (List<Question> Pool, int Take) Pool(Topic topic, string quizId)
     {
-        if (quizId == "final") return (topic.Weeks.SelectMany(w => w.Quiz).ToList(), 40);
+        if (quizId == "final") return (topic.Weeks.SelectMany(w => w.Quiz).ToList(), FinalCount);
         var parts = quizId.Split('-');
-        var week = int.Parse(parts[1]);
+        var number = int.Parse(parts[1]);
+        if (parts[0] == "day")
+        {
+            // Trắc nghiệm của ngày: làm hết, chỉ xáo thứ tự
+            var quiz = topic.Weeks.SelectMany(w => w.Days).First(d => d.Number == number).Quiz;
+            return (quiz, quiz.Count);
+        }
         return parts[0] == "big"
-            ? (topic.Weeks.Where(w => w.Number > week - 4 && w.Number <= week).SelectMany(w => w.Quiz).ToList(), 30)
-            : (topic.Weeks.First(w => w.Number == week).Quiz, 10);
+            ? (topic.Weeks.Where(w => w.Number > number - 4 && w.Number <= number).SelectMany(w => w.Quiz).ToList(), BigCount)
+            : (topic.Weeks.First(w => w.Number == number).Quiz, WeekCount);
     }
 
     // string.GetHashCode() đổi mỗi lần chạy, nên tự băm (FNV-1a).

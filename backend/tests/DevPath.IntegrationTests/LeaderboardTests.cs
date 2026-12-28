@@ -19,18 +19,18 @@ public class LeaderboardTests(ApiFixture api)
         var user = await api.RegisterAsync();
         await user.FinishDay(1);
         Assert.Null(await Mine(user));
-        await user.TakeQuiz("week-1", 4);   // dưới một nửa: 0 điểm
+        await user.TakeQuiz("week-1", 8);   // dưới một nửa: 0 điểm
         Assert.Null(await Mine(user));
-        await user.TakeQuiz("week-1", 10);  // đã xem đáp án: 70%
+        await user.TakeQuiz("week-1", 20);  // đã xem đáp án: 70%
         Assert.Equal(70, await Points(user));
-        await user.TakeQuiz("week-1", 10);
+        await user.TakeQuiz("week-1", 20);
         var me = await Mine(user);
         Assert.Equal((70, 1), ((int)me!["points"]!, (int)me["tests"]!));
 
         var ace = await api.RegisterAsync();
         await ace.FinishDay(1);
-        await ace.TakeQuiz("week-1", 9);
-        await ace.TakeQuiz("week-1", 6);
+        await ace.TakeQuiz("week-1", 18);
+        await ace.TakeQuiz("week-1", 12);
         Assert.Equal(90, await Points(ace));
         Assert.Equal((90, 0), (await Points(ace, "period=week&subject=tech"), await Points(ace, "period=week&subject=english")));
         Assert.True((int)(await Mine(ace))!["rank"]! < (int)(await Mine(user))!["rank"]!);
@@ -41,7 +41,7 @@ public class LeaderboardTests(ApiFixture api)
     {
         var user = await api.RegisterAsync();
         await user.FinishDay(1);
-        await user.TakeQuiz("week-1", 6);
+        await user.TakeQuiz("week-1", 12);
         var backup = await user.Get("/api/backup");
         backup["attempts"]![0]!["score"] = 10;
         await user.Ok(HttpMethod.Post, "/api/backup", backup);
@@ -69,7 +69,7 @@ public class LeaderboardTests(ApiFixture api)
     {
         var user = await api.RegisterAsync();
         await user.FinishDay(1);
-        await user.TakeQuiz("week-1", 10);
+        await user.TakeQuiz("week-1", 20);
         var entry = (await Mine(user))!.AsObject().Select(p => p.Key);
         Assert.DoesNotContain("email", entry);
         Assert.DoesNotContain("username", entry);

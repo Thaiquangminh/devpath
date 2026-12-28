@@ -18,7 +18,7 @@ public class BackupTests(ApiFixture api)
         await user.FinishDay(1);
         await user.FinishDay(2);
         await user.Ok(HttpMethod.Put, $"{T}/days/1/progress", new { note = "ghi chú “😀”", bookmarked = true });
-        await user.TakeQuiz("week-1", 8);
+        await user.TakeQuiz("week-1", 16);
         var id = (string)(await user.Get($"{T}/review"))[0]!["id"]!;
         await user.Ok(HttpMethod.Post, $"{T}/review/{id}", new { correct = true, today = Client.Today });
         var mock = (await user.Ok(HttpMethod.Post, $"{T}/mock/start", new { weeks = new[] { 1 }, count = 10 }))!;
@@ -72,7 +72,7 @@ public class BackupTests(ApiFixture api)
         foreach (var l in Lists.Where(l => l != "attempts")) Assert.Equal(full[l]!.ToJsonString(), after[l]!.ToJsonString());
         static IEnumerable<string> Wrong(JsonNode b) => b["attempts"]![0]!["wrong"]!.AsArray().Select(x => (string)x!).Order();
         Assert.Equal(Wrong(full), Wrong(after));
-        Assert.Equal(2, Wrong(after).Count());
+        Assert.Equal(4, Wrong(after).Count());
     }
 
     [DbFact]
@@ -141,7 +141,7 @@ public class BackupTests(ApiFixture api)
         var user = await api.RegisterAsync();
         await user.FinishDay(1);
         await user.FinishDay(2);
-        await user.TakeQuiz("week-1", 7);
+        await user.TakeQuiz("week-1", 14);
         var id = (int)(await user.Get("/api/auth/me"))["user"]!["id"]!;
         var ids = (await user.Get($"{T}/review")).AsArray().Select(q => (string)q!["id"]!).ToList();   // đúng thứ tự trong file
         var before = (await user.Get("/api/mistakes")).ToJsonString();

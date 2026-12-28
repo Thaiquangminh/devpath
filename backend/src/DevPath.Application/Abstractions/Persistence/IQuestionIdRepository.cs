@@ -1,7 +1,7 @@
 namespace DevPath.Application.Abstractions.Persistence;
 
 /// <summary>Một lần thi ghi bởi bản cũ: chưa lưu câu sai, đáp án còn theo mã câu kiểu cũ.</summary>
-public record OldAttempt(long Id, string TopicId, string QuizId, int AttemptNo, Dictionary<string, int> Answers);
+public record OldAttempt(long Id, string TopicId, string QuizId, int AttemptNo, Dictionary<string, int> Answers, int Total);
 
 /// <summary>Đọc và chuyển dữ liệu cũ dùng mã câu hỏi theo vị trí. Chỉ dùng bởi QuestionIdUpgrade.</summary>
 public interface IQuestionIdRepository

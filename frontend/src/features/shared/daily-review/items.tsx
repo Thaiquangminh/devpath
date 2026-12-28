@@ -17,7 +17,7 @@ function mix(options: string[], correct: number): Pick<ChoiceItem, 'options' | '
 }
 
 export const fromReview = (topic: { topicId: string; title: string }, q: ReviewQuestion): DrillItem => ({
-  kind: 'choice', key: `q:${topic.topicId}:${q.id}`, label: `${topic.title}, tuần ${q.week}`, text: q.text, explain: q.explain, ...mix(q.options, q.correct),
+  kind: 'choice', key: `q:${topic.topicId}:${q.id}`, label: `${topic.title}, tuần ${q.week}`, text: q.text, body: q.body, explain: q.explain, ...mix(q.options, q.correct),
   save: ok => quizzesApi.answerReview(topic.topicId, q.id, ok),
 })
 

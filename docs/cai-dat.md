@@ -11,7 +11,14 @@
 
     docker compose --profile full up --build
 
-Mở http://localhost:8080. **Người đăng ký đầu tiên là quản trị viên.**
+Mở http://localhost:8080, đăng ký tài khoản, rồi cấp quyền quản trị cho nó như dưới đây.
+
+### Cấp quyền quản trị viên
+App không tự cấp quyền cho ai, kể cả người đăng ký đầu tiên, và không có API nào sửa được. Chỉ có một cách là sửa cột `is_admin` trong database:
+
+    docker compose exec db psql -U devpath -d devpath -c "UPDATE users SET is_admin = true WHERE username = 'ten-dang-nhap'"
+
+Đổi thành `false` để thu quyền. Có hiệu lực ngay ở lần gọi tiếp theo, không cần đăng nhập lại; tải lại trang để giao diện cập nhật.
 
 ## 2. Sửa code
 
@@ -78,7 +85,7 @@ Gửi lỗi thì thử lại 3 lần và ghi vào log của server.
            proxy_set_header Upgrade $http_upgrade;
            proxy_set_header Connection $connection_upgrade;   # map $http_upgrade $connection_upgrade { default upgrade; '' close; }
        }
-3. Đăng ký tài khoản đầu tiên ngay, vì đó là quản trị viên.
+3. Đăng ký tài khoản của bạn, rồi [cấp quyền quản trị viên](#cấp-quyền-quản-trị-viên) cho nó.
 4. Đủ người rồi thì đặt `Auth__AllowRegister=false`. Nếu để đăng ký mở, giữ `Anthropic__PerDay` ở mức bạn chịu được và đặt thêm hạn mức chi ở trang của nhà cung cấp AI.
 5. Đọc [review.md](review.md) để biết các giới hạn còn lại.
 

@@ -12,6 +12,11 @@ Làm trong 90 phút, không tra cứu.
 6. Một action bên thứ ba bạn dùng bị chiếm quyền đêm qua. Liệt kê việc cần làm theo thứ tự.
 7. Viết khung phân tích sau sự cố cho câu 5, có hai việc cần làm cụ thể.
 
+**Phần mở rộng**
+
+8. Terraform state bị ai đó xóa mất, hạ tầng vẫn chạy. Làm gì và phòng thế nào?
+9. Một bí mật production bị in ra log CI công khai. Việc làm theo thứ tự.
+
 <!-- answer -->
 Tự chấm 14 điểm, mỗi câu 2 điểm, đạt từ 10.
 1. Tần suất, thời gian từ commit tới production, tỉ lệ thay đổi lỗi, thời gian khôi phục. Triển khai thường xuyên thì mỗi lần nhỏ: dễ review, dễ tìm lỗi, dễ quay lại, và quy trình được luyện nhiều.
@@ -21,3 +26,8 @@ Tự chấm 14 điểm, mỗi câu 2 điểm, đạt từ 10.
 5. Ngân sách tương đương 43,2 phút hỏng hoàn toàn. 40 × 30% = 12 phút, tức khoảng 28% (giả sử lượng truy cập đều). Còn ngân sách nên chưa cần dừng phát hành, nhưng làm ngay việc khắc phục chính.
 6. Dừng các workflow dùng action đó → liệt kê lần chạy trong khoảng thời gian bị chiếm → **đổi mọi bí mật** mà các lần chạy đó đọc được → kiểm tra image, gói, commit được tạo trong thời gian đó → ghim SHA sạch → xem nhật ký truy cập cloud → viết phân tích.
 7. Có tóm tắt, ảnh hưởng bằng số, mốc thời gian, yếu tố góp phần, điều làm tốt, hai việc có người nhận và hạn. Mất điểm nếu nguyên nhân là tên một người.
+
+**Phần mở rộng**
+
+8. Không `apply`. Khôi phục phiên bản cũ của state từ backend có versioning; không có thì `import` từng tài nguyên rồi kiểm bằng `plan` cho tới khi không còn thay đổi. Phòng: backend từ xa có khóa, versioning và quyền xóa hạn chế.
+9. Đổi bí mật ngay, kiểm nhật ký truy cập xem đã bị dùng chưa, xóa log, sửa workflow để không in ra, ghi sự cố.
