@@ -9,11 +9,28 @@ import json from 'highlight.js/lib/languages/json'
 import sql from 'highlight.js/lib/languages/sql'
 import yaml from 'highlight.js/lib/languages/yaml'
 import { marked } from 'marked'
+import { calmHeading } from '@/utils/text'
 
 for (const [name, language] of Object.entries({ bash, csharp, dockerfile, javascript, json, sql, yaml }))
   hljs.registerLanguage(name, language)
 
 export interface Heading { id: string; level: number; text: string }
+
+/** Gom mục "Tóm tắt nhanh" (tới đường kẻ hoặc tiêu đề lớn kế tiếp) vào một khung riêng cho dễ đọc. */
+function boxSummary(root: DocumentFragment) {
+  root.querySelectorAll('h3').forEach(title => {
+    if (title.textContent?.trim() !== 'Tóm tắt nhanh') return
+    const box = document.createElement('div')
+    box.className = 'recap'
+    title.before(box)
+    let node: ChildNode | null = title
+    while (node && !(node instanceof Element && node.matches('hr,h1,h2'))) {
+      const next: ChildNode | null = node.nextSibling
+      box.append(node)
+      node = next
+    }
+  })
+}
 
 /** Markdown → HTML đã làm sạch, tô màu code và gắn id cho tiêu đề để làm mục lục. */
 export function render(text: string) {
@@ -22,8 +39,9 @@ export function render(text: string) {
   const headings: Heading[] = []
   holder.content.querySelectorAll('h2,h3,h4').forEach((h, i) => {
     h.id = `muc-${i}`
-    headings.push({ id: h.id, level: Number(h.tagName[1]), text: h.textContent ?? '' })
+    headings.push({ id: h.id, level: Number(h.tagName[1]), text: calmHeading(h.textContent ?? '') })
   })
+  boxSummary(holder.content)
   holder.content.querySelectorAll<HTMLElement>('pre code[class*=language-]').forEach(code => {
     const lang = /language-([\w#-]+)/.exec(code.className)?.[1] ?? ''
     if (hljs.getLanguage(lang)) code.innerHTML = hljs.highlight(code.textContent ?? '', { language: lang }).value

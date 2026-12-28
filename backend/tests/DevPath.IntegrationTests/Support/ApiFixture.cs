@@ -32,8 +32,10 @@ public sealed class ApiFixture : IAsyncLifetime
 
     public FakeAi Ai { get; } = new();
     public FakeOutbox Mail { get; } = new();
-    /// <summary>Người đăng ký đầu tiên, tức quản trị viên.</summary>
+    /// <summary>Người đăng ký đầu tiên, được cấp quyền quản trị bằng SQL như ngoài đời.</summary>
     public Client Admin { get; private set; } = null!;
+    /// <summary>Quyền của người đầu tiên ngay sau khi đăng ký, trước khi sửa DB.</summary>
+    public bool FirstUserWasAdmin { get; private set; }
 
     public async Task InitializeAsync()
     {
@@ -67,6 +69,8 @@ public sealed class ApiFixture : IAsyncLifetime
             });
         });
         Admin = await RegisterAsync();
+        FirstUserWasAdmin = (bool)(await Admin.Get("/api/auth/me"))["user"]!["isAdmin"]!;
+        await SetAdminAsync(Admin, true);
     }
 
     public T Service<T>() where T : notnull => factory!.Services.GetRequiredService<T>();
@@ -81,6 +85,10 @@ public sealed class ApiFixture : IAsyncLifetime
     /// <summary>Thêm một server trên cùng database nhưng khác cấu hình.</summary>
     public WebApplicationFactory<Program> WithSettings(params (string Key, string Value)[] settings) =>
         factory!.WithWebHostBuilder(b => { foreach (var (key, value) in settings) b.UseSetting(key, value); });
+
+    /// <summary>Cấp hoặc thu quyền quản trị: chỉ có một cách là sửa DB.</summary>
+    public Task SetAdminAsync(Client client, bool value) =>
+        Sql($"UPDATE users SET is_admin = {(value ? "true" : "false")} WHERE username = '{client.Username}'");
 
     /// <summary>Chạy SQL thẳng vào database test.</summary>
     public async Task<object?> Sql(string sql)

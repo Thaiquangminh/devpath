@@ -35,7 +35,7 @@ function Plan({ topic, data }: { topic: string; data: TopicDetail }) {
       <p className="muted">{data.description}</p>
       <div className="summary">
         <span className="progress wide"><Bar value={all.length ? done / all.length : 0} /><small>{done}/{all.length} đã xong</small></span>
-        {testOut && <Link className="link" to={nodePath(topic, testOut)} title="Đạt từ 80% thì cả tuần được tính là xong">Thi vượt tuần {next!.week}</Link>}
+        {testOut?.status === 'locked' && <Link className="link" to={nodePath(topic, testOut)} title="Đạt từ 80% thì cả tuần được tính là xong">Thi vượt tuần {next!.week}</Link>}
         <Link className="link" to={`/t/${topic}/review`} title="Luyện lại câu hỏi test, không tính điểm">Ôn tập</Link>
         <Link className="link" to={`/t/${topic}/mock`} title="Đề ngẫu nhiên từ các tuần đã học, có đồng hồ, không ảnh hưởng lộ trình">Thi thử</Link>
         {next && <Link className="btn" to={nodePath(topic, next)}>Học tiếp</Link>}
@@ -47,21 +47,21 @@ function Plan({ topic, data }: { topic: string; data: TopicDetail }) {
       </div>
 
       <div className="weeks">
-        {data.weeks.map(w => <WeekCard key={w.number} topic={topic} week={w} best={data.best} open={isOpen(w)} onToggle={toggle} />)}
+        {data.weeks.map(w => <WeekCard key={w.number} topic={topic} week={w} best={data.best} current={w.number === next?.week} open={isOpen(w)} onToggle={toggle} />)}
       </div>
     </Page>
   )
 }
 
 // memo: mở một tuần thì 25 tuần còn lại không vẽ lại
-const WeekCard = memo(function WeekCard({ topic, week, best, open, onToggle }: {
-  topic: string; week: Week; best: Record<string, number>; open: boolean; onToggle: (week: number, value: boolean) => void
+const WeekCard = memo(function WeekCard({ topic, week, best, current, open, onToggle }: {
+  topic: string; week: Week; best: Record<string, number>; current: boolean; open: boolean; onToggle: (week: number, value: boolean) => void
 }) {
   const [mounted, setMounted] = useState(open) // chỉ dựng danh sách bài khi đã từng mở
   if (open && !mounted) setMounted(true)
   const count = week.nodes.filter(n => n.status === 'done').length
-  // Ba trạng thái nhìn khác hẳn nhau: đã xong, đang học, chưa mở
-  const state = count === week.nodes.length ? 'done' : week.nodes.every(n => n.status === 'locked') ? 'locked' : 'current'
+  // Đã xong, đang học, chưa mở nhìn khác hẳn nhau; 'free' là tuần quản trị viên xem trước được dù chưa học tới
+  const state = count === week.nodes.length ? 'done' : week.nodes.every(n => n.status === 'locked') ? 'locked' : current ? 'current' : 'free'
   return (
     <section className={`week ${state} ${open ? 'open' : ''}`} style={{ '--i': Math.min(week.number, 8) } as React.CSSProperties}>
       <button className="week-head" onClick={() => onToggle(week.number, !open)} aria-expanded={open}

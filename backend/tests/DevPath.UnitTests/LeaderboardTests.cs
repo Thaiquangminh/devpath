@@ -16,6 +16,7 @@ public class PointRulesTests
     [Fact]
     public void Bai_kho_hon_duoc_nhieu_diem_hon()
     {
+        Assert.Equal(20, PointRules.OfQuiz("day-3"));
         Assert.Equal((100, 300, 500), (PointRules.OfQuiz("week-3"), PointRules.OfQuiz("big-1"), PointRules.OfQuiz("final")));
         Assert.Equal((500, 250, 250, 50), (PointRules.OfToeic("full"), PointRules.OfToeic("listening"), PointRules.OfToeic("reading"), PointRules.OfToeic("part-5")));
     }

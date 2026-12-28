@@ -258,7 +258,7 @@ public class AccountTests(ApiFixture api)
         var id = (int)(await Me(user))["id"]!;
         await Upload(user, Png);
         await user.FinishDay(1);
-        await user.TakeQuiz("week-1", 10);
+        await user.TakeQuiz("week-1", 20);
         await user.Ok(HttpMethod.Delete, $"{A}/account", new { password = Client.Password });
         foreach (var table in new[] { "email_tokens", "user_avatars", "test_points" })
             Assert.Equal(0L, await api.Sql($"SELECT count(*) FROM {table} WHERE user_id = {id}"));

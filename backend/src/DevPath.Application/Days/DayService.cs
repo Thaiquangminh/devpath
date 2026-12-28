@@ -5,6 +5,7 @@ using DevPath.Application.Common.Exceptions;
 using DevPath.Application.Days.Request;
 using DevPath.Application.Days.Response;
 using DevPath.Application.Learning;
+using DevPath.Domain.Catalog;
 using DevPath.Domain.Learning;
 
 namespace DevPath.Application.Days;
@@ -24,7 +25,14 @@ public sealed class DayService(ITopicCatalog catalog, ILearningStateService lear
         if (state.Nodes[index].Status == "locked") throw new LockedException();
 
         var progress = state.Progress.GetValueOrDefault(number) ?? Progress.Empty;
-        return new DayResponse(day, progress, state.Nodes[index], state.Nodes.ElementAtOrDefault(index + 1));
+        return new DayResponse(day with { Quiz = [] }, progress, state.Nodes[index], state.Nodes.ElementAtOrDefault(index + 1), Quiz(day, state));
+    }
+
+    private static DayQuizResponse? Quiz(Day day, LearningState state)
+    {
+        if (day.Quiz.Count == 0) return null;
+        var attempts = state.Attempts.Where(a => a.QuizId == $"day-{day.Number}" && a.Total > 0).ToList();
+        return new DayQuizResponse(day.Quiz.Count, attempts.Count == 0 ? null : attempts.Max(a => a.Score * 100 / a.Total), attempts.Any(a => a.Passed));
     }
 
     public async Task SaveProgressAsync(string topicId, int number, ProgressUpdateRequest request)

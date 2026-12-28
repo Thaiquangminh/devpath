@@ -21,6 +21,10 @@ Thời gian 100 phút. Phần C làm trong lab, không tra bài.
 9. Từ `access.log` ở bài 3, trong 5 phút: IP đáng ngờ, phút có sự cố, đường dẫn bị ảnh hưởng, p99 của nó.
 10. Nhờ người khác chạy `suco` với một số ngẫu nhiên. Tìm nguyên nhân trong 10 phút, viết bệnh án 5 dòng.
 
+**D. Bổ sung (mỗi câu 3 điểm)**
+11. `systemctl status` cho thấy dịch vụ khởi động lại liên tục rồi dừng hẳn với `start-limit-hit`. Giải thích và các bước xử lý.
+12. Một script chạy tay thì đúng, chạy bằng timer thì lỗi `command not found`. Vì sao?
+
 <!-- answer -->
 Tổng 30 điểm, đạt từ 21.
 
@@ -34,3 +38,8 @@ Tổng 30 điểm, đạt từ 21.
 **C.**
 9. `203.0.113.9` dò `/login`; 08:30–08:31; `/api/orders`; p99 khoảng 1.550 ms.
 10. Chấm theo: triệu chứng đúng (1), lệnh chứng minh (1), nguyên nhân (1), cách phòng cụ thể (1).
+
+**D. Bổ sung**
+
+11. Nó thoát quá nhiều lần trong một khoảng nên systemd ngừng thử. Đọc `journalctl -u`, sửa nguyên nhân gốc, rồi `systemctl reset-failed` và khởi động lại.
+12. Môi trường khác: `PATH` ngắn, không nạp file cấu hình shell, thư mục làm việc khác. Dùng đường dẫn đầy đủ hoặc khai báo `Environment=` trong unit.

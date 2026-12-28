@@ -25,9 +25,10 @@ public sealed class QuestionIdUpgrade(ITopicCatalog catalog, IQuestionIdReposito
                 .Where(n => n.Type != "day").Select(n => n.Id).ToHashSet();
             foreach (var a in group.Where(a => quizzes.Contains(a.QuizId)))
             {
+                // Đề hồi đó có thể ngắn hơn bây giờ: chỉ xét đúng số câu của lần thi, không thì câu chưa từng gặp bị tính là sai
                 var answers = new Dictionary<string, int>();
                 foreach (var (id, chosen) in a.Answers) answers[ids.GetValueOrDefault(id, id)] = chosen;
-                attempts.Add((a.Id, answers, Wrong(QuizBuilder.Build(topic, a.QuizId, a.AttemptNo), answers)));
+                attempts.Add((a.Id, answers, Wrong(QuizBuilder.Build(topic, a.QuizId, a.AttemptNo).Take(a.Total), answers)));
             }
         }
         await repository.SaveAsync(attempts, topics.Values.SelectMany(t => OldIds(t).Select(x => (t.Id, x.Old, x.New))).ToList());

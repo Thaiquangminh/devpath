@@ -6,14 +6,15 @@ namespace DevPath.Application.Learning;
 /// <summary>Quy tắc khóa bài: lộ trình là một đường thẳng, chặng sau chỉ mở khi mọi chặng trước đã xong.</summary>
 public static class LearningPath
 {
-    public static List<Node> Build(Topic topic, IReadOnlyDictionary<int, Progress> progress, IReadOnlySet<string> passed)
+    /// <param name="openAll">Quản trị viên: xem được mọi chặng, không cần xong chặng trước.</param>
+    public static List<Node> Build(Topic topic, IReadOnlyDictionary<int, Progress> progress, IReadOnlySet<string> passed, bool openAll = false)
     {
         var nodes = new List<Node>();
         var blocked = false;
 
         void Add(string id, string type, int week, int? day, string title, bool done, bool theory = false, bool practice = false)
         {
-            var status = done ? "done" : blocked ? "locked" : "open";
+            var status = done ? "done" : blocked && !openAll ? "locked" : "open";
             if (!done) blocked = true;
             nodes.Add(new Node(id, type, week, day, title, status, theory, practice));
         }

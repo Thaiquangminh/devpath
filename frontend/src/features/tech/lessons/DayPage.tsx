@@ -168,6 +168,13 @@ function Lesson({ topic, data }: { topic: string; data: DayResponse }) {
               {complete && data.next && <button className="btn fade" onClick={() => navigate(nodePath(topic, data.next!))} title="Phím →">Bài tiếp theo</button>}
             </div>
           </div>
+          {data.quiz && <section className="lab day-quiz" aria-label="Trắc nghiệm của ngày">
+            <div className="grow">
+              <h2>Trắc nghiệm ngày {day.number}</h2>
+              <p className="muted">{data.quiz.count} câu, đạt từ 70%. {data.quiz.best === null ? 'Làm để biết mình nắm bài tới đâu.' : <>Điểm cao nhất: <b className={data.quiz.passed ? 'good-text' : 'bad-text'}>{data.quiz.best}%</b></>}</p>
+            </div>
+            <Link className={data.quiz.passed ? 'btn ghost' : 'btn'} to={`/t/${topic}/quiz/day-${day.number}`}>{data.quiz.best === null ? 'Làm trắc nghiệm' : 'Làm lại'}</Link>
+          </section>}
           <Comments topic={topic} day={day.number} />
           {tab === 'theory' && <SelectionTools topic={topic} day={day.number} contentKey={`${tab}`} rootRef={articleRef} aiEnabled={!!ai?.enabled} marks={marks} onMarks={setMarks} />}
         </div>

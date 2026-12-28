@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { type Quiz, type QuizResult, quizzesApi } from '@/api/quizzes'
 import { confetti } from '@/components/effects'
 import { Markdown } from '@/components/markdown'
+import { Inline, QuestionText } from '@/components/Question'
 import { Bar, Failed, Loading, Page, Result, toneOf } from '@/components/ui'
 import { useLoad } from '@/hooks/useLoad'
 import { useTitle } from '@/hooks/useTitle'
@@ -13,7 +14,7 @@ import { clock } from '@/utils/clock'
 export default function QuizPage() {
   const { topic = '', quiz = '' } = useParams()
   const { data, error, reload } = useLoad(() => quizzesApi.get(topic, quiz), [topic, quiz])
-  if (error) return <Failed error={error} back={`/t/${topic}`} />
+  if (error) return <Failed error={error} back={quiz.startsWith('day-') ? `/t/${topic}/day/${quiz.slice(4)}` : `/t/${topic}`} />
   if (!data) return <Loading />
   return <Test key={`${data.attemptNo}:${data.questions.map(q => q.id).join()}`} topic={topic} id={quiz} quiz={data} retry={reload} />
 }
@@ -49,6 +50,8 @@ function Test({ topic, id, quiz, retry }: { topic: string; id: string; quiz: Qui
   }
 
   const total = quiz.questions.length
+  const day = id.startsWith('day-') ? id.slice(4) : ''   // trắc nghiệm của một ngày: không mở khóa chặng nào
+  const home = day ? `/t/${topic}/day/${day}` : `/t/${topic}`
   const go = (i: number) => setAt(Math.max(0, Math.min(total - 1, i)))
   const pick = (i: number, k: number) => {
     const fresh = answers[quiz.questions[i].id] === undefined
@@ -79,18 +82,18 @@ function Test({ topic, id, quiz, retry }: { topic: string; id: string; quiz: Qui
     return (
       <fieldset key={q.id} className="question">
         <legend className="sr">Câu {i + 1}</legend>
-        <h3>{result ? `${i + 1}. ` : ''}{q.text}</h3>
+        <QuestionText text={q.text} body={q.body} before={result ? `${i + 1}. ` : ''} />
         {q.options.map((o, k) => {
           const state = r ? (k === r.correct ? 'right' : k === r.chosen ? 'wrong' : '') : answers[q.id] === k ? 'picked' : ''
           return (
             <label key={k} className={`option ${state}`}>
               <input type="radio" name={q.id} disabled={!!r} checked={answers[q.id] === k} onChange={() => {}} onClick={() => pick(i, k)} />
               <kbd aria-hidden>{state === 'right' ? '✓' : state === 'wrong' ? '✗' : k + 1}</kbd>
-              <span>{o}</span>
+              <span><Inline text={o} /></span>
             </label>
           )
         })}
-        {r && <p className="callout">{r.explain}</p>}
+        {r && <p className="callout"><Inline text={r.explain} /></p>}
       </fieldset>
     )
   }
@@ -98,13 +101,13 @@ function Test({ topic, id, quiz, retry }: { topic: string; id: string; quiz: Qui
   return (
     <Page>
       <>
-        <p className="back"><Link to={`/t/${topic}`}>Lộ trình</Link> / {quiz.testOut ? 'thi vượt' : 'kiểm tra'}, lần {quiz.attemptNo}, đạt từ {quiz.passPercent}%</p>
+        <p className="back"><Link to={`/t/${topic}`}>Lộ trình</Link> / {day ? <><Link to={home}>Ngày {day}</Link> / trắc nghiệm</> : quiz.testOut ? 'thi vượt' : 'kiểm tra'}, lần {quiz.attemptNo}, đạt từ {quiz.passPercent}%</p>
         <h1>{quiz.title}</h1>
 
         {result && (
           <Result tone={result.passed ? 'pass' : toneOf(result.score, result.total, 1.01)} celebrate={false}>
-            <div><h2>{result.passed ? 'Đạt rồi!' : 'Chưa đạt'}</h2><p>Đúng {result.score}/{result.total} câu. {result.passed ? 'Chặng tiếp theo đã mở.' : 'Xem giải thích bên dưới rồi làm đề mới.'}</p>
-              <div className="actions"><Link className="btn" to={`/t/${topic}`}>Về lộ trình</Link>{!result.passed && <button className="btn ghost" onClick={retry}>Làm đề mới</button>}
+            <div><h2>{result.passed ? 'Đạt rồi!' : 'Chưa đạt'}</h2><p>Đúng {result.score}/{result.total} câu. {result.passed ? (day ? 'Bạn nắm chắc bài này rồi.' : 'Chặng tiếp theo đã mở.') : 'Xem giải thích bên dưới rồi làm lại.'}</p>
+              <div className="actions"><Link className="btn" to={home}>{day ? 'Về bài học' : 'Về lộ trình'}</Link>{(day || !result.passed) && <button className="btn ghost" onClick={retry}>{day ? 'Làm lại' : 'Làm đề mới'}</button>}
                 {result.score < result.total && <Link className="btn ghost" to={`/t/${topic}/review`}>Ôn các câu sai</Link>}</div></div>
           </Result>
         )}

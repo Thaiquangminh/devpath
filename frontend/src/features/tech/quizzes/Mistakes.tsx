@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { type Card, Session } from './Review'
 import { type Mistake, quizzesApi } from '@/api/quizzes'
+import { Inline, QuestionText } from '@/components/Question'
 import { Empty, Failed, Loading, Page } from '@/components/ui'
 import { useLoad } from '@/hooks/useLoad'
 import { useTitle } from '@/hooks/useTitle'
@@ -45,9 +46,9 @@ export default function Mistakes() {
             <article key={`${m.topicId}/${m.question.id}`} className="card mistake">
               <small className="muted">{m.topicTitle} · Tuần {m.question.week} · sai {m.question.wrong} lần{m.question.stillWrong ? ' · đang sai' : ' · đã làm đúng lại'}
                 {m.question.due && m.question.due <= today ? ' · đến hạn ôn' : ''}</small>
-              <h3>{m.question.text}</h3>
-              <p className="good-text">✓ {m.question.options[m.question.correct]}</p>
-              {m.question.explain && <p className="muted">{m.question.explain}</p>}
+              <QuestionText text={m.question.text} body={m.question.body} />
+              <p className="good-text">✓ <Inline text={m.question.options[m.question.correct]} /></p>
+              {m.question.explain && <p className="muted"><Inline text={m.question.explain} /></p>}
             </article>
           ))}
         </>}

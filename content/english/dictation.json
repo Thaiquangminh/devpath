@@ -193,5 +193,125 @@
       "If everyone made small changes, the result would be huge.",
       "Clean water should never be taken for granted."
     ]
+  },
+  {
+    "id": "meeting",
+    "title": "Trong cuộc họp",
+    "level": "B1",
+    "sentences": [
+      "Shall we start with the items from last week?",
+      "Could you share your screen so we can all see it?",
+      "I'm not sure I follow, could you give an example?",
+      "Let's come back to that point after the break.",
+      "We have about ten minutes left, so let's decide.",
+      "I'll send everyone a short summary this afternoon.",
+      "Does anyone have something to add before we finish?",
+      "That's a good point, but it may cost more than we think."
+    ]
+  },
+  {
+    "id": "support",
+    "title": "Hỗ trợ khách hàng",
+    "level": "B1",
+    "sentences": [
+      "Thank you for waiting, I have found your order.",
+      "I'm sorry to hear that the package arrived damaged.",
+      "Could you tell me the email address on your account?",
+      "We can send a replacement or give you your money back.",
+      "The refund should reach your card within five working days.",
+      "Have you tried turning the router off and on again?",
+      "I'll pass this on to our technical team today.",
+      "Is there anything else I can help you with?"
+    ]
+  },
+  {
+    "id": "bug-report",
+    "title": "Báo lỗi phần mềm",
+    "level": "B1-B2",
+    "sentences": [
+      "The application crashes whenever I upload a large file.",
+      "It only happens on the older version of the browser.",
+      "I've attached a screenshot and the exact steps to reproduce it.",
+      "The button does nothing until you refresh the page twice.",
+      "We couldn't reproduce the problem on the test server.",
+      "It looks like the request times out after thirty seconds.",
+      "The fix has been merged but it hasn't been released yet.",
+      "Please let us know if the issue comes back."
+    ]
+  },
+  {
+    "id": "housing",
+    "title": "Thuê nhà",
+    "level": "B1",
+    "sentences": [
+      "The flat is on the third floor and there isn't a lift.",
+      "How much is the deposit, and when do I get it back?",
+      "Water is included in the rent, but electricity is not.",
+      "The kitchen is small but it gets plenty of light.",
+      "I'd like to see the room again before I decide.",
+      "The landlord said the heater would be repaired on Monday.",
+      "You need to give one month's notice before moving out.",
+      "It's a quiet street, only five minutes from the station."
+    ]
+  },
+  {
+    "id": "money",
+    "title": "Ngân hàng và chi tiêu",
+    "level": "B1-B2",
+    "sentences": [
+      "I'd like to open an account and order a new card.",
+      "The cash machine kept my card and didn't give it back.",
+      "There's a payment on my statement that I don't recognise.",
+      "We've been saving for a holiday since the beginning of the year.",
+      "The exchange rate is better if you pay in the local currency.",
+      "Could you split the bill between the four of us?",
+      "I spent more than I had planned, so I'm cooking at home this week.",
+      "You won't be charged if you cancel within fourteen days."
+    ]
+  },
+  {
+    "id": "weather",
+    "title": "Thời tiết và kế hoạch",
+    "level": "B1",
+    "sentences": [
+      "It was pouring when we left the house this morning.",
+      "The forecast says it will clear up by early afternoon.",
+      "Let's postpone the trip if the storm gets any worse.",
+      "It's been unusually warm for this time of year.",
+      "Don't forget your jacket, it gets chilly after sunset.",
+      "The road was flooded, so we had to take a longer route.",
+      "I'd rather stay indoors until the wind calms down.",
+      "Had we checked the forecast, we would have brought umbrellas."
+    ]
+  },
+  {
+    "id": "presentation",
+    "title": "Thuyết trình",
+    "level": "B2",
+    "sentences": [
+      "Today I'd like to walk you through the results of the last quarter.",
+      "I'll begin with an overview and then look at each area in detail.",
+      "As you can see from this chart, sales rose steadily until June.",
+      "What surprised us was how quickly customers changed their habits.",
+      "To put that figure into perspective, it is twice last year's total.",
+      "I'll be happy to take questions at the end of the talk.",
+      "That's outside what we measured, but I can find out for you.",
+      "To sum up, we are growing, though more slowly than we had hoped."
+    ]
+  },
+  {
+    "id": "friends",
+    "title": "Trò chuyện với bạn bè",
+    "level": "B1",
+    "sentences": [
+      "I haven't seen you for ages, what have you been up to?",
+      "Do you fancy grabbing a coffee after work?",
+      "Sorry I'm late, I got stuck in traffic on the bridge.",
+      "That film wasn't nearly as good as everyone said.",
+      "If I were you, I'd talk to her before it gets worse.",
+      "We should have booked the tickets a week earlier.",
+      "Let me know when you get home safely.",
+      "It's my turn to pay, you bought lunch last time."
+    ]
   }
 ]

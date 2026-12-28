@@ -12,18 +12,18 @@ public class QuizServiceTests
     private static World New() => new(Sample.Topic());
 
     [Theory]
-    [InlineData(7, true)]
-    [InlineData(6, false)]
+    [InlineData(14, true)]
+    [InlineData(13, false)]
     public async Task Test_tuan_dat_tu_70_phan_tram(int right, bool passed)
     {
         var world = New().Finish(1, 2);
         var result = await world.TakeAsync("week-1", right);
-        Assert.Equal((right, 10, passed), (result.Score, result.Total, result.Passed));
+        Assert.Equal((right, 20, passed), (result.Score, result.Total, result.Passed));
     }
 
     [Theory]
-    [InlineData(8, true)]
-    [InlineData(7, false)]
+    [InlineData(16, true)]
+    [InlineData(15, false)]
     public async Task Thi_vuot_can_80_phan_tram(int right, bool passed)
     {
         var world = New();
@@ -52,11 +52,48 @@ public class QuizServiceTests
     public async Task Ma_test_khong_co_thi_404(string quizId) =>
         await Assert.ThrowsAsync<NotFoundException>(() => New().Quizzes.GetAsync(T, quizId));
 
+    private static World WithDayQuiz()
+    {
+        var files = Sample.Files();
+        files["week-01/day-001.md"] += "\n<!-- quiz -->\n" + Sample.DayQuiz(1, 10);
+        files["week-01/day-002.md"] += "\n<!-- quiz -->\n" + Sample.DayQuiz(2, 5);
+        return new World(DevPath.Application.Library.ContentLoader.LoadTopic(T, files));
+    }
+
+    [Fact]
+    public async Task Trac_nghiem_ngay_lam_het_cau_cua_ngay_va_cham_70_phan_tram()
+    {
+        var world = WithDayQuiz();
+        var quiz = await world.Quizzes.GetAsync(T, "day-1");
+        Assert.Equal((10, 70, false, false), (quiz.Questions.Count, quiz.PassPercent, quiz.Done, quiz.TestOut));
+        Assert.All(quiz.Questions, q => Assert.Contains("ngày 1", q.Text));
+        Assert.False((await world.TakeAsync("day-1", 6)).Passed);
+        Assert.True((await world.TakeAsync("day-1", 7)).Passed);
+        Assert.True((await world.Quizzes.GetAsync(T, "day-1")).Done);
+        Assert.Equal((14, 10), (world.Points[1].First, world.Points[1].Repeat));
+
+        var day = await world.Days.GetAsync(T, 1);
+        Assert.Equal((10, 70, true), (day.Quiz!.Count, day.Quiz.Best, day.Quiz.Passed));
+        Assert.Empty(day.Day.Quiz);   // trong đó có đáp án
+    }
+
+    [Fact]
+    public async Task Trac_nghiem_ngay_khong_mo_bai_sau_va_theo_khoa_bai()
+    {
+        var world = WithDayQuiz();
+        await world.TakeAsync("day-1", 10);
+        await Assert.ThrowsAsync<LockedException>(() => world.Quizzes.GetAsync(T, "day-2"));
+        await Assert.ThrowsAsync<LockedException>(() => world.Quizzes.SubmitAsync(T, "day-2", new SubmitQuizRequest(1, new())));
+        world.Finish(1);
+        Assert.Equal(5, (await world.Quizzes.GetAsync(T, "day-2")).Questions.Count);
+        await Assert.ThrowsAsync<NotFoundException>(() => world.Finish(2).Quizzes.GetAsync(T, "day-3"));
+    }
+
     [Fact]
     public async Task Nop_lai_de_cu_bi_tu_choi_va_de_moi_co_so_lan_ke_tiep()
     {
         var world = New().Finish(1, 2);
-        await world.TakeAsync("week-1", 3);
+        await world.TakeAsync("week-1", 6);
         await Assert.ThrowsAsync<ConflictException>(() => world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(1, new())));
         await Assert.ThrowsAsync<ConflictException>(() => world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(5, new())));
         Assert.Equal(2, (await world.Quizzes.GetAsync(T, "week-1")).AttemptNo);
@@ -76,7 +113,7 @@ public class QuizServiceTests
     {
         Assert.Empty(await New().Quizzes.GetReviewAsync(T));
         var pool = await New().Finish(1, 2).Quizzes.GetReviewAsync(T);
-        Assert.Equal(12, pool.Count);
+        Assert.Equal(24, pool.Count);
         Assert.All(pool, q => Assert.Equal(1, q.Week));
     }
 
@@ -84,9 +121,9 @@ public class QuizServiceTests
     public async Task Cau_sai_khi_thi_vao_danh_sach_cau_sai()
     {
         var world = New().Finish(1, 2);
-        await world.TakeAsync("week-1", 7);
+        await world.TakeAsync("week-1", 14);
         var mistakes = await world.Quizzes.GetMistakesAsync();
-        Assert.Equal(3, mistakes.Count);
+        Assert.Equal(6, mistakes.Count);
         Assert.All(mistakes, m => Assert.True(m.Question.StillWrong));
     }
 
@@ -113,7 +150,7 @@ public class QuizServiceTests
     public async Task On_lai_dung_thi_cau_roi_khoi_muc_dang_sai()
     {
         var world = New().Finish(1, 2);
-        await world.TakeAsync("week-1", 9);
+        await world.TakeAsync("week-1", 19);
         var id = Assert.Single(await world.Quizzes.GetMistakesAsync()).Question.Id;
         await world.Quizzes.AnswerReviewAsync(T, id, new ReviewAnswerRequest(true, World.Today));
         Assert.DoesNotContain(await world.Quizzes.GetMistakesAsync(), m => m.Question.StillWrong);
@@ -123,7 +160,7 @@ public class QuizServiceTests
     public async Task Cau_on_lai_dung_van_o_danh_sach_nhung_khong_con_dang_sai_sai_lai_thi_quay_lai()
     {
         var world = New().Finish(1, 2);
-        await world.TakeAsync("week-1", 9);
+        await world.TakeAsync("week-1", 19);
         var id = Assert.Single(await world.Quizzes.GetMistakesAsync()).Question.Id;
         await world.Quizzes.AnswerReviewAsync(T, id, new ReviewAnswerRequest(true, World.Today));
         Assert.False(Assert.Single(await world.Quizzes.GetMistakesAsync()).Question.StillWrong);
@@ -147,7 +184,7 @@ public class QuizServiceTests
     {
         var world = New().Finish(1, 2);
         await world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(1, new()));
-        Assert.Equal(10, (await world.Quizzes.GetMistakesAsync()).Count);
+        Assert.Equal(20, (await world.Quizzes.GetMistakesAsync()).Count);
     }
 
     [Fact]
@@ -176,7 +213,7 @@ public class QuizServiceTests
         var world = New().Finish(1, 2);
         world.Attempts.Add(("week-1", 7, 1, 10, false, new(), [], world.Tick()));
         Assert.Equal(8, (await world.Quizzes.GetAsync(T, "week-1")).AttemptNo);
-        await world.TakeAsync("week-1", 10);
+        await world.TakeAsync("week-1", 20);
         Assert.Equal(9, (await world.Quizzes.GetAsync(T, "week-1")).AttemptNo);
     }
 
@@ -185,10 +222,10 @@ public class QuizServiceTests
     {
         var world = New().Finish(1, 2);
         var quiz = await world.Quizzes.GetAsync(T, "week-1");
-        var answers = World.Answer(quiz.Questions, 10);
+        var answers = World.Answer(quiz.Questions, 20);
         for (var i = 0; i < 500; i++) answers[$"rac-{i}"] = i;
         await world.Quizzes.SubmitAsync(T, "week-1", new SubmitQuizRequest(1, answers));
-        Assert.Equal(10, world.Attempts[0].Answers.Count);
+        Assert.Equal(20, world.Attempts[0].Answers.Count);
     }
 
     [Fact]
@@ -198,6 +235,6 @@ public class QuizServiceTests
         await world.Quizzes.AnswerReviewAsync(T, "w1-1", new ReviewAnswerRequest(false, World.Today));
         await world.Quizzes.AnswerReviewAsync(T, "w1-2", new ReviewAnswerRequest(true, World.Today));
         var due = Assert.Single(await world.Quizzes.GetReviewSummaryAsync(World.Today));
-        Assert.Equal((1, 10), (due.Due, due.Fresh));
+        Assert.Equal((1, 22), (due.Due, due.Fresh));
     }
 }

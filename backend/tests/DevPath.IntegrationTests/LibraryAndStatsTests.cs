@@ -39,7 +39,7 @@ public class LibraryAndStatsTests(ApiFixture api)
         var user = await api.RegisterAsync();
         const string t = "/api/topics/chu-de-upload";
         var quiz = await user.Get($"{t}/quizzes/week-1");
-        await user.Ok(HttpMethod.Post, $"{t}/quizzes/week-1", new { attemptNo = 1, answers = Client.Answers(quiz, 7) });
+        await user.Ok(HttpMethod.Post, $"{t}/quizzes/week-1", new { attemptNo = 1, answers = Client.Answers(quiz, 17) });
         var before = (await user.Get("/api/mistakes")).AsArray().Select(m => (string)m!["question"]!["text"]!).Order().ToList();
         Assert.Equal(3, before.Count);
 
@@ -49,6 +49,36 @@ public class LibraryAndStatsTests(ApiFixture api)
         Assert.Equal(before, (await user.Get("/api/mistakes")).AsArray().Select(m => (string)m!["question"]!["text"]!).Order());
         await api.Admin.Ok(HttpMethod.Delete, "/api/library/chu-de-upload");
         Assert.Empty((await user.Get("/api/mistakes")).AsArray());
+    }
+
+    [DbFact]
+    public async Task Trac_nghiem_ngay_cham_diem_tinh_diem_top_va_khong_lo_dap_an()
+    {
+        var files = Sample.Files(weeks: 1);
+        files["topic.md"] = files["topic.md"].Replace("Chủ đề mẫu", "Có trắc nghiệm ngày");
+        files["week-01/day-001.md"] += "\n<!-- quiz -->\n" + Sample.DayQuiz(1, 4);
+        Assert.Equal(HttpStatusCode.OK, (await Upload("x.zip", Zip(files, "trac-nghiem-ngay"))).StatusCode);
+        var user = await api.RegisterAsync();
+        const string t = "/api/topics/trac-nghiem-ngay";
+
+        var day = await user.Get($"{t}/days/1");
+        Assert.DoesNotContain("Đúng của ngày", day.ToJsonString(new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+        Assert.Equal((4, null, false), ((int)day["quiz"]!["count"]!, (int?)day["quiz"]!["best"], (bool)day["quiz"]!["passed"]!));
+        Assert.Equal(HttpStatusCode.NotFound, await user.Status(HttpMethod.Get, $"{t}/quizzes/day-2"));
+
+        var quiz = await user.Get($"{t}/quizzes/day-1");
+        Assert.Contains("```csharp", (string)quiz["questions"]![0]!["body"]!);
+        var result = await user.Ok(HttpMethod.Post, $"{t}/quizzes/day-1", new { attemptNo = 1, answers = Client.Answers(quiz, 3) });
+        Assert.Equal((3, 4, true), ((int)result!["score"]!, (int)result["total"]!, (bool)result["passed"]!));
+        Assert.Equal(75, (int)(await user.Get($"{t}/days/1"))["quiz"]!["best"]!);
+        Assert.Equal(15, (int)(await user.Get("/api/leaderboard?period=all"))["me"]!["points"]!);
+        Assert.Single((await user.Get("/api/mistakes")).AsArray());
+        // Làm trắc nghiệm không thay cho việc học bài: ngày 2 vẫn khóa
+        Assert.Equal(HttpStatusCode.Forbidden, await user.Status(HttpMethod.Get, $"{t}/days/2"));
+        var backup = await user.Get("/api/backup");
+        await user.Ok(HttpMethod.Post, "/api/backup", backup);
+        Assert.Equal(75, (int)(await user.Get(t))["best"]!["day-1"]!);
+        await api.Admin.Ok(HttpMethod.Delete, "/api/library/trac-nghiem-ngay");
     }
 
     [DbFact]
@@ -89,7 +119,7 @@ public class LibraryAndStatsTests(ApiFixture api)
     {
         var user = await api.RegisterAsync();
         await user.FinishDay(1);
-        await user.TakeQuiz("week-1", 9);
+        await user.TakeQuiz("week-1", 18);
         var id = (int)(await user.Get("/api/auth/me"))["user"]!["id"]!;
         await api.Sql($"INSERT INTO activity (user_id, topic_id, kind, ref, created_at) SELECT {id}, 'demo', 'theory', 'day-9', now() - make_interval(days => n) FROM generate_series(1, 9) n");
         var stats = await user.Get("/api/stats?offset=0");

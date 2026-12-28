@@ -16,6 +16,10 @@ Thời gian 75 phút. Phần B làm trong lab.
 6. Viết unit cho một script Python hoặc ứng dụng của bạn: user riêng, tự khởi động lại, tối đa 200 MB, chỉ ghi được vào `/var/lib/<tên>`. Chứng minh từng yêu cầu bằng một lệnh.
 7. Viết timer chạy script sao lưu ở bài 4 mỗi ngày lúc 02:30 giờ Việt Nam, chạy bù khi máy tắt, và một lệnh báo động khi quá 26 giờ không có bản mới.
 
+**C. Bổ sung (mỗi câu 3 điểm)**
+8. Ổ đĩa báo đầy nhưng `du -sh /` chỉ ra ít hơn nhiều. Nêu hai nguyên nhân và lệnh kiểm tra.
+9. Một tiến trình ở trạng thái `D` không giết được bằng `kill -9`. Vì sao và nhìn gì tiếp?
+
 <!-- answer -->
 Tổng 20 điểm, đạt từ 14.
 
@@ -29,3 +33,8 @@ Tổng 20 điểm, đạt từ 14.
 **B.**
 6. Cần `User=`, `Restart=on-failure`, `MemoryMax=200M`, `ProtectSystem=strict` cùng `StateDirectory=<tên>` (systemd tự tạo thư mục, đặt đúng chủ và cho phép ghi). Chứng minh: `ps -o user= -p <pid>`; `kill -9` rồi xem PID mới; `cat /sys/fs/cgroup/system.slice/<tên>.service/memory.max`; ghi thử vào `/etc` phải bị từ chối.
 7. `OnCalendar=*-*-* 02:30:00 Asia/Ho_Chi_Minh`, `Persistent=true`, `WantedBy=timers.target`, đã `enable --now`. Báo động: `find kho -name 'backup-*' -mmin -1560 | grep -q . || echo BÁO ĐỘNG` (26 giờ = 1.560 phút).
+
+**C. Bổ sung**
+
+8. File đã xóa còn đang mở (`lsof +L1`); hết inode (`df -i`); hoặc file bị che dưới một điểm mount. Mỗi nguyên nhân đúng kèm lệnh được 1,5 điểm.
+9. Đang chờ I/O trong kernel nên chưa xử lý tín hiệu. Xem `cat /proc/<pid>/stack` (root), `dmesg`, và ổ đĩa hoặc mount mạng mà nó đang chờ.

@@ -11,6 +11,13 @@ Thiết kế và mô tả việc đưa **API CatHub** lên AWS trong một tài 
 5. Ba biện pháp kiểm soát chi phí và hai biện pháp truy vết (ai làm gì).
 6. Viết ngắn: điều gì xảy ra nếu một AZ mất điện?
 
+**Phần mở rộng: xử lý tình huống** (không nhìn tài liệu)
+
+7. Task mới liên tục bị dừng, service không đạt số mong muốn. Nêu thứ tự ba nơi bạn xem và lỗi hay gặp ở mỗi nơi.
+8. ALB trả `502` và `504`. Hai mã này gợi ý hai nguyên nhân khác nhau nào?
+9. Task ở subnet private không kéo được image. Liệt kê các đường cần có nếu không dùng NAT.
+10. Một access key bị đẩy lên repo công khai. Viết bốn việc làm ngay theo thứ tự.
+
 <!-- answer -->
 Tự chấm, mỗi mục 1 điểm, đạt khi từ 8 điểm:
 1. VPC `10.0.0.0/16`; 2 subnet public (ALB, NAT) và 2 subnet private (task) ở hai AZ; hoặc dùng VPC endpoint cho ECR, logs, S3 thay NAT.
@@ -23,3 +30,10 @@ Tự chấm, mỗi mục 1 điểm, đạt khi từ 8 điểm:
 8. Có kế hoạch dọn dẹp tài nguyên thử nghiệm (NAT, ALB, EIP).
 9. Nêu được lý do chọn ECS thay vì EKS.
 10. Nêu được rủi ro chưa xử lý (ví dụ chưa có WAF, chưa sao lưu) và kế hoạch.
+
+**Phần mở rộng**
+
+7. Events của service (không đủ tài nguyên, health check hỏng); lý do dừng của task (không kéo được image, không đọc được secret, thoát với mã lỗi); CloudWatch Logs của container (ứng dụng ném lỗi lúc khởi động).
+8. `502`: đích trả phản hồi hỏng hoặc đóng kết nối (ứng dụng sập, sai cổng hoặc giao thức). `504`: đích không trả lời trong thời gian chờ (chậm, treo, security group chặn).
+9. Endpoint interface cho ECR (`ecr.api`, `ecr.dkr`), Gateway Endpoint cho S3 (nơi chứa lớp image), endpoint cho CloudWatch Logs và Secrets Manager nếu dùng; security group của endpoint cho phép 443 từ task.
+10. Vô hiệu khóa; xem CloudTrail để biết khóa đã làm gì; thu hồi và xóa tài nguyên lạ ở mọi Region; thay bằng cách không cần khóa dài hạn và ghi lại sự cố. Xóa commit không đủ vì khóa phải coi như đã lộ.

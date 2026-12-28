@@ -1,6 +1,10 @@
 # Miu: bản đồ cho AI viết code
 
-Đọc file này trước, đừng quét cả repo. Mỗi mục chỉ ra file cần mở. Trả lời người dùng bằng **tiếng Việt**. Chỉ `git commit`/`git push` khi người dùng bảo.
+Đọc file này trước, đừng quét cả repo. Mỗi mục chỉ ra file cần mở. Trả lời người dùng bằng **tiếng Việt**. Chỉ `git commit`/`git push` khi người dùng bảo. Commit, PR và review code viết bằng **tiếng Anh** (xem mục dưới).
+
+## Ngôn ngữ khi dùng AI
+- **Tiếng Anh**: commit message (tiêu đề và nội dung), tên nhánh, tiêu đề và mô tả PR, comment và tóm tắt khi review code (kể cả review tự động trong CI).
+- **Tiếng Việt**: trả lời người dùng trong chat, chữ hiển thị trong app, nội dung bài học và tài liệu.
 
 ## Là gì
 App học có linh vật là chú mèo **Miu**, hai môn:
@@ -38,10 +42,11 @@ Luồng: Controller → Service → interface ở `Abstractions` ← Repository.
 | Header bảo mật (CSP, HSTS…) | `Api/Extensions/SecurityHeadersExtensions.cs` |
 | Dọn chữ người dùng gửi (`\0`, emoji hỏng) | `Api/Serialization/CleanStringConverter.cs` |
 | Khóa tạm khi sai mật khẩu, tắt đăng ký | `Auth/LoginThrottle.cs`, `AuthOptions.cs` (mục `Auth`) |
-| Người đang đăng nhập (`user.Id`, `IsAdmin`) | `Auth/ICurrentUser.cs` |
+| Người đang đăng nhập (`user.Id`, `IsAdmin`) | `Auth/ICurrentUser.cs`. Quản trị viên mở được mọi bài; cột `users.is_admin` chỉ sửa tay trong DB, **không viết code ghi cột này** |
 | Luật khóa bài, trạng thái từng chặng | `Learning/LearningStateService.cs`, `LearningPath.cs` |
 | Chặn bài đang khóa (dùng cho tính năng mới) | `Learning/LessonAccess.cs` (`RequireOpenAsync`) |
 | Ra đề test (xác định theo seed, không lưu đề) | `Quizzes/QuizBuilder.cs` |
+| Trắc nghiệm từng ngày (mã `day-N`, phần `<!-- quiz -->` của `day-NNN.md`) | `Library/ContentLoader.cs` (`AddQuestions`, câu của ngày cũng vào `Week.Quiz`), `QuizBuilder.Pool`, `DayService` (chỉ trả số câu và điểm, không trả `Day.Quiz` vì có đáp án); web: `DayPage.tsx`, `QuizPage.tsx`, đề câu hỏi ở `components/Question.tsx` |
 | Ôn tập: lịch ngắt quãng, hộp nhớ, câu "đang sai" | `Quizzes/Spaced.cs`, `QuizService` (`ReviewPool`, `StillWrong`) |
 | Mã câu hỏi (băm nội dung), đổi mã cũ sang mới | `Library/ContentLoader.cs`, `Quizzes/QuestionIdUpgrade.cs` |
 | Thi thử lập trình, câu sai | `Mock/`, `QuizService.GetMistakesAsync`, route `GET /api/mistakes` ở `Api/Controllers/MeController.cs` |
@@ -125,7 +130,7 @@ Quy ước:
 - Lớp CSS bắt đầu bằng `miu-` dành cho hình Miu: SVG của Miu tự mang lớp `miu-<tâm trạng>` (miu-cheer, miu-talk…), nên đừng đặt tên lớp khác trùng các tên đó.
 
 ## Nội dung
-- Bài lập trình (`content/<chủ đề>/`): định dạng ở `docs/noi-dung.md`. Mỗi chủ đề có `topic.md`, `week-NN/week.md`, `day-NNN.md` (`<!-- theory -->`, `<!-- exercise -->`, `<!-- answer -->`), `quiz.md`, `big-exam.md`, `final-exam.md`. Chỉ nạp khi DB chưa có bài; sau đó quản lý bằng upload.
+- Bài lập trình (`content/<chủ đề>/`): định dạng ở `docs/noi-dung.md`. Mỗi chủ đề có `topic.md`, `week-NN/week.md`, `day-NNN.md` (`<!-- theory -->`, `<!-- exercise -->`, `<!-- answer -->`, `<!-- quiz -->`), `quiz.md`, `big-exam.md`, `final-exam.md`. Chỉ nạp khi DB chưa có bài; sau đó quản lý bằng upload.
 - Tiếng Anh (`content/english/`): `vocab.json` (bộ từ), `reading.json` (bài đọc + câu hỏi), `grammar.json` (chủ điểm: rules + exercises loại `choice`/`gap`), `dictation.json` (bộ câu), `writing.json` (đề luyện viết). Sửa rồi khởi động lại server.
 
 ## Ứng dụng điện thoại

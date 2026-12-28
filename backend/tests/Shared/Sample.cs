@@ -7,18 +7,22 @@ public static class Sample
 {
     public const string TopicId = "demo";
 
-    public static Topic Topic(int weeks = 5, int daysPerWeek = 2, int questions = 12, string exercise = "Đề bài") =>
+    public static Topic Topic(int weeks = 5, int daysPerWeek = 2, int questions = 24, string exercise = "Đề bài") =>
         new(TopicId, "Chủ đề mẫu", "", 1, "ready", Enumerable.Range(1, weeks).Select(w =>
             new Week(w, $"Tuần {w}", "", Enumerable.Range(1, daysPerWeek).Select(d => Day((w - 1) * daysPerWeek + d, exercise)).ToList(),
                 Enumerable.Range(1, questions).Select(i => Question(w, i)).ToList(), null)).ToList());
 
-    public static Day Day(int number, string exercise = "Đề bài") => new(number, $"Bài {number}", "", "", "Lý thuyết", exercise, "Đáp án", []);
+    public static Day Day(int number, string exercise = "Đề bài") => new(number, $"Bài {number}", "", "", "Lý thuyết", exercise, "Đáp án", [], []);
 
     public static Question Question(int week, int i) =>
         new($"w{week}-{i}", $"Câu {i} tuần {week}?", [$"Sai A {i}", $"Đúng {i}", $"Sai B {i}", $"Sai C {i}"], 1, "Giải thích");
 
+    /// <summary>Phần trắc nghiệm của một ngày, mỗi câu kèm một đoạn code.</summary>
+    public static string DayQuiz(int day, int questions) => string.Join("\n", Enumerable.Range(1, questions).Select(i =>
+        $"## Câu {i} ngày {day}?\n\n```csharp\n## không phải câu mới {i}\n- [x] không phải đáp án\n```\n\n- [ ] Sai A\n- [x] Đúng của ngày {i}\n- [ ] Sai B\n> Vì thế\n"));
+
     /// <summary>Chủ đề mẫu ở dạng file, để nạp qua ContentSeeder như thật.</summary>
-    public static Dictionary<string, string> Files(int weeks = 5, int daysPerWeek = 2, int questions = 12)
+    public static Dictionary<string, string> Files(int weeks = 5, int daysPerWeek = 2, int questions = 24)
     {
         var files = new Dictionary<string, string> { ["topic.md"] = "---\ntitle: Chủ đề mẫu\norder: 1\nstatus: ready\n---\n" };
         foreach (var w in Topic(weeks, daysPerWeek, questions).Weeks)

@@ -7,7 +7,7 @@ namespace DevPath.Application.Library;
 
 /// <summary>
 /// Đổi "một file .md là một chủ đề" thành bộ file chuẩn:
-/// "# Tên chủ đề", mỗi bài "## Bài: tên" (bên trong có thể có "### Bài tập", "### Đáp án"),
+/// "# Tên chủ đề", mỗi bài "## Bài: tên" (bên trong có thể có "### Bài tập", "### Đáp án", "### Trắc nghiệm" với mỗi câu là "#### câu hỏi"),
 /// và "## Test" với mỗi câu là "### câu hỏi". Không có Test thì cứ 7 bài thành một tuần.
 /// </summary>
 public static partial class SingleFile
@@ -29,6 +29,7 @@ public static partial class SingleFile
         public StringBuilder Theory { get; } = new();
         public StringBuilder Exercise { get; } = new();
         public StringBuilder Answer { get; } = new();
+        public StringBuilder Quiz { get; } = new();
     }
 
     private sealed class Week
@@ -74,6 +75,8 @@ public static partial class SingleFile
                 }
                 if (lesson is not null && line.Trim().Equals("### Bài tập", StringComparison.OrdinalIgnoreCase)) { into = lesson.Exercise; continue; }
                 if (lesson is not null && line.Trim().Equals("### Đáp án", StringComparison.OrdinalIgnoreCase)) { into = lesson.Answer; continue; }
+                if (lesson is not null && line.Trim().Equals("### Trắc nghiệm", StringComparison.OrdinalIgnoreCase)) { into = lesson.Quiz; continue; }
+                if (lesson is not null && into == lesson.Quiz && line.StartsWith("#### ")) { into.Append(line[2..]).Append('\n'); continue; }
                 // Trong phần test, "### câu hỏi" là một câu
                 if (lesson is null && into is not null && into != description && line.StartsWith("### ")) { into.Append(line[1..]).Append('\n'); continue; }
             }
@@ -98,7 +101,8 @@ public static partial class SingleFile
             foreach (var l in weeks[w].Lessons)
             {
                 day++;
-                files[$"{dir}/day-{day:000}.md"] = $"---\nday: {day}\ntitle: {l.Title}\n---\n<!-- theory -->\n{l.Theory}\n<!-- exercise -->\n{l.Exercise}\n<!-- answer -->\n{l.Answer}";
+                files[$"{dir}/day-{day:000}.md"] = $"---\nday: {day}\ntitle: {l.Title}\n---\n<!-- theory -->\n{l.Theory}\n<!-- exercise -->\n{l.Exercise}\n<!-- answer -->\n{l.Answer}"
+                    + (string.IsNullOrWhiteSpace(l.Quiz.ToString()) ? "" : $"\n<!-- quiz -->\n{Checked(l.Quiz.ToString(), $"Phần '### Trắc nghiệm' của bài {day} chưa có câu nào. Mỗi câu bắt đầu bằng '#### '.")}");
             }
             if (weeks[w].Quiz is { } quiz) files[$"{dir}/quiz.md"] = Quiz(quiz.ToString(), w + 1);
         }
@@ -106,10 +110,13 @@ public static partial class SingleFile
         return new Result(id, files);
     }
 
-    private static string Quiz(string body, int week)
+    private static string Quiz(string body, int week) =>
+        $"---\ntitle: Test tuần {week}\n---\n{Checked(body, $"Phần '## Test' thứ {week} chưa có câu nào. Mỗi câu bắt đầu bằng '### '.")}";
+
+    private static string Checked(string body, string empty)
     {
         var questions = Regex.Split("\n" + body, @"\n## ").Skip(1).ToList();
-        if (questions.Count == 0) throw new BadRequestException($"Phần '## Test' thứ {week} chưa có câu nào. Mỗi câu bắt đầu bằng '### '.");
+        if (questions.Count == 0) throw new BadRequestException(empty);
         foreach (var q in questions)
         {
             var lines = q.Split('\n');
@@ -117,7 +124,7 @@ public static partial class SingleFile
             if (options < 2 || lines.Count(l => l.StartsWith("- [x]")) != 1)
                 throw new BadRequestException($"Câu '{lines[0]}': cần ít nhất 2 đáp án và đúng một đáp án đánh dấu '- [x]'.");
         }
-        return $"---\ntitle: Test tuần {week}\n---\n{body}";
+        return body;
     }
 
     private static string Slug(string title)

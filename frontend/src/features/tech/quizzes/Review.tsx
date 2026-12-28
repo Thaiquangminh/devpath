@@ -4,6 +4,7 @@ import { quizzesApi, type ReviewQuestion } from '@/api/quizzes'
 import { topicsApi } from '@/api/topics'
 import { urls } from '@/api/urls'
 import { Markdown } from '@/components/markdown'
+import { Inline, QuestionText } from '@/components/Question'
 import { Bar, Failed, Loading, Page, Result, toneOf } from '@/components/ui'
 import { useKeys } from '@/hooks/useKeys'
 import { useLoad } from '@/hooks/useLoad'
@@ -131,14 +132,14 @@ export function Session({ cards, onRestart, onExit }: { cards: Card[]; onRestart
       <fieldset key={at} className="question fade">
         <legend className="sr">Câu {at + 1}</legend>
         <small className="muted">Tuần {card.q.week}{card.q.wrong > 0 && ` · đã sai ${card.q.wrong} lần`}{card.q.box === null ? ' · câu mới' : ` · hộp nhớ ${card.q.box + 1}/7`}</small>
-        <h3>{card.q.text}</h3>
+        <QuestionText text={card.q.text} body={card.q.body} />
         {card.order.map((o, k) => {
           const state = chosen === undefined ? '' : o === card.q.correct ? 'right' : o === chosen ? 'wrong' : ''
           return (
             <label key={k} className={`option ${state}`}>
               <input type="radio" name="review" disabled={chosen !== undefined} checked={chosen === o} onChange={() => pick(k)} />
               <kbd aria-hidden>{state === 'right' ? '✓' : state === 'wrong' ? '✗' : k + 1}</kbd>
-              <span>{card.q.options[o]}</span>
+              <span><Inline text={card.q.options[o]} /></span>
             </label>
           )
         })}

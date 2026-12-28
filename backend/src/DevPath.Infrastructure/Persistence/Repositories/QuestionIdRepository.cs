@@ -9,12 +9,12 @@ public sealed class QuestionIdRepository(NpgsqlDataSource source) : IQuestionIdR
     public async Task<List<OldAttempt>> GetOldAttemptsAsync(string[] topics)
     {
         await using var cmd = source.CreateCommand(
-            "SELECT id, topic_id, quiz_id, attempt_no, answers::text FROM quiz_attempts WHERE wrong IS NULL AND topic_id = ANY($1)");
+            "SELECT id, topic_id, quiz_id, attempt_no, answers::text, total FROM quiz_attempts WHERE wrong IS NULL AND topic_id = ANY($1)");
         cmd.Parameters.AddWithValue(topics);
         await using var r = await cmd.ExecuteReaderAsync();
         var result = new List<OldAttempt>();
         while (await r.ReadAsync())
-            result.Add(new(r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetInt32(3), JsonSerializer.Deserialize<Dictionary<string, int>>(r.GetString(4)) ?? new()));
+            result.Add(new(r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetInt32(3), JsonSerializer.Deserialize<Dictionary<string, int>>(r.GetString(4)) ?? new(), r.GetInt32(5)));
         return result;
     }
 

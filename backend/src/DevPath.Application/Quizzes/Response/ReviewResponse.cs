@@ -7,7 +7,7 @@ namespace DevPath.Application.Quizzes.Response;
 /// <param name="Box">Hộp ôn tập ngắt quãng; null nếu chưa ôn lần nào.</param>
 /// <param name="Due">Ngày đến hạn ôn (yyyy-MM-dd); null nếu chưa ôn lần nào (coi như đến hạn).</param>
 public record ReviewQuestionResponse(string Id, int Week, string Text, List<string> Options, int Correct, string Explain, int Wrong, bool StillWrong,
-    int? Box = null, DateOnly? Due = null);
+    int? Box = null, DateOnly? Due = null, string Body = "");
 
 public record ReviewAnswerRequest(bool Correct, DateOnly Today);
 

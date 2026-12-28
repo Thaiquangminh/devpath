@@ -15,6 +15,13 @@ Thiết kế cho **CatHub 100.000 người dùng/ngày** (đỉnh gấp 8 lần 
 9. Một sự cố giả định (mất AZ, khóa bị lộ hoặc triển khai lỗi) và cách bạn xử lý từng bước.
 10. Ba đánh đổi lớn bạn đã chọn và vì sao.
 
+**Phần mở rộng: câu hỏi ngắn**
+
+11. Đơn nhận nuôi được ghi vào database nhưng email không bao giờ tới. Nêu hai chỗ có thể mất sự kiện và cách vá từng chỗ.
+12. p99 tăng gấp năm nhưng CPU của API vẫn thấp. Bạn xem gì tiếp?
+13. Tính sẵn sàng của chuỗi ALB 99,99% → API 99,95% → database 99,95%.
+14. Sau khi xoay mật khẩu database, một nửa request lỗi xác thực. Giải thích và sửa.
+
 <!-- answer -->
 Tự chấm, mỗi mục 1 điểm, đạt khi từ 8 điểm:
 1. Tài khoản riêng cho `management`, `dev`, `prod`, `log-archive`/`security`; đăng nhập qua Identity Center với permission set; SCP chặn Region và hành động nguy hiểm.
@@ -27,3 +34,10 @@ Tự chấm, mỗi mục 1 điểm, đạt khi từ 8 điểm:
 8. Khoản lớn: Fargate/EC2, RDS, truyền dữ liệu (NAT, CloudFront); cách giảm: Savings Plans, endpoint, cache CDN, rightsizing, lifecycle; theo dõi bằng tag, Budgets và Anomaly Detection.
 9. Mô tả chuỗi: phát hiện, cô lập, khôi phục, xác minh, viết postmortem; ví dụ mất AZ: ALB loại AZ hỏng, ECS tạo task ở AZ còn lại, RDS failover 1 đến 2 phút, ứng dụng thử lại kết nối.
 10. Nêu rõ đánh đổi: ECS thay EKS (đơn giản hơn), RDS thay DynamoDB (truy vấn linh hoạt), Fargate thay EC2 (ít vận hành, giá cao hơn một chút), Pilot Light thay Active/Active (rẻ hơn, RTO dài hơn).
+
+**Phần mở rộng**
+
+11. Giữa lúc commit và lúc publish (dùng outbox); ở consumer khi xử lý lỗi quá số lần (DLQ, alarm, redrive sau khi sửa).
+12. Thời gian chờ phụ thuộc: số kết nối và độ trễ database, pool cạn, lời gọi dịch vụ ngoài, trace trong X-Ray để biết đoạn nào chiếm thời gian.
+13. 0,9999 × 0,9995 × 0,9995 ≈ 99,89%.
+14. Task giữ mật khẩu cũ (biến môi trường nạp lúc khởi động hoặc cache). Đọc lại secret khi gặp lỗi xác thực, phát hành lại service, hoặc dùng kiểu xoay hai user.

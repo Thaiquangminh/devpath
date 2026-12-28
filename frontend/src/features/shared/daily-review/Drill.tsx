@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Markdown } from '@/components/markdown'
+import { Inline, QuestionText } from '@/components/Question'
 import { Bar, Icon, Result, toneOf } from '@/components/ui'
 import { useKeys } from '@/hooks/useKeys'
 import { answered } from '@/lib/feedback'
@@ -21,7 +22,7 @@ interface Base {
 }
 
 /** `hideOptions`: đáp án chỉ được đọc to (TOEIC Part 1–2), trả lời xong mới hiện chữ. */
-export interface ChoiceItem extends Base { kind: 'choice'; text: string; options: string[]; correct: number; explain?: string; hideOptions?: boolean }
+export interface ChoiceItem extends Base { kind: 'choice'; text: string; body?: string; options: string[]; correct: number; explain?: string; hideOptions?: boolean }
 
 export interface GapItem extends Base { kind: 'gap'; text: string; answers: string[]; explain?: string }
 
@@ -135,14 +136,14 @@ function Choice({ item, outcome, record, next, last }: StepProps<ChoiceItem>) {
         <small className="muted">{item.label}</small>
         {item.extra?.(done)}
         <Play item={item} />
-        <h3>{item.text}</h3>
+        <QuestionText text={item.text} body={item.body} />
         {item.options.map((o, i) => {
           const state = !done ? '' : i === item.correct ? 'right' : i === chosen ? 'wrong' : ''
           return (
             <label key={i} className={`option ${state}`}>
               <input type="radio" name="drill" disabled={done} checked={chosen === i} onChange={() => pick(i)} />
               <kbd aria-hidden>{state === 'right' ? '✓' : state === 'wrong' ? '✗' : item.hideOptions ? 'ABCD'[i] : i + 1}</kbd>
-              <span>{item.hideOptions && !done ? `Đáp án ${'ABCD'[i]}` : o}</span>
+              <span>{item.hideOptions && !done ? `Đáp án ${'ABCD'[i]}` : <Inline text={o} />}</span>
             </label>
           )
         })}

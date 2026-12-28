@@ -14,6 +14,22 @@ public class LearningFlowTests(ApiFixture api)
         (string?)topic["weeks"]!.AsArray().SelectMany(w => w!["nodes"]!.AsArray()).Single(n => (string)n!["id"]! == id)!["status"];
 
     [DbFact]
+    public async Task Quan_tri_vien_mo_duoc_bai_dang_khoa_va_mat_quyen_thi_khoa_lai()
+    {
+        var user = await api.RegisterAsync();
+        Assert.Equal(HttpStatusCode.Forbidden, await user.Status(HttpMethod.Get, $"{T}/days/3"));
+
+        await api.SetAdminAsync(user, true);   // có hiệu lực ngay, không cần đăng nhập lại
+        Assert.Equal(HttpStatusCode.OK, await user.Status(HttpMethod.Get, $"{T}/days/3"));
+        Assert.Equal(HttpStatusCode.OK, await user.Status(HttpMethod.Get, $"{T}/quizzes/week-2"));
+        Assert.Equal("open", StatusOf(await user.Get(T), "day-3"));
+
+        await api.SetAdminAsync(user, false);
+        Assert.Equal(HttpStatusCode.Forbidden, await user.Status(HttpMethod.Get, $"{T}/days/3"));
+        Assert.Equal("locked", StatusOf(await user.Get(T), "day-3"));
+    }
+
+    [DbFact]
     public async Task Hoc_xong_tuan_1_roi_moi_vao_duoc_tuan_2()
     {
         var user = await api.RegisterAsync();
@@ -25,9 +41,9 @@ public class LearningFlowTests(ApiFixture api)
         await user.FinishDay(2);
         Assert.Equal(HttpStatusCode.Forbidden, await user.Status(HttpMethod.Get, $"{T}/days/3"));
 
-        Assert.False((bool)(await user.TakeQuiz("week-1", 6))["passed"]!);
+        Assert.False((bool)(await user.TakeQuiz("week-1", 12))["passed"]!);
         Assert.Equal(HttpStatusCode.Forbidden, await user.Status(HttpMethod.Get, $"{T}/days/3"));
-        Assert.True((bool)(await user.TakeQuiz("week-1", 7))["passed"]!);
+        Assert.True((bool)(await user.TakeQuiz("week-1", 14))["passed"]!);
         Assert.Equal(HttpStatusCode.OK, await user.Status(HttpMethod.Get, $"{T}/days/3"));
 
         var topic = await user.Get(T);
@@ -40,11 +56,11 @@ public class LearningFlowTests(ApiFixture api)
     public async Task Di_het_lo_trinh_bang_thi_vuot_test_lon_va_test_cuoi()
     {
         var user = await api.RegisterAsync();
-        for (var w = 1; w <= 4; w++) Assert.True((bool)(await user.TakeQuiz($"week-{w}", 8))["passed"]!);
+        for (var w = 1; w <= 4; w++) Assert.True((bool)(await user.TakeQuiz($"week-{w}", 16))["passed"]!);
         Assert.Equal(HttpStatusCode.Forbidden, await user.Status(HttpMethod.Get, $"{T}/days/9"));
-        Assert.Equal(30, (int)(await user.TakeQuiz("big-4", 21))["total"]!);
-        await user.TakeQuiz("week-5", 8);
-        Assert.True((bool)(await user.TakeQuiz("final", 28))["passed"]!);
+        Assert.Equal(50, (int)(await user.TakeQuiz("big-4", 35))["total"]!);
+        await user.TakeQuiz("week-5", 16);
+        Assert.True((bool)(await user.TakeQuiz("final", 42))["passed"]!);
         Assert.All((await user.Get(T))["weeks"]!.AsArray().SelectMany(w => w!["nodes"]!.AsArray()), n => Assert.Equal("done", (string)n!["status"]!));
     }
 
@@ -53,7 +69,7 @@ public class LearningFlowTests(ApiFixture api)
     {
         var user = await api.RegisterAsync();
         var body = (await user.Get($"{T}/quizzes/week-1"))["questions"]!.AsArray();
-        Assert.All(body, q => Assert.Equal(["id", "options", "text"], q!.AsObject().Select(p => p.Key).Order()));
+        Assert.All(body, q => Assert.Equal(["body", "id", "options", "text"], q!.AsObject().Select(p => p.Key).Order()));
     }
 
     [DbFact]
@@ -112,7 +128,7 @@ public class LearningFlowTests(ApiFixture api)
         var user = await api.RegisterAsync();
         await user.FinishDay(1);
         await user.Ok(HttpMethod.Put, $"{T}/days/1/progress", new { note = "ghi chú", bookmarked = true });
-        await user.TakeQuiz("week-1", 9);
+        await user.TakeQuiz("week-1", 18);
         var backup = await user.Get("/api/backup");
 
         await user.Ok(HttpMethod.Delete, $"{T}/progress");

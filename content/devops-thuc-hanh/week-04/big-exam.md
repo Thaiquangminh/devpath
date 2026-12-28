@@ -23,6 +23,11 @@ CMD dotnet run --project src
 4. **Schema.** Đổi cột `price` từ `int` (đồng) sang bảng giá theo tiền tệ, không dừng hệ thống. Viết các lần phát hành.
 5. **Lựa chọn.** Đội này có nên dùng Kubernetes không? Viết khuyến nghị nửa trang kèm điều kiện để đổi ý.
 
+**Phần mở rộng**
+
+6. Bản mới đã lên production 10 phút, tỉ lệ lỗi tăng từ 0,1% lên 3%. Viết từng bước bạn làm, ai được báo, và điều kiện để phát hành lại.
+7. Bản sao lưu database chạy đều mỗi đêm. Viết cách chứng minh nó dùng được và ghi RPO, RTO đạt được.
+
 <!-- answer -->
 Tự chấm 20 điểm, mỗi câu 4 điểm, đạt từ 14.
 
@@ -31,3 +36,8 @@ Tự chấm 20 điểm, mỗi câu 4 điểm, đạt từ 14.
 3. (a) Pod cũ bị tắt khi vẫn còn nhận request: xem có `preStop` chưa, chạy thử bắn tải khi cập nhật. (b) Pod mới nhận request quá sớm: thiếu readiness hoặc probe quá dễ; so giờ Pod sẵn sàng với giờ có lỗi. (c) Hai phiên bản không tương thích với schema hoặc cache: xem log lỗi theo phiên bản. Cũng chấp nhận: bị bóp CPU khi khởi động.
 4. (1) thêm bảng `prices(product_id, currency, amount)`; (2) ghi cả hai nơi, chép dữ liệu cũ theo lô, đối chiếu tổng; (3) đọc từ bảng mới sau cờ tính năng; (4) thôi ghi cột cũ; (5) xóa cột. Mỗi bước quay lại được.
 5. Khuyến nghị hợp lý: **chưa**. Dùng container trên dịch vụ quản lý sẵn (ECS Fargate, Cloud Run, App Service) hoặc Compose trên hai máy sau load balancer, cộng pipeline ở câu 1. Đổi ý khi có hơn khoảng 10 dịch vụ, nhiều đội, cần chính sách mạng và tự co giãn phức tạp, và có người lo vận hành cụm. Chọn Kubernetes vẫn được điểm nếu nêu đủ chi phí.
+
+**Phần mở rộng**
+
+6. Đạt khi: quay lại trước, điều tra sau; kiểm tra migration còn tương thích; thông báo một kênh chung; giữ log và số liệu; chỉ phát hành lại khi tái hiện được lỗi và có test hoặc cảnh báo bắt nó.
+7. Khôi phục định kỳ ra môi trường riêng, đếm và đối chiếu vài bảng, chạy ứng dụng trên đó, đo thời gian. RPO là khoảng cách giữa hai lần sao lưu (tới 24 giờ), RTO là số đo được.
