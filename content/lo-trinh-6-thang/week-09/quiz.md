@@ -4,58 +4,58 @@ title: Test tuần 9: Load balancing, availability và resilience
 
 ## Load balancer làm gì?
 - [x] Phân phối request tới các instance khỏe
-- [ ] Lưu dữ liệu
-- [ ] Biên dịch code
-- [ ] Mã hóa DB
+- [ ] Chia dữ liệu giữa các database theo khóa
+- [ ] Đồng bộ phiên đăng nhập giữa các instance
+- [ ] Khởi động thêm instance khi tải tăng cao
 > Đồng thời loại instance hỏng.
 
 ## Liveness khác readiness?
 - [x] Liveness: còn sống không; readiness: sẵn sàng nhận traffic chưa
-- [ ] Giống nhau
-- [ ] Readiness dùng để restart DB
-- [ ] Liveness đo chi phí
+- [ ] Liveness: nhận traffic chưa; readiness: cần restart không
+- [ ] Liveness kiểm database, readiness chỉ kiểm tiến trình
+- [ ] Liveness chạy lúc khởi động, readiness chạy lúc tắt
 > Trộn hai loại dễ gây restart dây chuyền.
 
 ## Circuit breaker ở trạng thái open thì sao?
 - [x] Từ chối nhanh, không gọi dịch vụ lỗi
-- [ ] Gọi nhiều hơn
-- [ ] Xóa dữ liệu
-- [ ] Retry vô hạn
+- [ ] Cho vài lời gọi đi qua để thăm dò
+- [ ] Gọi bình thường và đếm số lần lỗi
+- [ ] Xếp lời gọi vào hàng chờ tới khi đóng
 > Sau một thời gian chuyển half-open để thử.
 
 ## Single point of failure là gì?
 - [x] Thành phần hỏng làm cả hệ thống ngừng
-- [ ] Điểm log duy nhất
-- [ ] Một index
-- [ ] Một API chậm
+- [ ] Thành phần chậm nhất trên đường request
+- [ ] Thành phần nhận nhiều tải nhất hệ thống
+- [ ] Thành phần không có metric giám sát
 > Khắc phục bằng dự phòng.
 
 ## 99,9% availability cho phép ngừng khoảng bao lâu mỗi 30 ngày?
 - [x] Khoảng 43 phút
-- [ ] Khoảng 7 giờ
-- [ ] Khoảng 4 phút
-- [ ] Khoảng 1 ngày
+- [ ] Khoảng 4,3 phút
+- [ ] Khoảng 7,2 giờ
+- [ ] Khoảng 8,8 giờ
 > 0,1% của 43.200 phút.
 
 ## Graceful degradation là gì?
 - [x] Giữ chức năng chính khi phần phụ lỗi
-- [ ] Tắt toàn hệ thống
-- [ ] Ẩn mọi lỗi bằng 200
-- [ ] Giảm số log
+- [ ] Tắt cả tính năng khi một phần phụ lỗi
+- [ ] Trả 200 rỗng để người dùng không thấy lỗi
+- [ ] Retry phần phụ tới khi đủ rồi mới trả
 > Ví dụ gợi ý lỗi thì vẫn xem được danh sách.
 
 ## Backoff nên kèm jitter vì sao?
 - [x] Tránh các client retry cùng lúc
-- [ ] Tăng bảo mật
-- [ ] Giảm RAM
-- [ ] Để đúng HTTP
+- [ ] Rút ngắn tổng thời gian chờ của mỗi client
+- [ ] Giới hạn số lần retry của mỗi client
+- [ ] Giữ đúng thứ tự các request được gửi lại
 > Rải tải khi dịch vụ đang phục hồi.
 
 ## Stateless service lưu session ở đâu?
 - [x] Kho ngoài như Redis hoặc dùng token
-- [ ] Biến static
-- [ ] RAM từng instance
-- [ ] File tạm cục bộ
+- [ ] RAM từng instance kèm sticky session
+- [ ] Biến static được khóa an toàn
+- [ ] Ổ đĩa cục bộ của mỗi container
 > Instance có thể bị thay bất cứ lúc nào.
 
 ## Load balancer có vai trò gì?
@@ -67,133 +67,189 @@ title: Test tuần 9: Load balancing, availability và resilience
 
 ## Thuật toán least connections chọn instance nào?
 - [x] Instance đang có ít kết nối nhất
-- [ ] Instance kế tiếp theo vòng tròn cố định
-- [ ] Instance có địa chỉ IP nhỏ nhất trong nhóm
-- [ ] Instance được khởi động gần đây nhất
+- [ ] Instance kế tiếp theo vòng tròn
+- [ ] Instance có CPU đang thấp nhất
+- [ ] Instance có độ trễ trung bình thấp nhất
 > Hợp khi request dài ngắn khác nhau.
 
 ## TLS termination tại load balancer nghĩa là gì?
 - [x] LB giải mã HTTPS rồi chuyển vào trong
-- [ ] LB chặn mọi kết nối dùng HTTPS từ ngoài
-- [ ] App phải tự giải mã còn LB chỉ đếm byte
-- [ ] Chứng chỉ được cài trên từng trình duyệt
+- [ ] LB chuyển nguyên TLS để app tự giải mã
+- [ ] LB ngắt kết nối TLS không hợp lệ rồi thôi
+- [ ] LB mã hóa thêm một lớp trước khi chuyển
 > Quản lý chứng chỉ tập trung một chỗ.
 
 ## Sau LB, app lấy IP thật của client từ đâu?
 - [x] Header X-Forwarded-For từ proxy tin cậy
-- [ ] Địa chỉ kết nối TCP trực tiếp tới app
-- [ ] Trường Host trong chuỗi kết nối database
-- [ ] Header User-Agent do trình duyệt gửi lên
+- [ ] Địa chỉ của kết nối TCP tới app
+- [ ] Header X-Forwarded-For của bất kỳ ai
+- [ ] Header Host do load balancer chuyển tiếp
 > Chỉ tin header này khi đến từ proxy của mình.
 
 ## ALB khác NLB chủ yếu ở điểm nào?
 - [x] ALB hiểu HTTP, route được theo path
-- [ ] ALB chỉ chuyển gói TCP không đọc nội dung
-- [ ] NLB mới route được theo host và đường dẫn
-- [ ] ALB không thể làm TLS termination được
+- [ ] ALB chuyển theo kết nối TCP, không đọc HTTP
+- [ ] NLB mới định tuyến được theo host và path
+- [ ] ALB không làm được TLS termination
 > ALB là L7, NLB là L4.
 
 ## Nơi nào hay giấu trạng thái làm hỏng scale out?
 - [x] Session lưu trong RAM của instance
-- [ ] Dữ liệu nghiệp vụ lưu trong PostgreSQL
-- [ ] File người dùng lưu trên S3 dùng chung
-- [ ] Bộ đếm lưu trong Redis của cả cụm
+- [ ] Dữ liệu nghiệp vụ trong PostgreSQL
+- [ ] File người dùng lưu trên S3
+- [ ] Bộ đếm lưu trong Redis của cụm
 > Request sau sang instance khác sẽ mất session.
 
 ## Sticky session có nhược điểm gì?
 - [x] Tải lệch và mất phiên khi instance chết
-- [ ] Mọi request đều bị từ chối sau một phút
-- [ ] Không thể dùng HTTPS cùng với load balancer
-- [ ] Database phải chuyển sang mô hình không quan hệ
+- [ ] Phải dùng chung kho phiên giữa các máy
+- [ ] Không dùng được cùng với HTTPS
+- [ ] Health check không loại được máy hỏng
 > Nó chỉ che đi việc app còn giữ state.
 
 ## Tắt êm (graceful shutdown) nghĩa là gì?
 - [x] Ngừng nhận mới, xử lý nốt việc đang dở
-- [ ] Ngắt tiến trình ngay lập tức không chờ
-- [ ] Xóa toàn bộ log trước khi tắt tiến trình
-- [ ] Khởi động lại server mà không báo cho LB
+- [ ] Chờ hết mọi kết nối keep-alive rồi mới ngừng nhận
+- [ ] Ngừng cả việc đang dở rồi để client gửi lại
+- [ ] Khởi động lại tiến trình mà không báo LB
 > Tránh request bị đứt giữa chừng khi deploy.
 
 ## Liveness check thất bại thì orchestrator làm gì?
 - [x] Restart instance
 - [ ] Chỉ rút instance khỏi load balancer
-- [ ] Xóa database rồi tạo lại từ backup
-- [ ] Giữ nguyên và chỉ ghi một dòng log
+- [ ] Giữ instance và chỉ phát cảnh báo
+- [ ] Chuyển traffic sang region khác
 > Liveness trả lời "tiến trình còn sống không".
 
 ## Readiness check thất bại thì nên xảy ra gì?
 - [x] Tạm không gửi traffic tới instance
-- [ ] Restart liên tục cho tới khi qua được
-- [ ] Xóa instance khỏi mã nguồn triển khai
-- [ ] Chuyển mọi request thành phản hồi 200
+- [ ] Restart instance cho tới khi qua
+- [ ] Vẫn gửi traffic nhưng ghi cảnh báo
+- [ ] Thay instance bằng một bản mới
 > Không restart, chỉ rút khỏi vòng chia.
 
 ## Vì sao liveness không nên kiểm tra database?
 - [x] DB lỗi sẽ khiến mọi instance bị restart
-- [ ] Vì database không trả lời được truy vấn nào
+- [ ] Vì kiểm database làm liveness luôn báo khỏe
 - [ ] Vì liveness chỉ chạy một lần lúc khởi động
-- [ ] Vì kiểm tra DB sẽ tự xóa dữ liệu test
+- [ ] Vì LB sẽ không còn đích nào để gửi request
 > Gây cascade, restart cũng không sửa được DB.
 
 ## Dependency chậm thường nguy hiểm hơn chết hẳn vì sao?
 - [x] Nó giữ thread và kết nối, lỗi lan rộng
-- [ ] Nó luôn làm hỏng dữ liệu trong database
-- [ ] Nó khiến log ứng dụng ngừng ghi hoàn toàn
-- [ ] Nó tự tắt load balancer của hệ thống
+- [ ] Nó làm circuit breaker mở ngay lập tức
+- [ ] Nó trả về dữ liệu sai thay vì lỗi
+- [ ] Nó khiến health check liveness thất bại
 > Vì vậy cần timeout.
 
 ## Bulkhead là gì?
 - [x] Cô lập tài nguyên để lỗi không lan
-- [ ] Sao chép dữ liệu sang nhiều region khác
-- [ ] Gộp mọi kết nối vào một pool duy nhất
-- [ ] Thử lại vô hạn cho tới khi thành công
+- [ ] Ngừng gọi dependency sau nhiều lỗi
+- [ ] Giới hạn thời gian chờ của mỗi lời gọi
+- [ ] Trả dữ liệu cache khi dependency lỗi
 > Như các khoang kín của con tàu.
 
 ## Circuit breaker ở trạng thái Open làm gì?
 - [x] Trả lỗi hoặc fallback ngay, không gọi
-- [ ] Gọi dependency bình thường và đếm lỗi
-- [ ] Tăng số lần retry lên gấp đôi mỗi lần
-- [ ] Chờ vô hạn tới khi dependency trả lời
+- [ ] Cho vài lời gọi thăm dò đi qua
+- [ ] Gọi bình thường và đếm số lỗi
+- [ ] Xếp hàng lời gọi chờ dịch vụ hồi
 > Cho dependency thời gian hồi phục.
 
 ## Trạng thái Half-open dùng để làm gì?
 - [x] Thử vài request xem đã hồi phục chưa
-- [ ] Chặn một nửa số người dùng vĩnh viễn
-- [ ] Ghi dữ liệu vào cả hai database cùng lúc
-- [ ] Tắt hoàn toàn việc đếm lỗi của breaker
+- [ ] Chia đôi traffic cho hai phiên bản
+- [ ] Đếm lỗi trước khi mạch được mở
+- [ ] Trả fallback cho một nửa request
 > Thành công thì Closed, lỗi thì Open lại.
 
 ## SPOF là gì?
 - [x] Thành phần hỏng làm cả hệ thống hỏng
-- [ ] Thành phần có hai bản sao chạy song song
-- [ ] Một loại index dùng cho bảng rất lớn
-- [ ] Mức tải cao nhất hệ thống từng ghi nhận
+- [ ] Thành phần chậm nhất của hệ thống
+- [ ] Thành phần đắt nhất khi phải thay
+- [ ] Thành phần chỉ chạy ở một region
 > Single point of failure.
 
 ## Ba thành phần nối tiếp, mỗi cái 99,9%, thì tổng khoảng bao nhiêu?
 - [x] 99,7%
 - [ ] 99,9%
 - [ ] 99,99%
-- [ ] 100%
+- [ ] 97%
 > Nhân các xác suất với nhau.
 
 ## Multi-AZ chịu được sự cố nào?
 - [x] Mất một Availability Zone
-- [ ] Người dùng xóa nhầm toàn bộ bảng
-- [ ] Lỗi logic trong mã vừa triển khai
-- [ ] Mất toàn bộ mọi region cùng lúc
+- [ ] Mất toàn bộ một region
+- [ ] Người dùng xóa nhầm cả bảng
+- [ ] Lỗi logic trong bản vừa triển khai
 > Dự phòng không thay thế backup.
 
 ## Vì sao dự phòng không thay được backup?
 - [x] Lệnh xóa nhầm cũng được sao sang bản dự phòng
-- [ ] Bản dự phòng không bao giờ chứa dữ liệu
-- [ ] Backup chạy nhanh hơn việc chuyển đổi dự phòng
-- [ ] Dự phòng chỉ áp dụng cho tầng giao diện
+- [ ] Bản dự phòng chỉ chứa dữ liệu của hôm trước
+- [ ] Failover quá chậm so với khôi phục backup
+- [ ] Bản dự phòng nằm cùng AZ với bản chính
 > Replica sao chép cả lỗi.
 
 ## Redis (chỉ làm cache) bị tắt thì hệ thống suy giảm tốt nên làm gì?
 - [x] Đọc từ DB, chấp nhận chậm hơn
-- [ ] Trả 500 cho toàn bộ các endpoint
-- [ ] Treo request cho tới khi Redis bật lại
+- [ ] Trả 503 cho endpoint có dùng cache
+- [ ] Chờ Redis sống lại rồi mới trả lời
 - [ ] Trả dữ liệu rỗng và báo thành công
 > Dependency không thiết yếu thì bỏ qua.
+
+## Health check chỉ trả 200 cố định. Một instance cấu hình sai đang trả 500 cho đa số request. Cần gì?
+- [ ] Liveness kiểm tra database để instance sai cấu hình bị giết
+- [ ] Bật sticky session để mỗi người chỉ gặp lỗi trên một máy
+- [x] Readiness kiểm tra thứ thiết yếu và cảnh báo 5xx theo từng máy
+- [ ] Đổi sang `least_conn` để máy trả lỗi nhanh nhận ít request
+> Kiểm tra quá nông thì máy hỏng vẫn được coi là khoẻ.
+
+## Sticky session giải quyết được gì và không giải quyết được gì?
+- [x] Giữ được phiên tạm thời nhưng vẫn mất khi máy chết
+- [ ] Chia tải đều hơn nhưng làm mất phiên sau mỗi request
+- [ ] Đồng bộ phiên giữa các máy nên scale in không còn ảnh hưởng
+- [ ] Làm app thành stateless nhưng cần thêm một kho dùng chung
+> Nó chỉ che trạng thái trong process, và còn làm tải lệch.
+
+## Connection draining khi triển khai dùng để làm gì?
+- [x] Cho request đang chạy hoàn thành trước khi gỡ máy
+- [ ] Đóng sạch kết nối database trước khi nhận request mới
+- [ ] Ngắt các kết nối chậm để việc triển khai nhanh hơn
+- [ ] Chuyển request đang dở sang máy mới để làm tiếp
+> Máy đang gỡ không nhận việc mới nhưng được làm nốt việc cũ.
+
+## Sự cố nào sau đây thường làm sập lan rộng nhất nếu không có phòng vệ?
+- [ ] Một instance API bị khởi động lại đột ngột
+- [ ] Cache bị xoá sạch trong lúc tải đang thấp
+- [x] Phụ thuộc trả lời rất chậm
+- [ ] Phụ thuộc chết hẳn và từ chối kết nối ngay
+> Chậm giữ tài nguyên chung; chết hẳn thì lỗi nhanh và giải phóng ngay.
+
+## Dịch vụ email sập 10 phút. Vì sao chỉ retry là không đủ?
+- [ ] Email trùng sẽ được nhà cung cấp tự lọc nên phí công
+- [ ] Retry làm mạch mở sớm hơn và mất hết email
+- [ ] Retry không dùng được cho thao tác gửi qua HTTP
+- [x] Sự cố kéo dài nên retry chỉ dồn thêm tải
+> Cần breaker và hàng đợi để gửi sau.
+
+## Redis hỏng và app đọc thẳng database. Điều cần kiểm tra thêm ngoài việc không lỗi 500?
+- [ ] Cookie đăng nhập có được mã hoá bằng khoá mới hay chưa
+- [ ] Redis có giữ lại được toàn bộ key khi khởi động lại
+- [ ] Load balancer có đổi thuật toán khi cache ngừng hoạt động
+- [x] Database có chịu nổi phần tải cache từng đỡ
+> Fallback đúng chức năng nhưng có thể làm database sập theo.
+
+## Một hộp trong sơ đồ chỉ có một bản và bạn chấp nhận. Nên làm gì?
+- [x] Ghi rõ đó là lựa chọn và điều kiện sẽ nâng cấp
+- [ ] Đổi mục tiêu thành 99,99% để buộc phải xử lý sau
+- [ ] Thêm một bản trên cùng máy để hết điểm chết đơn
+- [ ] Bỏ hộp đó khỏi sơ đồ để khỏi bị hỏi khi review
+> Chấp nhận rủi ro có ghi chép khác với bỏ sót.
+
+## Phương án đa vùng bớt thêm 16 triệu thiệt hại mỗi năm nhưng tốn thêm 300 triệu. Kết luận?
+- [x] Chưa đáng làm ở mức thiệt hại hiện tại
+- [ ] Đáng làm vì tăng thêm một số 9 giảm mười lần thời gian ngừng
+- [ ] Không tính được vì availability không quy ra tiền được
+- [ ] Đáng làm vì độ sẵn sàng cao hơn thì luôn tốt hơn
+> So chi phí với thiệt hại tránh được, không chỉ nhìn số 9.

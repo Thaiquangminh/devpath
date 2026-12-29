@@ -71,6 +71,14 @@ for (var i = 0; i < weights.Length; i++)
 
 13. Bảng xếp hạng game 5 triệu người: cập nhật điểm 2.000 lần mỗi giây, hiển thị top 100, và cho mỗi người biết **hạng của mình**. Nêu cấu trúc trong một máy, chỗ khó nhất, và khi dùng Redis thì chọn kiểu dữ liệu nào.
 
+### Phần bổ sung
+1. Tìm chuỗi con đảo chữ của mẫu p trong văn bản s. Viết hàm O(n).
+2. Lịch họp của một người, chèn cuộc mới và gộp chồng lấn.
+3. Đếm số đường đi trên lưới có vật cản, chỉ đi phải hoặc xuống.
+4. Gợi ý 3 từ phổ biến nhất theo tiền tố. Chọn cấu trúc và nói đánh đổi.
+5. Thiết kế kho khóa có hạn sống: `Set(k, v, ttl)`, `Get(k)`.
+6. Lời giải của bạn đúng nhưng O(n²), người phỏng vấn hỏi “tốt hơn được không?”. Bạn làm gì?
+
 <!-- answer -->
 Tự chấm 10 điểm, đạt khi từ 7 điểm.
 
@@ -180,3 +188,12 @@ Lấy tổng `days` là sai vì quên song song. Lấy max mà quên vòng thì 
 Chỗ khó nhất là **hạng của một người**: `SortedSet` không trả lời nhanh được câu "có bao nhiêu phần tử lớn hơn". Cần cây lưu thêm số nút của mỗi cây con, hoặc Fenwick tree theo điểm nếu điểm nằm trong khoảng nhỏ.
 
 Redis: Sorted Set, với `ZADD` để cập nhật, `ZREVRANGE 0 99` cho top 100 và `ZREVRANK` cho hạng, đều O(log n) (top 100 thêm phần đọc 100 phần tử). Nêu thêm: hai người bằng điểm thì xếp thế nào, và top 100 có thể cache 1 giây.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. Cửa sổ cố định dài |p|, đếm tần suất và số ký tự đã khớp; O(n).
+2. Thêm các khoảng đứng trước, gộp các khoảng chồng, thêm phần còn lại; O(n). Hỏi rõ đầu mút chạm.
+3. `dp[r, c] = dp[r-1, c] + dp[r, c-1]`, ô cản bằng 0; nén một hàng.
+4. Trie lưu sẵn top 3 ở mỗi nút (đọc nhanh, ghi và bộ nhớ tốn) hoặc mảng sắp xếp cộng tìm nhị phân rồi chọn bằng heap.
+5. `Dictionary` kèm thời điểm hết hạn, kiểm khi đọc; min-heap hoặc quét nền để dọn; nói về đa luồng.
+6. Chỉ ra thao tác lặp lại, thử bảng băm, sắp xếp, tiền tố hoặc stack đơn điệu; nói ra suy nghĩ và đánh đổi bộ nhớ.

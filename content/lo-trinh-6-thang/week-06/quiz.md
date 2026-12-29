@@ -4,196 +4,252 @@ title: Test tuần 6: Caching, Redis và tối ưu API
 
 ## Lệnh Redis nào đặt key kèm thời hạn?
 - [x] SET key value EX 60
-- [ ] PUT key 60
-- [ ] SETTTL value
-- [ ] GET key EX 60
+- [ ] SET key value NX 60
+- [ ] SETNX key value 60
+- [ ] SET key value KEEPTTL 60
 > EX đặt TTL theo giây.
 
 ## Trong cache-aside, khi cache miss thì ai đọc DB?
 - [x] Ứng dụng đọc DB rồi ghi vào cache
-- [ ] Redis tự đọc DB
-- [ ] DB đẩy sang Redis
-- [ ] Client trình duyệt
+- [ ] Redis tự đọc DB thông qua một data loader
+- [ ] Database đẩy dòng mới sang Redis bằng trigger
+- [ ] Một job nền nạp cache rồi request mới đọc
 > Ứng dụng điều phối cả hai.
 
 ## Sau khi cập nhật DB, cách invalidation phổ biến là?
 - [x] Xóa key cache liên quan
-- [ ] Chờ mãi
-- [ ] Tắt Redis
-- [ ] Tăng pool DB
+- [ ] Đặt TTL dài hơn cho key liên quan
+- [ ] Ghi giá trị mới vào key trước khi commit
+- [ ] Xóa key trước khi mở transaction
 > Lần đọc sau sẽ nạp dữ liệu mới.
 
 ## Cache stampede là gì?
 - [x] Key hết hạn, nhiều request cùng đổ vào DB
-- [ ] Redis hết RAM
-- [ ] Cache trả sai kiểu
-- [ ] Key bị trùng tên
+- [ ] Redis đầy bộ nhớ và đẩy key hàng loạt
+- [ ] Hỏi liên tục key không tồn tại nên lần nào cũng xuống DB
+- [ ] Nhiều request cùng ghi đè một key bằng giá trị cũ
 > Chống bằng lock, TTL lệch ngẫu nhiên hoặc làm mới sớm.
 
 ## Thêm jitter vào TTL để làm gì?
 - [x] Tránh nhiều key hết hạn cùng lúc
-- [ ] Mã hóa dữ liệu
-- [ ] Giảm kích thước value
-- [ ] Tăng tốc mạng
+- [ ] Tránh một key nóng bị nhiều request nạp lại
+- [ ] Kéo dài tuổi của key mỗi lần được đọc
+- [ ] Tránh Redis đẩy key khi đầy bộ nhớ
 > Rải đều thời điểm hết hạn.
 
 ## Vượt rate limit nên trả mã nào?
 - [x] 429 Too Many Requests
-- [ ] 401
-- [ ] 500
-- [ ] 302
+- [ ] 503 Service Unavailable
+- [ ] 403 Forbidden
+- [ ] 408 Request Timeout
 > Có thể kèm header Retry-After.
 
 ## Retry an toàn cần điều kiện gì?
 - [x] Thao tác idempotent, có giới hạn và backoff
-- [ ] Retry vô hạn ngay lập tức
-- [ ] Chỉ retry lỗi 400
-- [ ] Không đặt timeout
+- [ ] Thao tác là POST, có giới hạn và backoff
+- [ ] Có backoff, không cần giới hạn số lần
+- [ ] Lỗi trả về nhanh, thử lại ngay ba lần
 > Retry bừa làm sự cố nặng thêm.
 
 ## Vì sao mọi lời gọi mạng cần timeout?
 - [x] Tránh tài nguyên bị giữ vô hạn khi bên kia treo
-- [ ] Để log đẹp hơn
-- [ ] Bắt buộc của C#
-- [ ] Để tăng cache hit
+- [ ] Để bên kia biết mà hủy thao tác đang làm dở
+- [ ] Để thao tác ghi chắc chắn không bị thực hiện
+- [ ] Để circuit breaker có thể đóng lại sớm hơn
 > Chờ vô hạn dẫn tới lỗi dây chuyền.
 
 ## Lệnh nào đặt key trong Redis kèm thời hạn 60 giây?
 - [x] SET k v EX 60
-- [ ] GET k 60
-- [ ] INCR k 60
-- [ ] SADD k 60
+- [ ] SET k v PX 60
+- [ ] SET k v XX 60
+- [ ] EXPIRE k v 60
 > EX đặt TTL tính bằng giây.
 
 ## Kiểu dữ liệu Redis nào phù hợp cho bảng xếp hạng theo điểm?
 - [x] Sorted set
-- [ ] String
+- [ ] Set
 - [ ] List
 - [ ] Hash
 > ZADD lưu phần tử kèm điểm và giữ thứ tự.
 
 ## Vì sao không dùng KEYS * trên production?
 - [x] Quét toàn bộ key và chặn Redis
-- [ ] Xóa hết key sau khi liệt kê
-- [ ] Chỉ chạy được khi bật persistence
-- [ ] Làm mất TTL của các key
+- [ ] Nó chỉ thấy các key đã đặt TTL nên thiếu
+- [ ] Nó làm mất TTL của các key được liệt kê
+- [ ] Nó chỉ quét một phần key nên kết quả thiếu
 > Dùng SCAN để duyệt từng phần.
 
 ## Redis bị lỗi trong lúc API đọc cache thì nên làm gì?
 - [x] Bắt lỗi, ghi log và đọc từ DB
-- [ ] Trả 500 cho mọi request đọc
-- [ ] Retry vô hạn tới khi Redis sống
-- [ ] Trả dữ liệu rỗng như thể không có
+- [ ] Trả 503 để client thử lại khi Redis sống lại
+- [ ] Retry Redis vài lần với timeout mặc định rồi mới đọc DB
+- [ ] Trả dữ liệu rỗng và ghi log cảnh báo
 > Cache là tăng tốc, không được là điểm chết.
 
 ## Negative caching là gì?
 - [x] Cache ngắn hạn cả kết quả không tồn tại
-- [ ] Xóa cache khi dữ liệu bị sai
-- [ ] Cache các phản hồi lỗi 500 vĩnh viễn
-- [ ] Tắt cache với key ít được đọc
+- [ ] Xóa cache khi phát hiện dữ liệu đã sai
+- [ ] Cache phản hồi lỗi 500 để khỏi gọi lại DB
+- [ ] Nhớ các key miss nhiều để không cache chúng
 > Tránh dội DB vì cùng một id không tồn tại.
 
 ## Khi ghi dữ liệu trong cache-aside, thứ tự thường được khuyên là gì?
 - [x] Cập nhật DB trước rồi xóa cache
 - [ ] Xóa cache trước rồi mới cập nhật DB
-- [ ] Chỉ cập nhật cache, bỏ qua DB
-- [ ] Đợi TTL hết rồi mới cập nhật DB
+- [ ] Cập nhật cache trước rồi mới cập nhật DB
+- [ ] Xóa cache trong transaction đang chưa commit
 > Xóa trước dễ để request khác nạp lại bản cũ.
 
 ## Vì sao vẫn nên đặt TTL dù đã xóa key khi ghi?
 - [x] Làm lưới an toàn khi xóa bị lỡ hoặc đua
-- [ ] Vì Redis không cho key thiếu TTL
-- [ ] Để tăng tốc lệnh đọc của Redis
-- [ ] Để database tự đồng bộ với cache
+- [ ] Vì xóa key chỉ có hiệu lực khi key có TTL
+- [ ] Để Redis biết key nào được phép xóa khi ghi
+- [ ] Để việc xóa và commit trở thành nguyên tử
 > TTL giới hạn thời gian dữ liệu sai tồn tại.
 
 ## Version key giúp gì cho cache danh sách?
 - [x] Đổi version là bỏ qua loạt key cũ
-- [ ] Tự sắp xếp lại phần tử trong list
-- [ ] Nén danh sách trước khi lưu
-- [ ] Đảm bảo hit ratio luôn đạt 100%
+- [ ] Giữ lại lịch sử các bản cũ để quay lại
+- [ ] Tự xóa các key cũ ngay khi đổi version
+- [ ] Ngăn nhiều request cùng nạp một danh sách
 > Khỏi phải tìm và xóa từng key danh sách.
 
 ## Cache stampede xảy ra khi nào?
 - [x] Key nóng hết hạn và nhiều request cùng miss
-- [ ] Redis đầy bộ nhớ nên từ chối mọi lệnh ghi key mới vào cache
-- [ ] Nhiều key lạ chưa từng được đọc
-- [ ] Client đọc một key quá lớn
+- [ ] Redis đầy bộ nhớ nên đẩy hàng loạt key ít dùng
+- [ ] Nhiều request hỏi các id không hề tồn tại
+- [ ] Một key quá lớn làm Redis chặn các lệnh khác
 > Tất cả cùng đổ vào DB.
 
 ## Jitter cho TTL nghĩa là gì?
 - [x] Cộng thêm khoảng ngẫu nhiên vào TTL
-- [ ] Đặt TTL bằng nhau cho mọi key
-- [ ] Tăng TTL mỗi lần key bị đọc
-- [ ] Bỏ TTL với các key nóng
+- [ ] Lệch thời điểm retry giữa các client bị lỗi
+- [ ] Gia hạn TTL mỗi khi key được đọc lại
+- [ ] Đặt TTL ngắn cho kết quả không tìm thấy
 > Tránh nhiều key hết hạn cùng lúc.
 
 ## Single-flight làm gì?
 - [x] Chỉ một request nạp lại, số còn lại chờ
-- [ ] Mỗi request tự nạp một bản riêng
-- [ ] Từ chối mọi request khi cache miss
-- [ ] Chạy truy vấn trên hai database
+- [ ] Mỗi instance nạp một bản rồi so kết quả
+- [ ] Request đến sau nhận lỗi để thử lại
+- [ ] Trả bản cũ cho tất cả, không ai nạp lại
 > Giảm tải DB khi key nóng hết hạn.
 
 ## Vượt giới hạn rate limit nên trả mã nào?
 - [x] 429 kèm Retry-After
-- [ ] 500 kèm stack trace
-- [ ] 401 kèm Location
-- [ ] 204 không có body
+- [ ] 503 kèm Retry-After
+- [ ] 403 kèm Retry-After
+- [ ] 409 kèm Retry-After
 > 429 Too Many Requests là lỗi phía client.
 
 ## Thuật toán nào cho phép bùng nổ ngắn nhưng giữ tốc độ trung bình?
 - [x] Token bucket
 - [ ] Fixed window
-- [ ] Round robin
-- [ ] Binary search
+- [ ] Sliding window log
+- [ ] Concurrency limiter
 > Token tích lũy được dùng cho đợt request dồn.
 
 ## Nhược điểm của fixed window là gì?
 - [x] Có thể dồn gấp đôi quanh ranh giới cửa sổ
-- [ ] Không đếm được request theo user
-- [ ] Phải lưu thời điểm của từng request
-- [ ] Không trả được header Retry-After
+- [ ] Tốn bộ nhớ vì lưu mốc thời gian từng request
+- [ ] Không cho phép bùng nổ ngắn trong một cửa sổ
+- [ ] Bộ đếm không reset được khi sang cửa sổ mới
 > Cuối cửa sổ này và đầu cửa sổ sau đều được phép.
 
 ## API chạy nhiều instance thì bộ đếm rate limit nên đặt ở đâu?
 - [x] Kho chung như Redis
-- [ ] RAM riêng từng instance
-- [ ] Cookie của trình duyệt
-- [ ] File log trên đĩa
+- [ ] RAM từng instance, chia đều hạn mức
+- [ ] RAM từng instance, kèm sticky session
+- [ ] Bảng cấu hình đọc một lần khi khởi động
 > Đếm riêng thì giới hạn thực bị nhân theo số instance.
 
 ## Lỗi nào đáng retry?
 - [x] 503 tạm thời
 - [ ] 400 dữ liệu sai
-- [ ] 404 không tồn tại
+- [ ] 401 thiếu token
 - [ ] 409 xung đột nghiệp vụ
 > Chỉ lỗi thoáng qua mới có cơ hội thành công khi thử lại.
 
 ## Exponential backoff là gì?
 - [x] Thời gian chờ tăng dần theo cấp số nhân
-- [ ] Retry ngay lập tức nhiều lần liên tiếp mà không hề chờ
-- [ ] Chờ cố định một giây mỗi lần
-- [ ] Giảm dần thời gian chờ mỗi lần
+- [ ] Chờ tăng đều thêm một giây sau mỗi lần thử
+- [ ] Chờ ngẫu nhiên quanh một mức cố định
+- [ ] Ngừng gọi một thời gian khi lỗi vượt ngưỡng
 > Cho phía bị gọi thời gian hồi phục.
 
 ## Ba tầng đều retry 3 lần (mỗi tầng tối đa 3 lần gọi) thì tầng cuối có thể nhận bao nhiêu lần gọi?
 - [x] 27
 - [ ] 9
-- [ ] 3
-- [ ] 6
+- [ ] 12
+- [ ] 64
 > Retry nhân nhau qua các tầng: 3 x 3 x 3.
 
 ## Hit ratio thấp cho thấy điều gì?
 - [x] Cache tốn công mà ít mang lại lợi ích
-- [ ] Database đang bị hỏng index nên cache không nạp được dữ liệu
-- [ ] TTL đang được đặt hoàn hảo
-- [ ] Redis đang hết kết nối mạng
+- [ ] Database đang trả dữ liệu cũ cho cache
+- [ ] TTL quá dài làm dữ liệu trong cache bị cũ
+- [ ] Stampede đang xảy ra ở một key rất nóng
 > Xem lại key, TTL hoặc bỏ cache.
 
 ## Timeout của cuộc gọi ra ngoài nên đặt thế nào so với timeout của người gọi mình?
 - [x] Nhỏ hơn
-- [ ] Lớn hơn nhiều
-- [ ] Vô hạn
-- [ ] Bằng không
+- [ ] Bằng đúng timeout của người gọi
+- [ ] Lớn hơn để chắc chắn nhận được kết quả
+- [ ] Bằng timeout người gọi nhân số lần retry
 > Để còn thời gian xử lý lỗi và trả lời trước khi bị bỏ.
+
+## Người dùng sửa hồ sơ xong thì vẫn thấy tên cũ trong vài phút. Code ghi database nhưng không đụng cache. Sửa thế nào?
+- [ ] Giảm kích thước `maxmemory` để key cũ bị đẩy ra sớm
+- [ ] Tăng TTL để lần nạp lại diễn ra khi database đã chắc chắn ổn định
+- [x] Xoá key hồ sơ sau khi commit thành công
+- [ ] Đổi kiểu lưu từ chuỗi JSON sang hash để Redis tự đồng bộ dữ liệu
+> Đường ghi phải vô hiệu cache; TTL chỉ là lưới đỡ cuối.
+
+## Bạn đếm số lần gọi API bằng `INCR` rồi `EXPIRE` riêng. App chết giữa hai lệnh. Rủi ro?
+- [ ] Bộ đếm về 0 ngay lập tức nên người dùng được gọi không giới hạn
+- [ ] Redis tự đặt hạn mặc định 60 giây cho mọi key được tạo bằng `INCR`
+- [ ] Lệnh `INCR` bị hoàn tác vì Redis coi hai lệnh liên tiếp là một giao dịch
+- [x] Key không có hạn, bộ đếm tăng mãi và người dùng bị chặn hẳn
+> Gộp hai bước trong một Lua script để không có khoảng hở.
+
+## Redis được dùng làm cache và bị `kill -9` rồi khởi động lại. Thiết kế đúng phải chịu được điều gì?
+- [ ] Không mất gì vì Redis luôn ghi đĩa trước khi trả lời mỗi lệnh
+- [ ] Mất cấu hình chính sách đẩy key nên phải cài đặt lại toàn bộ máy chủ
+- [ ] Mất dữ liệu trong database vì cache và database cùng ghi chung một log
+- [x] Mất một phần key và dựng lại được từ database
+> Với snapshot mặc định, key mới có thể mất. Cache không được là nguồn sự thật duy nhất.
+
+## Key chứa một tập hợp hàng triệu phần tử cần xoá mà không làm khựng Redis. Dùng gì?
+- [ ] `KEYS` để tìm từng phần tử rồi xoá lần lượt trong một lệnh duy nhất
+- [ ] `DEL` vì lệnh xoá luôn mất thời gian như nhau với mọi key
+- [x] `UNLINK` để phần giải phóng bộ nhớ chạy nền
+- [ ] `FLUSHDB` để Redis bỏ toàn bộ dữ liệu cho nhanh rồi nạp lại từ đầu
+> `UNLINK` gỡ key ngay và dọn bộ nhớ ở luồng khác.
+
+## Khi Redis lỗi, endpoint đăng nhập có rate limit dựa trên Redis nên cân nhắc điều gì?
+- [ ] Trả 200 kèm token tạm để người dùng vào được trong lúc chờ Redis sống lại
+- [ ] Luôn cho qua vì người dùng hợp lệ quan trọng hơn mọi rủi ro dò mật khẩu
+- [ ] Tắt hẳn việc kiểm tra mật khẩu cho tới khi bộ đếm hoạt động bình thường
+- [x] Chặn hay cho qua, rồi ghi rõ quyết định và có lớp dự phòng
+> Fail open hay fail closed là đánh đổi giữa sẵn sàng và an toàn, không nên để xảy ra ngẫu nhiên.
+
+## Trang web phải xong trong 2 giây, phần gọi API ngoài còn khoảng 1,5 giây. Cấu hình nào khớp ngân sách?
+- [ ] Giữ mặc định 100 giây của `HttpClient` rồi để trình duyệt tự huỷ
+- [x] Tổng hạn chót 1,5 giây bao cả các lần thử và khoảng chờ
+- [ ] Mỗi lần thử được 1,5 giây và cho phép thử lại tối đa ba lần
+- [ ] Timeout tầng trong 5 giây và tầng ngoài 1 giây để trả lời sớm cho khách
+> Ngân sách là cho cả thao tác, không phải cho từng lần thử.
+
+## Ba tầng gọi nhau, tầng nào cũng thử tối đa 3 lần. Vì sao nên chỉ retry ở một tầng?
+- [ ] Retry ở nhiều tầng làm mỗi lần thử dùng chung một Idempotency-Key
+- [ ] Framework chỉ cho đăng ký một chính sách retry trong mỗi hệ thống
+- [x] Số lời gọi nhân lên theo tầng và đè dịch vụ đang yếu
+- [ ] Tầng ngoài không nhận được mã lỗi nào khi tầng trong đã từng thử lại rồi
+> Ba tầng mỗi tầng 3 lần cho ra 27 lời gọi ở tầng cuối.
+
+## Trước khi thêm cache cho một endpoint, câu hỏi đầu tiên nên là gì?
+- [x] Có số đo cho thấy chỗ chậm mà cache giải quyết được không
+- [ ] Nên chọn thư viện Redis nào có nhiều sao nhất trên trang chia sẻ mã
+- [ ] Đặt TTL bao nhiêu giờ thì tỉ lệ hit đạt mức cao nhất có thể được
+- [ ] Có thể cache mọi bảng trong database để khỏi phải chọn endpoint không
+> Cache thêm độ phức tạp và dữ liệu cũ, chỉ đáng khi đo thấy cần.

@@ -17,6 +17,15 @@ Làm trong 90 phút, được dùng terminal, không tra cứu.
 8. `dig` trả đúng IP mới nhưng ứng dụng vẫn gọi IP cũ sau một giờ. Nêu hai nguyên nhân ngoài DNS server.
 9. `ping` tới máy chủ tốt nhưng tải file lớn qua VPN thì treo. Giả thuyết và cách kiểm chứng.
 
+### Phần bổ sung
+
+10. Người dùng báo tải báo cáo bị lỗi sau đúng 60 giây, log ứng dụng cho thấy nó chạy xong ở giây 85. Chẩn đoán và nêu hai hướng sửa.
+11. Ứng dụng .NET nối database bình thường cả ngày nhưng request đầu tiên mỗi sáng bị lỗi. Nêu giả thuyết, cách xác nhận và cách sửa.
+12. Cụm 3 máy sau load balancer, khoảng một phần ba request trả 502. Viết các lệnh và thứ tự để chỉ ra máy hỏng và rút nó ra.
+13. Chứng chỉ mới cài chạy tốt trên trình duyệt nhưng service khác gọi vào bị lỗi xác thực. Kiểm bằng lệnh nào, sửa gì?
+14. Cần chuyển database sang máy mới qua đổi DNS. Ngoài TTL, phải lo gì ở phía ứng dụng?
+15. Thiết kế chuỗi timeout cho: trình duyệt, load balancer, API, một lời gọi dịch vụ ngoài có thử lại 2 lần. Cho số cụ thể và giải thích.
+
 <!-- answer -->
 Tự chấm 14 điểm, mỗi câu 2 điểm, đạt từ 10.
 1. Bước nhảy 4: mạng `172.20.44.0`, broadcast `172.20.47.255`, 1.024 địa chỉ. `172.20.48.1` khác mạng.
@@ -31,3 +40,14 @@ Tự chấm 14 điểm, mỗi câu 2 điểm, đạt từ 10.
 
 8. Ứng dụng hoặc runtime tự cache địa chỉ; kết nối keep-alive trong pool vẫn mở tới IP cũ. Đặt giới hạn tuổi kết nối trong pool.
 9. MTU trên đường hầm nhỏ hơn và gói lớn bị bỏ. Thử `ping` với cờ cấm phân mảnh và kích thước tăng dần, rồi hạ MTU hoặc kẹp MSS.
+
+### Phần bổ sung: đáp án và cách chấm
+
+10. Một proxy ở giữa (thường load balancer, mặc định 60 giây) hết giờ và trả 504; ứng dụng vẫn làm tiếp. Sửa: chuyển thành việc nền rồi báo khi xong hoặc cho tải sau; hoặc tối ưu truy vấn; tăng timeout chỉ cho đường dẫn đó là chữa tạm.
+11. Kết nối rảnh qua đêm bị tường lửa hoặc NAT cắt ngầm, pool vẫn tưởng còn sống. Xác nhận bằng log lỗi và `tcpdump` thấy gói gửi đi không có trả lời hoặc nhận RST. Sửa: keepalive ngắn hơn mốc cắt, giới hạn tuổi rảnh của kết nối trong pool.
+12. Xem log load balancer theo upstream và mã trạng thái; thử từng máy bằng `curl --resolve` hoặc gọi thẳng; trên máy lỗi xem tiến trình, `ss -ltnp`, log ứng dụng; gỡ máy khỏi upstream, `nginx -s reload`, xác nhận tỉ lệ 502 về 0, rồi mới tìm nguyên nhân gốc.
+13. `openssl s_client -connect host:443 -servername host` để xem chuỗi; thường thiếu chứng chỉ trung gian, cài fullchain. Nếu là CA nội bộ thì cài CA vào máy hoặc container gọi. Không tắt kiểm tra.
+14. Kết nối trong pool vẫn mở tới máy cũ: đặt giới hạn tuổi kết nối, có thử lại cho thao tác an toàn, chặn ghi ở máy cũ khi chuyển, giữ máy cũ theo dõi còn ai nối, chuẩn bị đường quay lui.
+15. Ví dụ: dịch vụ ngoài 2 giây mỗi lần, 1 lần gọi cộng 2 lần thử lại tối đa 6 giây cộng thời gian chờ giữa các lần; API 8 giây; load balancer 10 giây; trình duyệt 12 giây. Ngoài luôn dài hơn trong, thử lại chỉ cho thao tác lặp lại được.
+
+Mỗi câu 2 điểm, tổng phần này 12, đạt từ 9.

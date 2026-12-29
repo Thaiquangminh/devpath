@@ -4,56 +4,140 @@ title: Test tuần 5: Phỏng vấn thiết kế hệ thống
 
 ## Việc đầu tiên nên làm trong buổi thiết kế hệ thống là gì?
 - [x] Làm rõ chức năng, quy mô và ràng buộc
-- [ ] Vẽ sơ đồ microservices
-- [ ] Chọn database
-- [ ] Viết mã
-> Thiết kế đúng cho sai bài toán vẫn là sai.
+- [ ] Vẽ sơ đồ tổng thể rồi điều chỉnh dần
+- [ ] Ước lượng QPS, dung lượng và băng thông
+- [ ] Xác định các bảng dữ liệu và API chính
+> Thiết kế đúng cho sai bài toán vẫn là sai. Ước lượng cũng phải có quy mô đã làm rõ mới tính được.
 
 ## 10 triệu request mỗi ngày tương đương trung bình khoảng bao nhiêu mỗi giây?
 - [x] Khoảng 100
+- [ ] Khoảng 1.000
 - [ ] Khoảng 10
-- [ ] Khoảng 10.000
-- [ ] Khoảng 1.000.000
+- [ ] Khoảng 400
 > 10 triệu chia cho gần 100.000 giây; nhớ nhân thêm hệ số đỉnh.
 
 ## Dịch vụ rút gọn liên kết cần đếm mọi lượt bấm. Nên dùng mã chuyển hướng nào?
 - [x] 302, vì trình duyệt mặc định không nhớ vĩnh viễn
-- [ ] 301, vì nhanh hơn
-- [ ] 200
-- [ ] 404
-> 301 được cache lâu dài nên các lần sau không đi qua server.
+- [ ] 301, vì công cụ tìm kiếm chuyển điểm sang trang đích
+- [ ] 308, vì giữ nguyên phương thức của request gốc
+- [ ] 304, vì trình duyệt sẽ hỏi lại server mỗi lần bấm
+> 301 và 308 được cache lâu dài nên các lần sau không đi qua server, không đếm được.
 
 ## Fan-out khi ghi gặp khó nhất với trường hợp nào?
 - [x] Người đăng có hàng triệu người theo dõi
-- [ ] Người đọc chỉ theo dõi vài người
-- [ ] Bài đăng rất ngắn
-- [ ] Người dùng ít đăng bài
-> Cách phổ biến là kết hợp: người nổi tiếng thì lấy bài khi đọc.
+- [ ] Người đọc theo dõi hàng nghìn tài khoản
+- [ ] Người đọc mở bảng tin rất nhiều lần mỗi ngày
+- [ ] Nhiều người cùng đăng bài trong một phút
+> Mỗi bài phải ghi vào từng bảng tin. Đọc nhiều hay theo dõi nhiều lại là chỗ cách này có lợi. Người nổi tiếng thì lấy bài khi đọc.
 
 ## Vì sao bảng tin nên phân trang bằng con trỏ?
 - [x] Bài mới chen vào đầu làm offset lệch và gây lặp bài
-- [ ] Vì con trỏ mã hóa dữ liệu
-- [ ] Vì offset không dùng được với SQL
-- [ ] Vì con trỏ cho nhảy tới trang bất kỳ
-> Con trỏ gắn với bài cuối cùng đã xem nên ổn định.
+- [ ] Con trỏ giúp nhảy thẳng tới trang bất kỳ mà vẫn nhanh
+- [ ] Offset buộc database đọc lại nội dung mọi bài từ đĩa
+- [ ] Con trỏ giữ bản chụp dữ liệu nên bài mới không lọt vào
+> Con trỏ gắn với bài cuối cùng đã xem nên ổn định. Đổi lại, nó không nhảy trang được, và cũng không giữ bản chụp nào.
 
 ## Ba tầng service, mỗi tầng gọi tối đa 3 lần. Một request gốc có thể thành bao nhiêu ở tầng cuối?
 - [x] 27
-- [ ] 3
 - [ ] 9
-- [ ] 6
-> 3 × 3 × 3. Chỉ nên thử lại ở một tầng.
+- [ ] 12
+- [ ] 81
+> 3 × 3 × 3. 9 là cộng hoặc tính thiếu một tầng. Chỉ nên thử lại ở một tầng.
 
 ## Trong saga, khi một bước giữa chừng thất bại thì làm gì?
 - [x] Chạy hành động bù trừ cho các bước đã hoàn thành
-- [ ] Database tự rollback mọi service
-- [ ] Bỏ qua và đi tiếp
-- [ ] Khóa tất cả các bảng
-> Mỗi bước đã commit cục bộ nên phải bù trừ tường minh.
+- [ ] Rollback transaction chung bao các service
+- [ ] Thử lại bước lỗi cho tới khi thành công
+- [ ] Đánh dấu đơn lỗi và giữ nguyên các bước đã xong
+> Mỗi bước đã commit cục bộ nên phải bù trừ tường minh. Transaction chung là two-phase commit, không phải saga.
 
 ## Vì sao nên theo dõi p99 thay vì chỉ trung bình?
 - [x] Trung bình che giấu nhóm người dùng gặp phản hồi rất chậm
-- [ ] p99 luôn nhỏ hơn trung bình
-- [ ] Trung bình không tính được
-- [ ] p99 không cần số liệu
-> Một ít request rất chậm hầu như không làm đổi trung bình.
+- [ ] Trung bình bị một request rất chậm kéo lệch hẳn đi
+- [ ] p99 cho biết thời gian của request chậm nhất
+- [ ] p99 ổn định hơn trung bình khi ít số liệu
+> Một ít request rất chậm hầu như không làm đổi trung bình. p99 không phải là chậm nhất, và cần nhiều số liệu mới ổn định.
+
+## Đầu bài thiết kế, ngoài chức năng cần nêu thêm điều gì?
+- [x] Phần không làm trong buổi này
+- [ ] Công nghệ dự định dùng
+- [ ] Lịch triển khai từng phần
+- [ ] Các mẫu thiết kế sẽ áp dụng
+> Chốt phạm vi để dành thời gian cho phần chính. Công nghệ chọn sau khi đã rõ yêu cầu.
+
+## Ghi 500.000 ảnh mỗi ngày, mỗi ảnh 500 KB. Dung lượng mỗi ngày?
+- [x] 250 GB
+- [ ] 25 GB
+- [ ] 2,5 TB
+- [ ] 500 GB
+> 500.000 × 500 KB = 250 triệu KB = 250 GB.
+
+## Hai bản sao độc lập, mỗi bản 99%. Độ sẵn sàng khi chỉ cần một?
+- [x] 99,99%
+- [ ] 98,01%
+- [ ] 99%
+- [ ] 99,5%
+> Nhân xác suất hỏng: 0,01 × 0,01. 98,01% là khi cần cả hai.
+
+## Nói đánh đổi thế nào cho thuyết phục?
+- [x] Chọn gì, vì yêu cầu nào, giá ra sao
+- [ ] So sánh ưu nhược của mọi phương án
+- [ ] Chọn thứ phổ biến, vì nhiều công ty dùng
+- [ ] Chọn gì, rồi nói cách mở rộng sau này
+> Gắn lựa chọn với yêu cầu và nói thẳng cái giá. Liệt kê đủ ưu nhược mà không chọn thì chưa trả lời.
+
+## Dịch vụ link ngắn: đọc 4.000 và ghi 40 mỗi giây. Ưu tiên tối ưu?
+- [x] Đường đọc bằng cache
+- [ ] Đường ghi bằng hàng đợi
+- [ ] Phân mảnh theo mã ngắn
+- [ ] Index phụ cho địa chỉ gốc
+> Đọc gấp 100 lần ghi, mà 40 lượt ghi mỗi giây thì một máy thừa sức.
+
+## Database sập, chuyển hướng link đã cache ra sao?
+- [x] Vẫn chạy được từ cache
+- [ ] Trả 503 cho tới khi database về
+- [ ] Chạy, nhưng phải tắt TTL
+- [ ] Trả 404 vì không kiểm tra được
+> Đường đọc trúng cache không chạm tới database. Tạo mới và mã chưa cache thì tạm dừng.
+
+## Liên kết hết hạn lúc 10:00, cache TTL một giờ đặt lúc 9:50. Rủi ro?
+- [x] Vẫn chuyển hướng sau khi hết hạn
+- [ ] Cache trượt đúng lúc hết hạn
+- [ ] Liên kết ngừng chạy lúc 10:50
+- [ ] Database trả hạn cũ cho cache
+> Bản cache sống tới 10:50, nên từ 10:00 tới lúc đó liên kết đáng ra phải chết vẫn chạy. TTL không nên dài hơn hạn.
+
+## Bảng tin trong Redis nên lưu gì cho mỗi người?
+- [x] Danh sách id bài
+- [ ] Nội dung 500 bài mới nhất
+- [ ] Danh sách người đang theo dõi
+- [ ] Con trỏ tới bài đã đọc
+> Nội dung lấy theo lô từ cache riêng, nên sửa hay xóa bài chỉ làm ở một nơi.
+
+## Đẩy bài cho N người theo dõi tốn chừng nào?
+- [x] N lượt ghi
+- [ ] Một lượt ghi, N lượt đọc
+- [ ] log N lượt ghi
+- [ ] N lượt đọc khi đăng
+> Fan-out khi ghi. Một lượt ghi rồi đọc sau là cách kéo.
+
+## Giao diện nên báo gì khi đơn còn chạy qua nhiều service?
+- [x] "Đơn đang xử lý"
+- [ ] "Đặt hàng thành công"
+- [ ] "Vui lòng thử lại sau"
+- [ ] "Đang chờ thanh toán"
+> Nói thật về nhất quán cuối cùng. Báo thành công sớm thì phải rút lời nếu một bước sau hỏng; bảo thử lại thì dễ thành hai đơn.
+
+## Ba tín hiệu quan sát hệ thống thường nêu là?
+- [x] Log, metric, trace
+- [ ] Độ trễ, lưu lượng, lỗi
+- [ ] Log, cảnh báo, dashboard
+- [ ] Metric, health check, SLO
+> Trace nối qua các service. Độ trễ, lưu lượng, lỗi (và độ bão hòa) là các chỉ số nên đo, không phải loại tín hiệu.
+
+## Canary khác rolling ở điểm chính nào?
+- [x] Cho ít người dùng thử trước rồi đánh giá
+- [ ] Dựng môi trường mới đầy đủ rồi chuyển hết sang
+- [ ] Thay từng máy một cho tới khi hết bản cũ
+- [ ] Bật tính năng bằng cờ sau khi đã triển khai
+> Giới hạn ảnh hưởng và có bước đánh giá trước khi đi tiếp. Thay từng máy là rolling, dựng đủ hai môi trường là blue-green.

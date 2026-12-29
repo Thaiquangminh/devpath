@@ -38,6 +38,13 @@ app.MapPost("/applications", async (Application body, CatHubDb db, IEmailSender 
 7. Mỗi ngày 5.000 ảnh mới, 3 MB mỗi ảnh. Dung lượng một năm? Nếu giữ thêm thumbnail 100 KB mỗi ảnh?
 8. Ở đỉnh, mỗi request giữ kết nối 20 ms. Trung bình cần bao nhiêu kết nối?
 
+### Phần bổ sung
+1. Giải thích cho người mới: vì sao "gửi lại" và "làm đúng một lần" không mâu thuẫn.
+2. Hệ đặt lịch: hai người đặt cùng khung giờ. Nêu hai cách chặn ở database và so sánh.
+3. API chạy 3 instance, job hằng đêm bị chạy 3 lần. Sửa thế nào?
+4. Nhẩm tải: 5 triệu người dùng, mỗi người 20 request mỗi ngày, đỉnh gấp 4.
+5. Sếp muốn chuyển sang microservices. Bạn hỏi gì và đề xuất gì?
+6. Kể một quyết định kỹ thuật bạn đã đảo lại trong 6 tháng qua, và vì sao.
 
 <!-- answer -->
 Tự chấm, mỗi mục 1 điểm: (1) hỏi rõ phạm vi; (2) ước lượng RPS trung bình và đỉnh, dung lượng ảnh; (3) API có phân trang và idempotency; (4) schema và index theo truy vấn; (5) API stateless sau load balancer; (6) ảnh ở object storage và CDN; (7) cache và cách invalidation; (8) việc nặng qua queue; (9) phân quyền, secret, rate limit; (10) SLO, giám sát, backup đã thử restore. Đạt khi từ 8 điểm.
@@ -66,3 +73,12 @@ Tự chấm, mỗi mục 1 điểm: (1) hỏi rõ phạm vi; (2) ước lượng
 6. `3.000.000 / 86.400 ≈ 35` request/giây; đỉnh khoảng 175.
 7. `5.000 × 3 MB × 365 ≈ 5,5 TB`; thumbnail thêm khoảng 180 GB.
 8. `175 × 0,02 = 3,5`, tức khoảng 4 kết nối bận trung bình.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. Mạng chỉ cho giao ít nhất một lần; khóa idempotency hoặc bảng tin đã xử lý trong cùng transaction làm hiệu ứng chỉ xảy ra một lần.
+2. Ràng buộc duy nhất hoặc loại trừ so với khóa dòng cha rồi kiểm; ràng buộc gọn và chắc hơn, khóa linh hoạt cho quy tắc phức tạp.
+3. Bản ghi lần chạy có khóa duy nhất, advisory lock, hoặc bộ lập lịch riêng; job vẫn nên idempotent.
+4. 100 triệu mỗi ngày ≈ 1.160 mỗi giây, đỉnh khoảng 4.600.
+5. Vấn đề cụ thể, số đo, cơ cấu đội, khả năng vận hành; đề xuất modular monolith, tách một phần khi có ngưỡng.
+6. Bối cảnh cũ, tín hiệu làm đổi ý, cái giá khi đổi, điều rút ra.

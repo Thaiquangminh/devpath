@@ -35,6 +35,13 @@ app.MapGet("/api/users/{id}/applications", async (long id, CatHubDb db, ILogger<
 8. `/owners` trung bình chạy 101 query, mỗi query 3 ms, nối tiếp nhau. Riêng phần database mất bao lâu? Gộp còn 2 query thì bao lâu?
 9. Metric có label `route` (30 giá trị), `status` (5), `instance` (4). Bao nhiêu chuỗi? Thêm `userId` với 20.000 người thì sao?
 
+### Phần bổ sung
+1. Người dùng đổi id trên URL xem được đơn người khác. Sửa và ngăn tái diễn.
+2. Endpoint danh sách p95 2 giây. Nêu cách đo, ba nguyên nhân khả dĩ và cách xác nhận.
+3. Viết ADR ngắn: có nên thêm Redis cho capstone không?
+4. PR 2.000 dòng vừa refactor vừa thêm tính năng. Bạn review thế nào?
+5. Đổi định dạng response mà app di động cũ còn dùng. Kế hoạch.
+6. Một thư viện có lỗ hổng nghiêm trọng, chưa có bản vá. Làm gì?
 
 <!-- answer -->
 1. Công khai (tên, ảnh mèo); cá nhân (email, địa chỉ): TLS, mã hóa khi lưu, phân quyền, không ghi log; secret: secret manager và xoay vòng.
@@ -63,3 +70,12 @@ app.MapGet("/api/users/{id}/applications", async (long id, CatHubDb db, ILogger<
 
 8. `101 × 3 = 303 ms`; còn `2 × 3 = 6 ms` (giả sử mỗi câu vẫn 3 ms).
 9. `30 × 5 × 4 = 600` chuỗi; thêm `userId` thành 12.000.000.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. Lọc theo chủ sở hữu trong truy vấn, trả 404, test người khác gọi cho mọi endpoint theo id, mặc định đóng.
+2. Trace và `pg_stat_statements`; N+1, thiếu index, phân trang hoặc dữ liệu quá lớn; xác nhận bằng số query và `EXPLAIN ANALYZE`.
+3. Bối cảnh, số đo hiện tại, phương án (không cache, cache trong tiến trình, Redis), quyết định, hệ quả, ngưỡng xem lại.
+4. Đề nghị tách; nếu chưa tách được, đọc test và đổi hành vi trước, ghi rõ mức chặn hay gợi ý.
+5. Thêm trường mới giữ trường cũ, đo client còn dùng, báo trước bằng header, gỡ khi hết lượt gọi.
+6. Đánh giá khả năng khai thác, giảm thiểu (tắt tính năng, lọc đầu vào, hạn chế quyền), theo dõi, hạn xem lại.

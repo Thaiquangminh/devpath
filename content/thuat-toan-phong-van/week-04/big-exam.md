@@ -62,6 +62,14 @@ foreach (var o in orders)
 
 12. Đồng nghiệp nói: "BFS của em ra đúng kết quả trên lưới 5 × 5, nhưng lên 20 × 20 thì hết bộ nhớ." Nêu nguyên nhân khả dĩ nhất, cách xác nhận chỉ bằng một dòng log, và cách sửa.
 
+### Phần bổ sung
+1. Cho log đăng nhập theo thời gian, tìm người có 3 lần sai trong 60 giây. Nêu cấu trúc và độ phức tạp.
+2. Cho cây thư mục, in 5 thư mục nặng nhất. Bộ nhớ thêm bao nhiêu?
+3. Cho lưới kho hàng có nhiều trạm sạc, tính khoảng cách từ mỗi ô tới trạm gần nhất.
+4. Tìm sức chứa xe nhỏ nhất để chở hết các kiện theo đúng thứ tự trong d ngày.
+5. Mạng quan hệ được thêm dần, sau mỗi lần thêm in số nhóm.
+6. Cho giá vé giữa các thành phố, tìm đường rẻ nhất đi qua tối đa hai trạm dừng.
+
 <!-- answer -->
 Tự chấm 10 điểm, đạt khi từ 7 điểm.
 
@@ -123,3 +131,12 @@ foreach (var o in orders)
 **Phần E** (2,5 điểm)
 
 12. Đánh dấu ô lúc **lấy ra** thay vì lúc đưa vào hàng đợi, nên một ô bị đưa vào rất nhiều lần. Xác nhận: in số lần `Enqueue`, nếu lớn hơn số ô thì đúng là lỗi này. Sửa: đặt `seen` ngay trước `Enqueue`, và đánh dấu cả ô xuất phát.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. `Dictionary` người dùng → `Queue` mốc sai, bỏ mốc cũ hơn 60 giây; O(n) thời gian.
+2. DFS sau thứ tự tính tổng, min-heap cỡ 5; O(n) thời gian, O(chiều cao) cộng hằng số.
+3. BFS nhiều nguồn, đánh dấu lúc đưa vào; O(R · C).
+4. Tìm nhị phân trên sức chứa từ kiện nặng nhất tới tổng; mỗi lần kiểm O(n).
+5. Union-Find, bắt đầu với n nhóm, mỗi lần `Union` thành công thì giảm một.
+6. Bellman-Ford ba vòng, mỗi vòng làm trên bản sao mảng giá; O(3 · E).

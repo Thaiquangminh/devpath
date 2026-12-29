@@ -26,6 +26,15 @@ app.MapPost("/login", async (string email, string password, Db db) => {
 6. Trang cho người dùng nhập URL ảnh đại diện và server tải về. Nêu rủi ro, cách khai thác thử trên môi trường của bạn và cách chặn.
 7. Chức năng đặt lại mật khẩu gửi link theo header `Host` của request. Giải thích lỗi và sửa.
 
+### Phần bổ sung
+
+8. Webhook từ cổng thanh toán chỉ được kiểm bằng cách so IP nguồn. Kế toán phát hiện đơn "đã trả tiền" nhưng không có tiền. Nêu nguyên nhân có thể và thiết kế lại việc xác minh.
+9. Ứng dụng dùng JWT HS256 với khóa `cathub2024`, hạn 30 ngày, payload có `role`. Nêu cách tấn công và phương án sửa, kể cả việc chuyển đổi người dùng đang đăng nhập.
+10. Một dev xin quyền admin cloud "để khỏi phải hỏi mỗi lần thiếu quyền". Viết câu trả lời và quy trình thay thế.
+11. Công cụ quét báo 60 lỗ hổng trong image ngay trước ngày phát hành. Trình bày cách phân loại và quyết định có hoãn phát hành hay không.
+12. Người dùng báo thấy đơn hàng của người khác trong trang lịch sử. Viết các bước xử lý trong 24 giờ đầu.
+13. Đội muốn ghi log toàn bộ request để gỡ lỗi. Nêu thứ phải che, nơi lưu và thời hạn.
+
 <!-- answer -->
 Tự chấm 20 điểm, mỗi câu 4 điểm, đạt từ 14.
 1. Có ranh giới tin cậy ở trình duyệt, cổng thanh toán, webhook. Mối đe dọa cụ thể: sửa giá ở client, giả webhook, xem đơn người khác, nhồi mật khẩu, chối bỏ giao dịch.
@@ -38,3 +47,14 @@ Tự chấm 20 điểm, mỗi câu 4 điểm, đạt từ 14.
 
 6. SSRF: server bị lừa gọi địa chỉ nội bộ hoặc metadata của cloud. Chặn bằng danh sách cho phép, phân giải rồi kiểm IP (cấm dải riêng và link-local), không theo chuyển hướng mù, và giới hạn đường ra mạng.
 7. Kẻ tấn công gửi yêu cầu cho email nạn nhân kèm `Host` của chúng; link trong thư trỏ về chúng và lộ token. Dùng địa chỉ gốc cấu hình sẵn ở server.
+
+### Phần bổ sung: đáp án và cách chấm
+
+Mỗi câu 4 điểm, tổng phần này 24, đạt từ 17.
+
+8. IP nguồn có thể sai do proxy hoặc dải IP thay đổi, và không chứng minh nội dung. Cần HMAC hoặc chữ ký trên thân gốc (1 điểm), kiểm mốc thời gian (1), lưu mã sự kiện để không xử lý hai lần (1), đối chiếu số tiền với đơn hoặc hỏi lại API của cổng (1).
+9. Dò khóa ngoại tuyến từ một token rồi tự ký `role=admin` (1). Đổi khóa ngẫu nhiên từ 32 byte hoặc chuyển RS256/ES256 (1). Access token ngắn kèm refresh thu hồi được, quyền kiểm ở server (1). Kế hoạch chuyển: khóa cũ bị coi là lộ nên bỏ ngay, chấp nhận bắt đăng nhập lại (1).
+10. Từ chối quyền admin thường trực, giải thích thiệt hại khi khóa lộ (1). Cấp quyền tạm, có hạn, có nhật ký khi cần (1). Role theo công việc, bổ sung dựa trên lỗi từ chối thật (1). Có đường khẩn cấp và người duyệt (1).
+11. Hỏi theo thứ tự: đang bị khai thác (KEV), mã có chạm tới, có lộ Internet (2). Hoãn khi có lỗi thỏa cả ba mà chưa vá được; còn lại đặt hạn và ghi người chịu trách nhiệm (1). Giảm bề mặt bằng image nhỏ hơn hoặc cập nhật image nền (1).
+12. Xác nhận và chặn đường rò (tắt tính năng nếu cần) (1). Giữ nhật ký, xác định ai đã xem gì (1). Sửa gốc bằng điều kiện sở hữu trong truy vấn, kiểm cả endpoint tương tự và cache (1). Báo người có trách nhiệm, thông báo người bị ảnh hưởng theo quy định, viết lại sự cố (1).
+13. Che mật khẩu, token, cookie, header `Authorization`, số thẻ, giấy tờ cá nhân (2). Lưu ở nơi riêng có phân quyền, ngoài máy chạy ứng dụng (1). Thời hạn xóa rõ ràng và chỉ bật mức chi tiết trong thời gian ngắn (1).
