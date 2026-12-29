@@ -141,3 +141,59 @@ title: Test tuần 6: Sắp xếp, chuỗi, thiết kế cấu trúc và phỏng
 - [ ] Sau 7, 14, 30 ngày
 - [ ] Khi gặp lại dạng đó
 > Lặp lại ngắt quãng, giãn dần. Đợi tận 7 ngày mới ôn lần đầu thì đã quên gần hết.
+
+## Cần 100 từ xuất hiện nhiều nhất trong 1 tỉ dòng log, số từ khác nhau khoảng 1 triệu. Cách hợp lý?
+- [x] Đếm bằng bảng băm rồi giữ min-heap cỡ 100
+- [ ] Sắp xếp cả 1 tỉ dòng rồi đếm các từ liền nhau
+- [ ] Dựng Trie chứa toàn bộ dòng log rồi duyệt lại
+- [ ] Giữ max-heap chứa mọi dòng log theo số lần gặp
+> Bộ nhớ theo số từ **khác nhau**, không theo số dòng. Heap nhỏ tránh phải sắp cả triệu từ.
+
+## `list.Sort((a, b) => a.Score.CompareTo(b.Score))` rồi hiện bảng xếp hạng, người bằng điểm đổi chỗ sau mỗi lần tải. Sửa?
+- [x] Thêm khóa phụ duy nhất, như mã người dùng
+- [ ] Sắp hai lần liên tiếp để thứ tự ổn định lại
+- [ ] Đổi `CompareTo` thành phép trừ hai điểm số
+- [ ] Đảo ngược danh sách trước khi gọi hàm sắp xếp
+> `List.Sort` không ổn định và đầu vào có thể đến theo thứ tự khác nhau. Có khóa phụ thì kết quả chỉ còn một khả năng.
+
+## Bộ nhớ đệm có mục hết hạn sau 5 phút **và** giới hạn số mục. Một mục hết hạn nhưng chưa bị loại. `Get` nên làm gì?
+- [x] Kiểm hạn khi đọc, hết hạn thì gỡ và báo không có
+- [ ] Trả giá trị cũ vì mục vẫn còn nằm trong bộ nhớ đệm
+- [ ] Gia hạn thêm 5 phút vì mục này vừa được dùng tới
+- [ ] Đợi việc dọn dẹp nền chạy xong rồi mới trả kết quả
+> Dọn nền chỉ để thu bộ nhớ, tính đúng phải bảo đảm ngay lúc đọc.
+
+## Gộp hàng triệu số điện thoại có cùng độ dài 10 chữ số để sắp xếp. Radix sort hợp vì sao?
+- [x] Số chữ số cố định và nhỏ nên tốn khoảng 10 lượt O(n)
+- [ ] Radix sort không cần thêm bộ nhớ so với quicksort
+- [ ] Radix sort so sánh ít hơn mọi thuật toán so sánh khác
+- [ ] Số điện thoại gần như đã sắp sẵn nên chỉ cần một lượt
+> Nó không so sánh mà rải theo từng chữ số, mỗi lượt phải ổn định. Đổi lại cần mảng phụ O(n).
+
+## Hai chuỗi là hoán vị của nhau, có thể chứa tiếng Việt và emoji. Mảng `int[26]` hỏng ở đâu?
+- [x] Ký tự ngoài a–z cho chỉ số vượt mảng
+- [ ] Mảng 26 ô không đếm được quá 26 lần
+- [ ] Mảng không phân biệt được hai chuỗi dài bằng nhau
+- [ ] Không hỏng, chỉ chậm hơn so với `Dictionary`
+> `'ế' - 'a'` lớn hơn 25 rất nhiều. Dùng `Dictionary`, chuẩn hóa Unicode trước, và nói rõ đang đếm theo đơn vị nào.
+
+## Quickselect tìm trung vị, người phỏng vấn hỏi trường hợp xấu nhất. Trả lời đầy đủ?
+- [x] O(n²), chọn mốc ngẫu nhiên thì rất khó xảy ra
+- [ ] O(n), vì mỗi lần luôn bỏ được đúng một nửa mảng
+- [ ] O(n log n), vì giống với quicksort trung bình
+- [ ] O(n²), và không có cách nào giảm được rủi ro này
+> Trung vị của trung vị còn cho O(n) xấu nhất, nhưng hằng số lớn nên ít dùng thực tế.
+
+## Thiết kế "gõ tới đâu gợi ý 3 sản phẩm bán chạy tới đó". Để trả lời nhanh, mỗi nút Trie nên lưu thêm gì?
+- [x] Sẵn 3 sản phẩm tốt nhất của nhánh đó
+- [ ] Tổng số sản phẩm nằm trong nhánh đó
+- [ ] Toàn bộ danh sách sản phẩm của nhánh đó
+- [ ] Thời điểm cuối cùng nhánh đó được tra
+> Tra chỉ còn tốn theo độ dài tiền tố. Đổi lại, khi số bán thay đổi phải cập nhật dọc đường từ từ đó lên gốc.
+
+## Bạn giải xong bài trung bình trong 12 phút, còn nhiều thời gian. Điều gì nên chủ động nêu?
+- [x] Độ phức tạp, ca biên đã thử và giới hạn của lời giải
+- [ ] Những bài khó khác mà bạn đã từng giải được trước đây
+- [ ] Yêu cầu được sang câu tiếp theo ngay để tiết kiệm giờ
+- [ ] Cách viết lại lời giải ngắn nhất có thể trên một dòng
+> Người chấm cần bằng chứng về cách nghĩ. Viết ngắn một dòng thường làm mã khó đọc hơn.

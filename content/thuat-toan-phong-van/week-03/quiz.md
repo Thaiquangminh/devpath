@@ -141,3 +141,59 @@ title: Test tuần 3: Đệ quy, cây và heap
 - [ ] 2i-1 và 2i
 - [ ] i+1 và i+2
 > Ở đây chỉ số bắt đầu từ 0. 2i và 2i+1 là công thức khi đánh số từ 1.
+
+## Merge sort trên danh sách liên kết hợp hơn quicksort vì sao?
+- [x] Chỉ đọc tuần tự và trộn bằng cách nối lại nút
+- [ ] Danh sách liên kết cho phép truy cập giữa trong O(1)
+- [ ] Quicksort không chạy được nếu dữ liệu không là mảng
+- [ ] Merge sort chỉ cần O(n) phép so trên danh sách này
+> Trộn không cần mảng phụ. Quicksort vẫn viết được, nhưng mất lợi thế truy cập ngẫu nhiên và chọn mốc tốt khó hơn.
+
+## Cây nhị phân hoàn chỉnh có 1.023 nút. Chiều cao tính theo số tầng là?
+- [x] 10 tầng
+- [ ] 9 tầng
+- [ ] 11 tầng
+- [ ] 512 tầng
+> 2¹⁰ − 1 = 1.023. 512 là số lá của cây đó.
+
+## Hàm kiểm tra cân bằng trả về chiều cao, và trả -1 khi thấy lệch. Lợi ích so với gọi `Height` riêng ở mỗi nút?
+- [x] Mỗi nút chỉ được thăm một lần nên còn O(n)
+- [ ] Không cần đệ quy nữa nên không tốn ngăn xếp
+- [ ] Kết quả chính xác hơn với cây có giá trị âm
+- [ ] Có thể dừng ở gốc mà không cần xuống các lá
+> Một lượt đi lên mang cả hai thông tin, và -1 truyền thẳng lên để bỏ qua phần còn lại.
+
+## Hệ thống cần liên tục lấy việc gấp nhất và thêm việc mới. Mảng luôn giữ sắp xếp kém heap ở đâu?
+- [x] Thêm việc mới tốn O(n) vì phải dời phần tử
+- [ ] Lấy việc gấp nhất tốn O(n) vì phải tìm lại
+- [ ] Không cho phép hai việc có cùng độ ưu tiên
+- [ ] Cần gấp đôi bộ nhớ so với heap cùng số việc
+> Mảng sắp với việc gấp ở cuối thì lấy O(1), tìm chỗ chèn O(log n), nhưng dời thì O(n). Heap cả hai là O(log n).
+
+## Dãy duyệt trước của một BST là `[5,3,2,4,8]`. Con phải của gốc là nút nào?
+- [x] 8
+- [ ] 3
+- [ ] 4
+- [ ] 2
+> Duyệt trước cho gốc 5 đứng đầu, các số nhỏ hơn 5 thuộc nhánh trái, số đầu tiên lớn hơn 5 là gốc nhánh phải.
+
+## Đệ quy đếm số nút: `return Count(l) + Count(r);` với null trả 0. Kết quả luôn là gì?
+- [x] 0, vì không ai cộng chính nút hiện tại
+- [ ] Số lá, vì chỉ có lá mới được tính là 1
+- [ ] Số nút trừ 1, vì gốc bị bỏ sót lại
+- [ ] Đúng số nút, vì mỗi nút được gọi một lần
+> Mọi giá trị đều cộng từ các số 0. Phải là `1 + Count(l) + Count(r)`.
+
+## Dữ liệu 100 GB, RAM 4 GB, cần sắp xếp. Ý tưởng nào của tuần này dùng được?
+- [x] Sắp từng phần rồi trộn k file bằng heap
+- [ ] Đưa hết vào BST vì cây không cần nhiều bộ nhớ
+- [ ] Quickselect nhiều lần cho từng vị trí một
+- [ ] Dựng một heap chứa toàn bộ dữ liệu trên RAM
+> Sắp xếp ngoài: mỗi phần vừa RAM được sắp và ghi ra đĩa, lúc trộn chỉ giữ một khối nhỏ của mỗi file.
+
+## Tìm số lớn thứ k: heap cỡ k tốn O(n log k), quickselect trung bình O(n). Khi nào vẫn chọn heap?
+- [x] Dữ liệu tới dần dần và không giữ được hết
+- [ ] Khi k gần bằng n nên heap sẽ nhỏ gọn hơn nhiều
+- [ ] Khi mảng đã sắp sẵn nên heap chạy trong O(1)
+- [ ] Khi cần giữ nguyên thứ tự của các phần tử nhỏ
+> Quickselect cần cả mảng trong bộ nhớ và làm đổi thứ tự. Heap chỉ giữ k phần tử và luôn có đáp án tới thời điểm hiện tại.

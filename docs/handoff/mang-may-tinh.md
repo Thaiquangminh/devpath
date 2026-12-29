@@ -1,7 +1,6 @@
-# Handoff: mang-may-tinh (more detailed theory and labs)
+# mang-may-tinh handoff (2026-12-30)
 
-Scope: add to `<!-- theory -->`, `<!-- exercise -->`, `<!-- answer -->` of each `day-NNN.md`; append only.
-
-- Done: days 1-8.
-- Remaining: days 9-20 (paused: question writing has priority; day 9-11 experiments were run but not yet written up).
-- Commands in the added text were run in Linux containers (netshoot) unless noted. Not run as written: day 7 UDP retry snippet and `ask.py`.
+- Theory/exercise: days 1-8 expanded. Days 9-20 not expanded in this pass.
+- Day 7: the UDP retry snippet and ask.py were not run as written.
+- Day 8: the break-and-fix steps were only partly run (split frame, endianness, UTF-8, address in use).
+- Questions: round 1 done (+120). Round 2 done for weeks 1-2 only (+48); weeks 3-5 remain.

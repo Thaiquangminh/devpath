@@ -217,3 +217,67 @@ title: Test tuần 4: Vận hành máy chủ Linux
 - [ ] Tăng gấp đôi page cache
 
 > `high` là vùng đệm gây chậm thay vì giết.
+
+## Sau khi sửa `sshd_config`, lệnh kiểm trước khi nạp lại?
+- [x] `sshd -t`
+- [ ] `ssh -V`
+- [ ] `systemctl is-active ssh`
+- [ ] `ssh-keygen -l`
+
+> Kiểm cú pháp để không chết dịch vụ.
+
+## Container dừng, dữ liệu database mất sạch khi tạo lại. Thiếu gì?
+- [x] Volume cho thư mục dữ liệu
+- [ ] Cờ `--restart=always` khi chạy
+- [ ] Giới hạn bộ nhớ
+- [ ] Healthcheck
+
+> Lớp ghi mất theo container.
+
+## Unit đặt `User=app` nhưng cần đọc file khóa `600` của root. Cách gọn?
+- [x] `LoadCredential=` hoặc cấp quyền cho nhóm
+- [ ] Đổi thành `User=root`
+- [ ] `chmod 777` file khóa
+- [ ] Chép nội dung khóa vào thẳng mã nguồn
+
+> Giữ dịch vụ chạy không đặc quyền.
+
+## Job phải chạy sau khi máy boot 5 phút. Dùng?
+- [x] Timer với `OnBootSec=5min`
+- [ ] Cron `5 * * * *`
+- [ ] `sleep 300` trong `ExecStart` của boot
+- [ ] `at` chạy tay
+
+> Timer diễn đạt đúng ý.
+
+## `journalctl` chỉ có log từ lần boot hiện tại. Muốn giữ?
+- [x] Đặt journal lưu bền `Storage=persistent`
+- [ ] Chạy `journalctl --vacuum-time`
+- [ ] Tăng `rotate` của logrotate
+- [ ] Đổi múi giờ máy
+
+> Mặc định một số máy giữ trong RAM.
+
+## Thêm user vào nhóm xong phiên hiện tại chưa có quyền. Vì sao?
+- [x] Nhóm được nạp lúc đăng nhập
+- [ ] `usermod` chạy chậm vài phút
+- [ ] Cần khởi động lại máy
+- [ ] Quyền nhóm chỉ áp cho file mới
+
+> Đăng nhập lại.
+
+## Image `FROM ubuntu` chạy trên máy Debian. Phần nào là Ubuntu?
+- [x] Thư viện và công cụ user space
+- [ ] Kernel đang chạy
+- [ ] Driver phần cứng
+- [ ] Bộ lập lịch CPU và quản lý nhớ
+
+> Kernel là của máy chủ.
+
+## Hai dịch vụ đều cần cổng 80 trên cùng máy. Cách chuẩn?
+- [x] Reverse proxy chia theo tên miền
+- [ ] Chạy cả hai bằng root
+- [ ] Đặt `SO_REUSEADDR` là xong
+- [ ] Dùng hai user khác nhau
+
+> Một tiến trình nghe 80, chuyển vào cổng nội bộ.

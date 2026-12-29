@@ -217,3 +217,67 @@ title: Test tuần 3: File descriptor, đĩa và I/O
 - [ ] UUID tự sao lưu dữ liệu
 
 > Thứ tự phát hiện thiết bị không cố định.
+
+## `lsof -p PID | wc -l` tăng theo số request, không giảm. Bước tiếp?
+- [x] Nhóm theo loại và đích để tìm chỗ rò
+- [ ] Nâng `LimitNOFILE` rồi đóng phiếu
+- [ ] Khởi động lại mỗi giờ
+- [ ] Giảm số request cho phép
+
+> Loại fd cho biết đoạn mã nào.
+
+## Ứng dụng ghi 1.000 file nhỏ, mỗi file `fsync`. Chậm. Cách nào vẫn bền?
+- [x] Gom vào một file ghi nối rồi `fsync` theo nhóm
+- [ ] Bỏ hẳn `fsync` vì từng file đều rất nhỏ
+- [ ] Ghi vào `/tmp` trên `tmpfs`
+- [ ] Tăng số CPU
+
+> `tmpfs` mất khi khởi động lại.
+
+## `iostat` cho `aqu-sz` 30, `w_await` 80 ms. Đọc thế nào?
+- [x] Yêu cầu đang xếp hàng dài ở ổ
+- [ ] Ổ đang rảnh phần lớn thời gian
+- [ ] CPU không đủ để ghi
+- [ ] Page cache quá lớn
+
+> Hàng đợi dài kéo độ trễ.
+
+## Đĩa đầy vì image và container cũ của Docker. Lệnh xem trước khi dọn?
+- [x] `docker system df`
+- [ ] `docker system prune -af`
+- [ ] `rm -rf /var/lib/docker`
+- [ ] `docker ps`
+
+> Xem trước; prune xóa không lấy lại được.
+
+## `accept` báo `EMFILE` trong server. Hành vi nào tệ nhất?
+- [x] Lặp lại ngay, đốt CPU liên tục
+- [ ] Ghi log rồi chờ một chút
+- [ ] Đóng bớt kết nối rảnh
+- [ ] Từ chối sớm ở tầng trên
+
+> Kết nối vẫn nằm chờ nên vòng lặp quay không nghỉ.
+
+## `rename` qua hai hệ thống file khác nhau báo lỗi gì?
+- [x] `EXDEV`, không đổi tên chéo được
+- [ ] `ENOSPC`, ổ đích đầy
+- [ ] `EPERM`, thiếu quyền root
+- [ ] Thành công nhưng chậm
+
+> `mv` khi đó chép rồi xóa, không còn nguyên tử.
+
+## Vì sao ghi file tạm phải cùng thư mục với đích?
+- [x] Để `rename` nằm trong một hệ thống file
+- [ ] Để file tạm thừa kế nội dung của file đích
+- [ ] Để khỏi cần quyền ghi
+- [ ] Để `fsync` chạy nhanh
+
+> `/tmp` có thể là hệ thống file khác.
+
+## Máy có 64 GB RAM, database đọc nhiều. `free` cho cache 50 GB. Tốt hay xấu?
+- [x] Tốt, dữ liệu được phục vụ từ RAM
+- [ ] Xấu, phải xóa cache định kỳ
+- [ ] Xấu, sắp bị OOM
+- [ ] Không liên quan tới hiệu năng
+
+> Cache thu hồi được khi cần.

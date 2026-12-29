@@ -141,3 +141,59 @@ title: Test tuần 4: Đồ thị
 - [ ] Vị trí và hướng đi
 - [ ] Vị trí, kèm bước nhỏ nhất
 > Thiếu thông tin sẽ cắt nhầm nhánh còn có ích, thừa số bước thì không bao giờ cắt được gì.
+
+## Bài "vùng nước chảy ra hai đại dương". Cách nào tránh DFS từ mỗi ô?
+- [x] Loang ngược từ hai bờ biển rồi lấy phần giao
+- [ ] Sắp các ô theo độ cao rồi xét từng ô một
+- [ ] Chạy Dijkstra từ ô cao nhất tới từng bờ biển
+- [ ] Dùng Union-Find gộp các ô có cùng độ cao
+> Hai lượt loang O(R·C) thay cho O((R·C)²). Đổi chiều câu hỏi: từ đích đi ngược lên những ô cao hơn hoặc bằng.
+
+## Đồ thị có trọng số, mọi cạnh đều bằng 5. Cách nhanh nhất tìm đường ngắn nhất?
+- [x] BFS rồi nhân số cạnh với 5
+- [ ] Dijkstra, vì đồ thị có trọng số
+- [ ] Bellman-Ford để không phải lo cạnh âm
+- [ ] DFS và giữ lại đường ngắn nhất tìm thấy
+> Chi phí bằng nhau thì ít cạnh nhất là rẻ nhất. BFS O(V + E), không cần heap.
+
+## Có 2 triệu lượt "hai máy này đã nối" và "hai máy này có thông nhau không" xen kẽ. Vì sao không chạy BFS cho từng câu hỏi?
+- [x] Mỗi BFS có thể đi qua cả mạng, tổng quá chậm
+- [ ] BFS không trả lời được câu hỏi về liên thông
+- [ ] BFS cần đồ thị có hướng mới cho kết quả đúng
+- [ ] BFS làm thay đổi đồ thị nên câu sau sẽ sai
+> Union-Find trả lời gần như O(1) mỗi câu khi chỉ có thêm cạnh. BFS hợp khi chỉ hỏi vài lần.
+
+## DFS từ đỉnh 0 trong đồ thị có hướng tới được mọi đỉnh. Có kết luận được từ đỉnh 5 cũng về được đỉnh 0 không?
+- [x] Không, chiều ngược lại cần kiểm riêng
+- [ ] Có, vì đồ thị như vậy là liên thông
+- [ ] Có, vì DFS luôn quay lại nơi xuất phát
+- [ ] Không, trừ khi đồ thị không có vòng nào
+> Quay lui của DFS không phải là một cạnh. Kiểm liên thông mạnh: DFS thêm lần nữa trên đồ thị đảo chiều.
+
+## Dijkstra dùng `int` cho khoảng cách, khởi tạo `int.MaxValue`. Lỗi ẩn khi tính `dist[u] + w`?
+- [x] Tràn thành số âm nếu `dist[u]` là vô cực
+- [ ] Phép cộng tự dừng ở mức `int.MaxValue`
+- [ ] Ném `OverflowException` ở mọi trường hợp
+- [ ] Không có, vì vô cực cộng gì vẫn vô cực
+> C# mặc định không kiểm tràn. Chỉ nới từ đỉnh đã tới được, hoặc dùng `long`.
+
+## Kiểm tra một đồ thị vô hướng n đỉnh có phải là cây. Hai điều kiện nào đủ?
+- [x] Có n − 1 cạnh và liên thông
+- [ ] Có n cạnh và không có vòng
+- [ ] Mọi đỉnh có ít nhất một cạnh
+- [ ] Có n − 1 cạnh và một đỉnh gốc
+> n − 1 cạnh mà không liên thông thì có vòng ở đâu đó. Mọi đỉnh có cạnh vẫn có thể là hai mảnh rời.
+
+## Đồ thị tác vụ 1.000 việc, thời gian chạy song song vô hạn là 40 phút, chạy tuần tự 600 phút. Thêm máy tối đa rút còn bao nhiêu?
+- [x] 40 phút, bằng độ dài đường găng
+- [ ] 0,6 phút, vì chia đều cho 1.000 việc
+- [ ] 20 phút, nếu số máy được tăng gấp đôi
+- [ ] Không giới hạn, cứ thêm máy là nhanh hơn
+> Các việc trên đường găng phải chờ nhau. Muốn nhanh hơn thì rút ngắn hoặc cắt phụ thuộc trên chính đường đó.
+
+## A* dùng ước lượng tới đích **lớn hơn** thực tế. Điều gì có thể xảy ra?
+- [x] Tìm được đường nhưng chưa chắc ngắn nhất
+- [ ] Thuật toán lặp mãi không tìm được đích
+- [ ] Luôn đúng, chỉ thăm nhiều đỉnh hơn mức cần
+- [ ] Trở thành BFS thông thường không có trọng số
+> Ước lượng quá tay làm nó bỏ qua đường tốt. Ước lượng bằng 0 thì thành Dijkstra: đúng nhưng thăm nhiều.

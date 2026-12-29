@@ -209,3 +209,59 @@ title: Test tuần 1: Nền tảng: từ khung Ethernet tới gói IP
 - [ ] Địa chỉ MAC của máy người gửi request đó
 - [ ] Không thấy địa chỉ nguồn nào trong gói nhận
 > Chặn theo IP có thể chặn cả văn phòng. IP riêng và MAC đã bị mất trên đường đi.
+
+## `ping` IP được, `ping` tên báo không phân giải được. Tầng hỏng?
+- [x] Phân giải tên
+- [ ] Định tuyến IP
+- [ ] Liên kết dữ liệu
+- [ ] Giao vận TCP
+> IP đi được nên đường mạng ổn.
+
+## Máy có IP `10.0.0.5/24`, gateway đặt `10.0.1.1`. Hậu quả?
+- [x] Không tới được gateway nên không ra ngoài
+- [ ] Mọi gói trong mạng nội bộ cũng bị chặn
+- [ ] Gateway tự đổi về đúng dải
+- [ ] DNS ngừng phân giải tên trong mạng
+> Gateway phải nằm cùng mạng với máy.
+
+## Gói rời mạng nhà qua NAT, địa chỉ nào bị viết lại?
+- [x] IP và cổng nguồn
+- [ ] MAC đích của máy chủ
+- [ ] IP đích của máy chủ
+- [ ] Nội dung request
+> NAT nhớ ánh xạ để trả về đúng máy.
+
+## Switch và router quyết định chuyển tiếp dựa vào gì?
+- [x] MAC đích và IP đích
+- [ ] IP đích và cổng đích
+- [ ] Cổng đích và MAC đích
+- [ ] Tên miền và MAC
+> Switch ở tầng 2, router ở tầng 3.
+
+## Vì sao phản hồi đi được cần route ở cả hai phía?
+- [x] Mỗi chiều được định tuyến độc lập
+- [ ] TCP gửi phản hồi qua đường broadcast
+- [ ] Router không nhớ địa chỉ của chính nó
+- [ ] ARP chỉ hoạt động theo một chiều
+> Có đường đi không bảo đảm có đường về.
+
+## Container trong mạng bridge ra Internet bằng địa chỉ nào?
+- [x] Địa chỉ của máy chủ sau NAT
+- [ ] Địa chỉ riêng của container
+- [ ] Địa chỉ của DNS resolver
+- [ ] Địa chỉ broadcast của bridge
+> Docker đặt luật masquerade cho dải bridge.
+
+## `df` cờ DF đặt và gói lớn hơn MTU ở chặng giữa. Router làm gì?
+- [x] Bỏ gói và báo ICMP
+- [ ] Chia nhỏ rồi gửi tiếp
+- [ ] Giữ gói chờ MTU tăng
+- [ ] Cắt bớt phần thừa của gói
+> Cờ cấm chia mảnh nên chỉ có thể báo lại cho bên gửi.
+
+## Hai công ty sáp nhập đều dùng `10.0.0.0/16`. Vấn đề khi nối VPN?
+- [x] Không biết gói thuộc bên nào
+- [ ] Băng thông giảm đi đúng một nửa
+- [ ] ARP chạy xuyên qua cả hai mạng
+- [ ] Mọi máy phải đổi địa chỉ MAC
+> Dải chồng nhau thì định tuyến mơ hồ; phải đánh số lại hoặc NAT.

@@ -253,3 +253,59 @@ title: Test tuần 14: Docker và môi trường triển khai
 - [ ] Test bị bỏ qua vì CI dùng lại cache cũ của main
 - [ ] Review hết hạn do nhánh đổi tên
 > Yêu cầu nhánh cập nhật hoặc dùng hàng đợi gộp.
+
+## Volume và bind mount khác nhau chính?
+- [ ] Bind chỉ dùng được cho database, volume thì không
+- [x] Volume do Docker quản, bind trỏ đường dẫn host
+- [ ] Volume nằm trong image, bind nằm ngoài image
+- [ ] Volume mất khi container dừng, bind thì còn
+> Cả hai đều sống ngoài container.
+
+## Healthcheck thất bại trong Compose thuần. Mặc định?
+- [ ] Tự xóa container
+- [ ] Docker tự khởi động lại nó
+- [x] Chỉ đánh dấu unhealthy
+- [ ] Dừng cả dự án
+> Restart policy dựa vào tiến trình thoát.
+
+## Quét image trong CI để?
+- [ ] Giảm dung lượng image tự động
+- [x] Phát hiện gói có lỗ hổng đã biết
+- [ ] Kiểm lại cú pháp của tệp Dockerfile
+- [ ] Chạy unit test bên trong image
+> Cập nhật base image.
+
+## Migration database khi có nhiều bản app nên chạy?
+- [ ] Ở request đầu tiên tới
+- [x] Một bước riêng, chạy một lần
+- [ ] Trong từng bản app lúc khởi động
+- [ ] Bằng tay trên từng máy
+> Tránh chạy đồng thời.
+
+## Log của app trong container nên ra đâu?
+- [x] stdout và stderr
+- [ ] Tệp trong container
+- [ ] Trong image
+- [ ] Biến môi trường
+> Nền tảng thu gom.
+
+## Đặt giới hạn bộ nhớ cho container để?
+- [ ] Image nhỏ đi đáng kể
+- [ ] Ứng dụng chạy nhanh hơn
+- [ ] Volume của nó không bị đầy
+- [x] Một dịch vụ không ăn hết máy
+> Vượt thì bị giết.
+
+## `.env` chứa secret. Git?
+- [ ] Cứ commit rồi xóa đi ở commit kế tiếp
+- [x] Đưa vào `.gitignore` và giữ tệp mẫu
+- [ ] Đổi đuôi tệp để Git không hiểu
+- [ ] Commit vì repo đang để riêng tư
+> Tệp mẫu cho biết cần biến nào.
+
+## CI chạy trên mỗi PR nhằm?
+- [ ] Triển khai thẳng mã lên production
+- [ ] Sao lưu nhánh của người viết
+- [x] Bắt lỗi trước khi vào nhánh chính
+- [ ] Thay cho người review mã
+> Cổng chất lượng.

@@ -141,3 +141,59 @@ title: Test tuần 2: Danh sách liên kết, ngăn xếp, hàng đợi, tìm nh
 - [ ] O(log² n)
 - [ ] O(√n)
 > Đi theo phía dốc lên thì chắc chắn có đỉnh, nên mỗi bước bỏ được một nửa.
+
+## Danh sách có vòng dài 6, đoạn trước vòng dài 4. Con trỏ nhanh và chậm có chắc gặp nhau không?
+- [x] Có, vì trong vòng khoảng cách giảm 1 mỗi bước
+- [ ] Không, vì 6 chẵn nên nhanh có thể nhảy qua chậm
+- [ ] Có, nhưng chỉ khi đoạn trước vòng ngắn hơn vòng
+- [ ] Không, trừ khi hai con trỏ xuất phát ở hai nút khác nhau
+> Nhanh hơn đúng một bước mỗi lượt nên không thể nhảy qua. Độ dài vòng hay đoạn đầu không ảnh hưởng.
+
+## Cần cả "lấy phần tử nhỏ nhất" O(1) và "lấy phần tử mới nhất" O(1). Chọn gì?
+- [x] Stack kèm một stack giữ giá trị nhỏ nhất
+- [ ] Min-heap, vì đỉnh luôn là phần tử nhỏ nhất
+- [ ] `SortedSet`, vì có sẵn `Min` và giữ thứ tự thêm
+- [ ] Hàng đợi hai đầu được sắp tăng sau mỗi lần thêm
+> Heap và `SortedSet` không nhớ thứ tự thêm vào. Stack phụ ghi giá trị nhỏ nhất ứng với từng độ cao.
+
+## Tìm nhị phân trên mảng `[1,3,5,7]` với `while (lo < hi)`, `hi = n`, tìm vị trí chèn 9. Trả về?
+- [x] 4
+- [ ] 3
+- [ ] -1
+- [ ] 5
+> Mọi phần tử nhỏ hơn 9 nên `lo` chạy tới n = 4. Khởi tạo `hi = n - 1` sẽ trả 3, là lỗi hay gặp.
+
+## Dữ liệu vào từng số một, cần trung bình của 100 số gần nhất. Cấu trúc gọn nhất?
+- [x] Hàng đợi 100 số và một biến tổng
+- [ ] Stack 100 số rồi cộng lại mỗi lần hỏi
+- [ ] Mảng tất cả số đã nhận kèm tiền tố
+- [ ] Min-heap giữ 100 số lớn nhất tới lúc đó
+> Số mới vào thì cộng, số cũ nhất ra thì trừ. Giữ mọi số thì bộ nhớ tăng mãi.
+
+## Stack đơn điệu giảm (đáp án "lớn hơn kế tiếp") xử lý `[2, 1, 2, 4]`. Khi gặp 4, stack bị lấy ra mấy phần tử nếu so bằng `<`?
+- [x] 2 phần tử
+- [ ] 1 phần tử
+- [ ] 3 phần tử
+- [ ] 0 phần tử
+> Gặp số 2 thứ hai thì 1 bị lấy ra, còn hai số 2 (không nhỏ hơn hẳn nhau). Gặp 4 thì lấy cả hai.
+
+## Cần tìm từ biến đổi ngắn nhất: mỗi bước đổi một chữ, mọi từ trung gian có trong từ điển. Mô hình hóa?
+- [x] Từ là đỉnh, đổi một chữ là cạnh, chạy BFS
+- [ ] Từ là đỉnh, chạy DFS rồi lấy đường đầu tiên thấy
+- [ ] Sắp từ điển rồi tìm nhị phân từng từ trung gian
+- [ ] Tính khoảng cách sửa giữa từ đầu và từ cuối
+> Mỗi bước cùng chi phí nên BFS cho đường ngắn nhất. Khoảng cách sửa bỏ qua điều kiện từ trung gian phải có trong từ điển.
+
+## Danh sách liên kết một triệu nút, hàm đảo viết đệ quy. Rủi ro khi chạy trong .NET?
+- [x] Tràn ngăn xếp, tiến trình bị dừng
+- [ ] Danh sách bị đảo hai lần nên về như cũ
+- [ ] Bộ dọn rác thu hồi các nút chưa đảo tới
+- [ ] Chạy đúng, chỉ chậm hơn vòng lặp vài lần
+> Mỗi nút một tầng gọi. `StackOverflowException` không bắt được bằng `try/catch`; dùng vòng lặp với ba biến.
+
+## Chia mảng thành m đoạn liên tiếp sao cho tổng lớn nhất là nhỏ nhất. Tìm nhị phân trên đại lượng nào?
+- [x] Giá trị tổng lớn nhất được phép của một đoạn
+- [ ] Vị trí cắt đầu tiên trong mảng cần phải chia
+- [ ] Số đoạn m, từ 1 tới số phần tử của cả mảng
+- [ ] Độ dài của đoạn dài nhất trong các đoạn được chia
+> Với một mức trần, đếm tham lam số đoạn cần dùng. Trần càng cao thì cần càng ít đoạn, nên có tính đơn điệu.

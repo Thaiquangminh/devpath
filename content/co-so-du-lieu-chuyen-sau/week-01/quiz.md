@@ -141,3 +141,59 @@ title: Test tuần 1: Mô hình dữ liệu và SQL nâng cao
 - [ ] Cần một truy vấn đệ quy
 - [ ] Cần đổi kiểu sang JSONB trước
 > Mỗi thuộc tính là một dòng riêng. Index `(attr, value)` chung vẫn dùng được, nhưng số lần join thì không giảm.
+
+## `SELECT sum(total) FROM orders WHERE customer_id = 999`, khách này chưa có đơn. Kết quả?
+- [x] Một dòng, giá trị NULL
+- [ ] Một dòng, giá trị 0
+- [ ] Không có dòng nào
+- [ ] Lỗi vì không có gì để cộng
+> Hàm gộp không có `GROUP BY` luôn trả một dòng, và `sum` của tập rỗng là NULL. Dùng `coalesce(sum(total), 0)`. Riêng `count` mới trả 0.
+
+## Xóa khách phải giữ lại đơn hàng cũ để làm kế toán. Khóa ngoại nên đặt gì?
+- [x] `RESTRICT`, và ẩn danh khách thay vì xóa
+- [ ] `CASCADE`, rồi khôi phục đơn từ bản sao lưu
+- [ ] Bỏ khóa ngoại để đơn trỏ tới id cũ
+- [ ] `CASCADE`, vì đơn không còn khách là vô nghĩa
+> Đơn hàng có giá trị riêng, không "thuộc về" khách. Bỏ khóa ngoại thì đơn trỏ vào chỗ không tồn tại và không ai biết.
+
+## `lag(total) OVER (PARTITION BY shop ORDER BY month)` của tháng đầu tiên mỗi cửa hàng trả gì?
+- [x] NULL
+- [ ] 0
+- [ ] Giá trị tháng cuối của cửa hàng trước
+- [ ] Chính giá trị của tháng đó
+> Không có dòng trước **trong cùng phân vùng**. Cần số 0 thì ghi `lag(total, 1, 0)`. Không có `PARTITION BY` thì mới lấy nhầm sang cửa hàng khác.
+
+## Thêm cột `total` phi chuẩn hóa, cập nhật bằng job mỗi đêm. Trang chi tiết đơn hiển thị cột này. Người dùng gặp gì?
+- [x] Sửa đơn xong vẫn thấy tổng cũ tới hôm sau
+- [ ] Trang chậm hơn vì phải tính lại tổng
+- [ ] Đơn mới bị chặn cho tới khi job chạy
+- [ ] Không gì cả, vì job luôn sửa đúng số
+> Số lệch cho tới lần chạy kế tiếp. Job đêm hợp để **đối soát**, còn cập nhật phải nằm trong cùng transaction với dòng hàng.
+
+## `EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)` lợi gì so với `JOIN` rồi `DISTINCT`?
+- [x] Dừng ở đơn đầu tiên, không nhân dòng
+- [ ] Trả về được cả cột của bảng đơn hàng
+- [ ] Chạy được khi `customer_id` không có index
+- [ ] Không cần lập kế hoạch thực thi
+> `JOIN` sinh một dòng cho mỗi đơn rồi mới bỏ trùng. `EXISTS` không lấy được cột của đơn; cần cột đó thì mới join.
+
+## Bảng `orders` 500 triệu dòng khóa chính `int`, tăng 3 triệu mỗi ngày. Việc nào cần lên lịch sớm?
+- [x] Chuyển sang `bigint` trước khi hết số
+- [ ] Đánh lại id từ 1 vào cuối năm
+- [ ] Xóa đơn cũ để lấy lại id đã dùng
+- [ ] Đổi khóa chính sang mã đơn dạng chữ
+> `int` hết ở khoảng 2,1 tỉ, tức còn chừng 530 ngày. Sequence không tự dùng lại id của dòng đã xóa.
+
+## Vì sao nên dùng `INSERT ... RETURNING id` thay vì `INSERT` rồi `SELECT max(id)`?
+- [x] Người khác có thể chèn xen vào giữa
+- [ ] `max(id)` không dùng được index
+- [ ] `RETURNING` chạy ngoài transaction nên nhanh
+- [ ] `max(id)` luôn trả về id của phiên khác
+> `max(id)` có thể là dòng của người khác. Nó đọc rất nhanh nhờ index, vấn đề là **sai**, không phải chậm.
+
+## Cột JSONB `data` có khóa `phone`, muốn mỗi số điện thoại chỉ xuất hiện một lần trong bảng. Làm được không?
+- [x] Được, unique index trên `(data->>'phone')`
+- [ ] Không, JSONB không ràng buộc được gì
+- [ ] Được, dùng `CHECK` đếm số dòng trùng
+- [ ] Không, trừ khi đổi JSONB sang `json`
+> Unique index trên biểu thức vẫn hoạt động. `CHECK` không được xem các dòng khác. Nhưng khóa đã cần ràng buộc thì nên tách thành cột.

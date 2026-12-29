@@ -1,6 +1,6 @@
 # Handoff: work in progress
 
-Generated 2026-12-30 04:37. Branch `feat/more-quiz-questions`.
+Generated 2026-12-30 04:56. Branch `feat/more-quiz-questions`.
 
 Task: make theory, exercises and answers more detailed for every day. Quiz sections must stay as they are.
 Per-course notes written by each session are in `docs/handoff/`.

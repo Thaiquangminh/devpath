@@ -141,3 +141,59 @@ title: Test tuần 4: Hệ điều hành, mạng, cache và bảo mật
 - [ ] Làm mới token khi hết hạn
 - [ ] Giới hạn quyền bằng scope
 > Nó thêm ID token cho biết người dùng là ai. Ba điều kia đã có sẵn trong OAuth 2.0.
+
+## `ConcurrentDictionary`: `if (!d.ContainsKey(k)) d[k] = Create();` với nhiều luồng. Vấn đề?
+- [x] Hai luồng có thể cùng tạo và ghi đè nhau
+- [ ] `ContainsKey` không an toàn đa luồng
+- [ ] Từ điển ném lỗi khi khóa đã tồn tại
+- [ ] Không vấn đề gì, vì từ điển tự khóa
+> Từng thao tác an toàn nhưng **chuỗi** hai thao tác thì không. Dùng `GetOrAdd`; hàm tạo vẫn có thể chạy hơn một lần.
+
+## Ứng dụng nhiều máy dùng khóa Redis có hạn 10 giây, việc kéo dài 15 giây. Chuyện gì có thể xảy ra?
+- [x] Máy thứ hai lấy được khóa khi việc chưa xong
+- [ ] Redis tự gia hạn cho tới khi việc xong
+- [ ] Máy đầu bị dừng ngay ở giây thứ 10
+- [ ] Khóa giữ mãi vì chủ chưa trả lại
+> Hết hạn là khóa tự mất, máy đầu không hề biết. Cần gia hạn định kỳ, và nơi ghi nên kiểm tra số thứ tự khóa (fencing token).
+
+## Ứng dụng chạy sau reverse proxy, log thấy mọi request đến từ cùng một IP. Sửa thế nào?
+- [x] Đọc `X-Forwarded-For` từ proxy tin cậy
+- [ ] Đọc `X-Forwarded-For` từ bất kỳ ai gửi
+- [ ] Tắt keep-alive giữa proxy và ứng dụng
+- [ ] Yêu cầu trình duyệt gửi IP trong thân
+> Header này ai cũng tự đặt được, nên chỉ tin khi request đến từ proxy của mình. ASP.NET Core có `UseForwardedHeaders`.
+
+## Phản hồi chứa dữ liệu riêng đi qua CDN. Header nào ngăn CDN lưu lại?
+- [x] `Cache-Control: private, no-store`
+- [ ] `Cache-Control: public, max-age=0`
+- [ ] `Content-Type: application/json`
+- [ ] `Strict-Transport-Security: max-age=1`
+> `private` cấm cache dùng chung, `no-store` cấm lưu hẳn. `public` cho phép CDN giữ bản sao, dù phải hỏi lại trước khi dùng.
+
+## Tiến trình outbox gửi thông điệp xong thì sập trước khi đánh dấu "đã gửi". Kết quả?
+- [x] Thông điệp được gửi thêm lần nữa
+- [ ] Thông điệp bị mất vĩnh viễn
+- [ ] Transaction của đơn hàng bị hủy
+- [ ] Thông điệp kẹt lại, không gửi nữa
+> Khởi động lại, nó thấy dòng chưa đánh dấu nên gửi tiếp. Outbox bảo đảm không mất, không bảo đảm không trùng.
+
+## Hàng đợi dồn ứ, tăng consumer từ 4 lên 20 mà tốc độ không tăng. Nghi điều gì trước?
+- [x] Điểm nghẽn nằm ở database phía sau
+- [ ] Bên gửi đang gửi quá chậm
+- [ ] Thông điệp quá nhỏ để chia đều
+- [ ] Hàng đợi chỉ cho một bên đọc
+> Thêm người làm không ích gì khi tất cả chờ cùng một chỗ, có khi còn chậm thêm vì tranh khóa. Đo thời gian từng bước trước khi thêm máy.
+
+## Người dùng tải lên tệp `../../app/config.json`. Phòng thế nào là chắc nhất?
+- [x] Tự sinh tên tệp mới ở server
+- [ ] Xóa chuỗi `../` một lần trong tên
+- [ ] Chỉ kiểm tra đuôi tệp ở trình duyệt
+- [ ] Giới hạn dung lượng của mỗi tệp
+> Xóa một lần thì `....//` lại thành `../`. Tên gốc chỉ nên lưu trong database để hiển thị.
+
+## JWT của ứng dụng A được gửi sang API của ứng dụng B, cùng nơi cấp. B phải kiểm tra gì để từ chối?
+- [x] `aud` có phải là B không
+- [ ] `exp` đã quá hạn chưa
+- [ ] `iss` có đúng nơi cấp không
+- [ ] Chữ ký có hợp lệ không
+> Token vẫn còn hạn, đúng nơi cấp và chữ ký hợp lệ. Chỉ `aud` cho biết nó được cấp để dùng ở đâu.

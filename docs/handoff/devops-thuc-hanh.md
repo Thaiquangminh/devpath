@@ -1,8 +1,8 @@
 # devops-thuc-hanh
 
 Theory/labs expansion (theory, exercise, answer parts; additions only):
-- Done: days 1-2. Commands were run (sample app on .NET 10, Docker), outputs in the text are real.
-- Not started: days 3-20.
+- Done: days 1-2. Commands were run (sample app on .NET 10, Docker).
+- Not started: days 3-20. No half-written file.
+- Not run in day 2: `docker history` for the ENV case (documented Docker behaviour); step 10 error text was reproduced.
 
-Extra questions: see the "Question round" line below.
-- Question round 1: done (+4 per day, +8 per week, 120 questions). Round 2 not started.
+Extra questions: round 1 done (+4 per day, +8 per week, 120 questions).

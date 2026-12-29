@@ -141,3 +141,59 @@ title: Test tuần 2: ASP.NET Core và EF Core
 - [ ] Cookie thường, để JavaScript đọc và gửi kèm
 - [ ] JWT trong `sessionStorage`, gửi qua header
 > JavaScript không đọc được cookie `HttpOnly`, nên XSS không lấy cắp được phiên. Hai kho lưu trữ kia đều đọc được bằng script.
+
+## Client nhận 401 từ API. Hành động nào hợp lý nhất?
+- [x] Làm mới token hoặc đăng nhập lại
+- [ ] Báo người dùng xin thêm quyền
+- [ ] Thử lại y nguyên sau vài giây
+- [ ] Sửa dữ liệu rồi gửi lại
+> 401 là chưa xác thực được danh tính. Thiếu quyền là 403, dữ liệu sai là 400 hoặc 422.
+
+## Middleware bảo trì trả 503 và không gọi `next`. Đặt nó ở đâu để trang tĩnh vẫn mở được?
+- [x] Sau `UseStaticFiles`, trước các endpoint
+- [ ] Trước mọi middleware khác trong chuỗi
+- [ ] Sau `MapControllers` ở cuối tệp
+- [ ] Vị trí nào cũng cho cùng kết quả
+> `UseStaticFiles` trả tệp xong là dừng, request khác mới tới middleware bảo trì. Đặt trước tất cả thì trang tĩnh cũng nhận 503.
+
+## `BackgroundService` tạo **một** scope ở đầu `ExecuteAsync` và dùng mãi. Vấn đề là gì?
+- [x] `DbContext` sống mãi, tích dần đối tượng
+- [ ] Scope tự hết hạn sau vài phút không dùng
+- [ ] Container cấm tạo scope ngoài request
+- [ ] Mỗi vòng lặp nhận một `DbContext` mới
+> Scope sống bao lâu thì service scoped sống bấy lâu: bộ theo dõi phình ra và dữ liệu cũ dần. Tạo scope mới trong **từng** vòng lặp.
+
+## `if (await q.CountAsync() > 0)` trên bảng lớn nên đổi thành gì?
+- [x] `if (await q.AnyAsync())`
+- [ ] `if ((await q.ToListAsync()).Any())`
+- [ ] `if (await q.LongCountAsync() > 0)`
+- [ ] `if (q.AsEnumerable().Any())`
+> `AnyAsync` dịch thành `EXISTS`, gặp dòng đầu tiên là dừng. `ToListAsync` còn tải hết các dòng về bộ nhớ.
+
+## Dùng `xmin` làm cột phiên bản, bắt được `DbUpdateConcurrencyException`. Cách xử lý nào **sai**?
+- [x] Bắt lỗi rồi bỏ qua, trả 200
+- [ ] Trả 409 để người dùng tải lại
+- [ ] Đọc lại dữ liệu rồi thử lại có giới hạn
+- [ ] Cho người dùng xem khác biệt để chọn
+> Lỗi này nghĩa là thay đổi **chưa** được lưu. Nuốt lỗi khiến người dùng tưởng đã lưu xong.
+
+## API danh sách nhận `pageSize` từ client. Thiếu bước nào thì dễ bị làm sập nhất?
+- [x] Chặn mức tối đa ở server
+- [ ] Trả tổng số trang trong header
+- [ ] Đặt giá trị mặc định là 20
+- [ ] Kiểm tra số trang bắt đầu từ 1
+> Gửi `pageSize=10000000` là server cố tải cả bảng. Giá trị mặc định chỉ có tác dụng khi client không gửi gì.
+
+## Đổi tên trường JSON `name` thành `fullName` trong API đang có nhiều client. Cách an toàn?
+- [x] Trả cả hai trường một thời gian rồi mới bỏ
+- [ ] Đổi ngay, vì client sẽ tự nhận trường mới
+- [ ] Đổi ngay và báo mã 301 cho client cũ
+- [ ] Giữ mã 200 nên không ảnh hưởng client
+> Đổi tên là thay đổi phá vỡ: client cũ đọc `name` sẽ không thấy gì. Thêm trường mới thì không vỡ, rồi bỏ trường cũ theo lịch đã báo.
+
+## Lấy `userId` từ đâu khi xử lý `POST /orders` của người đang đăng nhập?
+- [x] Từ claim của danh tính đã xác thực
+- [ ] Từ trường `userId` trong thân request
+- [ ] Từ tham số `userId` trên đường dẫn
+- [ ] Từ header `X-User-Id` do client gửi
+> Mọi thứ client tự điền đều sửa được, nên có thể đặt đơn dưới tên người khác. Claim đã được server kiểm tra cùng phiên hoặc token.

@@ -253,3 +253,59 @@ title: Test tuần 9: Load balancing, availability và resilience
 - [ ] Không tính được vì availability không quy ra tiền được
 - [ ] Đáng làm vì độ sẵn sàng cao hơn thì luôn tốt hơn
 > So chi phí với thiệt hại tránh được, không chỉ nhìn số 9.
+
+## Ba máy chịu tải vừa đủ. Một máy chết thì?
+- [ ] Load balancer tự tạo máy thay thế
+- [ ] Tải gửi tới tự giảm một phần ba tương ứng
+- [ ] Không ảnh hưởng vì còn hai máy
+- [x] Hai máy còn lại có thể quá tải theo
+> Cần dư công suất N+1.
+
+## Retry kèm circuit breaker: thứ tự mục đích?
+- [x] Retry cho lỗi thoáng qua, breaker cho sập kéo dài
+- [ ] Retry cho sập kéo dài, breaker cho lỗi thoáng qua
+- [ ] Hai thứ làm cùng một việc nên chỉ chọn một
+- [ ] Breaker tăng số lần retry khi dịch vụ đang lỗi
+> Bổ sung cho nhau.
+
+## Liveness trả lỗi liên tục do bug khởi động. Orchestrator làm?
+- [ ] Xóa image khỏi registry
+- [ ] Chuyển máy sang chỉ đọc
+- [ ] Giữ máy và gửi thêm request
+- [x] Khởi động lại lặp đi lặp lại
+> Vòng crash.
+
+## Connection draining bảo vệ gì?
+- [ ] Khóa ngoại trong database
+- [ ] Dữ liệu đang nằm trong cache của máy
+- [ ] Cấu hình của load balancer
+- [x] Request đang chạy lúc rút máy
+> Cho chạy nốt trước khi tắt.
+
+## Đọc điểm đánh giá lỗi thì trang hồ sơ vẫn hiện. Đây là?
+- [ ] Cân bằng tải
+- [ ] Sao lưu nóng
+- [ ] Sticky session
+- [x] Suy giảm có kiểm soát
+> Mất phần phụ, giữ phần chính.
+
+## Để biết RTO thật, cách duy nhất đáng tin?
+- [ ] Tính từ dung lượng bản sao lưu
+- [x] Khôi phục thử và đo thời gian
+- [ ] Hỏi người viết script sao lưu
+- [ ] Đọc tài liệu của nhà cung cấp
+> Chưa thử thì chỉ là ước đoán.
+
+## Timeout đặt ở đâu trong chuỗi gọi?
+- [ ] Chỉ cần đặt ở tầng ngoài cùng là đủ rồi
+- [ ] Mỗi tầng dài hơn tầng gọi nó
+- [ ] Chỉ ở database, nơi chậm nhất
+- [x] Mỗi tầng, ngắn dần vào phía trong
+> Tầng trong phải bỏ cuộc trước tầng ngoài.
+
+## Một job định kỳ cần chỉ chạy một nơi khi scale. Dùng?
+- [ ] Đặt giờ lệch nhau giữa các máy
+- [x] Khóa chung ở database hoặc Redis
+- [ ] Biến `static` trong mỗi instance
+- [ ] Sticky session ở load balancer
+> Cần điểm thống nhất chung.

@@ -141,3 +141,59 @@ title: Test tuần 4: Vận hành database
 - [ ] `shared_buffers` quá nhỏ
 - [ ] Autovacuum chạy quá nhiều
 > Kết nối bị chiếm mà không làm việc. Quét cả bảng thì CPU hoặc đĩa của database phải cao.
+
+## Phiên bản mới cần cột `NOT NULL` mà bản cũ không biết ghi. Phát hành lần lượt thì sao?
+- [x] Bản cũ chèn lỗi, trừ khi có mặc định
+- [ ] Bản cũ tự điền giá trị rỗng
+- [ ] Bản mới lỗi cho tới khi bản cũ tắt
+- [ ] Không sao, vì ràng buộc chỉ áp cho bản mới
+> Database không biết ai đang ghi. Thêm cột cho phép NULL hoặc có mặc định trước, siết `NOT NULL` khi bản cũ đã hết.
+
+## `VALIDATE CONSTRAINT` báo lỗi vì có dòng cũ vi phạm. Trạng thái của ràng buộc?
+- [x] Vẫn chặn dòng mới, dòng cũ chờ sửa
+- [ ] Bị xóa, phải tạo lại từ đầu
+- [ ] Các dòng cũ vi phạm đã bị xóa
+- [ ] Dòng mới cũng không còn bị kiểm tra
+> `NOT VALID` vẫn giữ nguyên hiệu lực với mọi lệnh ghi mới. Sửa dữ liệu cũ rồi chạy `VALIDATE` lại.
+
+## Tin tặc xóa database rồi xóa cả bucket sao lưu bằng cùng khóa truy cập. Biện pháp nào chặn được bước hai?
+- [x] Tài khoản sao lưu chỉ được ghi thêm, không xóa
+- [ ] Mã hóa bản sao lưu bằng khóa mạnh
+- [ ] Sao lưu mỗi giờ thay cho mỗi ngày
+- [ ] Lưu bản sao ở cùng bucket, khác thư mục
+> Mã hóa chống **đọc trộm**, không chống xóa. Cần tách quyền hoặc khóa đối tượng (object lock) ở tài khoản khác.
+
+## Sau khi chuyển dự phòng, máy chính cũ khởi động lại. Vì sao không được cho nó nhận ghi ngay?
+- [x] Nó có thể có dữ liệu rẽ nhánh
+- [ ] WAL của nó đã bị xóa hết
+- [ ] Nó sẽ tự hạ cấp thành replica
+- [ ] Kết nối cũ của nó vẫn còn mở
+> Nó không tự biết đã có máy chính mới. Đưa về bằng `pg_rewind` hoặc dựng lại từ đầu, và phải chặn trước khi thăng cấp máy kia.
+
+## Phân vùng theo tháng của `created_at`, cần `order_code` duy nhất trên toàn bảng. Vướng gì?
+- [x] `UNIQUE` phải chứa cả cột phân vùng
+- [ ] `UNIQUE` không dùng được với bảng phân vùng
+- [ ] `order_code` phải là kiểu số nguyên
+- [ ] Phải tạo `UNIQUE` riêng ở từng máy
+> `UNIQUE (order_code, created_at)` không bảo đảm mã duy nhất toàn bảng. Thường dùng một bảng nhỏ không phân vùng để giữ mã.
+
+## Trễ của replica báo 10 phút lúc nửa đêm bằng `now() - pg_last_xact_replay_timestamp()`. Trước khi báo động nên xem?
+- [x] Máy chính lúc đó có ai ghi không
+- [ ] Số index trên máy replica
+- [ ] Số kết nối đang mở ở replica
+- [ ] Dung lượng còn trống của replica
+> Không có transaction mới thì con số này cứ tăng dù replica đã theo kịp. So khoảng cách LSN ở máy chính thì chắc hơn.
+
+## Bật PgBouncer rồi, mỗi pod vẫn đặt pool Npgsql 100. Còn vấn đề gì không?
+- [x] Ít hơn, vì kết nối thật do PgBouncer giới hạn
+- [ ] Còn nguyên, database vẫn nhận đủ kết nối
+- [ ] Nặng hơn, vì số kết nối thật nhân đôi
+- [ ] Hết hẳn, nên có thể đặt pool không giới hạn
+> Kết nối tới PgBouncer rẻ hơn nhiều so với tiến trình PostgreSQL. Nhưng xếp hàng vẫn xảy ra ở PgBouncer, nên vẫn phải đặt mức hợp lý.
+
+## Khôi phục thử thành công, ứng dụng nối vào thì báo thiếu quyền. Bản sao lưu thiếu gì?
+- [x] Tài khoản và quyền ở mức toàn cụm
+- [ ] Dữ liệu của các bảng hệ thống
+- [ ] WAL từ sau lúc sao lưu
+- [ ] Thống kê cho bộ tối ưu
+> `pg_dump` chỉ lấy một database. Chạy thêm `pg_dumpall --globals-only`. Thiếu thống kê thì chậm chứ không báo thiếu quyền.

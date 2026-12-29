@@ -141,3 +141,59 @@ title: Test tuần 2: Dẫn dắt khi có chuyện và khi cần thay đổi
 - [ ] Người mới thường làm cẩn thận hơn người cũ
 - [ ] Khối lượng công việc được chia đều cho cả đội
 > Đầu tư thời gian hôm nay cho năng lực đội. Rảnh tay cho mình chỉ là lợi ích phụ, và ban đầu bạn còn tốn giờ kèm.
+
+## Người trực muốn khởi động lại cả cụm ngay vì "lần trước làm vậy là hết". Người chỉ huy nên nói gì?
+- [x] Lấy log và dump trong 2 phút rồi hãy khởi động lại
+- [ ] Đồng ý ngay, vì khôi phục luôn quan trọng hơn tất cả
+- [ ] Không được, phải tìm ra nguyên nhân gốc trước đã
+- [ ] Tùy bạn, vì người xử lý mới là người quyết định
+> Khôi phục trước, nhưng bằng chứng mất rồi thì lần thứ ba vẫn sẽ xảy ra. Hai phút lấy dump là cái giá hợp lý.
+
+## Bản cập nhật sự cố lúc 15:00 không có gì mới so với 14:40. Có nên gửi không?
+- [x] Có, nói vẫn đang làm gì và giờ cập nhật tiếp
+- [ ] Không, chỉ gửi khi có tiến triển để khỏi gây nhiễu
+- [ ] Không, vì gửi tin không mới sẽ khiến lãnh đạo lo hơn
+- [ ] Có, nhưng nên thêm giờ dự kiến xong cho họ yên tâm
+> Im lặng khiến mọi người nhắn hỏi riêng người đang xử lý. Hứa giờ khi chưa biết thì còn tệ hơn.
+
+## Bạn giao mức "cứ làm, báo trước khi làm việc khó đảo ngược". Người nhận tự xóa một bảng cũ. Lỗi ở khâu nào?
+- [x] Hai bên chưa thống nhất việc nào là khó đảo ngược
+- [ ] Người nhận chưa đủ giỏi nên không được giao việc này
+- [ ] Bạn phải duyệt mọi thao tác trên database của họ
+- [ ] Không có lỗi, vì bảng cũ thì ai cũng có quyền xóa
+> Mức tự quyết cần kèm ví dụ: xóa dữ liệu, đổi API công khai, gửi thư cho khách. Duyệt mọi thứ là bỏ luôn việc giao.
+
+## Phản hồi: "Em làm việc thiếu trách nhiệm." Viết lại theo khung tình huống, hành vi, ảnh hưởng?
+- [x] Hôm thứ Ba em merge khi CI đỏ, cả đội dừng hai tiếng
+- [ ] Em cần có trách nhiệm hơn với công việc chung của đội
+- [ ] Mọi người đều thấy dạo này em làm việc không cẩn thận
+- [ ] Anh rất thất vọng vì em làm ảnh hưởng tới cả đội mình
+> Người nghe tranh cãi được về "thiếu trách nhiệm", nhưng không tranh cãi được về một việc cụ thể có ngày và hậu quả.
+
+## Đội có 3 sự cố trong quý, thời gian khôi phục trung bình tăng từ 20 lên 50 phút. Kết luận thận trọng?
+- [x] Mẫu quá ít, nên đọc từng vụ thay vì tin vào trung bình
+- [ ] Đội xử lý kém đi hơn hai lần, cần thay quy trình ngay
+- [ ] Hệ thống kém ổn định hơn vì số phút đã tăng gấp hai
+- [ ] Không cần quan tâm vì chỉ có ba sự cố trong cả quý
+> Một vụ dài 110 phút là đủ kéo trung bình lên. Con số gợi ra câu hỏi, câu trả lời nằm trong dòng thời gian của từng vụ.
+
+## "Cần nâng PostgreSQL vì bản cũ lỗi thời" bị gác lại. Cách nói nào đánh trúng người quyết?
+- [x] Bản này hết vá bảo mật, kiểm toán tháng 6 sẽ đánh lỗi
+- [ ] Bản mới có nhiều tính năng hay mà lập trình viên thích
+- [ ] Các công ty khác đều đã nâng cấp lên bản mới hết rồi
+- [ ] Nâng cấp là thông lệ tốt mà mọi đội kỹ thuật nên làm
+> Rủi ro có thời hạn và hậu quả rõ thì so được với việc khác. "Thông lệ tốt" thì lúc nào cũng xếp sau.
+
+## Bạn được hỏi cùng một câu về cách chạy dự án lần thứ tư trong tháng. Việc có tác dụng lâu nhất?
+- [x] Viết hướng dẫn rồi nhờ người mới làm theo và sửa
+- [ ] Trả lời nhanh hơn bằng một đoạn văn lưu sẵn ở máy
+- [ ] Yêu cầu mọi người tự tìm hiểu trước khi hỏi mình
+- [ ] Tổ chức một buổi chia sẻ dài hai tiếng cho cả đội
+> Tài liệu được người mới thử là tài liệu đúng. Buổi chia sẻ giúp người có mặt, không giúp người vào sau.
+
+## Hai lựa chọn: tự làm tính năng khó trong 1 tuần, hoặc kèm hai người làm trong 3 tuần, hạn là 5 tuần. Vì sao nên chọn cách sau?
+- [x] Vẫn kịp hạn và đội có thêm hai người làm được
+- [ ] Mã do nhiều người viết luôn tốt hơn mã một người
+- [ ] Bạn sẽ không phải chịu trách nhiệm nếu bị trễ hạn
+- [ ] Làm lâu hơn thì chắc chắn sẽ ít lỗi hơn về sau
+> Còn dư thời gian là lúc rẻ nhất để đầu tư vào người. Nếu hạn là 1 tuần thì câu trả lời có thể khác, và nên nói rõ lý do.

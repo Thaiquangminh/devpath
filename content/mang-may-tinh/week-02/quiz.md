@@ -209,3 +209,59 @@ title: Test tuần 2: TCP, UDP và lập trình socket
 - [ ] Connection refused ở request đang gửi dở
 - [ ] Hết giờ vì server không gửi gì về nữa
 > Kernel gửi RST trong trường hợp này. Muốn êm thì tắt chiều gửi, đọc nốt rồi mới đóng.
+
+## Cần thứ tự và tin cậy, dữ liệu là từng tin nhắn. Trên TCP phải thêm gì?
+- [x] Cách đánh dấu ranh giới tin
+- [ ] Số thứ tự để sắp lại byte
+- [ ] Cơ chế gửi lại khi mất gói
+- [ ] Checksum cho mỗi gói IP
+> TCP lo byte; ranh giới là việc của ứng dụng.
+
+## Kết nối mới tới máy xa tốn gì trước khi có byte dữ liệu (TCP + TLS 1.3)?
+- [x] Khoảng 2 RTT
+- [ ] Khoảng 0,5 RTT
+- [ ] Khoảng 6 RTT
+- [ ] Không tốn RTT nào
+> 1 cho TCP, 1 cho TLS, chưa tính request.
+
+## `RST` khác `FIN` thế nào?
+- [x] Cắt ngay, dữ liệu dở có thể mất
+- [ ] Đóng nhẹ nhàng, gửi hết dữ liệu
+- [ ] Chỉ đóng chiều nhận của kết nối
+- [ ] Chỉ dùng trong giao thức UDP
+> FIN báo hết dữ liệu; RST hủy.
+
+## Keep-alive của TCP mặc định trên Linux bắt đầu dò sau khoảng?
+- [x] Hai giờ
+- [ ] Hai giây
+- [ ] Hai phút
+- [ ] Hai ngày
+> Quá dài so với NAT, nên chỉnh hoặc nhịp tim ở ứng dụng.
+
+## Ứng dụng ghi 100 byte thành công nghĩa là gì?
+- [x] Dữ liệu đã vào bộ đệm gửi
+- [ ] Bên kia đã đọc xong dữ liệu
+- [ ] Gói đã tới router đầu tiên
+- [ ] Bên kia đã gửi ACK về
+> Muốn biết đã xử lý phải có phản hồi ở tầng ứng dụng.
+
+## Dịch vụ thoại mất 2% gói. Gửi lại gói cũ có ích không?
+- [x] Thường không, gói tới đã quá muộn
+- [ ] Có, vì tai người chờ được lâu
+- [ ] Có, vì UDP tự gửi lại cho bạn
+- [ ] Không, vì UDP không cho gửi lại
+> Thời gian thực ưu tiên mới hơn đủ.
+
+## Số cổng được dùng để làm gì?
+- [x] Đưa dữ liệu tới đúng tiến trình
+- [ ] Chọn đường đi giữa các router
+- [ ] Tìm địa chỉ MAC của máy đích
+- [ ] Mã hóa nội dung gói tin
+> IP tới máy, cổng tới chương trình.
+
+## Backoff khi gửi lại trên UDP nên kèm gì?
+- [x] Trần số lần và độ ngẫu nhiên
+- [ ] Khoảng chờ cố định một mili giây
+- [ ] Gửi tới nhiều cổng cùng lúc
+- [ ] Tăng kích thước gói mỗi lần
+> Tránh dồn đồng loạt và thử mãi.

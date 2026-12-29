@@ -141,3 +141,59 @@ title: Test tuần 2: Lưu trữ, index và bộ tối ưu
 - [ ] `VACUUM FULL`
 - [ ] `CHECKPOINT`
 > Thống kê chưa kịp cập nhật. Bảng vừa nạp chưa có dòng chết nên `VACUUM FULL` không dọn được gì.
+
+## Bảng chỉ thêm, không bao giờ sửa hay xóa. `fillfactor` nên đặt?
+- [x] 100, giữ mặc định
+- [ ] 80, để có chỗ cho HOT
+- [ ] 50, để chèn nhanh hơn
+- [ ] 10, để ít tranh trang
+> Chừa chỗ chỉ có ích cho phiên bản mới của dòng đã có. Không cập nhật thì mỗi trang trống 20% là phí đĩa và bộ đệm.
+
+## Hai index `(a)` và `(b)`, truy vấn `WHERE a = 1 AND b = 2`. PostgreSQL có thể làm gì?
+- [x] Ghép hai index bằng `BitmapAnd`
+- [ ] Chỉ dùng được đúng một index
+- [ ] Phải quét cả bảng vì thiếu index ghép
+- [ ] Tự tạo index ghép trong bộ nhớ
+> Ghép được, nhưng index `(a, b)` thường rẻ hơn vì đi thẳng tới đúng dòng. Khi một điều kiện đã lọc rất mạnh, bộ tối ưu có thể chỉ dùng một index.
+
+## Truy vấn `ORDER BY created_at DESC LIMIT 20` có index `(created_at)` tăng dần. Có cần index `DESC` riêng?
+- [x] Không, B-tree đọc ngược được
+- [ ] Có, vì index chỉ đọc xuôi
+- [ ] Có, nếu không sẽ phải sắp xếp lại
+- [ ] Không, vì `LIMIT` không dùng index
+> Hướng chỉ quan trọng khi trộn chiều, ví dụ `(a ASC, b DESC)`: đọc xuôi hay ngược một index cùng chiều đều không ra thứ tự đó.
+
+## Truy vấn trả 10 dòng, `Buffers: shared hit=120000`, chạy 90 ms. Nhìn nhận thế nào?
+- [x] Đọc gần 1 GB trong RAM, đáng sửa
+- [ ] Tốt, vì mọi thứ đều nằm trong bộ đệm
+- [ ] Tốt, vì `read` bằng 0
+- [ ] Đáng lo, vì bộ đệm sắp tràn
+> 120.000 × 8 KB ≈ 940 MB phải đi qua cho 10 dòng. Hôm nay nằm trong RAM; ngày mai dữ liệu lớn hơn là thành đọc đĩa.
+
+## Trên máy phát triển với 200 dòng, bộ tối ưu chọn Seq Scan dù có index. Kết luận?
+- [x] Bình thường, bảng vừa một hai trang
+- [ ] Index bị hỏng, phải `REINDEX`
+- [ ] Truy vấn viết sai nên không dùng index
+- [ ] Phải tắt `enable_seqscan` trên production
+> Đọc hai trang nhanh hơn đi qua cây rồi vào bảng. Muốn xem kế hoạch thật thì phải nạp dữ liệu cỡ thật.
+
+## Xếp `pg_stat_statements` theo thời gian trung bình cao nhất. Dễ bỏ sót loại nào?
+- [x] Truy vấn 2 ms chạy hàng triệu lần
+- [ ] Báo cáo 30 giây chạy mỗi đêm
+- [ ] Truy vấn thiếu index trên bảng lớn
+- [ ] Truy vấn chỉ chạy đúng một lần
+> Tổng thời gian = số lần × trung bình. Truy vấn nhỏ nhưng dày thường chiếm phần lớn tải của database.
+
+## Cột `ma_don` toàn giá trị khác nhau, dài 200 ký tự, chỉ tìm bằng `=`. Index nào đáng cân nhắc ngoài B-tree?
+- [x] Hash
+- [ ] BRIN
+- [ ] GIN
+- [ ] GiST
+> Hash chỉ lưu mã băm 4 byte nên nhỏ hơn nhiều khi khóa dài. Đổi lại không hỗ trợ khoảng, sắp xếp hay `UNIQUE`.
+
+## Sửa truy vấn nhanh hơn 20 lần bằng một index mới, tuần sau job nạp dữ liệu chậm gấp đôi. Liên hệ?
+- [x] Mỗi dòng ghi phải cập nhật thêm index
+- [ ] Index mới làm thống kê bị sai
+- [ ] Job nạp đọc nhầm sang index mới
+- [ ] Hai việc này không thể liên quan
+> Index là đánh đổi đọc lấy ghi. Với nạp hàng loạt có thể bỏ index trước rồi tạo lại, nếu bảng chưa phục vụ ai.

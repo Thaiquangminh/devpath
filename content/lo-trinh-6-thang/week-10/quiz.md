@@ -246,3 +246,59 @@ title: Test tuần 10: Messaging và event-driven systems
 - [ ] Broker thu hồi message khi database rollback
 - [ ] Consumer bị chặn cho tới khi commit thành công
 > Message đã đi thì không rollback theo database.
+
+## Gọi đồng bộ hợp hơn hàng đợi khi?
+- [ ] Việc mất vài phút và có thể thử lại sau
+- [ ] Bên nhận thỉnh thoảng ngừng bảo trì lâu
+- [ ] Tải tăng vọt theo từng đợt trong ngày
+- [x] Người dùng cần kết quả ngay để đi tiếp
+> Ví dụ kiểm mật khẩu.
+
+## Fan-out một event tới 3 dịch vụ, một cái sập. Hai cái kia?
+- [ ] Bị chặn tới khi nó sống
+- [ ] Nhận lỗi từ producer
+- [ ] Nhận hai bản mỗi event
+- [x] Vẫn nhận bình thường
+> Mỗi bên có hàng riêng.
+
+## Ack tự động ngay khi nhận. Rủi ro?
+- [x] Mất việc khi consumer chết
+- [ ] Hàng đợi đầy rất nhanh
+- [ ] Thứ tự bị đảo hoàn toàn
+- [ ] Xử lý lặp nhiều lần liền
+> At-most-once.
+
+## Message 2 MB chứa ảnh. Cách thường dùng?
+- [x] Lưu ảnh vào kho file, gửi khóa
+- [ ] Chia ảnh thành 2.000 message
+- [ ] Tăng prefetch của consumer
+- [ ] Mã hóa Base64 để nhỏ lại
+> Claim check.
+
+## Đổi cấu trúc event, consumer cũ còn chạy. Cách an toàn?
+- [ ] Đổi kiểu số sang chuỗi
+- [ ] Đổi tên trường cho rõ hơn
+- [ ] Xóa trường ít được dùng
+- [x] Chỉ thêm trường tùy chọn
+> Tương thích ngược.
+
+## Độ sâu hàng tăng đều cả ngày. Nghĩa là?
+- [ ] Message đang được giao đúng thứ tự
+- [ ] Broker đang hoạt động tốt hơn
+- [ ] Consumer đang rảnh việc nhiều
+- [x] Xử lý không theo kịp đầu vào
+> Theo dõi cả tuổi message.
+
+## Consumer gọi API gửi SMS, API có hỗ trợ khóa idempotency. Dùng khóa nào?
+- [ ] Sinh mới mỗi lần thử
+- [ ] Tên của consumer gọi
+- [x] Suy ra từ id của message
+- [ ] Thời điểm gọi hiện tại
+> Giao lại phải ra cùng khóa.
+
+## Publish sau commit, không outbox. Cửa sổ mất event?
+- [x] Chết giữa commit và publish
+- [ ] Broker nhận hai lần liên tiếp
+- [ ] Consumer ack quá sớm một chút
+- [ ] Chết trước khi mở transaction
+> Dữ liệu có mà event không.

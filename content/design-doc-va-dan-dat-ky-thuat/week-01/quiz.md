@@ -141,3 +141,59 @@ title: Test tuần 1: Từ yêu cầu mơ hồ tới kế hoạch rõ
 - [ ] Sửa kế hoạch, giữ tài liệu làm bản gốc
 - [ ] Tìm thêm dữ liệu ủng hộ giả định cũ
 > Tài liệu phục vụ quyết định đúng, không phải ngược lại. Để tài liệu cũ nguyên thì người đọc sau vẫn tin vào giả định sai.
+
+## "Khách doanh nghiệp cần phân quyền chi tiết." Bạn hỏi lần gần nhất gặp chuyện gì, họ kể một nhân viên lỡ xóa đơn. Nên xét gì trước?
+- [x] Cho khôi phục đơn đã xóa hoặc hỏi lại trước khi xóa
+- [ ] Xây hệ thống phân quyền theo từng nút trên màn hình
+- [ ] Đào tạo lại nhân viên của khách về cách dùng hệ thống
+- [ ] Bỏ hẳn chức năng xóa đơn ra khỏi hệ thống của khách
+> Phân quyền là giải pháp họ nghĩ ra cho nỗi đau "mất đơn". Khôi phục được thì nỗi đau hết với chi phí nhỏ hơn nhiều.
+
+## Design doc nêu rủi ro "có thể chậm". Bản viết nào giúp người duyệt quyết được?
+- [x] Truy vấn danh sách ước 400 ms ở 5 triệu dòng, đo trước ngày 12
+- [ ] Hiệu năng là ưu tiên hàng đầu và sẽ luôn được theo dõi kỹ
+- [ ] Có thể chậm nhưng đội có nhiều kinh nghiệm tối ưu truy vấn
+- [ ] Sẽ dùng cache ở mọi nơi nên không cần lo về hiệu năng nữa
+> Con số, điều kiện và ngày đo cho phép người duyệt đồng ý có điều kiện. Ba câu còn lại không ai phản biện được.
+
+## Cộng cột "khả năng nhất" của 4 việc được 11 ngày, trung bình ba điểm lại là 13. Vì sao lệch?
+- [x] Đuôi bi quan dài hơn đuôi lạc quan
+- [ ] Công thức ba điểm luôn cộng thêm 2 ngày
+- [ ] Các việc phụ thuộc nhau nên phải cộng thêm
+- [ ] Cột khả năng nhất đã trừ đi thời gian họp
+> Việc có thể trễ rất nhiều nhưng chỉ sớm được chút ít. Hứa theo "khả năng nhất" là hứa thấp hơn kỳ vọng.
+
+## Nhận góp ý "race condition" cho đoạn `if (user == null) Add(...)`. Bổ sung nào giúp người mới nhất?
+- [x] Tả hai request cùng thấy null, gợi ý unique index
+- [ ] Gửi đường dẫn tới một bài viết dài về đồng thời
+- [ ] Viết luôn đoạn mã đã sửa rồi yêu cầu chép lại
+- [ ] Thêm nhãn "Chặn" để họ biết là phải sửa ngay
+> Nói rõ chuỗi sự việc và hướng sửa thì lần sau họ tự thấy. Mã chép sẵn chỉ chữa được lần này.
+
+## ADR số 5 chọn RabbitMQ, nay đội đổi sang Kafka. Xử lý tài liệu thế nào?
+- [x] Viết ADR mới, ghi ở ADR 5 là đã bị thay thế
+- [ ] Sửa nội dung ADR 5 thành Kafka cho khỏi nhầm lẫn
+- [ ] Xóa ADR 5 vì quyết định trong đó không còn đúng
+- [ ] Giữ nguyên ADR 5 và thông báo miệng cho cả đội
+> Lý do cũ vẫn có giá trị: nó cho biết điều kiện nào đã thay đổi. Sửa đè là mất lịch sử suy nghĩ.
+
+## Trong bốn tuần làm lát dọc, dự án bị cắt sau tuần 2. Dấu hiệu nào cho thấy đã chia lát đúng?
+- [x] Phần đã xong vẫn có người dùng và có ích
+- [ ] Cơ sở dữ liệu đã thiết kế đủ cho cả 4 tuần
+- [ ] API đã viết xong, chỉ còn thiếu giao diện
+- [ ] Tài liệu thiết kế đã được mọi người duyệt
+> Đó là phép thử của lát dọc: dừng ở đâu cũng còn giá trị. Ba lựa chọn kia là tầng ngang đang dở.
+
+## Đối tác hứa có môi trường thử "đầu tháng". Đưa vào ước lượng thế nào?
+- [x] 3 đến 5 tuần, nếu có môi trường thử trước ngày 10
+- [ ] 3 tuần, vì đối tác đã hứa nên có thể tin chắc được
+- [ ] 5 tuần, không nói lý do để tránh làm mất lòng đối tác
+- [ ] Không đưa ước lượng cho tới khi có môi trường thử thật
+> Khoảng kèm điều kiện cho người nghe biết phải theo dõi điều gì, và khi điều kiện vỡ thì việc cập nhật là hiển nhiên.
+
+## PR do AI sinh có gọi thư viện `FastJsonX` mà bạn chưa nghe tên. Bước đầu tiên?
+- [x] Kiểm tra thư viện có thật, ai phát hành, còn bảo trì không
+- [ ] Cài thử rồi chạy, build được thì xem như thư viện ổn
+- [ ] Duyệt luôn, vì công cụ AI chỉ gợi ý thư viện phổ biến
+- [ ] Yêu cầu AI giải thích vì sao đã chọn thư viện này
+> AI có thể bịa tên gói, và kẻ xấu có thể đăng ký đúng tên đó. Cài thử là đã cho mã lạ chạy trên máy mình.

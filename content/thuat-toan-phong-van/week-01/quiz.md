@@ -141,3 +141,59 @@ title: Test tuần 1: Độ phức tạp, mảng và bảng băm
 - [ ] Số 0
 - [ ] Số lẻ xen số chẵn
 > Có số âm thì giãn cửa sổ chưa chắc làm tổng tăng. Số 0 hay số trùng vẫn giữ được tính không giảm.
+
+## Đề cho n ≤ 20. Độ phức tạp nào vẫn chạy tốt trong một giây?
+- [x] O(2ⁿ · n)
+- [ ] O(n!)
+- [ ] O(nⁿ)
+- [ ] O(n! · n)
+> 2²⁰ · 20 ≈ 21 triệu phép. 20! ≈ 2,4 · 10¹⁸ thì không máy nào chạy nổi. Giới hạn nhỏ thường gợi ý duyệt tập con.
+
+## Chuỗi 1 triệu ký tự, cần kiểm tra đối xứng. Cách nào O(n) thời gian và O(1) bộ nhớ thêm?
+- [x] Hai con trỏ từ hai đầu đi vào giữa
+- [ ] Đảo chuỗi thành chuỗi mới rồi so sánh
+- [ ] Đếm số lần xuất hiện của từng ký tự
+- [ ] Đẩy cả chuỗi vào ngăn xếp rồi lấy ra
+> Đảo chuỗi và ngăn xếp đúng nhưng tốn O(n) bộ nhớ. Đếm ký tự chỉ cho biết có thể xếp lại thành đối xứng hay không.
+
+## Đếm đoạn con có tổng **chia hết** cho k bằng tiền tố. Bảng đếm nên lưu gì?
+- [x] Số lần gặp của mỗi phần dư
+- [ ] Số lần gặp của mỗi tổng tiền tố
+- [ ] Vị trí đầu tiên của mỗi tổng tiền tố
+- [ ] Số lần gặp của mỗi phần tử trong mảng
+> Hai tiền tố cùng dư khi chia k thì đoạn ở giữa chia hết cho k. Trong C# nhớ đưa phần dư âm về dương.
+
+## Gộp hai mảng đã sắp vào mảng đầu (có chỗ trống ở cuối), O(1) bộ nhớ. Nên điền từ đâu?
+- [x] Từ cuối, lấy số lớn hơn mỗi lần
+- [ ] Từ đầu, lấy số nhỏ hơn mỗi lần
+- [ ] Từ giữa ra hai phía cho cân bằng
+- [ ] Chép nối vào cuối, không cần sắp lại
+> Điền từ cuối thì chỗ ghi luôn đã trống hoặc đã đọc xong. Điền từ đầu sẽ ghi đè lên số chưa đọc.
+
+## Tìm số thiếu trong dãy 0..n (n số khác nhau), O(1) bộ nhớ và không lo tràn số. Cách nào?
+- [x] XOR mọi chỉ số với mọi phần tử
+- [ ] Tính tổng bằng `int` rồi trừ đi tổng mảng
+- [ ] Đưa hết vào `HashSet` rồi dò từng số một
+- [ ] Sắp xếp mảng rồi tìm chỗ bị nhảy số đầu tiên
+> Số có mặt ở cả hai bên triệt tiêu nhau. Cách cộng cũng đúng nếu dùng `long`; `HashSet` tốn O(n) bộ nhớ.
+
+## Phỏng vấn viên hỏi "tối ưu bộ nhớ hơn được không?" với lời giải dùng `HashSet` để tìm số trùng. Đánh đổi hợp lý để nêu?
+- [x] Sắp tại chỗ: O(1) bộ nhớ thêm nhưng chậm thành O(n log n)
+- [ ] Dùng `Dictionary`: ít bộ nhớ hơn vì chỉ lưu khóa một lần
+- [ ] Dùng hai vòng lặp: bộ nhớ O(1) và thời gian vẫn giữ O(n)
+- [ ] Không có, vì O(n) thời gian thì luôn phải kèm O(n) bộ nhớ
+> Nói được cả cái được lẫn cái mất, kèm việc mảng gốc bị đổi thứ tự. Hai vòng lặp là O(n²).
+
+## Cửa sổ trượt cần biết "đã đủ mọi ký tự của `t` chưa" trong O(1) mỗi bước. Giữ thêm biến gì?
+- [x] Số loại ký tự đã đạt đủ số lượng cần
+- [ ] Tổng độ dài của cửa sổ đang xét hiện tại
+- [ ] Bản sao đã sắp xếp của cửa sổ hiện tại
+- [ ] Vị trí xuất hiện cuối của từng ký tự trong `t`
+> Chỉ đổi biến này khi số đếm của một ký tự vừa chạm hoặc vừa tụt khỏi mức cần. So cả bảng đếm mỗi bước thì tốn thêm theo cỡ bảng chữ.
+
+## Hàm chạy O(n) nhưng gọi `s.Substring(i, k)` trong vòng lặp. Thực ra chi phí là?
+- [x] O(n · k), vì mỗi lần cắt chép k ký tự
+- [ ] O(n), vì `Substring` chỉ trỏ vào chuỗi gốc
+- [ ] O(n²), vì mỗi lần cắt phải chép cả chuỗi
+- [ ] O(n log k), vì chuỗi được chia đôi khi cắt
+> Chuỗi .NET là bất biến và `Substring` tạo bản sao. Dùng `AsSpan(i, k)` thì không chép.
