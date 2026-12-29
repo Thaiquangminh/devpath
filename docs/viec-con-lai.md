@@ -87,7 +87,7 @@ These files already had theory, exercise and answer; only `<!-- quiz -->` was mi
 
 ## 3. Ask before doing
 
-- [ ] English section: only "round 1" is done (grammar, reading, dictation, writing). `vocab.json` and `toeic/` are unchanged. Is a round 2 needed?
+- [x] English section: `vocab.json` and `toeic/` proofread (round 2), see `docs/kiem-noi-dung.md`. No new content added.
 
 ## 4. Wrap-up
 
@@ -95,6 +95,24 @@ These files already had theory, exercise and answer; only `<!-- quiz -->` was mi
 - [x] `cd frontend && npx tsc --noEmit && npx vite build && npm test`: passed, 74/74 tests.
 - [x] Upload the courses again on the "Bài học" page (`content/` only loads automatically when the database has no lessons). (done 2026-12-29: written to the local dev database)
 - [x] Commit, message in English.
+
+## Left to do (2026-12-29)
+
+- [ ] lo-trinh day 100: try on a real AWS account whether a missing object returns 403 or 404 with an `s3:prefix` condition.
+- [ ] Run the labs listed as not run in `docs/kiem-noi-dung.md`, when you reach them.
+- [ ] Open a pull request for `chore/content-review-english-docs` and merge it.
+- [ ] Update the content on the deployed server, if there is one.
+
+## Continuing on another machine
+
+Lessons live in the database and `content/` only loads when the database has no lessons. Study progress is not in git.
+
+- New database: start the backend, everything loads.
+- Database with old lessons: upload each course again on the "Bài học" page, or run the command below and restart the backend. It removes every stored lesson, including courses that exist only in that database; progress is kept.
+
+  ```bash
+  docker compose exec -T db psql -U devpath -d devpath -c 'DELETE FROM content_files;'
+  ```
 
 ## Saving usage limits
 

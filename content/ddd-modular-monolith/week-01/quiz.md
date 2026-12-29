@@ -4,9 +4,9 @@ title: Test tuần 1: Khám phá nghiệp vụ và chia ranh giới
 
 ## Phần nào của DDD đáng dùng cho hầu hết dự án?
 - [x] Phần chiến lược: ngôn ngữ chung và ranh giới
-- [ ] Aggregate ở mọi bảng
-- [ ] Event sourcing
-- [ ] Repository cho từng entity
+- [ ] Phần chiến thuật: mỗi bảng là một aggregate riêng
+- [ ] Event sourcing cho mọi thay đổi dữ liệu
+- [ ] Repository và interface cho từng entity
 > Phần chiến thuật chỉ đáng ở nơi quy tắc phức tạp.
 
 ## Subdomain chung (generic) nên xử lý thế nào?
@@ -18,23 +18,23 @@ title: Test tuần 1: Khám phá nghiệp vụ và chia ranh giới
 
 ## Giấy đỏ trong event storming đánh dấu điều gì?
 - [x] Thắc mắc hoặc tranh cãi chưa giải quyết
-- [ ] Sự kiện quan trọng nhất
-- [ ] Hệ thống bên ngoài
-- [ ] Lỗi trong mã
+- [ ] Sự kiện quan trọng nhất của cả quy trình nghiệp vụ
+- [ ] Hệ thống bên ngoài mà quy trình phải gọi
+- [ ] Đoạn mã cũ đang lỗi và cần được sửa
 > Đó thường là sản phẩm giá trị nhất của buổi làm việc.
 
 ## Vì sao đi ngược từ sự kiện cuối về đầu?
 - [x] Để lộ ra các bước còn thiếu
 - [ ] Để tiết kiệm thời gian
 - [ ] Để xác định công nghệ
-- [ ] Để chia việc cho đội
+- [ ] Để chia việc đều cho cả đội
 > Câu hỏi "trước đó phải có gì" rất hiệu quả.
 
 ## Bounded context là gì?
 - [x] Phạm vi mà mỗi thuật ngữ có đúng một nghĩa
-- [ ] Một bảng trong database
-- [ ] Một microservice bắt buộc
-- [ ] Một thư mục chứa entity
+- [ ] Một nhóm bảng trong database có khóa ngoại với nhau
+- [ ] Một microservice bắt buộc phải triển khai riêng
+- [ ] Một thư mục gom mọi entity dùng chung
 > Ngoài phạm vi đó, cùng một từ có thể mang nghĩa khác.
 
 ## Tích hợp với hệ thống cũ có mô hình khó hiểu nên dùng gì?
@@ -53,7 +53,7 @@ title: Test tuần 1: Khám phá nghiệp vụ và chia ranh giới
 
 ## Vì sao nên bắt đầu bằng modular monolith thay vì microservices?
 - [x] Đổi ranh giới còn rẻ khi chưa hiểu hết nghiệp vụ
-- [ ] Microservices không chạy được .NET
-- [ ] Monolith luôn nhanh hơn
-- [ ] Không cần kiểm thử
+- [ ] Microservices không hỗ trợ tốt cho ứng dụng viết bằng .NET
+- [ ] Monolith luôn chạy nhanh hơn trong mọi trường hợp
+- [ ] Monolith thì không cần viết kiểm thử tích hợp
 > Ranh giới sai qua mạng rất đắt để sửa.

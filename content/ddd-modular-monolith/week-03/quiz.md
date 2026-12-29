@@ -11,9 +11,9 @@ title: Test tuần 3: Từ mô hình tới ứng dụng chạy được
 
 ## Xung đột phiên bản khi lưu thì nên làm gì?
 - [x] Nạp lại và chạy lại cả use case, hoặc báo người dùng
-- [ ] Ghi đè bằng phiên bản mới nhất
-- [ ] Bỏ qua lỗi
-- [ ] Tăng thời gian chờ
+- [ ] Lấy số phiên bản mới nhất rồi ghi đè dữ liệu đang có lên
+- [ ] Bỏ qua lỗi và báo cho người dùng là đã lưu thành công
+- [ ] Tăng thời gian chờ của transaction rồi chạy lại câu ghi
 > Quy tắc phải được kiểm tra trên trạng thái mới.
 
 ## Quy tắc "chưa kiểm tra nhà thì không duyệt" nằm ở đâu?
@@ -25,16 +25,16 @@ title: Test tuần 3: Từ mô hình tới ứng dụng chạy được
 
 ## Vì sao trả mã lỗi ổn định kèm câu chữ?
 - [x] Giao diện xử lý theo mã, câu chữ đổi thoải mái
-- [ ] Mã ngắn hơn nên nhanh hơn
-- [ ] HTTP bắt buộc
-- [ ] Để giấu lỗi với người dùng
+- [ ] Mã ngắn hơn câu chữ nên phản hồi tải nhanh hơn hẳn
+- [ ] Chuẩn HTTP bắt buộc mọi lỗi phải có mã riêng
+- [ ] Để người dùng không biết được lỗi gì đã xảy ra
 > So sánh câu chữ sẽ vỡ khi sửa nội dung.
 
 ## Hai module gọi trực tiếp lẫn nhau cho thấy điều gì?
 - [x] Có vòng phụ thuộc, nên đổi một chiều sang sự kiện hoặc gộp lại
-- [ ] Thiết kế tốt
-- [ ] Cần thêm module Shared
-- [ ] Cần tách thành microservices ngay
+- [ ] Thiết kế tốt, vì hai module luôn thấy dữ liệu mới nhất của nhau
+- [ ] Cần chuyển toàn bộ lời gọi sang một module Shared nằm ở giữa
+- [ ] Cần tách ngay hai module thành hai microservice gọi nhau qua HTTP
 > Vòng phụ thuộc nghĩa là ranh giới chưa đúng.
 
 ## Bản sao dữ liệu giữa các module cần có gì?
@@ -53,7 +53,7 @@ title: Test tuần 3: Từ mô hình tới ứng dụng chạy được
 
 ## Hiện nút theo quy tắc nghiệp vụ bằng cách nào để không lệch?
 - [x] Server trả danh sách hành động được phép, tính từ domain
-- [ ] Viết lại điều kiện ở giao diện
-- [ ] Luôn hiện mọi nút
-- [ ] Tính bằng CSS
+- [ ] Chép lại điều kiện sang giao diện và nhắc đội sửa cả hai nơi
+- [ ] Luôn hiện mọi nút, người dùng bấm sai thì giao diện tự đoán lỗi
+- [ ] Ẩn hiện nút bằng CSS dựa trên vai trò lưu ở trình duyệt
 > Quy tắc chỉ nên nằm một chỗ.

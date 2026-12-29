@@ -142,21 +142,24 @@ All 26 weeks reviewed, split between several reviewers. The notes per week say w
 
 Code blocks wrongly labelled `sql` in days 036, 037, 039–042 and 149 were relabelled afterwards.
 
+## Second pass
+
+- Open questions settled: Redis OOM after `noeviction` and shell-form ENTRYPOINT (both run in containers, lesson correct), `systemd-analyze security` score (offline scoring of the unit file, lesson correct), HTTP API integration timeout 504 (AWS docs, not tried on AWS). Fixed: boxing figures in phong-van day 1, missing data in day 9, missing assumption in day 20, CloudFront egress in aws day 32, TPC-H key names in lo-trinh days 008–012 (tried on stand-in tables only), lo-trinh days 061, 069, 075, 128.
+- DDD quizzes: wrong options of 35 questions rewritten so the correct answer is the longest in 27.5% of questions (was 49.4%). Question ids unchanged. No second reader.
+- English: all `vocab.json` sets read (meaning, part of speech, examples), 12 entries fixed; TOEIC `test-01.json` read, no wrong answer, one figure in question 95 changed. Audio and UI not checked. Nothing was added.
+
+## Third pass: running the labs
+
+A selective run, not every lab.
+
+- lo-trinh weeks 3–13 and 14–26: C# snippets compiled, and the Redis, Nginx, RabbitMQ, LocalStack, Docker and SQL steps that could run locally were run. Fixed days 016, 040, 057, 064, 072, 095, 112. The day 040 fix comes from reading the code.
+- Other courses: database, Linux, networking, distributed systems, DevOps and security labs run in temporary containers. Fixed co-so-du-lieu day 010, mang-may-tinh day 019, devops day 012.
+- App: a scripted scan of 117 changed lessons and 15 DDD quizzes found no raw Markdown, console errors or page overflow; a few screens were looked at. The second reader of the new DDD wrong options changed nothing.
+- Not run: anything needing a real cloud account (including lo-trinh day 100), Lambda, the end-to-end lab of lo-trinh day 112, the incident lab of week 18, load tests and benchmarks, GitHub Actions, browser-only steps, labs where the learner writes a whole project, devops day 1 as written and days 15, 16, 19, security day 15 step 4 and day 16.
+
 ## Open questions
 
-- lo-trinh days 008–012: the labs expect primary keys named `pk_orders`, `pk_customer`, …; no TPC-H loading instructions with those names were found (searched only, setup docs not read in full).
 
-- lo-trinh day 061: the summary puts retry inside the circuit breaker, while the standard pipeline of `Microsoft.Extensions.Http.Resilience` puts retry outside. Both work.
-- lo-trinh day 069: theory says `uploading -> processing`, the answer says `uploaded -> processing`.
 
 - lo-trinh day 100: the policy limits `s3:ListBucket` with an `s3:prefix` condition, yet lab step 4d and the quiz say a missing object returns 404 once `ListBucket` is granted. With that condition, `GetObject` on a missing key may still return 403. Not tested on AWS.
 
-- `co-so-du-lieu-chuyen-sau` day 17, lab step 5: expects `SET` to fail with OOM right after switching to `noeviction`; may still return OK if memory is just under `maxmemory`. Needs a real Redis to check.
-- `phong-van-backend-dotnet` day 1: measured figures depend on method (32 MB/4 MB holds only with preallocated capacity; reviewer measured 41/8 MB with plain `Add`, and 4.8 MB against 6.4 MB stated for struct keys). Not changed.
-- `phong-van-backend-dotnet` day 21 lab step 3: with a shell-form ENTRYPOINT, newer Debian `/bin/sh` may exec the command directly, showing no difference. Needs Docker to check.
-- `phong-van-backend-dotnet` day 9 (ROWS/RANGE averages 20.0 and 25.0) uses a `sales` table with no data given; day 20 breaker figures 200/176 assume 200 requests but the lesson does not say so.
-- `aws-chuyen-sau` day 12: says an integration timeout returns 504; an HTTP API may return 503. No firm source found yet.
-- `aws-chuyen-sau` day 32: the exercise assumes 2 TB of CloudFront egress while the theory estimates about 60 TB a month at a similar scale. Left as a separate assumption.
-- `he-dieu-hanh-linux` day 13: claims `systemd-analyze security` drops below 3 (OK) after the lab hardening; the reviewer suspects 3–4. Needs a Linux machine to check.
-- `lo-trinh-6-thang` day 75: the API runs on localhost:5000, which AirPlay Receiver often occupies on macOS. Not changed.
-- `lo-trinh-6-thang` day 128: the two schemas use different status names (`processing`/`failed` versus `rejected`). Not changed.

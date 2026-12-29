@@ -2177,7 +2177,7 @@
      ],
      [
       "East",
-      "$760,000"
+      "$740,000"
      ],
      [
       "West",
@@ -2195,7 +2195,7 @@
       "North"
      ],
      "answer": 0,
-     "explain": "Vùng nổi bật có doanh số gần gấp đôi vùng thấp nhất (South $380,000): East $760,000.",
+     "explain": "Vùng nổi bật có doanh số gần gấp đôi vùng thấp nhất (South $380,000): East $740,000.",
      "num": 95
     },
     {

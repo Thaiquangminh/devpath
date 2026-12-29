@@ -51,6 +51,21 @@ SET jit = off;
 
 -- Kiểm tra dữ liệu: orders phải có 1.500.000 dòng, và CHỈ có index khóa chính.
 SELECT COUNT(*) AS so_dong FROM public.orders;
+-- Đặt đúng tên khóa chính mà lab dùng (pk_orders, pk_customer). Chạy lại nhiều lần cũng không sao.
+DO $$
+DECLARE r record; ten_cu text;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES ('public.orders', 'pk_orders', 'o_orderkey'),
+                                 ('public.customer', 'pk_customer', 'c_custkey')) AS v(bang, ten, cot)
+  LOOP
+    SELECT conname INTO ten_cu FROM pg_constraint WHERE conrelid = r.bang::regclass AND contype = 'p';
+    IF ten_cu IS NULL THEN
+      EXECUTE format('ALTER TABLE %s ADD CONSTRAINT %I PRIMARY KEY (%I)', r.bang, r.ten, r.cot);
+    ELSIF ten_cu <> r.ten THEN
+      EXECUTE format('ALTER TABLE %s RENAME CONSTRAINT %I TO %I', r.bang, ten_cu, r.ten);
+    END IF;
+  END LOOP;
+END $$;
 SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'orders';
 -- Kỳ vọng: 1 dòng duy nhất là pk_orders (index của PRIMARY KEY).
 
