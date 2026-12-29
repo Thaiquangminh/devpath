@@ -153,3 +153,67 @@ title: Test tuần 3: Lỗ hổng web
 - [ ] Mã hóa HTML nội dung các ô trước khi xuất
 
 > Công thức là "lệnh" trong ngôn ngữ của bảng tính. Excel vẫn chạy công thức trong ô bọc nháy kép.
+
+## Lớp nào chặn được XSS đã lưu khi một chỗ quên mã hóa?
+- [x] CSP chặn script không có nonce
+- [ ] CORS giới hạn origin được gọi
+- [ ] `SameSite` trên cookie phiên
+- [ ] HSTS ép dùng HTTPS
+
+> Ba cái kia không điều khiển script nào được chạy trong trang.
+
+## API JSON nhận `POST` từ form của trang lạ bằng `text/plain`. Chặn thế nào?
+- [x] Đòi đúng `Content-Type` và header riêng
+- [ ] Mở CORS cho đúng một origin
+- [ ] Đặt `Cache-Control: no-store` cho phản hồi
+- [ ] Trả lỗi bằng mã 200
+
+> Form không đặt được header tùy chỉnh.
+
+## Lỗi 500 trả về nguyên stack trace và câu SQL. Vấn đề?
+- [x] Cho kẻ tấn công bản đồ hệ thống
+- [ ] Làm phản hồi chậm thêm đáng kể
+- [ ] Khiến trình duyệt chạy câu SQL đó
+- [ ] Làm mất token chống CSRF
+
+> Ghi chi tiết vào log, trả mã tra cứu cho người dùng.
+
+## Endpoint cập nhật hồ sơ bind thẳng vào entity. Cách phòng mass assignment?
+- [x] Nhận một DTO chỉ có trường được phép
+- [ ] Kiểm tra JSON gửi lên có đúng cú pháp
+- [ ] Đổi tên cột trong database
+- [ ] Chỉ nhận request qua HTTPS
+
+> Trường không khai trong DTO không thể bị gán.
+
+## Người dùng đổi `userId` trong đường dẫn thì xem được hồ sơ khác. Sửa đúng?
+- [x] Lấy danh tính từ phiên và kiểm quyền
+- [ ] Đổi `userId` sang dạng UUID
+- [ ] Đổi phương thức gọi từ GET sang POST
+- [ ] Giới hạn số request mỗi phút
+
+> UUID chỉ làm khó đoán.
+
+## Vì sao nên kiểm quyền ở server cho từng đối tượng chứ không chỉ theo vai trò?
+- [x] Cùng vai trò vẫn không được đụng đồ của nhau
+- [ ] Vai trò thường bị người dùng sửa được từ trình duyệt
+- [ ] Kiểm theo vai trò làm truy vấn chậm
+- [ ] Vai trò không lưu được trong phiên
+
+> `[Authorize]` chỉ nói "đã đăng nhập", không nói "của ai".
+
+## `SameSite=Lax` và trang lạ gửi `POST` bằng form. Cookie có đi kèm không?
+- [x] Không
+- [ ] Có, vì là điều hướng trang
+- [ ] Có, nếu form gửi qua HTTPS
+- [ ] Chỉ khi người dùng bấm nút
+
+> Lax chỉ gửi kèm khi điều hướng bằng phương thức an toàn.
+
+## Ô tìm kiếm nhận chuỗi dài 1 MB rồi chạy regex phức tạp. Rủi ro?
+- [x] ReDoS làm treo CPU
+- [ ] SQL injection mù
+- [ ] Lộ dữ liệu qua CORS
+- [ ] Cố định phiên
+
+> Giới hạn độ dài và đặt timeout cho regex.

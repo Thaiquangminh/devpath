@@ -153,3 +153,67 @@ title: Test tuần 4: Bảo mật hạ tầng và chuỗi cung ứng
 - [ ] Ghi log đăng nhập chi tiết hơn
 
 > Bỏ hẳn đường đoán mật khẩu và giảm chỗ chạm được từ ngoài.
+
+## Khóa truy cập cloud bị đẩy nhầm lên repo công khai 5 phút rồi xóa. Coi như?
+- [x] Đã lộ, thu hồi ngay
+- [ ] An toàn vì xóa nhanh
+- [ ] An toàn nếu chưa ai fork
+- [ ] Chỉ cần theo dõi thêm
+
+> Bot quét repo công khai trong vài giây.
+
+## Pipeline build tải script từ Internet rồi `curl | sh`. Sửa hợp lý?
+- [x] Ghim phiên bản và kiểm checksum
+- [ ] Thêm `-k` cho `curl`
+- [ ] Chạy script bằng root
+- [ ] Tải lại hai lần liên tiếp
+
+> Nội dung ở URL có thể đổi bất cứ lúc nào.
+
+## Bí mật nào nên đưa vào lúc build image?
+- [x] Không đưa vào lớp image
+- [ ] Khóa database qua `ARG`
+- [ ] Khóa API qua `ENV`
+- [ ] File `.env` qua `COPY`
+
+> Dùng secret mount lúc build, hoặc cấp lúc chạy.
+
+## Sao lưu nằm cùng tài khoản, cùng quyền với dữ liệu gốc. Thiếu gì?
+- [x] Bản tách riêng mà kẻ chiếm quyền không xóa được
+- [ ] Nén bản sao lưu cho nhỏ hơn
+- [ ] Sao lưu thường xuyên hơn, mỗi giờ một lần thay vì mỗi ngày
+- [ ] Đặt tên bản sao lưu khó đoán
+
+> Mã độc tống tiền xóa sao lưu trước.
+
+## Hạn chế egress giúp gì khi một phụ thuộc bị cài mã độc?
+- [x] Khó gửi dữ liệu ra ngoài
+- [ ] Mã độc không chạy được
+- [ ] Gói độc tự bị gỡ khỏi bản build
+- [ ] Secret tự được xoay
+
+> Giảm thiệt hại, không ngăn việc cài.
+
+## Người nghỉ việc vẫn còn khóa dùng chung của đội. Bài học?
+- [x] Cấp quyền theo cá nhân để thu hồi được
+- [ ] Đổi mật khẩu wifi văn phòng
+- [ ] Lưu khóa trong một tài liệu chung của đội
+- [ ] Đặt khóa dài hơn
+
+> Bí mật dùng chung không thu hồi riêng được.
+
+## Ai chịu trách nhiệm cấu hình quyền truy cập kho file trên cloud?
+- [x] Bạn, người dùng dịch vụ
+- [ ] Nhà cung cấp cloud
+- [ ] Nhà cung cấp mạng Internet
+- [ ] Không ai, mặc định đã an toàn
+
+> Hạ tầng là của họ, cấu hình là của bạn.
+
+## Quét image thấy lỗ hổng ở gói không dùng tới. Cách tốt?
+- [x] Bỏ gói đó khỏi image
+- [ ] Tắt công cụ quét
+- [ ] Đánh dấu bỏ qua vĩnh viễn
+- [ ] Đổi tag của image
+
+> Bớt gói là bớt cả lỗ hổng tương lai.

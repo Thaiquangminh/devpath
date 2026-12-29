@@ -167,3 +167,59 @@ title: Test tuần 2: CI/CD và phát hành
 - [ ] Số bản sao đang chạy
 
 > Trang chủ có thể 200 khi database hay đăng nhập đã hỏng.
+
+## PR sửa workflow để in một secret ra log. GitHub che được khi nào?
+- [x] Khi in ra đúng y chuỗi đã lưu
+- [ ] Luôn luôn, kể cả khi đã mã hóa base64
+- [ ] Chỉ khi kho được đặt ở chế độ riêng tư
+- [ ] Chỉ khi secret được khai ở mức tổ chức
+> Việc che dựa trên so khớp chuỗi. In dạng base64 hay tách từng ký tự là lọt, nên che log không phải lớp bảo vệ thật.
+
+## CI đỏ trên `main` từ sáng, mọi người vẫn tiếp tục gộp PR. Vì sao tệ?
+- [x] Lỗi mới bị che khuất dưới lỗi đang có sẵn
+- [ ] GitHub sẽ khóa kho sau một số lần CI đỏ liên tiếp
+- [ ] Các PR gộp sau sẽ tự động bị gỡ khi CI xanh lại
+- [ ] Cache của CI bị xóa nên những lần chạy sau chậm hơn
+> Không còn phân biệt được "đỏ vì chuyện cũ" và "đỏ vì tôi". Quy tắc: đỏ thì sửa hoặc gỡ thay đổi gây đỏ trước, rồi mới gộp tiếp.
+
+## Dịch vụ thử nghiệm PostgreSQL khởi động kèm job, nhưng bước test chạy trước khi database sẵn sàng. Cách sửa chắc nhất?
+- [x] Khai báo healthcheck cho dịch vụ đó
+- [ ] Thêm `sleep 30` vào ngay trước bước chạy test
+- [ ] Đặt bước test ở một job khác chạy song song
+- [ ] Tự chạy lại test ba lần cho tới khi nó xanh
+> Có healthcheck thì runner đợi dịch vụ khỏe rồi mới chạy các bước. `sleep` lúc thừa lúc thiếu, và là nguồn test chập chờn.
+
+## Phát hành đẩy image, triển khai rồi mới chạy migration thêm cột mà code mới cần. Lỗi gì?
+- [x] Code mới nhận khách trước khi có cột mà nó cần
+- [ ] Migration bị từ chối vì đang có khách
+- [ ] Image phải build lại sau khi đổi schema
+- [ ] Bản cũ sẽ hỏng vì gặp phải cột lạ
+> Thêm cột tương thích ngược thì chạy trước khi triển khai. Bản cũ gặp cột lạ thường vẫn chạy bình thường nếu không dùng `SELECT *` theo thứ tự cột.
+
+## Đổi bí mật bị lộ trên GitHub xong, có cần xóa nó khỏi lịch sử git không?
+- [x] Nên, nhưng đó là việc phụ sau khi đã đổi
+- [ ] Bắt buộc làm trước, nếu không thì đổi vô ích
+- [ ] Không được, vì xóa lịch sử làm hỏng mọi nhánh
+- [ ] Không cần đổi nếu xóa lịch sử đủ nhanh trong giờ đầu
+> Giá trị cũ đã vô hiệu thì lịch sử không còn gì nguy hiểm. Ngược lại, xóa lịch sử không thu hồi được bản người khác hoặc bot đã sao.
+
+## Xanh/lam: vừa chuyển luồng sang "lam" thì tắt "xanh" ngay. Mất điều gì?
+- [x] Khả năng quay lại bản cũ gần như tức thì
+- [ ] Khả năng chạy migration tương thích ngược
+- [ ] Dữ liệu mà bản xanh đã ghi vào database chung
+- [ ] Các phiên đăng nhập đang lưu ở kho Redis chung
+> Lợi thế chính của cách này là bộ cũ vẫn nóng. Nên giữ tới khi qua khoảng theo dõi, và để request dở ở bản cũ kết thúc.
+
+## Thêm `CHECK (gia > 0) NOT VALID` cho bảng lớn. Ngay sau lệnh này, điều gì đúng?
+- [x] Dòng ghi mới bị kiểm, dòng cũ thì chưa
+- [ ] Chưa dòng nào bị kiểm cho tới khi `VALIDATE`
+- [ ] Dòng cũ vi phạm bị xóa, dòng mới được kiểm
+- [ ] Mọi dòng đã được kiểm nhưng lỗi chỉ ghi vào log
+> `NOT VALID` bỏ qua việc quét dữ liệu có sẵn nên khóa rất ngắn, nhưng ràng buộc có hiệu lực ngay với ghi mới. `VALIDATE` quét sau với khóa nhẹ hơn.
+
+## Thời gian phát hành là 12 phút, trong đó 9 phút chờ người bấm duyệt. Lần nào cũng duyệt. Nên xem lại gì?
+- [x] Cổng duyệt đó có từng chặn được lỗi nào không
+- [ ] Thời gian build vì đó là phần máy thực hiện
+- [ ] Thêm hai người duyệt để nhanh hơn
+- [ ] Cách đặt phiên bản cho dễ nhận ra
+> Cổng luôn cho qua thì không lọc được gì, chỉ thêm chờ. Thay bằng tiêu chí tự động; giữ người duyệt cho thay đổi không đảo ngược được.

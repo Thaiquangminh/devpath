@@ -153,3 +153,59 @@ title: Test tuần 3: DNS, TLS và HTTP
 - [ ] Sau khi đổi một ngày
 
 > Bản cache cũ phải hết hạn trước.
+
+## Đổi bản ghi DNS xong tắt ngay máy cũ. Vì sao vẫn có người lỗi sau khi TTL đã hết?
+- [x] Có client và ứng dụng giữ IP cũ lâu hơn TTL
+- [ ] Máy chủ gốc còn trả IP cũ thêm một ngày
+- [ ] Trình duyệt bắt buộc cache DNS đúng 48 giờ
+- [ ] TTL chỉ bắt đầu đếm khi máy cũ đã tắt
+> Kết nối đang dùng lại và một số runtime không hỏi lại DNS. Nên theo dõi lưu lượng rồi mới tắt.
+
+## HTTPS tới IP đúng nhưng server trả chứng chỉ của trang khác. Thiếu gì trong request?
+- [x] SNI mang tên miền cần vào
+- [ ] Header `X-Forwarded-For`
+- [ ] Bản ghi CAA cho tên miền
+- [ ] ALPN chọn đúng phiên bản
+> Nhiều trang chung IP dựa vào SNI để chọn chứng chỉ, trước khi có header HTTP nào.
+
+## Server trả 504 đúng 2 giây, trong khi việc cần 5 giây. Hướng sửa hợp lý nhất?
+- [x] Trả 202 rồi xử lý nền và cho hỏi tiến độ
+- [ ] Đổi mã 504 thành 200 kèm thông báo chờ
+- [ ] Tăng số máy proxy đứng phía trước ứng dụng
+- [ ] Bật HTTP/2 giữa trình duyệt và proxy
+> Việc dài không nên giữ request. Thêm proxy không làm việc đó nhanh hơn.
+
+## Host upstream bị tắt hẳn thì request treo lâu, còn tiến trình tắt thì 502 ngay. Vì sao?
+- [x] Không máy nào gửi RST khi host đã biến mất
+- [ ] nginx chỉ phát hiện lỗi tiến trình, không phát hiện host
+- [ ] Tiến trình tắt để lại cache còn host thì không
+- [ ] Host tắt làm DNS trả lỗi sau một vòng TTL
+> Cổng đóng trên máy còn sống trả RST. Máy chết thì SYN rơi vào im lặng tới hết `proxy_connect_timeout`.
+
+## `dig +trace` hỏi lần lượt root, `.com` rồi máy chủ của tên miền. Mỗi bước đầu trả gì?
+- [x] Danh sách máy chủ phụ trách cấp kế tiếp
+- [ ] Địa chỉ IP cuối cùng của tên được hỏi
+- [ ] Bản cache mà resolver của bạn đang giữ
+- [ ] Chứng chỉ chứng minh quyền sở hữu tên
+> Root và TLD chỉ chuyển tiếp quyền bằng bản ghi NS; câu trả lời gốc ở máy chủ của tên miền.
+
+## Trang HTTPS gọi `ws://` tới server của mình bị trình duyệt chặn. Sửa?
+- [x] Phục vụ WebSocket qua `wss://`
+- [ ] Thêm header CORS ở bước bắt tay
+- [ ] Đổi sang cổng 80 cho server
+- [ ] Bật nhịp tim cho kết nối đó
+> Trang bảo mật không được mở kênh không mã hóa. WebSocket không dùng CORS.
+
+## Bật HSTS `includeSubDomains` khi một tên miền con nội bộ chỉ có HTTP. Hậu quả?
+- [x] Người đã ghé trang chính không vào được tên đó
+- [ ] Tên miền con tự được cấp chứng chỉ miễn phí
+- [ ] Chỉ tên miền chính bị buộc dùng HTTPS thôi
+- [ ] Trình duyệt cảnh báo nhưng cho bỏ qua dễ dàng
+> Trình duyệt tự đổi sang HTTPS và không cho bỏ qua lỗi chứng chỉ.
+
+## Gọi gRPC qua L4 chỉ một server bận. Vì sao thêm server không giúp?
+- [x] Kết nối dài đã gắn với một server từ đầu
+- [ ] L4 chỉ cho phép khai báo tối đa hai server
+- [ ] HTTP/2 cấm nhiều server cùng một tên miền
+- [ ] Protobuf buộc các request về cùng một máy
+> L4 chia theo kết nối, không theo request bên trong.

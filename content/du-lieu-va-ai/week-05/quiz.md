@@ -167,3 +167,59 @@ title: Test tuần 5: Đưa AI vào sản phẩm
 - [ ] Hỏi đội kinh doanh
 
 > Chỉ thử nghiệm ngẫu nhiên tách được nhân quả.
+
+## Bộ kiểm 20 câu, bản mới đúng thêm 1 câu. Kết luận?
+- [ ] Bản mới tốt hơn năm điểm phần trăm chắc chắn
+- [x] Chưa đủ để nói bản mới tốt hơn
+- [ ] Hai bản giống hệt nhau ở mọi câu hỏi
+- [ ] Bản mới kém hơn vì chỉ tăng được một câu
+> Một câu trên 20 nằm trong dao động.
+
+## Tăng dần điểm trên bộ kiểm cố định qua 50 lần chỉnh lời nhắc. Kiểm điều đó thế nào?
+- [x] Chấm trên một tập giữ riêng chưa từng chỉnh
+- [ ] Xóa các câu vẫn còn sai ra khỏi bộ kiểm cũ
+- [ ] Đổi giám khảo sang mô hình chấm dễ hơn
+- [ ] Chạy lại bộ cũ thêm 50 lần rồi lấy trung bình
+> Chỉnh mãi theo một bộ là khớp vào bộ đó.
+
+## Dịch vụ dự đoán lỗi thì trả 0 điểm rủi ro. Vấn đề?
+- [ ] Điểm 0 làm cơ sở dữ liệu từ chối ghi
+- [ ] Mô hình học sai ngay trong lúc đang lỗi
+- [x] Mọi ca đều lọt mà không ai hay
+- [ ] Người dùng phải đợi lâu hơn bình thường
+> Lỗi phải lộ ra và có đường dự phòng theo rủi ro nghiệp vụ.
+
+## Đổi phiên bản LLM do nhà cung cấp nâng cấp. Trước khi chuyển cần gì?
+- [x] Chạy bộ đánh giá trên phiên bản mới
+- [ ] Tăng nhiệt độ để giữ phong cách cũ
+- [ ] Huấn luyện lại embedding cho toàn kho
+- [ ] Tin rằng bản mới luôn tốt hơn bản cũ
+> Bản mới tốt hơn trung bình vẫn có thể kém ở việc của bạn.
+
+## Canary 5% thấy độ trễ gấp đôi. Làm gì?
+- [x] Quay về bản cũ rồi mới điều tra
+- [ ] Chờ một tuần xem độ trễ tự giảm
+- [ ] Bỏ chỉ số độ trễ khỏi trang theo dõi
+- [ ] Mở lên 100% để có thêm số liệu đo
+> Đường lui phải nhanh; điều tra khi người dùng không chịu ảnh hưởng.
+
+## Tỉ lệ người dùng bấm "không hữu ích" tăng, điểm đánh giá nội bộ không đổi. Nghĩa là?
+- [ ] Người dùng chấm sai nên bỏ qua được
+- [ ] Điểm nội bộ đúng nên hệ vẫn như cũ
+- [ ] Mô hình đã tự thay đổi trọng số của nó
+- [x] Bộ kiểm không còn giống câu hỏi thật
+> Lấy các câu bị chê đưa vào bộ kiểm.
+
+## Mô hình từ chối vay dùng mã bưu chính. Điều cần kiểm?
+- [ ] Cột đó có nhiều giá trị hơn cột tuổi không
+- [ ] Mã đó có đúng đủ năm chữ số hay không
+- [ ] Cột đó có làm tăng thời gian chấm điểm
+- [x] Nó có thay cho thuộc tính bị cấm không
+> Bỏ cột nhạy cảm không đủ nếu còn biến thay thế.
+
+## Bài trình bày dự án: phần nào thuyết phục nhà tuyển dụng nhất?
+- [ ] Danh sách dài các thư viện đã cài đặt
+- [x] Cách đo, lỗi đã gặp và đánh đổi đã chọn
+- [ ] Ảnh giao diện với nhiều màu sắc đẹp
+- [ ] Số dòng mã và số commit của kho mã
+> Thể hiện khả năng phán đoán chứ không chỉ lắp ghép.

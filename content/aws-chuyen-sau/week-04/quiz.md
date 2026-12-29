@@ -141,3 +141,67 @@ title: Test tuần 4: Container trên AWS
 - [ ] `docker images`
 - [ ] `docker stats`
 > Liệt kê kích thước từng lớp. `docker images` chỉ cho tổng dung lượng.
+
+## Fargate task ở private subnet không NAT, không endpoint. Kéo image ECR?
+- [x] Không được
+- [ ] Được vì ECR cùng Region
+- [ ] Được nhờ execution role
+- [ ] Được nếu image công khai nhỏ
+
+> Quyền IAM không thay được đường mạng.
+
+## Ứng dụng nhận `SIGTERM`. Nên làm gì?
+- [x] Ngừng nhận mới, làm nốt rồi thoát
+- [ ] Thoát ngay lập tức cho deploy nhanh
+- [ ] Bỏ qua và chờ `SIGKILL`
+- [ ] Khởi động lại chính mình
+
+> ECS chờ `stopTimeout` rồi mới giết.
+
+## Execution role thiếu quyền đọc secret. Triệu chứng?
+- [x] Task không khởi động được
+- [ ] Ứng dụng chạy, lỗi khi gọi S3
+- [ ] ALB trả lỗi 403 cho client
+- [ ] Image bị xóa khỏi ECR
+
+> Secret được ECS lấy trước khi container chạy.
+
+## Muốn mỗi service ECS có quyền riêng. Đặt ở đâu?
+- [x] Task role riêng cho từng service
+- [ ] Instance role chung của cả cụm
+- [ ] Execution role chung cho tất cả
+- [ ] Access key trong biến môi trường
+
+> Quyền vừa đủ theo từng workload.
+
+## Autoscaling ECS theo CPU nhưng worker chủ yếu đọc SQS và chờ. Chỉ số tốt hơn?
+- [x] Số message chờ trên mỗi task
+- [ ] Số byte mạng vào của task
+- [ ] Dung lượng image trên ECR
+- [ ] Số revision của task definition
+
+> Đo đúng lượng việc đang tồn.
+
+## Image chạy bằng user thường, ứng dụng muốn nghe cổng 80. Cách đơn giản?
+- [x] Nghe cổng 8080 và map qua ALB
+- [ ] Chạy lại container bằng root
+- [ ] Bật chế độ privileged
+- [ ] Đổi ALB sang NLB
+
+> ALB gửi tới cổng nào cũng được.
+
+## Deploy xong lỗi 5xx tăng. Cơ chế tự quay lại trong ECS dựa vào đâu?
+- [x] Circuit breaker hoặc CloudWatch alarm
+- [ ] Lifecycle policy của kho image trên ECR
+- [ ] Cost Explorer theo ngày
+- [ ] Trust policy của task role
+
+> Cần khai tín hiệu lỗi và bật rollback.
+
+## Khi nào chọn EKS thay vì ECS là khó biện minh?
+- [x] Một API nhỏ, đội chưa biết Kubernetes
+- [ ] Công ty đã chạy nhiều cụm Kubernetes
+- [ ] Cần operator sẵn có trong hệ sinh thái
+- [ ] Phải chạy cùng cấu hình ở nhiều nơi
+
+> Chi phí học và vận hành lớn hơn lợi ích.

@@ -153,3 +153,64 @@ title: Test tuần 1: Runtime và bộ nhớ
 - [ ] `Array.Clear` sau khi trả
 
 > Người mượn sau thấy được dữ liệu cũ. Xóa **sau** khi trả thì có thể xóa nhầm dữ liệu của người mượn mới.
+
+## Muốn biết một hàm đang chạy ở Tier 0 hay Tier 1 mà không cài công cụ. Cách nào?
+- [x] Đặt `DOTNET_JitDisasmSummary=1`
+- [ ] Đọc `MethodBase.GetMethodImplementationFlags`
+- [ ] Xem kích thước tệp `.dll` sau khi dựng
+- [ ] Gọi `RuntimeHelpers.PrepareMethod`
+> Từ .NET 8, runtime bản thường ghi được danh sách hàm đã dịch kèm mức dịch (kết hợp `DOTNET_JitStdOutFile`). `PrepareMethod` chỉ ép dịch trước, không cho biết mức.
+
+## Đoạn này dùng để đo tốc độ `Hash`. Sai ở đâu?
+```csharp
+var w = Stopwatch.StartNew();
+Hash(data);
+Console.WriteLine(w.ElapsedMilliseconds);
+```
+- [x] Chỉ đo một lần gọi, gồm cả JIT
+- [ ] `Stopwatch` bị ảnh hưởng khi NTP chỉnh giờ
+- [ ] Phải gọi `GC.Collect()` ngay trước khi đo
+- [ ] `ElapsedMilliseconds` tính cả thời gian luồng khác
+> Lần đầu gồm dịch hàm và nạp dữ liệu vào cache CPU, lại chỉ có một mẫu. `Stopwatch` là đồng hồ đơn điệu nên NTP không ảnh hưởng.
+
+## GC gen 0 làm sao biết đối tượng gen 2 đang trỏ xuống một đối tượng gen 0?
+- [x] Write barrier đã đánh dấu vùng nhớ đó
+- [ ] Nó quét toàn bộ gen 2 nhưng rất nhanh
+- [ ] Đối tượng gen 0 giữ danh sách ai trỏ tới nó
+- [ ] Đối tượng đó tự lên gen 2 lúc được gán
+> Mỗi lần gán tham chiếu, runtime chạy thêm một đoạn mã nhỏ để đánh dấu. Nếu phải quét cả gen 2 thì chia thế hệ không còn ý nghĩa.
+
+## Hai dịch vụ cùng giới hạn 512 MB. Một bên ném `OutOfMemoryException`, một bên bị mã 137. Điều tra khác nhau ở điểm nào?
+- [x] Bên đầu xem heap, bên sau xem cả bộ nhớ native
+- [ ] Bên đầu xem số luồng, bên sau xem số kết nối
+- [ ] Bên đầu xem LOH, bên sau chỉ xem gen 2
+- [ ] Hai bên như nhau, chụp dump heap là đủ
+> Ngoại lệ nghĩa là heap chạm trần của nó. Bị diệt nghĩa là **tổng** bộ nhớ tiến trình vượt giới hạn; dump heap có thể hoàn toàn bình thường.
+
+## `MemoryPool<byte>.Shared.Rent(100)` trả `IMemoryOwner<byte>`. Điều gì vẫn phải tự lo?
+- [x] Cắt lấy đúng 100 byte đã xin
+- [ ] Tự gọi `Return` cho mảng bên trong
+- [ ] Sao chép dữ liệu trước mỗi `await`
+- [ ] Ghim bộ nhớ trước khi đọc từ stream
+> `Memory` có thể dài hơn số đã xin. Trả mảng thì chỉ cần `Dispose` chủ sở hữu, và `Memory` đi qua `await` bình thường.
+
+## Bộ đệm tối đa 200 byte, dùng xong ngay trong một hàm đồng bộ gọi rất nhiều. Cách hợp?
+- [x] `stackalloc` với độ dài cố định
+- [ ] `ArrayPool.Rent` rồi `Return` trong `finally`
+- [ ] Một mảng `static` dùng chung cho mọi luồng
+- [ ] `new byte[200]`, vì nhỏ hơn ngưỡng LOH
+> Nhỏ, ngắn hạn, kích thước biết trước là đúng chỗ của `stackalloc`. Pool vẫn đúng nhưng thêm chi phí mượn trả; mảng `static` thì các luồng ghi đè nhau.
+
+## Ứng dụng console chạy 40 ms rồi thoát, được gọi hàng nghìn lần mỗi ngày. Cải thiện nào đáng thử nhất?
+- [x] Phát hành Native AOT
+- [ ] Bật Server GC
+- [ ] Dùng Dynamic PGO
+- [ ] Thêm vòng làm nóng khi khởi động
+> Phần lớn 40 ms là khởi động runtime và JIT. PGO và làm nóng cần thời gian chạy dài mới có lợi, ở đây chỉ làm chậm thêm.
+
+## Sau khi thay `Split` bằng span, `Allocated` về 0 nhưng thời gian gần như không đổi. Có đáng giữ không?
+- [x] Có thể, nếu đường này nóng và GC đang nặng
+- [ ] Không, thời gian là thước đo duy nhất
+- [ ] Có, vì không cấp phát luôn nhanh hơn khi có tải
+- [ ] Không, vì số 0 chứng tỏ phép đo bị hỏng
+> Benchmark đơn lẻ không cho thấy hết chi phí GC khi nhiều request chạy cùng lúc. Phải đo lại toàn hệ thống để biết, không mặc định là có lợi.

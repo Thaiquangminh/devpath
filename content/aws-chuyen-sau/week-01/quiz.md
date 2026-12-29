@@ -141,3 +141,67 @@ title: Test tuần 1: Nền tảng AWS và IAM
 - [ ] Config rule báo tài nguyên lạ
 - [ ] Tắt Region mặc định trong CLI
 > Chặn từ cấp tổ chức. Budget và Config chỉ báo sau khi tài nguyên đã được tạo.
+
+## Ứng dụng chạy ở hai AZ nhưng database chỉ một máy ở một AZ. AZ đó mất thì sao?
+- [x] Ứng dụng còn chạy nhưng không có dữ liệu
+- [ ] Cả hệ thống vẫn hoạt động bình thường
+- [ ] Database tự chuyển sang AZ còn lại
+- [ ] Load balancer lưu tạm dữ liệu thay thế
+
+> Độ sẵn sàng bằng mắt xích yếu nhất.
+
+## Theo mô hình trách nhiệm chung, với Lambda bạn vẫn lo phần nào?
+- [x] Mã, quyền IAM và dữ liệu
+- [ ] Vá hệ điều hành máy chạy hàm
+- [ ] Thay ổ đĩa hỏng trong trung tâm
+- [ ] Vá runtime quản lý sẵn hằng tuần
+
+> Dịch vụ quản lý sẵn đẩy phần hạ tầng cho AWS, không đẩy mã và quyền.
+
+## Budget gửi cảnh báo thì tài nguyên có bị dừng không?
+- [x] Không, trừ khi cấu hình hành động riêng
+- [ ] Có, AWS dừng mọi máy ngay
+- [ ] Có, sau 24 giờ không phản hồi
+- [ ] Chỉ dừng tài nguyên mới tạo
+
+> Cảnh báo chỉ là thông báo.
+
+## Một đội dùng chung một IAM user "deploy". Vấn đề chính?
+- [x] Không truy được ai làm và khó thu hồi
+- [ ] IAM user không chạy được lệnh CLI
+- [ ] AWS giới hạn một phiên mỗi user
+- [ ] User dùng chung bị tính phí cao
+
+> Mỗi người một danh tính, tốt nhất qua Identity Center.
+
+## Trust policy cho `Principal` là `"AWS": "*"` không kèm điều kiện. Nghĩa là?
+- [x] Ai ở tài khoản nào cũng có thể thử assume
+- [ ] Chỉ user trong tài khoản này assume được
+- [ ] Không ai assume được vì thiếu tên cụ thể
+- [ ] Chỉ dịch vụ của AWS mới assume được
+
+> Cực kỳ nguy hiểm; phải chỉ rõ principal hoặc điều kiện.
+
+## Gọi API bị từ chối, không thấy Deny nào. Nguyên nhân hợp lý?
+- [x] Chưa có Allow nào khớp
+- [ ] Mặc định cho phép bị tắt tạm
+- [ ] CloudTrail đang chặn lời gọi
+- [ ] Region đang hết hạn mức IP
+
+> Không có Allow là từ chối ngầm.
+
+## Muốn chặn mọi tài khoản con tắt CloudTrail. Dùng gì?
+- [x] SCP cấm `cloudtrail:StopLogging`
+- [ ] Alarm gửi email khi trail tắt
+- [ ] IAM group không có quyền CloudTrail
+- [ ] Tag bắt buộc trên từng trail
+
+> SCP chặn được cả quản trị viên tài khoản con; alarm chỉ báo sau.
+
+## Có MFA trên user nhưng access key vẫn gọi API được không MFA. Muốn bắt MFA?
+- [x] Thêm điều kiện MFA vào policy
+- [ ] Đổi mật khẩu Console của user
+- [ ] Đặt access key hết hạn một năm
+- [ ] Bật log file validation cho trail
+
+> MFA của đăng nhập Console không tự áp cho lời gọi bằng khóa.

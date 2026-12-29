@@ -246,3 +246,59 @@ title: Test tuần 8: System design căn bản
 - [x] Chặn người quấy rối và xử lý dữ liệu khi xoá tài khoản
 - [ ] Xem lại được các tin đã trao đổi trước đó trong hội thoại
 > Người ra đề hiếm khi tự nói ra lạm dụng, xoá dữ liệu và vận hành.
+
+## Chat cần đẩy tin từ server xuống ngay. Lựa chọn hợp?
+- [x] WebSocket
+- [ ] Gửi email
+- [ ] Hỏi lại mỗi phút
+- [ ] HTTP cache
+> Kết nối hai chiều.
+
+## 3 thành phần song song, chỉ cần một sống, mỗi cái 90%, độc lập. Chung?
+- [x] 99,9%
+- [ ] 72,9%
+- [ ] 270%
+- [ ] 90%
+> 1 − 0,1³.
+
+## 100 ghi/giây trên một PostgreSQL bình thường. Đánh giá?
+- [ ] Cần chuyển sang NoSQL
+- [ ] Cần ít nhất năm primary
+- [x] Nhẹ, chưa cần chia dữ liệu
+- [ ] Quá tải, cần sharding ngay
+> Ước lượng giúp khỏi lo thừa.
+
+## Tin chưa đọc đếm bằng `COUNT(*)` mỗi lần mở danh sách. Khi dữ liệu lớn?
+- [ ] Không dùng được cùng phân trang
+- [x] Chậm dần, nên tính từ số thứ tự
+- [ ] Sai số vì `COUNT` chỉ xấp xỉ
+- [ ] Khóa bảng tin nhắn khi đếm
+> `last_seq − last_read_seq`.
+
+## Gọi đồng bộ A → B → C → D. Rủi ro chính?
+- [ ] A phải biết mã nguồn của D
+- [ ] D không trả được JSON cho A
+- [ ] Mỗi tầng cần một database chung
+- [x] Trễ cộng dồn và lỗi lan ngược
+> Chuỗi càng dài càng mong manh.
+
+## Modular monolith triển khai thế nào?
+- [ ] Module được tải về lúc đang chạy
+- [ ] Mỗi module một container và database
+- [ ] Một module chạy trên mỗi máy chủ
+- [x] Một đơn vị, bên trong chia module rõ
+> Ranh giới trong mã, không qua mạng.
+
+## Ghi ADR cho một quyết định cốt để?
+- [ ] Liệt kê mọi tệp đã sửa
+- [x] Người sau biết vì sao đã chọn
+- [ ] Thay cho việc viết test
+- [ ] Ngăn mọi thay đổi về sau
+> Gồm bối cảnh, lựa chọn, hệ quả.
+
+## Độ trễ liên lục địa 150 ms, mục tiêu p95 100 ms cho đọc. Hướng?
+- [ ] Dùng HTTP/2 là tự khỏi độ trễ đường truyền
+- [ ] Tăng số CPU của máy chủ đang đặt ở xa
+- [x] Đưa bản đọc hoặc cache về gần người dùng
+- [ ] Tối ưu câu SQL xuống còn dưới một mili giây
+> Vật lý không tối ưu được bằng mã.

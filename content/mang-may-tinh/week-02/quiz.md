@@ -153,3 +153,59 @@ title: Test tuần 2: TCP, UDP và lập trình socket
 - [ ] Router đổi IP giữa chừng
 
 > Bufferbloat.
+
+## Server `backlog` nhỏ và ứng dụng bận. Client thấy gì, dễ nhầm với gì?
+- [x] Hết giờ, giống hệt bị tường lửa vứt gói
+- [ ] Refused, giống hệt khi ứng dụng chưa chạy
+- [ ] Reset, giống hệt khi load balancer hết giờ
+- [ ] Lỗi DNS, giống hệt khi sai tên máy chủ
+> Linux mặc định bỏ SYN khi hàng đầy. Nhìn `ss -ltn` phía server để phân biệt.
+
+## Dải cổng tạm chỉ còn vài cổng, kết nối mới lỗi tức thì. Gói SYN có rời máy không?
+- [x] Không, kernel không còn cổng để gán cho kết nối
+- [ ] Có, nhưng server từ chối vì trùng cổng nguồn
+- [ ] Có, nhưng router ở giữa vứt gói do bảng NAT đã bị đầy
+- [ ] Không, vì DNS ngừng trả lời khi hết cổng
+> Lỗi xảy ra ngay tại máy gọi. Server không hề thấy request đó.
+
+## `TIME_WAIT` giữ cổng khoảng 60 giây. Cách chữa gốc cạn cổng là gì?
+- [x] Dùng lại kết nối thay vì mở mới cho mỗi request
+- [ ] Tắt hẳn trạng thái `TIME_WAIT` trong kernel
+- [ ] Tăng số file descriptor tối đa của tiến trình phía server
+- [ ] Đặt `backlog` của server lớn hơn thật nhiều
+> Ít kết nối mới thì ít `TIME_WAIT`. Hai tham số còn lại là của phía nhận, không sinh thêm cổng nguồn.
+
+## Kết nối đang truyền, rút dây mạng máy đối diện. Bên đang chỉ đọc biết bằng cách nào?
+- [x] Chỉ khi có hạn chờ hoặc gói keepalive không được đáp
+- [ ] Ngay lập tức, vì kernel nhận được gói FIN do máy bên kia gửi sang
+- [ ] Ngay lập tức, vì switch gửi RST thay cho máy đó
+- [ ] Sau 60 giây, vì kết nối tự chuyển sang TIME_WAIT
+> Máy mất mạng không gửi được gì. Không gửi và không có hạn chờ thì kết nối nằm `ESTABLISHED` mãi.
+
+## Trễ 100 ms, ba request tới cùng máy: gọi riêng mỗi lần 0,2 s, gọi chung thì lần sau 0,1 s. Tiết kiệm được gì?
+- [x] Một vòng bắt tay TCP cho mỗi request sau
+- [ ] Một vòng gửi request và nhận phản hồi
+- [ ] Thời gian server xử lý từng request đó
+- [ ] Một lượt hỏi DNS và một lượt hỏi ARP
+> Vòng request–phản hồi vẫn cần. Chỉ phần mở kết nối được bỏ.
+
+## Mạng mất gói, giao thức tự viết trên UDP gửi lại ngay liên tục. Rủi ro?
+- [x] Làm tắc nghẽn nặng thêm vì không tự giảm tốc
+- [ ] Gói gửi lại bị router loại do trùng nội dung
+- [ ] UDP chặn gửi khi phát hiện gói đã từng gửi
+- [ ] Người nhận bị đóng cổng sau vài gói trùng
+> UDP không có kiểm soát tắc nghẽn nên ứng dụng phải tự giãn cách. Router không lọc gói trùng.
+
+## Trang có 40 file nhỏ, người dùng ở xa, mạng mất gói. Vì sao HTTP/3 giúp?
+- [x] Mất gói của luồng nào chỉ luồng đó phải chờ
+- [ ] File được nén mạnh hơn nhờ chạy trên UDP
+- [ ] Không còn phải gửi lại các gói đã bị mất
+- [ ] Băng thông đường truyền được tăng lên gấp đôi
+> QUIC có thứ tự riêng từng luồng. Gói mất vẫn được gửi lại, chỉ không chặn luồng khác.
+
+## Server đóng socket khi còn dữ liệu client gửi chưa đọc. Client có thể thấy gì?
+- [x] Connection reset, phản hồi có thể bị mất
+- [ ] Đóng êm bằng FIN, nhận đủ mọi dữ liệu
+- [ ] Connection refused ở request đang gửi dở
+- [ ] Hết giờ vì server không gửi gì về nữa
+> Kernel gửi RST trong trường hợp này. Muốn êm thì tắt chiều gửi, đọc nốt rồi mới đóng.

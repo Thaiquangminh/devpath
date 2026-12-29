@@ -141,3 +141,59 @@ title: Test tuần 7: Bảo mật và quan sát
 - [ ] RDS, ElastiCache, S3
 - [ ] VPC, subnet, route table
 > WAF lọc lớp 7 ở các cửa đó. NLB làm ở tầng 4 nên WAF không gắn vào được.
+
+## Role có `kms:Decrypt` nhưng key policy không cho phép tài khoản dùng IAM. Kết quả?
+- [x] Bị từ chối
+- [ ] Được phép vì IAM đã cho
+- [ ] Được phép sau 24 giờ
+- [ ] Chỉ mã hóa được
+> Key policy là cửa đầu tiên của KMS.
+
+## Ba thứ: bí mật database, cờ tính năng, chứng chỉ ALB. Nơi đặt?
+- [x] Secrets Manager, Parameter Store, ACM
+- [ ] Parameter Store, ACM, Secrets Manager
+- [ ] ACM, Secrets Manager, KMS
+- [ ] KMS, ACM, Parameter Store
+> Mỗi dịch vụ một loại dữ liệu.
+
+## Phòng thủ nhiều lớp nghĩa là gì?
+- [x] Một lớp thủng vẫn còn lớp khác
+- [ ] Mọi lớp dùng chung một khóa
+- [ ] Chỉ cần lớp ngoài thật mạnh
+- [ ] Mỗi lớp do một Region lo
+> Không tin vào một biện pháp duy nhất.
+
+## CloudTrail và CloudWatch Logs khác nhau cốt lõi?
+- [x] Ai gọi API gì, và ứng dụng ghi gì
+- [ ] Cái đầu cho ứng dụng, cái sau cho IAM
+- [ ] Cả hai chỉ lưu chỉ số
+- [ ] Cái đầu chỉ lưu một giờ
+> Trail phục vụ kiểm toán hành động AWS.
+
+## Muốn biết SLO có nguy cơ vỡ sớm. Cảnh báo theo?
+- [x] Tốc độ tiêu error budget
+- [ ] Tổng số request cả tháng
+- [ ] CPU của máy lớn nhất
+- [ ] Số log mỗi phút
+> Burn rate cao báo trước khi hết ngân sách.
+
+## Token truy cập sống 24 giờ. Đánh đổi?
+- [x] Lộ thì bị dùng rất lâu
+- [ ] Người dùng phải đăng nhập mỗi phút
+- [ ] API không kiểm được chữ ký
+- [ ] Refresh token ngừng hoạt động
+> Access token nên ngắn, refresh token lo phiên dài.
+
+## Log request đầy đủ gồm header `Authorization`. Vấn đề?
+- [x] Token nằm trong log ai đọc cũng dùng được
+- [ ] Log không nhận chuỗi dài
+- [ ] CloudWatch tính giá gấp đôi theo header
+- [ ] Request bị chậm một giờ
+> Phải che hoặc bỏ trường nhạy cảm.
+
+## Security Hub tự sửa lỗ hổng không?
+- [x] Không, nó gom và chấm phát hiện
+- [ ] Có, sửa mọi cấu hình sai
+- [ ] Có, nhưng chỉ cho S3
+- [ ] Không, nó chỉ lưu log ứng dụng
+> Muốn tự sửa phải nối qua EventBridge và tự động hóa.

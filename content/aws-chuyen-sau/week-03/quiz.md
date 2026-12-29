@@ -141,3 +141,67 @@ title: Test tuần 3: Compute
 - [ ] Thêm read replica và bật Multi-AZ
 - [ ] Provisioned concurrency và giảm timeout
 > Giới hạn số kết nối và gộp kết nối. Provisioned concurrency giữ môi trường sống lâu hơn, càng giữ nhiều kết nối.
+
+## Spot phù hợp với việc nào?
+- [x] Worker đọc queue, chạy lại được
+- [ ] Database chính một máy duy nhất
+- [ ] Máy giữ phiên trong bộ nhớ
+- [ ] Job không lưu tiến độ chạy 20 giờ
+
+> Mất máy không được làm mất việc.
+
+## Instance store và EBS khác nhau cốt lõi?
+- [x] Instance store mất dữ liệu khi máy dừng
+- [ ] EBS chỉ đọc được, không ghi được
+- [ ] Instance store sao lưu tự động hằng ngày
+- [ ] EBS gắn cứng vào phần cứng của máy chủ
+
+> Instance store nhanh nhưng tạm.
+
+## ALB health check path trỏ vào trang gọi database. Database chậm thì sao?
+- [x] Mọi máy bị coi là hỏng cùng lúc
+- [ ] Chỉ máy đang chậm nhất bị thay
+- [ ] ALB chuyển sang health check EC2
+- [ ] ASG tăng thêm máy database
+
+> Health check nên nông; lỗi phụ thuộc dùng alarm.
+
+## Cold start giảm được bằng cách nào?
+- [x] Gói nhỏ, khởi tạo gọn, provisioned concurrency
+- [ ] Giảm bộ nhớ hàm xuống mức thấp nhất
+- [ ] Đặt timeout của hàm ngắn hơn cho mỗi lần gọi tới
+- [ ] Gọi hàm bất đồng bộ thay vì đồng bộ
+
+> Bớt bộ nhớ còn làm CPU yếu đi.
+
+## Lambda đọc SQS, visibility timeout ngắn hơn thời gian xử lý. Hậu quả?
+- [x] Message được giao lại khi đang xử lý
+- [ ] Message bị xóa trước khi xử lý xong
+- [ ] Lambda tự tăng timeout cho khớp
+- [ ] Queue ngừng gửi message mới
+
+> Visibility timeout phải dài hơn đáng kể.
+
+## REST API và HTTP API: chọn HTTP API khi nào?
+- [x] Cần proxy đơn giản, rẻ, có JWT
+- [ ] Cần usage plan theo API key
+- [ ] Cần cache phản hồi tại Gateway
+- [ ] Cần biến đổi request bằng mapping
+
+> HTTP API ít tính năng hơn nhưng rẻ và đơn giản.
+
+## Ứng dụng cần kết nối TCP mở lâu hàng giờ. Lambda hợp không?
+- [x] Không, mỗi lần gọi có giới hạn thời gian
+- [ ] Có, nếu đặt bộ nhớ đủ lớn cho hàm
+- [ ] Có, nếu bật thêm provisioned concurrency
+- [ ] Không, vì Lambda không có mạng ra
+
+> Tiến trình sống lâu hợp với container hoặc máy.
+
+## Máy T với unlimited mode chạy CPU cao liên tục. Rủi ro?
+- [x] Phát sinh phí vượt credit
+- [ ] Máy bị tắt khi hết credit
+- [ ] CPU bị hạ về mức nền
+- [ ] Ổ đĩa bị giảm IOPS
+
+> Tải đều và cao nên dùng họ M hay C.

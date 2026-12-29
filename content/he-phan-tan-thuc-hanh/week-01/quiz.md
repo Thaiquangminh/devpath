@@ -153,3 +153,59 @@ title: Test tuần 1: Hàng đợi thông điệp: RabbitMQ và Kafka
 - [ ] Queue durable
 
 > Hoặc cờ `mandatory`. Dead-letter chỉ nhận tin **đã nằm trong queue** rồi bị từ chối hay hết hạn.
+
+## Cần gửi một lệnh cho đúng một worker làm, và một thông báo cho ba dịch vụ. Thiết kế RabbitMQ hợp?
+- [x] Một queue chung cho lệnh, mỗi dịch vụ một queue cho thông báo
+- [ ] Một queue duy nhất cho tất cả và phân biệt bằng nội dung tin
+- [ ] Mỗi worker một queue cho lệnh, ba dịch vụ dùng chung một queue
+- [ ] Hai exchange kiểu fanout, không cần queue nào ở phía nhận
+> Chia việc là cùng queue; phát cho nhiều bên là mỗi bên một queue.
+
+## Nhóm phân tích muốn chạy lại dữ liệu 3 ngày trước sau khi sửa lỗi. Công nghệ nào làm sẵn được?
+- [x] Kafka, bằng cách đặt lại offset của nhóm
+- [ ] RabbitMQ, bằng cách tăng prefetch của consumer
+- [ ] RabbitMQ, vì thông điệp đã ack vẫn còn trong queue thường
+- [ ] Bất kỳ broker nào, vì đều giữ lịch sử đã giao
+> Log lưu giữ cho phép đọc lại. Queue truyền thống xóa sau khi ack.
+
+## Consumer ghi database rồi ack. Đảo thành ack rồi ghi thì đổi mức đảm bảo thế nào?
+- [x] Từ ít nhất một lần thành nhiều nhất một lần
+- [ ] Từ nhiều nhất một lần thành đúng một lần
+- [ ] Từ đúng một lần thành ít nhất một lần
+- [ ] Không đổi vì broker tự lo phần giao lại
+> Sập sau ack thì việc mất; sập trước ack (thứ tự cũ) thì làm lại.
+
+## Hàng đợi tăng 100 tin mỗi giây suốt một giờ. Cách nào không giải quyết được gốc?
+- [x] Tăng dung lượng đĩa của broker
+- [ ] Thêm consumer khi việc chia được song song
+- [ ] Làm mỗi việc nhanh hơn bằng cách gộp ghi theo lô
+- [ ] Giảm tốc độ bên gửi khi bên nhận không theo kịp
+> Đĩa to chỉ hoãn sự cố. Tốc độ xử lý phải lớn hơn tốc độ đến.
+
+## `x-delivery-limit` đặt 5 và có dead-letter exchange. Thông điệp độc đi đâu sau khi vượt?
+- [x] Sang dead-letter exchange
+- [ ] Trở lại đầu queue và được thử tiếp mãi
+- [ ] Bị xóa mà không để lại dấu vết nào
+- [ ] Sang consumer có prefetch cao nhất để xử lý
+> Giới hạn giao lại chặn vòng lặp. Không có DLX thì tin bị bỏ.
+
+## Producer Kafka nhận lỗi hết giờ khi gửi. Kết luận đúng nhất?
+- [x] Tin có thể đã được ghi hoặc chưa
+- [ ] Tin chắc chắn chưa được ghi vào broker nào cả
+- [ ] Tin chắc chắn đã được ghi nhưng chưa sao chép
+- [ ] Topic đã bị đầy nên mọi tin sau đều bị từ chối
+> Không có trả lời không cho biết kết quả, nên gửi lại phải an toàn.
+
+## Ba consumer, việc nặng nhẹ rất khác nhau, prefetch 100. Điều dễ thấy?
+- [x] Có consumer ngồi không trong khi tin chờ ở consumer khác
+- [ ] Tin được chia lại liên tục cho consumer rảnh nhất
+- [ ] Broker giảm prefetch tự động theo thời gian xử lý
+- [ ] Cả ba xử lý chậm đi vì phải chờ lẫn nhau từng tin
+> Tin đã giao thì nằm ở consumer đó. Prefetch thấp chia đều hơn với việc nặng.
+
+## Vì sao gửi nguyên file 50 MB trong thông điệp là ý tồi?
+- [x] Broker phải chép và giữ khối lớn, chậm mọi tin khác
+- [ ] Giao thức của broker không chứa được dữ liệu nhị phân
+- [ ] Consumer không thể ack thông điệp lớn hơn 1 MB
+- [ ] Thứ tự thông điệp bị mất khi kích thước vượt ngưỡng
+> Lưu file ở object storage, gửi đường dẫn và mã kiểm.

@@ -253,3 +253,59 @@ title: Test tuần 7: Concurrency, background jobs và xử lý hàng loạt
 - [ ] `ReadAsByteArrayAsync` rồi ghi cả mảng bằng một lệnh
 - [ ] `ReadAsStringAsync` rồi ghi chuỗi ra file bằng `WriteAllText`
 > Mặc định response được đệm trọn vào bộ nhớ trước khi trả về.
+
+## Việc CPU nặng chạy song song nên đặt mức song song quanh?
+- [x] Số lõi CPU
+- [ ] 1.000 task
+- [ ] Số kết nối pool
+- [ ] Số người dùng
+> Nhiều hơn chỉ thêm chuyển ngữ cảnh.
+
+## `await` trong `lock` của C#?
+- [ ] Gây deadlock lúc chạy
+- [x] Không biên dịch được
+- [ ] Chạy nhưng khóa bị nhả sớm
+- [ ] Được phép từ .NET 8
+> Dùng `SemaphoreSlim`.
+
+## Hàng đợi trong bộ nhớ mất gì khi deploy?
+- [x] Các việc chưa xử lý
+- [ ] Kết quả đã commit
+- [ ] Kết nối database
+- [ ] Cấu hình của worker
+> Việc quan trọng cần hàng đợi bền.
+
+## "Ít nhất một lần" nghĩa là job handler phải?
+- [ ] Không bao giờ lỗi
+- [x] Chịu được chạy lặp
+- [ ] Chạy trong một giây
+- [ ] Dùng một luồng duy nhất
+> Idempotent.
+
+## API nhận file import 1 triệu dòng. Phản hồi?
+- [ ] 204 không kèm gì
+- [x] 202 kèm mã job
+- [ ] 200 sau khi nạp xong
+- [ ] 201 kèm mọi dòng
+> Việc dài chạy nền.
+
+## Kiểm loại file chỉ bằng đuôi `.png`. Vấn đề?
+- [ ] PNG không có magic bytes
+- [x] Đổi tên là qua được
+- [ ] Server không đọc được đuôi
+- [ ] Đuôi không gửi lên server
+> Kiểm nội dung.
+
+## Một trong 20 lời gọi song song lỗi và cần 19 kết quả còn lại. Làm sao?
+- [x] Bắt lỗi bên trong từng task
+- [ ] Dùng `.Result` cho từng task
+- [ ] Gọi `WhenAny` đúng một lần
+- [ ] Bắt lỗi quanh `WhenAll` là đủ
+> Mỗi task trả kết quả hoặc lỗi của nó.
+
+## Vì sao job dài nên chia thành nhiều lô có checkpoint?
+- [ ] Tổng số câu lệnh gửi đi giảm xuống còn một
+- [ ] Database không cho transaction quá một giây
+- [x] Chết giữa chừng không phải làm lại hết
+- [ ] Mỗi lô tự chạy song song trên nhiều máy
+> Tiến độ được giữ lại.

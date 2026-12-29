@@ -141,3 +141,59 @@ title: Test tuần 5: Lưu trữ và cơ sở dữ liệu
 - [ ] Không TTL, xóa bằng tay
 - [ ] Write-through không TTL
 > Nạp khi hụt, có hạn. Write-behind hợp với ghi nhiều và chấp nhận rủi ro mất dữ liệu.
+
+## Ảnh người dùng, database đơn hàng, thư mục cấu hình chung cho nhiều máy. Chọn lần lượt?
+- [x] S3, RDS, EFS
+- [ ] EBS, DynamoDB, S3
+- [ ] EFS, S3, EBS
+- [ ] S3, EFS, RDS
+> Object, quan hệ, hệ file chia sẻ: mỗi loại một đúng chỗ.
+
+## Multi-AZ đã bật. Ai đó chạy `DELETE` không `WHERE`. Cứu bằng gì?
+- [x] Khôi phục point-in-time
+- [ ] Failover sang bản dự phòng
+- [ ] Đọc từ standby của Multi-AZ
+- [ ] Khởi động lại instance chính
+> Standby sao chép đồng bộ cả lệnh xóa.
+
+## Cần đọc theo khóa với độ trễ thấp ở quy mô lớn, mẫu truy vấn biết trước. Nghiêng về?
+- [x] DynamoDB
+- [ ] RDS với nhiều join
+- [ ] S3 kèm Athena
+- [ ] EFS và file JSON
+> DynamoDB mạnh khi thiết kế từ mẫu truy vấn đã biết.
+
+## Bucket chứa file riêng tư phục vụ qua CloudFront. Cấu hình hợp lý?
+- [x] Chặn công khai, chỉ cho CloudFront đọc
+- [ ] Mở công khai bucket rồi giấu kỹ tên của nó
+- [ ] Cho mọi người đọc, chặn ghi
+- [ ] Đặt mật khẩu cho từng object
+> Origin Access Control giữ bucket kín.
+
+## Cache đặt trước database làm hỏng điều gì nếu không cẩn thận?
+- [x] Tính mới của dữ liệu đọc ra
+- [ ] Tính bền của dữ liệu đã ghi
+- [ ] Khả năng tạo index mới
+- [ ] Quyền truy cập của IAM
+> Bản sao trong cache có thể cũ hơn nguồn.
+
+## Sao lưu đã cấu hình đầy đủ. Điều gì chứng minh đạt RTO?
+- [x] Đo thời gian một lần khôi phục thử
+- [ ] Đếm số bản sao lưu hiện đang có trong vault
+- [ ] Dung lượng của vault
+- [ ] Lịch sao lưu chạy đúng giờ
+> Chỉ khôi phục thật mới cho biết mất bao lâu.
+
+## Bật mã hóa cho RDS đang chạy chưa mã hóa. Làm thế nào?
+- [x] Sao snapshot có mã hóa rồi khôi phục
+- [ ] Đổi một tùy chọn rồi khởi động lại instance
+- [ ] Thêm read replica không mã hóa
+- [ ] Gắn KMS key vào parameter group
+> Không bật tại chỗ được; phải tạo instance mới từ bản sao mã hóa.
+
+## Object Lock chế độ compliance, lỡ đặt 10 năm. Sửa được không?
+- [x] Không, kể cả tài khoản root
+- [ ] Được, nếu dùng quyền quản trị
+- [ ] Được, bằng cách xóa lifecycle
+- [ ] Được, sau khi tắt versioning
+> Đó là mục đích của compliance, nên thử với thời hạn ngắn trước.

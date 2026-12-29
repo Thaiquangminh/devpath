@@ -141,3 +141,59 @@ title: Test tuần 1: Khám phá nghiệp vụ và chia ranh giới
 - [ ] Cả hai, mỗi bên tự cập nhật bản của mình
 - [ ] Một bảng trạng thái mèo trong `Shared`
 > Một nguồn sự thật, bên kia nhận bản cần dùng. Bên dùng thông tin để ra quyết định không phải là bên tạo ra nó.
+
+## Mua phần mềm kế toán ngoài, mô hình hóa đơn của họ lan dần vào mã xét duyệt hồ sơ. Nên làm gì?
+- [x] Đặt lớp dịch ở biên, giữ mô hình của mình
+- [ ] Đổi mô hình xét duyệt cho khớp với phần mềm đã mua
+- [ ] Tự viết lại phần kế toán để có mô hình thống nhất
+- [ ] Đưa các lớp của phần mềm kế toán vào thư mục Shared
+> Mua phần chung là đúng, nhưng phần cốt lõi không nên nói bằng ngôn ngữ của món đồ mua về.
+
+## Sau 6 tháng, module Adoptions và Matching luôn phải sửa cùng nhau và gọi nhau hàng chục lần. Kết luận?
+- [x] Ranh giới đặt sai, nên gộp lại làm một
+- [ ] Cần tách thành hai service để buộc chúng độc lập
+- [ ] Cần thêm interface để giảm số lời gọi giữa hai bên
+- [ ] Cần đưa phần hai bên dùng chung vào thư mục Shared
+> Luôn đổi cùng nhau nghĩa là cùng một thứ. Ở modular monolith gộp lại còn rẻ; tách service sẽ đóng băng cái sai.
+
+## Vì sao "một từ, một nghĩa" chỉ yêu cầu trong một bounded context, không phải toàn công ty?
+- [x] Các phòng ban có nhu cầu thật sự khác nhau
+- [ ] Vì mỗi ngữ cảnh dùng một ngôn ngữ lập trình riêng
+- [ ] Vì công ty nhỏ thì không cần thống nhất từ ngữ làm gì
+- [ ] Vì mã nguồn không thể chứa hai lớp trùng tên với nhau
+> Ép một định nghĩa "khách hàng" cho mọi phòng thì được một mô hình ai cũng thấy gượng. Thống nhất trong phạm vi, dịch ở ranh giới.
+
+## Contracts của Care chứa interface có 35 phương thức, Adoptions chỉ dùng 2. Vấn đề?
+- [x] Mỗi phương thức là một lời hứa phải giữ
+- [ ] Interface nhiều phương thức làm chương trình chạy chậm
+- [ ] Adoptions buộc phải viết mã cho cả 35 phương thức đó
+- [ ] Trình biên dịch không cho dùng một phần của interface
+> Đưa ra ngoài rồi thì khó rút lại vì không biết ai đang dựa vào. Contracts nên lớn lên theo nhu cầu thật.
+
+## Trong event storming, "Hồ sơ đã duyệt" nằm giữa hai nhóm giấy: xét duyệt và chăm sóc. Nó gợi ý điều gì?
+- [x] Chỗ hai ngữ cảnh bàn giao cho nhau
+- [ ] Hai nhóm phải gộp vì cùng dùng một sự kiện
+- [ ] Sự kiện bị dán nhầm nên phải tách thành hai tờ
+- [ ] Sự kiện này phải là một bảng dùng chung của hai bên
+> Sự kiện nằm ở mép thường trở thành sự kiện tích hợp giữa hai module.
+
+## Đồng nghiệp nói: "Dùng DDD thì phải có microservices". Phản hồi chính xác nhất?
+- [x] Ranh giới mô hình không bắt buộc ranh giới triển khai
+- [ ] Đúng, vì mỗi bounded context phải có server riêng của nó
+- [ ] Đúng, vì chung tiến trình thì không giữ được ranh giới nào
+- [ ] Sai, vì DDD chỉ dùng được cho ứng dụng một khối truyền thống
+> DDD nói về mô hình. Triển khai chung hay riêng là quyết định vận hành, và ranh giới trong một tiến trình giữ được bằng Contracts, `internal` và quyền database.
+
+## Phần "ghép mèo" là cốt lõi nhưng hiện chỉ có một câu SQL sắp theo ngày đăng. Nên hiểu thế nào?
+- [x] Cốt lõi về giá trị, chưa cần mô hình phức tạp
+- [ ] Phân loại sai, vì cốt lõi thì phải có nhiều quy tắc
+- [ ] Phải viết aggregate ngay cho xứng với phần cốt lõi
+- [ ] Nên mua giải pháp ghép có sẵn vì hiện còn đơn giản
+> Loại subdomain nói nên đầu tư vào đâu; độ phức tạp của mã đi theo quy tắc đang có thật. Khi quy tắc xuất hiện thì mô hình hóa.
+
+## Người mới hỏi "vì sao `Listing` và `Patient` không kế thừa chung lớp `Cat`?". Trả lời ngắn nhất?
+- [x] Lớp cha chung sẽ buộc hai ngữ cảnh đổi cùng nhau
+- [ ] C# không cho hai lớp ở hai dự án kế thừa cùng một lớp
+- [ ] Kế thừa làm truy vấn database phải nối thêm nhiều bảng
+- [ ] Hai lớp không có thuộc tính nào trùng tên với nhau cả
+> Chúng có trường trùng tên nhưng đổi vì lý do khác nhau. Kế thừa chung là shared kernel trá hình.

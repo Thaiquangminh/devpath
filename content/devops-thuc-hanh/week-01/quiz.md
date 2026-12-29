@@ -167,3 +167,59 @@ title: Test tuần 1: Đóng gói ứng dụng
 - [ ] `$DB_PASSWORD!`
 
 > Dạng `:-` đặt giá trị mặc định, che mất việc thiếu cấu hình.
+
+## Dockerfile chạy bằng uid 1654, gắn volume mới thì ứng dụng báo `Permission denied` khi ghi file. Sửa đúng hướng?
+- [x] Đổi chủ sở hữu của thư mục dữ liệu thành uid 1654
+- [ ] Bỏ dòng `USER` để ứng dụng chạy lại bằng root cho nhanh
+- [ ] Chạy container với `--privileged` để bỏ qua quyền của file
+- [ ] Đặt `chmod 777` cho cả thư mục ứng dụng lúc build image
+> Vấn đề là chủ sở hữu thư mục. Quay lại root hoặc `--privileged` thì hết lỗi nhưng bỏ luôn lớp phòng thủ; 777 cho mọi người dùng sửa được file ứng dụng.
+
+## Mười dịch vụ dùng chung image nền 136 MB, mỗi dịch vụ thêm 2 MB. Trên một máy, chúng chiếm khoảng bao nhiêu?
+- [x] Khoảng 156 MB, vì phần nền chỉ lưu một lần
+- [ ] Khoảng 1.380 MB, vì mỗi image chép riêng phần nền
+- [ ] Khoảng 138 MB, vì mười image được gộp thành một
+- [ ] Khoảng 1.360 MB, vì chỉ phần ứng dụng được dùng chung
+> Layer giống nhau chỉ lưu một lần: 136 + 10 × 2. Đây là lý do nên thống nhất image nền trong đội.
+
+## Ứng dụng chạy với `--read-only` thì hỏng vì cần ghi file tạm. Cách sửa giữ được mức an toàn?
+- [x] Thêm `--tmpfs /tmp` cho đúng chỗ cần ghi tạm
+- [ ] Bỏ `--read-only` và chuyển sang người dùng thường
+- [ ] Gắn thư mục `/` của máy chủ vào container để ghi
+- [ ] Ghi file tạm vào `/app` vì thư mục này thuộc ứng dụng
+> tmpfs mở đúng một chỗ ghi trong bộ nhớ. `/app` cũng nằm trên ổ chỉ đọc nên vẫn lỗi.
+
+## `/visits` không nối được database và trả 500. Vì sao đổi sang 503 tốt hơn?
+- [x] Bên gọi biết là lỗi tạm, nên thử lại sau
+- [ ] Mã 503 không bị tính vào tỉ lệ lỗi của dịch vụ
+- [ ] Mã 503 khiến nền tảng tự khởi động lại database
+- [ ] Mã 500 chỉ dành cho trường hợp khách gửi sai dữ liệu
+> 503 nói "tạm thời không phục vụ được". Nó vẫn là lỗi 5xx và vẫn tính vào tỉ lệ lỗi; khách gửi sai là nhóm 4xx.
+
+## `docker compose down` rồi `up`, dữ liệu còn. Nhưng `docker rm` một container chạy bằng `docker run postgres:17` không có `-v` rồi chạy lại thì trống. Vì sao?
+- [x] Container mới dùng một volume ẩn danh khác, còn trống
+- [ ] `docker rm` luôn xóa mọi volume từng gắn vào container
+- [ ] PostgreSQL chỉ ghi dữ liệu xuống đĩa khi chạy bằng Compose
+- [ ] Dữ liệu nằm trong image nên bị thay khi container chạy lại
+> Image postgres khai báo VOLUME nên Docker tạo volume tên ngẫu nhiên cho mỗi container. Volume cũ vẫn còn đó (nếu không dùng `rm -v`) nhưng container mới không trỏ tới nó.
+
+## Container `api` có `restart: unless-stopped`, ứng dụng dừng ngay vì thiếu biến bắt buộc. Sẽ thấy gì?
+- [x] Container khởi động lại, lặp đi lặp lại
+- [ ] Container dừng hẳn sau lần lỗi đầu tiên và chờ người
+- [ ] Docker tự lấy giá trị biến từ lần chạy thành công trước
+- [ ] Container ở trạng thái `unhealthy` nhưng vẫn đang chạy
+> Tiến trình tự thoát nên chính sách restart chạy lại nó, với khoảng chờ tăng dần. Xem `docker logs` để thấy lỗi cấu hình thật.
+
+## Dữ liệu `commit → production` của đội: trung vị 4 giờ, trung bình 5 ngày. Kết luận hợp lý?
+- [x] Đa số thay đổi đi nhanh, có vài cái bị kẹt rất lâu
+- [ ] Đội đang chậm vì một thay đổi điển hình mất 5 ngày
+- [ ] Số liệu sai vì trung vị và trung bình phải gần bằng nhau
+- [ ] Một nửa số thay đổi mất đúng 4 giờ, nửa còn lại 5 ngày
+> Trung bình bị vài giá trị rất lớn kéo lên. Nên tìm riêng những thay đổi nằm lâu để hỏi vì sao.
+
+## Ứng dụng xử lý việc nền dài 40 giây, nền tảng chờ 30 giây sau SIGTERM. Cách nào bền nhất?
+- [x] Chia việc nhỏ, bị ngắt thì chạy tiếp được
+- [ ] Tăng thời gian chờ lên 40 giây là không bao giờ mất việc
+- [ ] Bỏ qua SIGTERM để việc nền chạy hết rồi mới tự thoát
+- [ ] Chuyển việc nền sang một luồng riêng để nó không bị giết
+> Tăng thời gian chờ giúp đỡ hơn nhưng SIGKILL và mất điện vẫn xảy ra. Bỏ qua tín hiệu hay đổi luồng thì hết hạn vẫn bị giết cả tiến trình.

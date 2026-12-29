@@ -153,3 +153,67 @@ title: Test tuần 4: Vận hành máy chủ Linux
 - [ ] Đợi nginx tự phát hiện file đổi tên
 
 > Gọi trong `postrotate`.
+
+## Sửa file `.service` rồi `restart` nhưng thay đổi không có tác dụng. Thiếu gì?
+- [x] `systemctl daemon-reload`
+- [ ] `systemctl restart --force`
+- [ ] `systemctl enable`
+- [ ] `journalctl --rotate`
+
+> systemd giữ bản unit đã nạp.
+
+## Dịch vụ `enable` rồi nhưng chưa chạy. Vì sao?
+- [x] `enable` chỉ đặt chạy lúc khởi động
+- [ ] `enable` cần thêm `daemon-reload` mới chạy
+- [ ] `enable` chạy trễ sau 90 giây
+- [ ] Dịch vụ bị `mask` sau khi enable
+
+> Dùng `enable --now` để làm cả hai.
+
+## Job cron cần mật khẩu database. Cách đặt ít lộ hơn?
+- [x] File quyền `600` mà job đọc
+- [ ] Viết thẳng vào dòng crontab
+- [ ] Truyền qua tham số lệnh
+- [ ] Đặt trong `/etc/profile`
+
+> Dòng lệnh hiện trong `ps` và log.
+
+## Đĩa log của journald phình. Giới hạn ở đâu?
+- [x] `SystemMaxUse=` trong journald.conf
+- [ ] Dòng `rotate` trong logrotate.conf
+- [ ] `LimitFSIZE=` trong từng unit
+- [ ] `MAILTO=` trong crontab
+
+> journald tự quản kho log của nó.
+
+## `ssh` vào máy được bằng khóa. Bước nào nên làm trước khi tắt đăng nhập mật khẩu?
+- [x] Thử một phiên mới chỉ dùng khóa
+- [ ] Đổi cổng SSH sang số khác
+- [ ] Xóa `known_hosts` trên máy mình
+- [ ] Khởi động lại máy chủ một lần
+
+> Giữ phiên cũ để còn đường sửa.
+
+## Container cần thêm quyền mount. Vì sao tránh `--privileged`?
+- [x] Nó mở gần như mọi quyền lên kernel máy chủ
+- [ ] Nó làm mọi thứ trong container chạy chậm đi
+- [ ] Nó tắt cgroup giới hạn mạng
+- [ ] Nó ép container dùng máy ảo riêng
+
+> Cấp đúng capability cần thiết thay vì tất cả.
+
+## Timer và cron: điểm nào timer hơn khi máy tắt lúc đến giờ?
+- [x] `Persistent=true` chạy bù khi bật lại
+- [ ] Timer vẫn chạy được khi máy đang tắt
+- [ ] Cron xóa job bị lỡ khỏi crontab
+- [ ] Timer không phụ thuộc đồng hồ
+
+> Cron thường bỏ lần bị lỡ.
+
+## `memory.high` đặt thấp hơn `memory.max`. Lợi ích?
+- [x] Bị hãm lại trước khi chạm mức bị giết
+- [ ] Được dùng quá `max` trong thời gian ngắn
+- [ ] Tắt hẳn OOM killer cho nhóm
+- [ ] Tăng gấp đôi page cache
+
+> `high` là vùng đệm gây chậm thay vì giết.

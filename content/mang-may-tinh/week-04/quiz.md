@@ -153,3 +153,59 @@ title: Test tuần 4: Mạng trong hệ thống thật
 - [ ] 1 ms
 
 > Thêm một vòng đi về.
+
+## Load balancer L7 kết thúc TLS. Ứng dụng muốn biết IP thật của khách thì dựa vào đâu?
+- [x] `X-Forwarded-For` do load balancer thêm
+- [ ] Địa chỉ nguồn của kết nối TCP nhận được
+- [ ] Trường SNI trong bắt tay với load balancer
+- [ ] Bản ghi PTR của load balancer trong DNS
+> Kết nối TCP tới ứng dụng là từ load balancer. Chỉ tin phần do proxy của mình thêm.
+
+## Health check gọi database. Database chậm 10 giây. Điều gì dễ xảy ra?
+- [x] Mọi máy bị loại cùng lúc, dịch vụ chết hẳn
+- [ ] Chỉ máy chậm nhất bị loại, còn lại vẫn chạy
+- [ ] Load balancer tự chuyển sang database dự phòng
+- [ ] Request được xếp hàng chờ database hồi lại
+> Phụ thuộc chung làm mọi máy cùng trượt. Kiểm phụ thuộc nên tách khỏi quyết định loại máy.
+
+## Muốn chặn hẳn một dải IP phá ở cấp subnet trên AWS. Dùng gì?
+- [x] NACL, vì có luật từ chối
+- [ ] Security group, thêm luật deny
+- [ ] Route table, xóa đường về dải đó
+- [ ] Internet gateway, lọc theo nguồn
+> Security group chỉ có luật cho phép.
+
+## Vì sao không nên mở cổng Redis ra `0.0.0.0` dù đã đặt mật khẩu?
+- [x] Bị dò và khai thác lỗ hổng từ cả Internet
+- [ ] Redis không kiểm mật khẩu với kết nối ngoài
+- [ ] Mật khẩu làm Redis chậm khi có nhiều người thử
+- [ ] Cổng mở khiến Redis ngừng phục vụ nội bộ
+> Mật khẩu là một lớp; thu hẹp nguồn được phép mới giảm bề mặt tấn công.
+
+## Hai mạng Compose `front` và `back`. nginx chỉ ở `front`, database chỉ ở `back`. nginx gọi database được không?
+- [x] Không, vì không có mạng chung
+- [ ] Được, qua cổng nội bộ của database
+- [ ] Được, nếu API nằm ở cả hai mạng
+- [ ] Không, trừ khi database map cổng 5432
+> Thuộc cả hai mạng không biến API thành router. Đó chính là mục đích cách ly.
+
+## Request p50 ổn, p99 tệ, mỗi request gọi 20 lần tới cache. Vì sao đuôi xấu lộ rõ?
+- [x] Nhiều lời gọi thì dễ trúng ít nhất một lần chậm
+- [ ] Cache tự chậm dần theo số lần bị gọi tới trong một request
+- [ ] Hai mươi lời gọi chia nhỏ băng thông của máy
+- [ ] p99 được tính bằng tổng của 20 lần p50
+> Đây là khuếch đại đuôi. Gộp lời gọi giảm số lần "bốc thăm".
+
+## NAT Gateway nằm ở một AZ, máy ở AZ khác cũng đi qua nó. Rủi ro chính?
+- [x] AZ đó hỏng thì máy AZ khác mất đường ra
+- [ ] Máy AZ khác bị lộ IP riêng ra Internet
+- [ ] NAT không nhận kết nối từ AZ khác gửi tới
+- [ ] Phản hồi về sẽ đi nhầm sang AZ còn lại
+> NAT Gateway gắn với một AZ. Mỗi AZ một cái còn tránh phí truyền liên AZ.
+
+## Vì sao dùng gateway endpoint cho S3 vừa rẻ vừa kín hơn?
+- [x] Lưu lượng không đi qua NAT hay Internet
+- [ ] S3 được sao chép một bản vào trong VPC
+- [ ] Dữ liệu không cần mã hóa khi truyền đi
+- [ ] IAM được bỏ qua vì đã ở mạng nội bộ
+> Đường đi nằm trong mạng AWS và không tính phí NAT. Quyền IAM vẫn kiểm như thường.

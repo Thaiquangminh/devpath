@@ -153,3 +153,67 @@ title: Test tuần 1: Tư duy bảo mật và nền tảng mật mã
 - [ ] Ai cũng đọc được nhưng không ghi được gì
 
 > Sai sót cấu hình phải nghiêng về phía đóng. Trong ASP.NET Core có thể đặt chính sách mặc định yêu cầu đăng nhập.
+
+## API nhận `price` trong body khi tạo đơn. Cách đúng?
+- [x] Tính giá ở server từ mã sản phẩm
+- [ ] Ký giá bằng Base64 ở trình duyệt
+- [ ] Ẩn trường giá khỏi giao diện
+- [ ] Chỉ nhận giá qua HTTPS
+
+> Không tin giá trị quyết định tiền bạc do client gửi.
+
+## Kiểm tra quyền ném ngoại lệ, mã bắt rồi cho qua. Vi phạm nguyên tắc nào?
+- [x] Lỗi thì đóng
+- [ ] Phòng thủ nhiều lớp
+- [ ] Đơn giản hóa
+- [ ] Tách bạch nhiệm vụ
+
+> Không xác định được quyền thì phải từ chối.
+
+## HTTPS đã bật. Vì sao webhook vẫn cần chữ ký?
+- [x] HTTPS không chứng minh ai là người gọi
+- [ ] HTTPS không mã hóa phần thân của request
+- [ ] HTTPS chỉ bảo vệ chiều phản hồi về
+- [ ] HTTPS cho phép sửa thân trên đường
+
+> Bất kỳ ai cũng gọi được URL của bạn qua HTTPS.
+
+## Mã hóa và hash khác nhau cốt lõi ở đâu?
+- [x] Mã hóa đảo lại được khi có khóa
+- [ ] Hash đảo lại được khi có salt
+- [ ] Mã hóa cho ra độ dài cố định
+- [ ] Hash cần khóa bí mật mới tính
+
+> Mật khẩu vì vậy nên băm, không mã hóa.
+
+## Lộ database, khóa mã hóa nằm ở dịch vụ quản lý khóa riêng. Kẻ xấu đọc được cột đã mã hóa không?
+- [x] Chưa, trừ khi chiếm được quyền dùng khóa
+- [ ] Được, vì bản mã tự chứa khóa giải
+- [ ] Được, chỉ cần biết thuật toán đã mã hóa cột
+- [ ] Chưa, và không bao giờ có cách nào
+
+> Tách khóa khỏi dữ liệu buộc kẻ xấu phải chiếm cả hai.
+
+## Cho người dùng tra đơn theo số điện thoại đã mã hóa ngẫu nhiên. Thêm gì?
+- [x] Cột HMAC của số để tìm khớp
+- [ ] Cột Base64 của số để tìm
+- [ ] Dùng nonce cố định cho mọi dòng
+- [ ] Giải mã cả bảng mỗi lần tìm
+
+> HMAC với khóa riêng cho phép tìm bằng mà không để lộ số.
+
+## Công ty tự viết thuật toán mã hóa "để không ai biết cách". Nhận xét?
+- [x] Bí mật phải nằm ở khóa, không ở thuật toán
+- [ ] An toàn hơn vì kẻ xấu không có tài liệu để đọc
+- [ ] Chấp nhận được nếu mã không công khai
+- [ ] Ổn nếu kết hợp thêm Base64 bên ngoài
+
+> Thuật toán công khai được soi kỹ đáng tin hơn đồ tự chế.
+
+## Vì sao mô hình hóa mối đe dọa nên làm lúc thiết kế?
+- [x] Sửa thiết kế rẻ hơn sửa hệ thống đã chạy
+- [ ] Sau khi chạy thì không còn mối đe dọa
+- [ ] Công cụ quét chỉ chạy được lúc đó
+- [ ] Để khỏi phải kiểm thử về sau
+
+> Lỗi thiết kế phát hiện muộn phải viết lại nhiều.

@@ -153,3 +153,67 @@ title: Test tuần 3: File descriptor, đĩa và I/O
 - [ ] Giá trị trong `/etc/profile`
 
 > Soft tự nâng được tới hard; chỉ root nâng hard.
+
+## API gọi dịch vụ ngoài, số `CLOSE-WAIT` tăng dần. Lỗi .NET thường gặp?
+- [x] Không dispose phản hồi hoặc stream
+- [ ] Đặt timeout HTTP quá dài
+- [ ] Bật HTTP/2 cho client
+- [ ] Dùng gọi async thay cho gọi đồng bộ
+
+> Kết nối không được trả lại khi phản hồi không được giải phóng.
+
+## Máy dev `ulimit -n` một triệu, production 1024. Rủi ro?
+- [x] Rò rỉ fd chỉ lộ ra trên production
+- [ ] Code sẽ chạy chậm hơn hẳn trên máy dev
+- [ ] Production không mở được socket
+- [ ] Dev không tạo được file lớn
+
+> Giới hạn cao che lỗi lâu hơn.
+
+## Vừa ghi `config.tmp` và `fsync`, rồi `rename`. Còn bước nào để bền?
+- [x] `fsync` thư mục chứa nó
+- [ ] `fsync` lại file cũ đã bị thay
+- [ ] Gọi `sync` trước khi ghi
+- [ ] Đổi quyền file thành `600`
+
+> Tên mới nằm trong thư mục.
+
+## `w_await` tăng vọt khi job sao lưu chạy, database chậm theo. Giải thích?
+- [x] Hai bên tranh cùng một hàng đợi đĩa
+- [ ] Lệnh sao lưu khóa mọi bảng của database
+- [ ] CPU bị sao lưu chiếm hết
+- [ ] Page cache bị tắt khi sao lưu
+
+> `w_await` gồm cả thời gian xếp hàng.
+
+## Vì sao vòng lặp sự kiện đơn luồng không cần khóa cho biến trong bộ nhớ?
+- [x] Các handler không chạy song song nhau
+- [ ] Kernel khóa hộ mọi biến toàn cục
+- [ ] epoll bảo đảm thứ tự ghi bộ nhớ
+- [ ] Mỗi biến được chép riêng cho từng kết nối
+
+> Nhưng qua một điểm `await`, trạng thái vẫn có thể đã đổi.
+
+## Server đọc file trên đĩa trong vòng lặp sự kiện. Vì sao nên đẩy sang luồng khác?
+- [x] Đọc file thường chặn dù dùng epoll
+- [ ] File không có file descriptor
+- [ ] epoll báo file lỗi khi đăng ký chậm
+- [ ] Đĩa chỉ đọc được từ luồng phụ
+
+> File thường luôn "sẵn sàng" nhưng `read` vẫn phải chờ đĩa.
+
+## Đĩa đầy 100% trên máy database. Việc nên tránh?
+- [x] Xóa tay file trong thư mục dữ liệu
+- [ ] Dọn những file log cũ đã được xoay vòng
+- [ ] Mở rộng ổ đĩa
+- [ ] Tìm file lớn bằng `du`
+
+> File của database liên quan nhau; xóa tay dễ làm hỏng.
+
+## Gắn ổ dữ liệu mới, thêm vào `fstab`. Vì sao dùng `UUID`?
+- [x] Tên `/dev/sdX` có thể đổi sau khởi động
+- [ ] UUID giúp đọc ghi nhanh hơn
+- [ ] `/dev/sdX` không dùng được trong `fstab`
+- [ ] UUID tự sao lưu dữ liệu
+
+> Thứ tự phát hiện thiết bị không cố định.

@@ -167,3 +167,59 @@ title: Test tuần 4: Hạ tầng bằng mã
 - [ ] State bị chép về máy và không còn khóa
 
 > Để pipeline apply sau khi merge, bằng quyền tạm.
+
+## Đổi mô tả của security group trên AWS mà plan báo `forces replacement`. Vì sao đổi chữ lại phải tạo lại?
+- [x] API nhà cung cấp không cho sửa trường đó tại chỗ
+- [ ] Terraform luôn tạo lại khi có trường dạng chữ thay đổi
+- [ ] State đã hỏng nên Terraform không nhận ra resource cũ
+- [ ] Code đổi tên resource nên bị hiểu thành vật khác hẳn
+> Provider đánh dấu trường nào chỉ đặt được lúc tạo. Đây là lý do phải đọc plan chứ không đoán theo mức "to nhỏ" của thay đổi trong code.
+
+## Có `prevent_destroy = true` trên database, rồi ai đó xóa cả khối resource khỏi code. Còn được bảo vệ không?
+- [x] Không, vì dòng bảo vệ bị xóa cùng với khối
+- [ ] Có, vì Terraform nhớ thiết lập này trong state
+- [ ] Có, vì nhà cung cấp cũng đọc được thiết lập này
+- [ ] Không, vì `prevent_destroy` chỉ chặn việc sửa đổi
+> Thiết lập nằm trong code nên biến mất theo code. Cần thêm cờ chống xóa của chính nhà cung cấp và người đọc plan.
+
+## Provider được nâng phiên bản lớn trên máy một người, CI bắt đầu ra plan lạ. File nào giữ mọi người dùng cùng bản?
+- [x] `.terraform.lock.hcl`, đưa vào git
+- [ ] `terraform.tfstate`, lưu trên máy từng người
+- [ ] `terraform.tfvars`, mỗi môi trường một file riêng
+- [ ] Thư mục `.terraform`, commit cùng với mã nguồn
+> File khóa ghi đúng phiên bản và mã băm provider. Thư mục `.terraform` chứa bản tải về, nặng và theo từng hệ điều hành nên không commit.
+
+## Overlay production quên khai `resources` về base, chỉ có patch. `kubectl kustomize` sẽ thế nào?
+- [x] Báo lỗi vì patch không tìm thấy đối tượng để vá
+- [ ] Tự tìm thư mục `base` nằm cạnh để ghép vào
+- [ ] Tạo ra một Deployment chỉ gồm phần patch
+- [ ] Chạy bình thường nhưng bỏ qua phần patch thừa
+> Patch chỉ sửa thứ đã được nạp. Kustomize không tự đoán quan hệ giữa các thư mục, mọi thứ phải được khai rõ.
+
+## Đội dùng Helm chart của Prometheus và cần thêm một nhãn mà chart không cho cấu hình. Cách ít nợ nhất?
+- [x] Render chart rồi vá thêm bằng Kustomize
+- [ ] Sao chép cả chart về kho của mình rồi sửa trực tiếp
+- [ ] Sửa bằng `kubectl edit` sau mỗi lần nâng cấp chart
+- [ ] Bỏ Helm và viết lại toàn bộ manifest từ con số không
+> Vá lên kết quả giữ được đường nâng cấp. Sao chép chart thì phải tự gộp mọi bản mới; sửa tay thì mất ở lần `helm upgrade` kế tiếp.
+
+## Sealed Secrets đã mã hóa bí mật và commit vào git. Mất cụm và không sao lưu khóa giải mã. Hậu quả?
+- [x] Không giải mã được, phải tạo lại các bí mật
+- [ ] Vẫn giải mã được bằng khóa công khai trong git
+- [ ] Cụm mới tự sinh đúng khóa cũ từ nội dung mã hóa
+- [ ] Bí mật tự hết hiệu lực nên các dịch vụ đổi khóa mới
+> Khóa riêng nằm trong cụm. Khóa công khai chỉ để mã hóa. Phải sao lưu khóa riêng ở nơi khác và thử khôi phục.
+
+## Hai mươi dịch vụ giống nhau, mỗi dịch vụ một bản YAML chép tay. Dấu hiệu nào cho thấy nên gom về một chart dùng chung?
+- [x] Sửa một quy định chung phải mở hai mươi PR
+- [ ] Mỗi dịch vụ có tên và image khác với dịch vụ khác
+- [ ] Tổng số dòng YAML nhiều hơn số dòng code ứng dụng
+- [ ] Có một dịch vụ cần cấu hình khác hẳn các dịch vụ còn lại
+> Gom khi thay đổi thật sự lặp lại ở mọi nơi. Khác tên và image là khác biệt bình thường, còn dịch vụ quá khác thì nên để riêng.
+
+## `selfHeal` bật, giữa sự cố bạn `kubectl scale` lên 10 Pod nhưng vài giây sau lại về 3. Làm gì cho đúng?
+- [x] Sửa số bản sao trong git hoặc tạm dừng đồng bộ
+- [ ] Chạy lại lệnh `scale` liên tục cho tới khi hết sự cố
+- [ ] Xóa Argo CD khỏi cụm để thay đổi tay được giữ lại
+- [ ] Tạo thêm một Deployment khác trùng tên ở namespace đó
+> Vòng lặp sửa theo git nên thay đổi tay luôn thua. Tạm dừng thì phải nhớ đưa vào git và bật lại sau sự cố.

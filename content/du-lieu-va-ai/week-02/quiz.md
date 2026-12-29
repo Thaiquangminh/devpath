@@ -167,3 +167,59 @@ title: Test tuần 2: Xử lý và phân tích dữ liệu
 - [ ] Đổi công thức tính doanh thu
 
 > Cây chỉ số chỉ ra chỗ cần đào.
+
+## Đội điền trung vị vào cột tiền thiếu rồi báo cáo tổng doanh thu cho kế toán. Vấn đề?
+- [ ] Điền trung vị làm số đơn bị đếm thêm lần nữa
+- [ ] pandas không cho điền trung vị vào cột tiền
+- [x] Tổng chứa số đoán mà người đọc tưởng là thật
+- [ ] Trung vị làm tổng luôn thấp hơn doanh thu thật
+> Điền để phân tích có thể được, nhưng sổ sách phải ghi rõ đơn chưa rõ tiền.
+
+## Lọc `WHERE rn = 1` ngay trong câu có `row_number()` bị lỗi. Vì sao?
+- [x] `WHERE` chạy trước khi hàm cửa sổ được tính
+- [ ] `row_number()` chỉ dùng được cùng `GROUP BY`
+- [ ] `rn` phải được khai báo trước ở mệnh đề `FROM`
+- [ ] Hàm cửa sổ chỉ trả giá trị sau khi `LIMIT`
+> Bọc trong CTE hoặc truy vấn con rồi lọc bên ngoài.
+
+## Pipeline nhận ngày xử lý làm tham số thay vì gọi `now()`. Được gì?
+- [ ] Chạy nhanh hơn vì không phải hỏi giờ hệ thống
+- [ ] Không cần khử trùng khi chạy lại nhiều lần nữa
+- [x] Chạy bù một ngày cũ cho đúng kết quả ngày đó
+- [ ] Tự chuyển dữ liệu về đúng múi giờ Việt Nam
+> Đầu ra chỉ phụ thuộc tham số và dữ liệu. Khử trùng vẫn cần như cũ.
+
+## Báo cáo theo tháng đăng ký: nhóm tháng 6 có `m2` bằng 0 khi dữ liệu dừng ở cuối tháng 6. Sửa?
+- [ ] Lấy `m2` của nhóm trước điền tạm vào ô đó
+- [ ] Giữ 0 vì đúng là chưa ai quay lại cả
+- [ ] Bỏ hẳn nhóm tháng 6 ra khỏi bảng giữ chân
+- [x] Để trống ô của những tháng chưa diễn ra
+> 0% nghĩa là đã hết tháng mà không ai quay lại. Nhóm này vẫn có `m0` để xem.
+
+## Muốn đọc 3 cột từ file 50 cột, 20 GB, trên laptop. Cách hợp lý?
+- [ ] Đọc cả file bằng pandas rồi mới bỏ cột thừa
+- [x] Đổi sang Parquet hoặc đọc bằng DuckDB
+- [ ] Mở bằng Excel rồi xóa các cột không cần
+- [ ] Dựng một cụm máy để chia file ra xử lý
+> Lưu theo cột cho phép chỉ đọc 3 cột. Chưa cần tới cụm máy.
+
+## Đơn commit muộn 20 phút, pipeline lùi mốc 10 phút. Chuyện gì xảy ra và ai phát hiện?
+- [ ] Pipeline báo lỗi vì giờ của đơn cũ hơn mốc
+- [ ] Đơn được lấy ở lần chạy sau nhờ khoảng lùi mốc
+- [x] Đơn bị sót, chỉ đối soát với nguồn mới thấy
+- [ ] Đơn được lấy hai lần rồi upsert khử trùng
+> Khoảng lùi nhỏ hơn độ trễ thì đơn nằm ngoài cửa sổ đọc mãi mãi.
+
+## Biểu đồ đường doanh thu có hai trục tung khác đơn vị để "thấy tương quan". Rủi ro?
+- [x] Chỉnh thang đo là tạo được mối liên hệ tùy ý
+- [ ] Hai đơn vị khác nhau làm thư viện vẽ bị lỗi
+- [ ] Người xem không đọc được hai đường cùng lúc
+- [ ] Biểu đồ đường bắt buộc trục phải bắt đầu từ 0
+> Hai trục co giãn độc lập nên hai đường muốn trùng hay ngược đều được.
+
+## Chỉ số "số bài học được mở" được đặt làm mục tiêu thưởng. Điều dễ xảy ra?
+- [ ] Chỉ số ngừng tăng vì không ai quan tâm tới
+- [x] Người ta mở bài cho đủ số mà không học
+- [ ] Người học học kỹ hơn vì được khuyến khích
+- [ ] Số bài hoàn thành tự tăng theo cùng tỉ lệ
+> Định luật Goodhart. Cần một chỉ số đối trọng, ví dụ tỉ lệ làm đúng bài kiểm tra.

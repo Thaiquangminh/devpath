@@ -141,3 +141,59 @@ title: Test tuần 8: IaC, CI/CD và kiến trúc
 - [ ] 29
 - [ ] 920
 > 115 × 4. 29 là chia cho 4 thay vì nhân.
+
+## Hạ tầng bằng mã nhưng vẫn sửa tay khi gấp. Sau đó nên?
+- [x] Đưa thay đổi về code
+- [ ] Xóa code cho khớp thực tế
+- [ ] Bỏ qua vì đã chạy được
+- [ ] Tắt drift detection
+> Nếu không, lần deploy sau ghi đè.
+
+## Một stack khổng lồ chứa mọi thứ. Nhược điểm chính?
+- [x] Một lỗi ảnh hưởng phạm vi rộng
+- [ ] Không đặt được tag cho tài nguyên bên trong
+- [ ] Không dùng được IAM
+- [ ] Không rollback được gì
+> Tách theo vòng đời.
+
+## Rollback ứng dụng nhanh nhất khi image gắn tag theo commit?
+- [x] Triển khai lại bản trước
+- [ ] Build lại từ mã cũ
+- [ ] Sửa trong container
+- [ ] Khôi phục database
+> Image cũ còn nguyên trong registry.
+
+## RPO gần 0 thì sao lưu mỗi giờ có đủ?
+- [x] Không, cần sao chép liên tục
+- [ ] Có, miễn là việc khôi phục đủ nhanh
+- [ ] Có, nếu mã hóa
+- [ ] Không liên quan tới RPO
+> Mất tối đa bằng khoảng cách giữa hai lần.
+
+## Vì sao yêu cầu phi chức năng cần con số?
+- [x] Để kiểm được thiết kế có đạt
+- [ ] Để tài liệu thiết kế dài và đầy đủ hơn
+- [ ] Để chọn dịch vụ mới nhất
+- [ ] Để khỏi phải đo
+> "Nhanh" không kiểm được.
+
+## Môi trường dev chạy 24/7 nhưng dùng 8 giờ ngày làm việc. Cơ hội?
+- [x] Lên lịch tắt ngoài giờ
+- [ ] Mua cam kết 3 năm
+- [ ] Chuyển sang lớp máy lớn hơn
+- [ ] Thêm một AZ
+> Phần lớn giờ trả tiền là giờ rảnh.
+
+## Muốn biết đội nào tốn tiền nhất. Cần gì trước?
+- [x] Tag nhất quán đã kích hoạt
+- [ ] Một Region riêng mỗi người
+- [ ] Tắt Cost Explorer
+- [ ] Một VPC duy nhất
+> Không gắn tag thì không tách được.
+
+## Đa AZ bảo vệ khỏi gì và không khỏi gì?
+- [x] Mất một AZ, không phải xóa nhầm
+- [ ] Xóa nhầm, không phải mất AZ
+- [ ] Mất Region, không phải mất máy
+- [ ] Mọi loại sự cố
+> Sẵn sàng khác với sao lưu.

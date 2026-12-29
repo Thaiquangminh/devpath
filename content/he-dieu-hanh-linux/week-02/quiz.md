@@ -153,3 +153,131 @@ title: Test tuần 2: Tiến trình, CPU và bộ nhớ
 - [ ] Callback bị chạy hai lần
 
 > Không gọi mã lạ khi đang giữ khóa.
+
+## Container thoát mã 137 và `memory.events` không tăng `oom_kill`. Nghi gì?
+- [x] Bị `SIGKILL` do quá hạn dừng êm
+- [ ] Ứng dụng tự gọi thoát với lỗi
+- [ ] Lệnh khởi động không tìm thấy
+- [ ] Ứng dụng nhận `SIGINT` từ bàn phím
+
+> 137 chỉ nói bị `SIGKILL`; OOM là một trong các nguồn.
+
+## `load average` 12 trên máy 8 lõi, CPU rảnh 70%. Bước tiếp hợp lý?
+- [x] Tìm tiến trình ở trạng thái `D`
+- [ ] Thêm lõi CPU cho máy ngay
+- [ ] Hạ độ ưu tiên của mọi tiến trình khác
+- [ ] Khởi động lại bộ lập lịch
+
+> Load của Linux gồm cả việc chờ I/O không ngắt được.
+
+## Độ trễ p99 xấu đều ở mọi request, `nr_throttled` tăng nhanh. Đổi nào đúng hướng?
+- [x] Nâng giới hạn CPU hoặc giảm số luồng
+- [ ] Thêm RAM cho container đó
+- [ ] Tăng timeout của load balancer phía trước
+- [ ] Đặt `nice 19` cho ứng dụng
+
+> Vấn đề là hạn mức CPU trong chu kỳ.
+
+## `available` còn 100 MB, `si/so` liên tục khác 0. Máy đang làm gì?
+- [x] Đẩy trang qua lại giữa RAM và swap
+- [ ] Dùng RAM dư làm cache đọc file
+- [ ] Chờ mạng gửi xong dữ liệu
+- [ ] Chạy bình thường, chưa có gì đáng lo
+
+> Swap vào ra liên tục là dấu hiệu thiếu bộ nhớ thật.
+
+## Tiến trình cha chết trước con. Con ra sao?
+- [x] Được một tiến trình khác nhận nuôi
+- [ ] Bị kernel giết ngay theo cha
+- [ ] Trở thành zombie vĩnh viễn
+- [ ] Tạm dừng cho tới khi có cha mới gọi
+
+> Init hoặc subreaper nhận con mồ côi và `wait` khi nó chết.
+
+## Vì sao một luồng cho mỗi request không hợp với API chủ yếu chờ I/O tải cao?
+- [x] Luồng nằm chờ vẫn tốn stack và chi phí chuyển
+- [ ] Mỗi luồng chờ I/O chiếm trọn một lõi của CPU
+- [ ] Kernel chỉ cho tối đa 256 luồng
+- [ ] I/O không chạy được trên luồng phụ
+
+> Async trả luồng về pool trong lúc chờ.
+
+## Khi nào một biến đếm dùng `Interlocked` hoặc atomic là đủ?
+- [x] Khi chỉ cần cập nhật đúng một giá trị
+- [ ] Khi phải cập nhật hai trường cùng nhau
+- [ ] Khi cần đọc rồi quyết định ghi sổ
+- [ ] Khi thao tác gọi tới database
+
+> Atomic không bảo vệ được bất biến trải trên nhiều biến.
+
+## `SIGTERM` tới, ứng dụng web nên làm theo thứ tự nào?
+- [x] Ngừng nhận mới, làm nốt việc dở, rồi thoát
+- [ ] Thoát ngay để load balancer chuyển máy
+- [ ] Tiếp tục nhận request mới cho tới khi bị giết
+- [ ] Xóa dữ liệu tạm rồi mới ngừng nghe
+
+> Dừng êm giữ request đang chạy không bị cắt.
+
+## `wait` trả 139 cho một tiến trình. Tra cứu thế nào?
+- [x] 139 − 128 = 11, là `SIGSEGV`
+- [ ] 139 là mã lỗi của ứng dụng
+- [ ] 139 − 128 = 11, là `SIGTERM`
+- [ ] Kernel hết bộ nhớ số 139
+
+> Lỗi truy cập bộ nhớ.
+
+## Cha bỏ qua `SIGCHLD` và không `wait`, con chết. Trên Linux?
+- [x] Con được dọn ngay, không thành zombie
+- [ ] Con thành zombie tới khi cha chết
+- [ ] Cha bị giết theo con
+- [ ] Con tiếp tục chạy nền
+
+> Đặt `SIG_IGN` cho `SIGCHLD` là yêu cầu kernel tự dọn.
+
+## CPU 100% nhưng `sy` 70%. Nghĩa là?
+- [x] Phần lớn thời gian chạy trong kernel
+- [ ] Phần lớn thời gian chờ đĩa trả lời
+- [ ] Phần lớn thời gian bị hypervisor lấy
+- [ ] Phần lớn thời gian chạy ở độ ưu tiên thấp
+
+> Xem system call, ngắt, chuyển ngữ cảnh.
+
+## Container giới hạn 512 MB ghi nhiều file vào `tmpfs`. Điều gì đúng?
+- [x] Dữ liệu `tmpfs` tính vào giới hạn bộ nhớ
+- [ ] `tmpfs` nằm trên đĩa nên không tính
+- [ ] `tmpfs` chỉ tính vào bộ nhớ máy chủ
+- [ ] Ghi vào `tmpfs` không bao giờ lỗi
+
+> `tmpfs` sống trong RAM.
+
+## Một luồng .NET chờ khóa lâu. Nó có tốn CPU không?
+- [x] Gần như không, nó đang ngủ
+- [ ] Có, trọn một lõi
+- [ ] Có, tăng theo thời gian chờ
+- [ ] Chỉ tốn khi máy nhiều lõi
+
+> Chờ kiểu chặn là ngủ; chờ quay vòng mới tốn.
+
+## `SIGINT` và `SIGTERM` khác nhau chủ yếu ở đâu?
+- [x] Nguồn gửi thường gặp: bàn phím hay công cụ dừng
+- [ ] Một cái thì chương trình bắt được, cái kia thì không
+- [ ] Một cái dừng tạm, một cái dừng hẳn
+- [ ] Một cái chỉ root gửi được
+
+> Cả hai đều bắt được.
+
+## Sửa rò rỉ bộ nhớ chưa được, dịch vụ cứ vài ngày chết. Biện pháp tạm hợp lý?
+- [x] Đặt trần và khởi động lại có kiểm soát
+- [ ] Tắt OOM killer trên máy chủ
+- [ ] Thêm swap thật lớn rồi quên đi
+- [ ] Hạ `nice` cho tiến trình
+
+> Giữ dịch vụ sống trong lúc tìm gốc.
+
+## Một biến `bool stop` do luồng khác đặt, vòng lặp không bao giờ thấy. Vì sao?
+- [x] Trình biên dịch có thể giữ giá trị cũ
+- [ ] Hai luồng có bộ nhớ riêng hoàn toàn
+- [ ] Kernel chặn ghi biến giữa luồng
+- [ ] `bool` không dùng được đa luồng
+
+> Dùng `CancellationToken` hoặc `volatile`.

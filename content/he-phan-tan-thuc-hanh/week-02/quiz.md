@@ -153,3 +153,59 @@ title: Test tuần 2: Tin cậy: không mất, không trùng, không kẹt
 - [ ] Khóa dòng saga khi đọc
 
 > Ghi cùng lúc trạng thái và lệnh chờ gửi. Inbox và idempotency key xử lý lệnh **trùng**, không cứu được lệnh chưa bao giờ gửi.
+
+## Muốn hiệu ứng đúng một lần giữa hai service. Công thức thực tế?
+- [x] Gửi ít nhất một lần cộng xử lý idempotent
+- [ ] Bật giao đúng một lần ở broker là đủ
+- [ ] Gửi nhiều nhất một lần cộng ghi log đầy đủ
+- [ ] Dùng transaction của database bên gửi
+> Broker không kiểm soát được hiệu ứng ngoài nó.
+
+## Outbox ở bên gửi và inbox ở bên nhận, mỗi cái chặn lỗi gì?
+- [x] Outbox chặn mất tin, inbox chặn xử lý lặp
+- [ ] Outbox chặn xử lý lặp, inbox chặn mất tin
+- [ ] Cả hai cùng chặn sai thứ tự sự kiện
+- [ ] Outbox chặn tin độc, inbox chặn nghẽn
+> Hai nửa bổ sung nhau, không thay nhau.
+
+## Người dùng bấm "Đặt hàng" hai lần. Cơ chế nào chặn tạo hai đơn?
+- [x] Idempotency key do client sinh cho một thao tác
+- [ ] Outbox ở service đơn hàng
+- [ ] Inbox ở các service phía sau đơn hàng
+- [ ] Retry có backoff ở phía client
+> Hai request là hai thao tác với server trừ khi cùng mang một khóa.
+
+## Saga hoàn tiền xong thì mô hình đọc vẫn hiện "đã thanh toán" vài giây. Xử lý ở giao diện?
+- [x] Hiện đúng trạng thái đang xử lý
+- [ ] Khóa giao diện tới khi mọi service khớp
+- [ ] Đọc thẳng database của mọi service
+- [ ] Ẩn đơn cho tới khi saga kết thúc hẳn
+> Nhất quán cuối cùng là tính chất của thiết kế; giao diện nên nói thật.
+
+## Retry ở client, gateway và service đều 3 lần. Vì sao circuit breaker chưa đủ cứu?
+- [x] Lượng gọi đã bị nhân lên trước khi mạch mở
+- [ ] Circuit breaker không đếm được lỗi hết giờ
+- [ ] Mạch mở làm mọi tầng thử lại nhiều hơn
+- [ ] Breaker chỉ có tác dụng với database
+> Nên thử lại ở một tầng và có ngân sách thử lại.
+
+## Vì sao load shedding nên diễn ra ở đầu chuỗi xử lý?
+- [x] Để chưa tốn tài nguyên cho việc sẽ bỏ
+- [ ] Vì tầng sau không trả được mã 503
+- [ ] Để request bị bỏ được thử lại nhanh hơn
+- [ ] Vì database không biết thời gian chờ
+> Bỏ sau khi đã làm gần xong là phí toàn bộ công đó.
+
+## Timeout 2 giây, phụ thuộc bình thường trả trong 50 ms. Đánh giá?
+- [x] Quá rộng, giữ tài nguyên lâu khi nó treo
+- [ ] Quá chặt, sẽ cắt nhầm nhiều request bình thường
+- [ ] Hợp lý vì timeout càng dài càng an toàn
+- [ ] Không quan trọng nếu đã có retry phía sau
+> Nên dựa trên p99 thực tế cộng biên.
+
+## Bảng inbox dùng chung transaction nhưng việc chính là gọi API ngoài. Còn thiếu gì?
+- [x] Idempotency key gửi cho API đó
+- [ ] Một index trên cột thời gian của inbox
+- [ ] Tăng mức cô lập lên serializable
+- [ ] Ack trước khi gọi API để khỏi lặp
+> Rollback database không thu hồi được lời gọi đã đi.

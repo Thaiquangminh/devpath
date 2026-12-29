@@ -153,3 +153,64 @@ title: Test tuần 2: Async và đồng thời chuyên sâu
 - [ ] Bên gửi biết mục nào bị bỏ
 
 > Giới hạn hàng đợi khiến bên gửi phải chờ, nhờ vậy bộ nhớ ổn định và sự quá tải lộ ra sớm.
+
+## Gọi ba API độc lập, mỗi cái 200 ms. Đoạn này mất bao lâu?
+```csharp
+var a = await GetA();
+var b = await GetB();
+var c = await GetC();
+```
+- [x] Khoảng 600 ms
+- [ ] Khoảng 200 ms
+- [ ] Khoảng 400 ms
+- [ ] Tùy số nhân CPU
+> Mỗi `await` chờ xong mới tới dòng sau. Muốn khoảng 200 ms thì gọi cả ba trước rồi `await Task.WhenAll`.
+
+## `Task.WhenAll` cho 10.000 lời gọi HTTP tới cùng một dịch vụ. Vấn đề chính?
+- [x] Dồn cả 10.000 lời gọi vào cùng lúc
+- [ ] Tạo 10.000 luồng trong thread pool
+- [ ] Chỉ chạy được tuần tự nên rất chậm
+- [ ] Kết quả trả về không đúng thứ tự
+> Không có giới hạn đồng thời nào. Dùng `Parallel.ForEachAsync` với `MaxDegreeOfParallelism`. I/O bất đồng bộ không cần 10.000 luồng, và `WhenAll` giữ đúng thứ tự kết quả.
+
+## Một trong ba tác vụ của `Task.WhenAll` lỗi sau 10 ms, hai cái kia cần 5 giây. `await` trả về khi nào?
+- [x] Sau khoảng 5 giây
+- [ ] Sau 10 ms, hai cái kia bị hủy
+- [ ] Sau 10 ms, hai cái kia chạy tiếp ở nền
+- [ ] Không bao giờ, vì có tác vụ lỗi
+> `WhenAll` chờ **tất cả** xong rồi mới ném lỗi. Muốn dừng sớm thì tự truyền token và hủy khi có lỗi đầu tiên.
+
+## `SemaphoreSlim` được `WaitAsync` rồi việc bên trong ném ngoại lệ, không có `finally`. Hậu quả?
+- [x] Mất dần chỗ, cuối cùng mọi người chờ mãi
+- [ ] Chỗ được trả lại khi hàm kết thúc
+- [ ] Lần `WaitAsync` kế tiếp ném lại ngoại lệ đó
+- [ ] Semaphore tự đặt lại về số ban đầu
+> `SemaphoreSlim` không biết ai đang giữ nên không tự nhả như `lock`. Luôn đặt `Release()` trong `finally`.
+
+## Vì sao trình biên dịch cấm `await` trong khối `lock`?
+- [x] Phần sau có thể chạy ở luồng khác
+- [ ] `lock` chỉ dùng được trong hàm trả `void`
+- [ ] `await` làm khóa tự động bị nhả
+- [ ] Máy trạng thái không lưu được đối tượng khóa
+> `Monitor` gắn với luồng: phải nhả ở đúng luồng đã lấy. Cần chờ bất đồng bộ thì dùng `SemaphoreSlim`.
+
+## Worker trong `BackgroundService` ném ngoại lệ không bắt. Mặc định từ .NET 6, ứng dụng ra sao?
+- [x] Cả ứng dụng dừng lại
+- [ ] Worker được chạy lại tự động
+- [ ] Chỉ worker đó chết, API vẫn chạy
+- [ ] Ngoại lệ hiện ở request kế tiếp
+> `BackgroundServiceExceptionBehavior` mặc định là `StopHost`. Trước .NET 6 thì worker chết âm thầm còn API vẫn chạy.
+
+## Đọc cấu hình đúng một lần dù nhiều luồng cùng hỏi, việc đọc là bất đồng bộ. Dùng?
+- [x] `Lazy<Task<Config>>`
+- [ ] `Lazy<Config>` với `.Result` bên trong
+- [ ] `ConcurrentDictionary.GetOrAdd` với hàm đọc
+- [ ] Biến `volatile` kiểm tra `null` trước khi đọc
+> Mọi luồng nhận cùng một `Task` và cùng `await`. `GetOrAdd` có thể chạy hàm nhiều lần; `.Result` thì chặn luồng. Lưu ý `Task` lỗi cũng bị giữ lại.
+
+## API trả 202 rồi đưa việc vào `Channel`. Triển khai bản mới lúc kênh còn 200 mục. Điều kiện để không mất?
+- [x] Vét xong trước khi hết `ShutdownTimeout`
+- [ ] Kênh phải là loại không giới hạn
+- [ ] Bản mới đọc tiếp kênh của bản cũ
+- [ ] Phải có ít nhất hai worker cùng đọc
+> Kênh nằm trong bộ nhớ của tiến trình cũ, bản mới không thấy. Nếu không chắc vét kịp hoặc việc không được mất thì phải ghi vào nơi bền trước khi trả 202.
