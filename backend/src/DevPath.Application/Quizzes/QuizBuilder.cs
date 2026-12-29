@@ -6,7 +6,7 @@ namespace DevPath.Application.Quizzes;
 /// <summary>Chọn câu và xáo đáp án. Cùng (topic, quiz, lần thi) luôn ra cùng một đề nên server không cần lưu đề.</summary>
 public static class QuizBuilder
 {
-    public const int WeekCount = 20, BigCount = 50, FinalCount = 60;
+    public const int WeekCount = 40, BigCount = 100, FinalCount = 120;
     public const int WeekPass = 70;
     public const int TestOutPass = 80;
 

@@ -114,7 +114,7 @@ Any Markdown may go between the question and the answers: code, data tables, a s
     - [ ] `11`
     > Adding two integers.
 
-A weekly test takes 20 questions, a big test 50, the final 60 (fewer if the pool is smaller).
+A weekly test takes 40 questions, a big test 100, the final 120 (fewer if the pool is smaller).
 
 Answer positions are shuffled when the paper is built. Do not leave an answer empty. Test history and review schedules are tied to a question's **content**, so adding, removing or reordering questions is safe; editing the text (including extra material) makes it a new question and the old results no longer count.
 

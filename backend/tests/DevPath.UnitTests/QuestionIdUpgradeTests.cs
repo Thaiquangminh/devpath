@@ -28,7 +28,7 @@ public class QuestionIdUpgradeTests
         Assert.Equal(quiz.Take(9).Select(q => q.Source.Id).Order(), saved.Keys.Order());
         Assert.Equal(quiz.Skip(6).Select(q => q.Source.Id).Order(), wrong.Order());   // 3 câu sai và 1 câu bỏ trống
         Assert.Contains((topic.Id, "w1-1", topic.Weeks[0].Quiz[0].Id), repository.Renamed);
-        Assert.Equal(120, repository.Renamed.Count);
+        Assert.Equal(100, repository.Renamed.Count);
     }
 
     [Fact]

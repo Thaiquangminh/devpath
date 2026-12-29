@@ -12,15 +12,16 @@ public class QuizBuilderTests
         string.Join("\n", quiz.Select(q => $"{q.Source.Id}:{string.Join("|", q.Options)}:{q.Correct}"));
 
     [Theory]
-    [InlineData("week-2", 20)]
-    [InlineData("big-4", 50)]
-    [InlineData("final", 60)]
+    [InlineData("week-2", 40)]
+    [InlineData("big-4", 100)]
+    [InlineData("final", 120)]
     public void Dung_so_cau_khong_lap_va_lap_lai_duoc(string quizId, int count)
     {
-        var quiz = QuizBuilder.Build(Sample.Topic(), quizId, 1);
+        var topic = Sample.Topic(questions: 44);
+        var quiz = QuizBuilder.Build(topic, quizId, 1);
         Assert.Equal(count, quiz.Count);
         Assert.Equal(count, quiz.Select(q => q.Source.Id).Distinct().Count());
-        Assert.Equal(Print(quiz), Print(QuizBuilder.Build(Sample.Topic(), quizId, 1)));
+        Assert.Equal(Print(quiz), Print(QuizBuilder.Build(Sample.Topic(questions: 44), quizId, 1)));
     }
 
     [Fact]

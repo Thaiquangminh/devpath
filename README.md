@@ -103,9 +103,9 @@ The web app already works well on phones (bottom navigation) and can be installe
 ## Study rules
 - A day is complete when both **Lý thuyết** (Theory) and **Thực hành** (Practice) are ticked. Until then later lessons are locked (enforced by the server, not just hidden).
 - Lessons with a **daily quiz** show it below the lesson, graded, pass at 70%, unlimited retries. It is not required to unlock the next lesson; wrong answers go into review.
-- After 7 days comes the **weekly test**: 20 questions, pass at 70%.
-- Every 4 weeks there is a **big test**: 50 mixed questions, pass at 70%, plus self-graded practical work with model answers.
-- After week 26 there is the **final test**: 60 questions.
+- After 7 days comes the **weekly test**: 40 questions, pass at 70%.
+- Every 4 weeks there is a **big test**: 100 mixed questions, pass at 70%, plus self-graded practical work with model answers.
+- After week 26 there is the **final test**: 120 questions.
 - **Test out**: if you already know the material, take the current week's test; 80% or more marks the whole week complete.
 
 ## Documentation

@@ -7,7 +7,7 @@ public static class Sample
 {
     public const string TopicId = "demo";
 
-    public static Topic Topic(int weeks = 5, int daysPerWeek = 2, int questions = 24, string exercise = "Đề bài") =>
+    public static Topic Topic(int weeks = 5, int daysPerWeek = 2, int questions = 20, string exercise = "Đề bài") =>
         new(TopicId, "Chủ đề mẫu", "", 1, "ready", Enumerable.Range(1, weeks).Select(w =>
             new Week(w, $"Tuần {w}", "", Enumerable.Range(1, daysPerWeek).Select(d => Day((w - 1) * daysPerWeek + d, exercise)).ToList(),
                 Enumerable.Range(1, questions).Select(i => Question(w, i)).ToList(), null)).ToList());
@@ -22,7 +22,7 @@ public static class Sample
         $"## Câu {i} ngày {day}?\n\n```csharp\n## không phải câu mới {i}\n- [x] không phải đáp án\n```\n\n- [ ] Sai A\n- [x] Đúng của ngày {i}\n- [ ] Sai B\n> Vì thế\n"));
 
     /// <summary>Chủ đề mẫu ở dạng file, để nạp qua ContentSeeder như thật.</summary>
-    public static Dictionary<string, string> Files(int weeks = 5, int daysPerWeek = 2, int questions = 24)
+    public static Dictionary<string, string> Files(int weeks = 5, int daysPerWeek = 2, int questions = 20)
     {
         var files = new Dictionary<string, string> { ["topic.md"] = "---\ntitle: Chủ đề mẫu\norder: 1\nstatus: ready\n---\n" };
         foreach (var w in Topic(weeks, daysPerWeek, questions).Weeks)

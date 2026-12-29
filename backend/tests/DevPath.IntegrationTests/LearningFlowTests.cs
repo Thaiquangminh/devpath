@@ -58,9 +58,9 @@ public class LearningFlowTests(ApiFixture api)
         var user = await api.RegisterAsync();
         for (var w = 1; w <= 4; w++) Assert.True((bool)(await user.TakeQuiz($"week-{w}", 16))["passed"]!);
         Assert.Equal(HttpStatusCode.Forbidden, await user.Status(HttpMethod.Get, $"{T}/days/9"));
-        Assert.Equal(50, (int)(await user.TakeQuiz("big-4", 35))["total"]!);
+        Assert.Equal(80, (int)(await user.TakeQuiz("big-4", 56))["total"]!);
         await user.TakeQuiz("week-5", 16);
-        Assert.True((bool)(await user.TakeQuiz("final", 42))["passed"]!);
+        Assert.True((bool)(await user.TakeQuiz("final", 70))["passed"]!);
         Assert.All((await user.Get(T))["weeks"]!.AsArray().SelectMany(w => w!["nodes"]!.AsArray()), n => Assert.Equal("done", (string)n!["status"]!));
     }
 
