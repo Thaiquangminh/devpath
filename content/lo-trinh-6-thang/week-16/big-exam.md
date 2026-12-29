@@ -111,6 +111,8 @@ UPDATE cats SET public_id = gen_random_uuid() WHERE id > $1 AND id <= $2 AND pub
 CREATE UNIQUE INDEX CONCURRENTLY ux_cats_public ON cats (public_id);     -- ngoài transaction
 ALTER TABLE cats ADD CONSTRAINT public_id_nn CHECK (public_id IS NOT NULL) NOT VALID;
 ALTER TABLE cats VALIDATE CONSTRAINT public_id_nn;
+ALTER TABLE cats ALTER COLUMN public_id SET NOT NULL;                    -- dùng lại kết quả đã kiểm tra
+ALTER TABLE cats DROP CONSTRAINT public_id_nn;
 -- theo lô: UPDATE cats SET city = trim(city) WHERE id > $1 AND id <= $2 AND city <> trim(city);
 -- đổi tên: thêm title, ghi cả hai, chép, chuyển đọc, để lần phát hành sau mới xóa name
 ```

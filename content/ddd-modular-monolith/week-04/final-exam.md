@@ -17,7 +17,7 @@ Thời gian 90 phút.
 8. Sau khi bản mới phát sự kiện thêm trường, một người nghe cũ bắt đầu lỗi. Nêu nguyên nhân có thể và quy tắc đổi hợp đồng.
 
 <!-- answer -->
-Tự chấm 18 điểm, mỗi câu 3 điểm, đạt từ 13.
+Mỗi câu 3 điểm. Phần chính 18 điểm, đạt từ 13; làm cả phần mở rộng thì tính 24 điểm, đạt từ 17.
 1. Cốt lõi: đặt lịch hoặc bệnh án (có lập luận). Chung: hóa đơn, nhắc tin. Có sự kiện `AppointmentCompleted` từ Lịch hẹn sang Hóa đơn.
 2. Phí hủy: phương thức của aggregate (so giờ được truyền vào). Không trùng giờ: trải trên nhiều lịch nên dùng ràng buộc database. Trễ 3 lần: domain service hoặc dữ liệu tóm tắt về khách, nạp trước rồi truyền vào.
 3. Không setter công khai, `now` là tham số, phát `AppointmentCancelled` kèm mức phí, gọi hủy hai lần không phát hai sự kiện.
@@ -29,4 +29,3 @@ Tự chấm 18 điểm, mỗi câu 3 điểm, đạt từ 13.
 
 7. Lịch hẹn ghi outbox trong transaction, Hóa đơn nhận sau và chống trùng bằng inbox; không gọi đồng bộ trên đường đặt lịch; cảnh báo khi hàng tồn quá ngưỡng. (3 điểm)
 8. Người nghe từ chối trường lạ, hoặc trường cũ bị đổi nghĩa. Chỉ thêm trường tùy chọn, người nghe bỏ qua trường không biết; thay đổi phá vỡ thì phát hành phiên bản mới chạy song song. (3 điểm)
-Cả đề tính 24 điểm, đạt từ 17.

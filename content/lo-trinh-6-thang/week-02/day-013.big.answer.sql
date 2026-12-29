@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_013_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: So sánh hai kiểu phân trang trên lab.orders (khoảng 1.5 triệu dòng ở scale lớn). Ghi lại Execution Time và số dòng bị đọc.
 -- =====================================================================

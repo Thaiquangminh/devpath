@@ -15,7 +15,7 @@ Thời gian gợi ý: 100 phút. Không xem lại bài.
 **Phần B. Đọc số liệu (20 phút)**
 
 5. Hàng đợi ảnh: việc tới 60 cái/giây trong 10 phút, mỗi worker làm 5 cái/giây, có 8 worker. a) Tồn đọng lúc hết đợt? b) Mất bao lâu nữa thì hết? c) Cần bao nhiêu worker để không tồn đọng?
-6. Sau một tuần: bảng `orders` có 100.000 đơn mới, bảng khử trùng của consumer có 99.940 dòng, tổng số lần nhận message là 103.100. a) Có bao nhiêu lần giao trùng? b) 60 đơn thiếu có thể đang ở đâu? Nêu ba chỗ và cách kiểm tra. c) 3.100 lần trùng có phải là bug không?
+6. Sau một tuần: bảng `orders` có 100.000 đơn mới, bảng khử trùng của consumer có 99.940 dòng, tổng số lần nhận message là 103.100. a) Có bao nhiêu lần giao trùng? b) 60 đơn thiếu có thể đang ở đâu? Nêu ba chỗ và cách kiểm tra. c) Giao trùng như vậy có phải là bug không?
 7. `/login` băm mật khẩu tốn 93 ms CPU, máy có 4 lõi. a) Tối đa bao nhiêu lần đăng nhập mỗi giây? b) Điều này nói gì về giới hạn tốc độ?
 
 **Phần C. Đọc code (30 phút)**
@@ -103,6 +103,8 @@ return ApproveResult.Ok;
 ```sql
 CREATE UNIQUE INDEX one_approved ON applications (cat_id) WHERE status = 'approved';
 ```
+
+   Index này chặn hai đơn của một mèo, không chặn hai lần duyệt **cùng một đơn** bấm cùng lúc (hai event, hai dòng audit). Thêm concurrency token (`xmin`) cho đơn và trả 409 khi `DbUpdateConcurrencyException`.
 
 10. Cộng điểm chỉ khi ghi dấu thành công:
 

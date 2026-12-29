@@ -1,63 +1,63 @@
-# Ứng dụng điện thoại (iOS và Android)
+# Mobile app (iOS and Android)
 
-Có ba mức, từ dễ đến khó. Với việc tự học cá nhân, mức 1 hoặc 2 là đủ.
+Three levels, easiest first. For personal study, level 1 or 2 is enough.
 
-## Mức 1: Cài web như app (PWA), không tốn gì
-Mở trang Miu đã deploy bằng điện thoại.
-- iPhone (Safari): Chia sẻ > Thêm vào MH chính.
-- Android (Chrome): menu ⋮ > Cài đặt ứng dụng.
+## Level 1: install the web app (PWA), free
+Open the deployed Miu site on your phone.
+- iPhone (Safari): Share > Add to Home Screen.
+- Android (Chrome): menu ⋮ > Install app.
 
-App mở toàn màn hình, có icon riêng, dùng thanh điều hướng đáy. Cần web đã deploy qua HTTPS.
+It opens full screen with its own icon and bottom navigation. The site must be deployed over HTTPS.
 
-## Mức 2: App thật bằng Capacitor, tự cài lên máy mình
-Capacitor bọc trang web đã deploy trong một vỏ native. Code React giữ nguyên, nên sửa web là app cập nhật theo, không phải gửi lại bản mới. Cấu hình ở `frontend/capacitor.config.js`.
+## Level 2: a real app with Capacitor, installed on your own device
+Capacitor wraps the deployed site in a native shell. The React code is unchanged, so updating the site updates the app without releasing a new version. Configuration is in `frontend/capacitor.config.js`.
 
-Cần: web đã deploy qua HTTPS (ví dụ `https://devpath.example.com`), Node 20 trở lên. iOS cần máy Mac có Xcode; Android cần Android Studio.
+You need: the site deployed over HTTPS (e.g. `https://devpath.example.com`), Node 20 or later. iOS needs a Mac with Xcode; Android needs Android Studio.
 
     cd frontend
     npm install
-    export MIU_URL=https://miu.example.com      # tên cũ DEVPATH_URL vẫn dùng được
-    npx cap add ios        # chỉ làm một lần, cần Mac, Xcode và CocoaPods
-    npx cap add android    # chỉ làm một lần
-    npm run cap:assets     # tạo icon và màn hình chờ từ frontend/resources
-    npm run cap:sync       # mỗi khi đổi MIU_URL hoặc cập nhật plugin
-    npm run cap:ios        # mở Xcode: chọn máy, bấm Run
-    npm run cap:android    # mở Android Studio: bấm Run
+    export MIU_URL=https://miu.example.com      # the old name DEVPATH_URL still works
+    npx cap add ios        # once; needs Mac, Xcode and CocoaPods
+    npx cap add android    # once
+    npm run cap:assets     # build icons and splash screens from frontend/resources
+    npm run cap:sync       # whenever MIU_URL changes or plugins are updated
+    npm run cap:ios        # open Xcode: pick a device, press Run
+    npm run cap:android    # open Android Studio: press Run
 
-Thử trên máy thật:
-- **iPhone**: Xcode > Signing & Capabilities, chọn Team (Apple ID miễn phí cũng được, nhưng bản cài hết hạn sau 7 ngày). Cắm cáp, chọn máy, Run.
-- **Android**: bật Tùy chọn nhà phát triển > Gỡ lỗi USB, cắm cáp, Run. Hoặc Build > Build APK rồi chép file .apk sang máy để cài.
+On a real device:
+- **iPhone**: Xcode > Signing & Capabilities, choose a Team (a free Apple ID works, but the install expires after 7 days). Connect the cable, pick the device, Run.
+- **Android**: enable Developer options > USB debugging, connect, Run. Or Build > Build APK and copy the .apk to the phone.
 
-Thử với server trên máy tính trong cùng Wi-Fi: đặt `MIU_URL=http://<IP máy tính>:5173` (cần chạy `npm run dev -- --host`). Cấu hình tự bật cleartext cho địa chỉ http. Chỉ để thử, đừng dùng khi deploy thật vì mật khẩu đi qua mạng không mã hóa.
+To test against a server on your computer over the same Wi-Fi: set `MIU_URL=http://<computer IP>:5173` (run `npm run dev -- --host`). The config enables cleartext for http addresses. For testing only; never deploy this way, since passwords travel unencrypted.
 
-## Mức 3: Đưa lên App Store / Google Play
-Phần code không khó. Phần tốn công là tài khoản, ký, và chờ duyệt.
+## Level 3: publish on the App Store / Google Play
+The code is easy. The work is accounts, signing and review.
 
 | | iOS (App Store) | Android (Google Play) |
 |---|---|---|
-| Tài khoản | Apple Developer Program, **99 USD/năm** | Google Play Console, **25 USD một lần** |
-| Ký app | Xcode tự quản lý chứng chỉ (Automatic signing) | Tạo keystore, **giữ file này cẩn thận**: mất thì không cập nhật được app |
+| Account | Apple Developer Program, **99 USD/year** | Google Play Console, **25 USD once** |
+| Signing | Xcode manages certificates (Automatic signing) | Create a keystore, **keep it safe**: losing it means no more updates |
 | Build | Xcode > Product > Archive > Distribute App | Android Studio > Build > Generate Signed Bundle (.aab) |
-| Thử nghiệm kín | **TestFlight**: mời tối đa 100 người bằng email, không cần duyệt đầy đủ | **Internal testing**: mời bằng email, có sau vài phút |
-| Duyệt | Thường 1–2 ngày, có thể bị từ chối | Vài ngày với tài khoản mới; tài khoản cá nhân mới phải thử nghiệm kín với ít nhất 12 người trong 14 ngày trước khi phát hành công khai |
-| Cần chuẩn bị | Ảnh chụp màn hình, mô tả, chính sách quyền riêng tư (URL), icon 1024×1024 | Tương tự, thêm form khai báo dữ liệu và độ tuổi |
+| Closed testing | **TestFlight**: invite up to 100 people by email, no full review | **Internal testing**: invite by email, ready in minutes |
+| Review | Usually 1–2 days, may be rejected | A few days for new accounts; new personal accounts must run closed testing with at least 12 people for 14 days before going public |
+| Prepare | Screenshots, description, privacy policy (URL), 1024×1024 icon | Similar, plus data safety and age forms |
 
-Lưu ý:
-- **Apple có thể từ chối app chỉ là trang web đóng gói** (điều khoản 4.2: chức năng tối thiểu). Dùng TestFlight cho bạn bè hoặc nhóm nhỏ thì thường ổn. Nếu muốn công khai, nên bổ sung chức năng native (thông báo nhắc học hằng ngày, lưu offline) hoặc giải thích rõ giá trị của app khi nộp.
-- Có đăng ký tài khoản và dữ liệu người dùng, nên cần **chính sách quyền riêng tư** công khai và nút **xóa tài khoản** trong app (đã có ở Cài đặt; cả hai store đều yêu cầu).
-- Đổi `appId` (`com.miuhoc.app`) thành id của bạn (ví dụ `com.tenban.miu`) **trước** khi `cap add`: sau khi lên store thì không đổi được.
-- Tăng số phiên bản (`versionCode` Android, `CFBundleVersion` iOS) cho mỗi lần gửi bản mới.
+Notes:
+- **Apple may reject an app that is just a wrapped website** (guideline 4.2: minimum functionality). TestFlight for friends or a small group is usually fine. For public release, add native features (daily study reminders, offline storage) or explain the app's value when submitting.
+- With accounts and user data you need a public **privacy policy** and an in-app **delete account** button (already in Settings; both stores require it).
+- Change `appId` (`com.miuhoc.app`) to your own (e.g. `com.yourname.miu`) **before** `cap add`: it cannot change after publishing.
+- Increase the version number (`versionCode` on Android, `CFBundleVersion` on iOS) for every release.
 
-## Việc server phải làm trước
-App chỉ là cái vỏ, nên server phải chạy được trên internet:
-1. Backend C# (có `Dockerfile`) lên Render, Railway hoặc Fly.io; PostgreSQL lên Neon hoặc Supabase. Đặt `ConnectionStrings__Default` và (nếu muốn trợ lý Claude) `Anthropic__ApiKey`.
-2. Backend đã phục vụ luôn giao diện React (thư mục `wwwroot`), nên **chỉ cần một địa chỉ** cho cả web và API. Đó cũng là `MIU_URL`, và cookie đăng nhập hoạt động bình thường vì cùng một địa chỉ.
-3. Bắt buộc HTTPS.
+## What the server needs first
+The app is only a shell, so the server must run on the internet:
+1. Deploy the C# backend (there is a `Dockerfile`) to Render, Railway or Fly.io, and PostgreSQL to Neon or Supabase. Set `ConnectionStrings__Default` and (for the Claude assistant) `Anthropic__ApiKey`.
+2. The backend already serves the React UI (`wwwroot`), so **one address** covers web and API. That is also `MIU_URL`, and the login cookie works normally because the origin is the same.
+3. HTTPS is required.
 
-Chạy app trên Netlify (chỉ phần giao diện) thì cần thêm cấu hình CORS và cookie chéo trang; cách đơn giản hơn là deploy cả khối lên một nơi như trên.
+Hosting only the UI on Netlify would need CORS and cross-site cookie setup; deploying everything together as above is simpler.
 
-## Tên và biểu tượng
+## Name and icon
 
-Tên app là **Miu**, mã ứng dụng `com.miuhoc.app` (đặt trong `frontend/capacitor.config.js`). Nếu đã chạy `npx cap add ios/android` với mã cũ `com.devpath.app`, xóa thư mục `ios/` hoặc `android/` rồi chạy lại `npx cap add` để nhận mã mới (khi đã lên cửa hàng thì không được đổi mã nữa). Icon và màn chờ (hình Miu) ở `frontend/resources/`; chạy `npm run cap:assets` để sinh đủ kích thước cho iOS và Android.
+The app name is **Miu**, app id `com.miuhoc.app` (set in `frontend/capacitor.config.js`). If you already ran `npx cap add ios/android` with the old id `com.devpath.app`, delete `ios/` or `android/` and run `npx cap add` again (once on a store the id cannot change). Icons and splash screens (Miu) are in `frontend/resources/`; run `npm run cap:assets` to generate all sizes.
 
-Luyện nói: nhận giọng nói không chạy trong WebView của iOS. Trên iPhone, mở bản web bằng Safari (hoặc thêm vào màn hình chính) khi muốn dùng Đọc to, Nói theo và Nói chuyện với AI bằng micro.
+Speaking practice: speech recognition does not work in the iOS WebView. On iPhone, open the web version in Safari (or add it to the home screen) to use Read aloud, Shadowing and Talk with AI with the microphone.

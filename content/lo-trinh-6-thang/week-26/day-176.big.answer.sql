@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_176_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Hẹn giờ 90 phút, tự trả lời trước rồi mới xem đáp án. Mỗi câu "giải thích" hãy nói thành lời như khi phỏng vấn. Làm trên bản sao lab.
 -- =====================================================================

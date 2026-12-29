@@ -26,10 +26,13 @@ Tự chấm, mỗi mục 1 điểm, đạt khi từ 8 điểm:
 4. Task definition cố định tag theo commit; service 2 task trên 2 AZ; health check `/health`; rolling cộng circuit breaker (hoặc blue/green); rollback bằng task definition bản trước.
 5. Chi phí: Budget và cảnh báo, gắn tag chi phí, endpoint thay NAT khi hợp lý, tắt môi trường dev ngoài giờ. Truy vết: CloudTrail đa Region lưu ở tài khoản log riêng, IAM Identity Center thay cho khóa dài hạn.
 6. Mất một AZ thì task ở AZ còn lại tiếp tục phục vụ qua ALB; ECS tạo task thay thế ở AZ khả dụng; cần đủ dư tải (mỗi AZ chịu được toàn bộ lưu lượng) và CSDL có Multi-AZ.
-7. Trả lời được vì sao không dùng root, không để khóa trong mã.
-8. Có kế hoạch dọn dẹp tài nguyên thử nghiệm (NAT, ALB, EIP).
-9. Nêu được lý do chọn ECS thay vì EKS.
-10. Nêu được rủi ro chưa xử lý (ví dụ chưa có WAF, chưa sao lưu) và kế hoạch.
+
+Bốn điểm còn lại chấm trên toàn bài, mỗi ý 1 điểm:
+
+- Trả lời được vì sao không dùng root, không để khóa trong mã.
+- Có kế hoạch dọn dẹp tài nguyên thử nghiệm (NAT, ALB, EIP).
+- Nêu được lý do chọn ECS thay vì EKS.
+- Nêu được rủi ro chưa xử lý (ví dụ chưa có WAF, chưa sao lưu) và kế hoạch.
 
 **Phần mở rộng**
 

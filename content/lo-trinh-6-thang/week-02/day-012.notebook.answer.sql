@@ -166,7 +166,7 @@ RESET work_mem;
 -- Q1. Vòng ngoài trả NHIỀU dòng VÀ vòng trong KHÔNG có index (mỗi lần lặp đọc cả bảng): tổng công việc = số dòng ngoài x kích
 --     thước bảng trong. Cũng tệ khi planner đoán sai vòng ngoài chỉ vài dòng (11.5).
 -- Q2. Không dùng được cho điều kiện không phải bằng (<, >, BETWEEN, LIKE). Bảng băm chỉ tra được giá trị chính xác, không tra
---     được khoảng. Những trường hợp đó phải Nested Loop hoặc Merge Join (Merge cũng chỉ hợp với phép so sánh có thứ tự).
+--     được khoảng. Những trường hợp đó phải dùng Nested Loop (trong PostgreSQL, Merge Join cũng cần điều kiện bằng).
 -- Q3. Bảng nhỏ hơn (sau khi lọc) được băm vào RAM. Chọn sai (bảng lớn làm build) thì bảng băm to, tràn work_mem, Batches > 1.
 --     Ước lượng số dòng sai (Ngày 011) có thể khiến planner băm nhầm bảng lớn.
 -- Q4. FOREIGN KEY chỉ đảm bảo tính đúng đắn dữ liệu (không cho giá trị mồ côi), không tự tạo index cho cột con. Bạn cần tự

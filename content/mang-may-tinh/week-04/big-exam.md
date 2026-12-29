@@ -10,6 +10,8 @@ Thời gian 90 phút. Viết câu trả lời, vẽ sơ đồ khi cần.
 4. Ứng dụng gọi API đối tác qua NAT Gateway. Giờ cao điểm lỗi `Cannot assign requested address` hoặc hết giờ khi mở kết nối. Chẩn đoán và sửa.
 5. Bạn phải chuyển `api.cathub.vn` sang nhà cung cấp khác, không gián đoạn. Viết kế hoạch theo giờ.
 
+**Phần mở rộng**
+
 6. Sau khi thêm VPN về văn phòng, một số máy văn phòng không vào được ứng dụng trong VPC `10.0.0.0/16`. Văn phòng dùng `10.0.0.0/24`. Giải thích và nêu hai cách xử lý.
 7. Trang tải ảnh lớn lên bị lỗi `413` ở một số người, `504` ở người khác. Phân biệt hai lỗi và nơi sửa.
 
@@ -20,6 +22,8 @@ Tự chấm 20 điểm, mỗi câu 4 điểm, đạt từ 14.
 3. Lần đầu: DNS, 1 RTT TCP, 1 RTT TLS 1.3, 1 RTT request, tức 3 RTT cộng DNS và thời gian server. Lần hai: DNS còn cache, kết nối còn mở, chỉ 1 RTT; nếu có `Cache-Control` còn hiệu lực thì 0. Có nêu ARP và gateway thì cộng điểm.
 4. Cạn cổng nguồn do mở kết nối mới liên tục. Kiểm tra số `TIME_WAIT` (`ss -s`) và chỉ số `ErrorPortAllocation` của NAT Gateway. Sửa: dùng lại kết nối (`IHttpClientFactory`), bật keepalive, HTTP/2; thêm IP cho NAT Gateway là tạm.
 5. Có: hạ TTL trước ít nhất một TTL cũ, kiểm tra bằng `--resolve`, chứng chỉ sẵn ở nơi mới, chạy song song, đồng bộ dữ liệu, tiêu chí và cách quay lui, giữ nơi cũ nhiều ngày, theo dõi lưu lượng còn sót.
+
+**Phần mở rộng**
 
 6. Hai dải chồng nhau nên bảng định tuyến chọn sai đường. Đánh lại dải một bên, hoặc NAT dải văn phòng qua một dải không trùng khi đi qua VPN.
 7. `413`: thân request vượt giới hạn của proxy hoặc ứng dụng (ví dụ `client_max_body_size`). `504`: proxy chờ phía sau quá lâu. Tốt nhất là cho tải thẳng lên kho đối tượng bằng URL ký sẵn.

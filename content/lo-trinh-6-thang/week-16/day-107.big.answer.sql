@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_107_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Làm trên schema lab với bảng meo ~200 nghìn dòng. Mỗi bài ghi rõ: khóa nào được giữ, bao lâu, và cách rollback.
 -- =====================================================================
@@ -262,8 +262,8 @@ SELECT m.id, m.chu_id FROM meo m LEFT JOIN chu c ON c.id = m.chu_id WHERE m.chu_
 
 -- Bài 7.1
 -- Viết quy trình deploy có migration an toàn cho CatHub (đổi tên cột cats.name → cats.display_name): liệt kê từng lần deploy (D1, D2, D3), SQL của mỗi lần, và điểm kiểm tra.
-SELECT * FROM (VALUES ('D1 (expand)','ADD COLUMN display_name; trigger đồng bộ; backfill theo lô','Kiểm: không còn dòng NULL'),('D2 (migrate)','App đọc display_name, vẫn ghi cả hai cột','Kiểm: log không còn đọc cột cũ'),('D3 (contract)','Bỏ trigger, DROP COLUMN name','Có snapshot trước khi chạy')) t(lan, viec, kiem_tra);
--- Giải thích: Mỗi lần deploy đều có thể rollback bằng app phiên bản trước, trừ D3.
+SELECT * FROM (VALUES ('D1 (expand)','ADD COLUMN display_name; trigger đồng bộ; backfill theo lô','Kiểm: không còn dòng NULL'),('D2 (migrate)','App đọc display_name, vẫn ghi cả hai cột','Kiểm: log không còn đọc cột cũ'),('D3 (contract)','Bỏ trigger, bỏ NOT NULL của name (nếu có), deploy app chỉ dùng display_name; chờ một chu kỳ phát hành rồi mới DROP COLUMN name','Kiểm: không bản app nào còn đọc/ghi name; có snapshot trước khi xóa')) t(lan, viec, kiem_tra);
+-- Giải thích: Còn cột name thì còn lùi được bằng code (sau D3, dữ liệu mới không có trong name). Đã DROP COLUMN thì không lùi được.
 
 -- GHI CHÚ PHẦN 7:
 --   (Tham khảo phần Giải thích ở từng bài phía trên.)

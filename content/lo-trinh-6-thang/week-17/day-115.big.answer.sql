@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_115_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Thiết kế tầng DB của endpoint tạo đơn an toàn khi client retry. Làm trong schema lab; bài hai phiên ghi bằng comment.
 -- =====================================================================
@@ -245,9 +245,11 @@ INSERT INTO idem (user_id, khoa, hash_yeu_cau) VALUES (1, 'sua-1', 'h') ON CONFL
 -- Bài 7.1
 -- Thiết kế endpoint POST /adoptions của CatHub: header Idempotency-Key, bảng, truy vấn xử lý, các mã HTTP, thời gian giữ khóa. Viết DDL + SQL chính.
 CREATE TABLE adoption (id bigserial PRIMARY KEY, user_id int NOT NULL, cat_id int NOT NULL UNIQUE);
+BEGIN;
 WITH k AS (INSERT INTO idem (user_id, khoa, hash_yeu_cau) VALUES (11, 'adopt-1', 'h') ON CONFLICT DO NOTHING RETURNING 1)
 INSERT INTO adoption (user_id, cat_id) SELECT 11, 1 FROM k RETURNING id;
 UPDATE idem SET trang_thai = 'xong', phan_hoi = '{"status":201}' WHERE user_id = 11 AND khoa = 'adopt-1';
+COMMIT;
 SELECT * FROM idem WHERE user_id = 11;
 -- Giải thích: UNIQUE(cat_id) là lưới an toàn nghiệp vụ; khóa idempotency chặn trùng do retry.
 

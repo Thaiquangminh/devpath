@@ -12,7 +12,7 @@
 --
 -- Chạy trên PostgreSQL, database "tpch" (cần bảng orders 1.500.000 dòng và bảng customer).
 -- KHÔNG chạy trên DuckDB.
--- Đáp án: ngay-011-013-dap-an.sql (làm xong rồi mới mở).
+-- Đáp án: nút “Đáp án” của bài lab này (làm xong rồi mới mở).
 --
 -- CÁCH LÀM (giống Ngày 008–010)
 --   1. Mở SQL Editor gắn vào PostgreSQL, database tpch. Chạy từng câu bằng Ctrl+Enter.

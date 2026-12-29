@@ -10,7 +10,7 @@
 --
 -- Chạy trên PostgreSQL, database "tpch" (8 bảng TPC-H đã nạp xong, orders = 1.500.000 dòng).
 -- KHÔNG chạy trên DuckDB: bài này nói về cách PostgreSQL thực thi truy vấn.
--- Đáp án: ngay-008-010-dap-an.sql (làm xong rồi mới mở).
+-- Đáp án: nút “Đáp án” của bài lab này (làm xong rồi mới mở).
 --
 -- CÁCH LÀM
 --   1. Mở 1 SQL Editor gắn vào kết nối PostgreSQL, database tpch. Chạy từng câu bằng Ctrl+Enter.

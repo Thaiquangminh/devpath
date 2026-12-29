@@ -1,3 +1,3 @@
 # AGENTS.md
 
-Bản đồ dự án cho AI nằm ở [CLAUDE.md](CLAUDE.md). Đọc file đó trước khi mở code.
+The project map for AI agents is in [CLAUDE.md](CLAUDE.md). Read it before opening any code.

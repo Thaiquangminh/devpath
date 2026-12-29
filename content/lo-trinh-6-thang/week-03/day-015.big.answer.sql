@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_015_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Làm trong schema lab với bảng tai_khoan (số dư). Mọi bài đều chạy được trong MỘT phiên psql.
 -- =====================================================================
@@ -105,6 +105,12 @@ BEGIN;
 SELECT now() = statement_timestamp() AS trong_tx_cung_cau;
 SELECT pg_sleep(0.1);
 SELECT now() = statement_timestamp() AS trong_tx_sau_cho;
+COMMIT;
+SELECT txid_current() AS ngoai_tx_lan_1;
+SELECT txid_current() AS ngoai_tx_lan_2;   -- khác số: mỗi câu là một transaction
+BEGIN;
+SELECT txid_current() AS txid, xact_start FROM pg_stat_activity WHERE pid = pg_backend_pid();
+SELECT txid_current() AS txid, xact_start FROM pg_stat_activity WHERE pid = pg_backend_pid();   -- giống hệt câu trên
 COMMIT;
 -- Giải thích: now() trả thời điểm bắt đầu transaction, không đổi trong transaction.
 

@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_008_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Làm trên bản sao lab.orders / lab.customer / lab.lineitem để không ảnh hưởng bảng gốc. Mỗi bài EXPLAIN: ghi lại loại scan, cost, số dòng ước lượng.
 -- =====================================================================

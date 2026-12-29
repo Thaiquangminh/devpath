@@ -1,131 +1,131 @@
-# Cấu trúc và cách hoạt động
+# Structure and how it works
 
-Bảng "muốn sửa X thì mở file nào" nằm ở [CLAUDE.md](../CLAUDE.md). File này giải thích các phần ghép với nhau thế nào.
+The "to change X, open which file" table is in [CLAUDE.md](../CLAUDE.md). This file explains how the parts fit together.
 
-## Thư mục
+## Folders
 
-    backend/                      Clean Architecture, một solution DevPath.sln
-      src/DevPath.Domain/         kiểu dữ liệu của bài toán, không phụ thuộc gì
-      src/DevPath.Application/    nghiệp vụ, mỗi mảng một thư mục (kèm Request/ và Response/)
-        Abstractions/             interface mà nghiệp vụ cần: Persistence (repository), Content, Ai
-        Common/Exceptions/        lỗi nghiệp vụ
-      src/DevPath.Infrastructure/ phần chạm bên ngoài, cài đặt các interface ở trên
-        Persistence/              tạo bảng, repository SQL (Npgsql, không EF)
-        Content/                  bài học và nội dung tiếng Anh giữ trong bộ nhớ
-        Ai/                       gọi Claude, Gemini
-      src/DevPath.Api/            Program.cs, controller, cookie, header bảo mật, lỗi → mã HTTP; phục vụ luôn bản build của web
-      tests/DevPath.UnitTests/    luật và cách tính điểm, dữ liệu trong bộ nhớ
-      tests/DevPath.IntegrationTests/  gọi API thật với PostgreSQL tạm; RegressionTests = các lỗi cũ đã sửa
-      tests/Shared/               dữ liệu mẫu dùng chung cho hai bộ test
-    frontend/src/                 chia theo tính năng
-      app/                        khung, menu, route
-      features/tech/<tính năng>/  trang và phần riêng của môn Lập trình
-      features/english/<tính năng>/   môn Tiếng Anh
-      features/shared/<tính năng>/    dùng cho cả hai môn: đăng nhập, tìm kiếm, cài đặt, học hôm nay, đồng hồ tập trung
-      api/                        kiểu dữ liệu và lệnh gọi server, mỗi mảng một file
-      components/                 giao diện dùng chung (ui, miu, effects, charts…)
-      hooks/, lib/, utils/        hook dùng chung; hạ tầng trình duyệt; hàm thuần
-      styles/                     CSS (màu ở tokens.css)
-    frontend/tests/               test chạy bằng node --test
-    content/<chủ đề>/             bài lập trình gốc (định dạng: noi-dung.md)
-    content/english/              từ vựng, bài đọc, ngữ pháp, nghe chép, đề TOEIC
+    backend/                      Clean Architecture, one solution DevPath.sln
+      src/DevPath.Domain/         data types of the problem, no dependencies
+      src/DevPath.Application/    business logic, one folder per area (with Request/ and Response/)
+        Abstractions/             interfaces the logic needs: Persistence (repositories), Content, Ai
+        Common/Exceptions/        business errors
+      src/DevPath.Infrastructure/ everything touching the outside, implements those interfaces
+        Persistence/              table creation, SQL repositories (Npgsql, no EF)
+        Content/                  lessons and English content held in memory
+        Ai/                       calls to Claude and Gemini
+      src/DevPath.Api/            Program.cs, controllers, cookies, security headers, error → HTTP status; also serves the web build
+      tests/DevPath.UnitTests/    rules and scoring, in-memory data
+      tests/DevPath.IntegrationTests/  real API calls with a temporary PostgreSQL; RegressionTests = previously fixed bugs
+      tests/Shared/               sample data shared by both test projects
+    frontend/src/                 organised by feature
+      app/                        shell, menu, routes
+      features/tech/<feature>/    pages and parts specific to Programming
+      features/english/<feature>/     the English subject
+      features/shared/<feature>/      used by both: login, search, settings, study today, focus timer
+      api/                        types and server calls, one file per area
+      components/                 shared UI (ui, miu, effects, charts…)
+      hooks/, lib/, utils/        shared hooks; browser infrastructure; pure functions
+      styles/                     CSS (colours in tokens.css)
+    frontend/tests/               tests run with node --test
+    content/<topic>/              source programming lessons (format: noi-dung.md)
+    content/english/              vocabulary, reading, grammar, dictation, TOEIC tests
 
-## Luật phụ thuộc
+## Dependency rules
 
-Backend: mũi tên là "được dùng".
+Backend: arrows mean "uses".
 
     Api ──→ Application ──→ Domain
      └────→ Infrastructure ──→ Application
 
-- `Application` không biết SQL, HTTP hay nhà cung cấp AI nào: cần gì thì khai báo interface ở `Abstractions/`, `Infrastructure` cài đặt. Trình biên dịch giữ luật này, vì project không tham chiếu thì không gọi được.
-- `Api` chỉ chạm vào `Infrastructure` lúc khởi động: đăng ký và nạp dữ liệu ở `Program.cs`, khóa ký cookie ở `AuthenticationExtensions.cs`. Controller không dùng tới.
+- `Application` knows nothing about SQL, HTTP or any AI provider: it declares interfaces in `Abstractions/` and `Infrastructure` implements them. The compiler enforces this, since a project that is not referenced cannot be called.
+- `Api` touches `Infrastructure` only at startup: registration and data loading in `Program.cs`, the cookie signing keys in `AuthenticationExtensions.cs`. Controllers never use it.
 
-Frontend: `app → features → (api, components, hooks, lib, utils)`, không đi ngược.
+Frontend: `app → features → (api, components, hooks, lib, utils)`, never the other way.
 
-- Tính năng này dùng đồ của tính năng khác thì chỉ qua `index.ts` của nó. Trang không xuất ở `index.ts`, để mỗi trang vẫn là một file tải riêng; route và phần tải lười thì `import()` thẳng file.
-- `frontend/tests/architecture.test.ts` kiểm tra các luật này.
+- A feature may use another feature only through its `index.ts`. Pages are not exported from `index.ts`, so each page stays a separately loaded file; routes and lazy parts `import()` the file directly.
+- `frontend/tests/architecture.test.ts` checks these rules.
 
-## Đường đi của một request
+## Path of a request
 
-    trang React → lib/http.ts (thêm X-DevPath, cache) → Controller → Service → Repository → PostgreSQL
-                                                                         └→ Catalog (bộ nhớ)
+    React page → lib/http.ts (adds X-DevPath, cache) → Controller → Service → Repository → PostgreSQL
+                                                                           └→ Catalog (memory)
 
-- Đăng nhập bằng cookie `devpath`. Mỗi request kiểm lại tài khoản và `session_stamp`, nên đổi mật khẩu là các phiên cũ hết hiệu lực. Sai mật khẩu 10 lần trong 15 phút thì tên đăng nhập đó bị khóa tạm (`LoginThrottle`, đếm trong bộ nhớ).
-- `lib/http.ts` nhớ kết quả GET. Có lệnh ghi hoặc đổi tài khoản thì quên hết, kể cả yêu cầu đang chờ trả lời.
-- Service ném `BaseException` (BadRequest, Locked, Conflict…), `BaseExceptionHandler` đổi thành mã HTTP.
+- Sign-in uses the `devpath` cookie. Every request re-checks the account and `session_stamp`, so changing the password invalidates old sessions. 10 wrong passwords in 15 minutes temporarily lock that username (`LoginThrottle`, counted in memory).
+- `lib/http.ts` remembers GET results. Any write or account change clears everything, including requests still in flight.
+- Services throw `BaseException` (BadRequest, Locked, Conflict…); `BaseExceptionHandler` turns it into an HTTP status.
 
-## Khóa bài
+## Lesson locking
 
-`LearningPath.Build` tính lại trạng thái từ `progress` và `quiz_attempts` mỗi lần gọi; **không lưu trạng thái khóa**. Lộ trình là một đường thẳng:
+`LearningPath.Build` recomputes state from `progress` and `quiz_attempts` on every call; **lock state is not stored**. The path is a straight line:
 
     day-1 … day-7 → week-1 → day-8 … → week-4 → big-4 → … → final
 
-- Bài xong khi tick cả lý thuyết và thực hành; bài không có bài tập chỉ cần lý thuyết.
-- Đạt test tuần thì mọi bài trong tuần tính là xong.
-- Chặng đầu tiên chưa xong là `open`, mọi chặng chưa xong phía sau là `locked`.
-- Đạt từ 70%. Thi vượt (test tuần của tuần đang học dở) cần 80%.
+- A lesson is complete when theory and practice are both ticked; a lesson without an exercise needs only theory.
+- Passing the weekly test marks every lesson of that week complete.
+- The first incomplete step is `open`; every incomplete step after it is `locked`.
+- Passing score is 70%. Testing out (the weekly test of a week in progress) needs 80%.
 
-## Đề thi không lưu trong database
+## Test papers are not stored
 
-Đề dựng lại từ seed: `(chủ đề, mã test, lần thi)` cho test thường, `seed` cho thi thử. Lúc nộp, server dựng lại đề để chấm rồi lưu điểm, đáp án đã chọn và **danh sách câu sai** (cột `quiz_attempts.wrong`). Hệ quả:
-- Đổi cách xáo trong `QuizBuilder`, `MockBuilder`, `EnglishTestBuilder` làm sai các đề đang làm dở. Có test chốt cho `QuizBuilder`.
-- Mã câu hỏi tính từ nội dung câu (`w1-q19d3bd54`), không theo vị trí. Thêm, bớt, đổi chỗ câu trong `quiz.md` không làm lệch lịch sử; sửa chữ của câu hỏi hoặc đáp án thì thành câu mới.
-- Dữ liệu cũ dùng mã theo vị trí (`w1-3`) được đổi sang mã mới lúc khởi động, sau khi upload và sau khi khôi phục sao lưu (`QuestionIdUpgrade`).
+A paper is rebuilt from a seed: `(topic, test id, attempt)` for normal tests, `seed` for mock exams. On submission the server rebuilds it, grades it and saves the score, chosen answers and the **list of wrong questions** (`quiz_attempts.wrong`). Consequences:
+- Changing the shuffling in `QuizBuilder`, `MockBuilder` or `EnglishTestBuilder` breaks papers in progress. A test pins `QuizBuilder`.
+- A question id is derived from its content (`w1-q19d3bd54`), not its position. Adding, removing or reordering questions in `quiz.md` does not disturb history; editing the text of a question or answer makes it a new question.
+- Old data used position ids (`w1-3`), converted to new ids at startup, after upload and after restoring a backup (`QuestionIdUpgrade`).
 
-## Ôn tập ngắt quãng
+## Spaced repetition
 
-Dùng chung cho câu hỏi, thẻ ghi nhớ, từ vựng và câu tiếng Anh từng sai (`Spaced.Next`): đúng thì ôn lại sau 1, 2, 4, 7, 15, 30, 60 ngày; sai thì về đầu và đến hạn ngay hôm nay. `review_cards.last_correct` giữ kết quả lần ôn cuối, để câu ôn lại đúng thì hết nằm trong "đang sai".
+Shared by questions, flashcards, vocabulary and English mistakes (`Spaced.Next`): correct means review again after 1, 2, 4, 7, 15, 30, 60 days; wrong goes back to the start, due today. `review_cards.last_correct` keeps the last review result, so a question answered correctly leaves the "currently wrong" list.
 
-Câu tiếng Anh sai lưu ở `english_mistakes` dạng `(source, ref)`, không lưu chữ của câu: lúc ôn, `MistakeResolver` dựng lại câu từ nội dung đang có, câu nào nội dung đã bỏ thì không hiện. Trang "Học hôm nay" (`features/shared/daily-review/plan.ts`) chỉ gộp các danh sách đến hạn có sẵn, không có bảng riêng.
+English mistakes are stored in `english_mistakes` as `(source, ref)`, not as question text: at review time `MistakeResolver` rebuilds the question from current content, and questions removed from the content are not shown. The "study today" page (`features/shared/daily-review/plan.ts`) only merges existing due lists and has no table of its own.
 
-## Tin nhắn và theo dõi thời gian thực
+## Messages and following in real time
 
-    trang → POST /api/chats/… → ChatService → lưu PostgreSQL → LiveHub (bộ nhớ) → LiveSocket → WebSocket → lib/live.ts → onLive(…)
+    page → POST /api/chats/… → ChatService → save to PostgreSQL → LiveHub (memory) → LiveSocket → WebSocket → lib/live.ts → onLive(…)
 
-- Database là nguồn đúng, WebSocket chỉ để báo sớm. Mất kết nối thì `lib/live.ts` tự nối lại và phát sự kiện `open`; trang đang mở nghe sự kiện đó để tải bù.
-- Trình duyệt nhận quá chậm (đầy 200 tin chờ) thì server đóng kết nối, để nó nối lại và tải bù.
-- Cookie chỉ được kiểm lúc mở kết nối, nên `LiveSocket` kiểm lại `session_stamp` mỗi 25 giây: đổi mật khẩu hay xóa tài khoản thì kết nối cũ bị ngắt.
-- "Đang có mặt" là có ít nhất một kết nối đang mở. Người đã chặn nhau không thấy nhau có mặt.
-- `LiveHub` nằm trong bộ nhớ nên chỉ chạy được một server; muốn nhiều server thì chuyển tin qua `LISTEN/NOTIFY` của PostgreSQL.
+- The database is the source of truth; WebSocket only notifies early. When the connection drops `lib/live.ts` reconnects and emits `open`; the open page listens and fetches what it missed.
+- If a browser reads too slowly (200 messages queued) the server closes the connection so it reconnects and catches up.
+- The cookie is checked only when the connection opens, so `LiveSocket` re-checks `session_stamp` every 25 seconds: changing the password or deleting the account cuts old connections.
+- "Online" means at least one open connection. People who blocked each other do not see each other online.
+- `LiveHub` is in memory, so only one server works; for several, relay through PostgreSQL `LISTEN/NOTIFY`.
 
-## Khung chạy SQL
+## SQL sandbox
 
-`features/tech/sql-lab/`: `SqlBox` (giao diện) → `client.ts` (một database dùng chung cho các khung đang mở, tắt khi đóng hết hoặc câu chạy quá 30 giây) → `worker.ts` → `engine.ts` (PGlite, tức PostgreSQL biên dịch sang WebAssembly). Dữ liệu tạo bằng SQL trong `sampleData.ts`, luôn giống nhau. Cần `'wasm-unsafe-eval'` trong CSP và kiểu file `.data` ở `SpaExtensions`.
+`features/tech/sql-lab/`: `SqlBox` (UI) → `client.ts` (one database shared by open boxes, shut down when all close or a query runs over 30 seconds) → `worker.ts` → `engine.ts` (PGlite, PostgreSQL compiled to WebAssembly). Data is created by SQL in `sampleData.ts` and is always the same. Needs `'wasm-unsafe-eval'` in CSP and the `.data` file type in `SpaExtensions`.
 
-## Dữ liệu lưu trong trình duyệt
+## Data kept in the browser
 
-| Khóa localStorage | Chứa | Riêng từng tài khoản |
+| localStorage key | Contents | Per account |
 |---|---|---|
-| `devpath:prefs`, `devpath:timer` | tùy chọn hiển thị, đồng hồ | không, theo máy |
-| `devpath:u<id>:quiz:…`, `mock:…`, `en-test`, `toeic:…`, `essay:…`, `writing:…`, `sql:…`, `interview`, `today`, `scroll:…` | bài đang làm dở, buổi phỏng vấn gần nhất, cỡ buổi học, chỗ đang đọc | có (`lib/own.ts`) |
-| `devpath:badges:<id>` | huy hiệu đã báo | có |
+| `devpath:prefs`, `devpath:timer` | display options, timer | no, per device |
+| `devpath:u<id>:quiz:…`, `mock:…`, `en-test`, `toeic:…`, `essay:…`, `writing:…`, `sql:…`, `interview`, `today`, `scroll:…` | work in progress, last interview, session size, reading position | yes (`lib/own.ts`) |
+| `devpath:badges:<id>` | badges already announced | yes |
 
-Bài nháp chỉ nằm trên máy đó, không có trong sao lưu. Đồng hồ thi thử chạy theo giờ thật: đóng trang rồi quay lại thì thời gian vẫn trôi, hết giờ thì mở lại là tự nộp.
+Drafts stay on that device and are not in the backup. The mock exam clock runs on real time: close the page and return and time has passed; if it ran out, the paper submits itself on reopening.
 
-## Bảng dữ liệu
+## Tables
 
-Tạo ở `DevPath.Infrastructure/Persistence/DatabaseInitializer.cs`. Không có migration: thêm bảng hoặc cột bằng lệnh `IF NOT EXISTS`.
+Created in `DevPath.Infrastructure/Persistence/DatabaseInitializer.cs`. No migrations: add tables or columns with `IF NOT EXISTS` statements.
 
-| Bảng | Chứa | Có trong sao lưu |
+| Table | Contents | In backup |
 |---|---|---|
-| `users`, `data_protection_keys` | tài khoản; khóa ký cookie | không |
-| `email_tokens`, `user_avatars` | link xác minh và đặt lại mật khẩu (chỉ lưu bản băm); ảnh đại diện | không |
-| `test_points` | sổ điểm đua top, chỉ ghi khi server chấm bài | không, để không tự thêm điểm bằng file sao lưu |
-| `content_files` | file bài lập trình | không (quản trị viên tải ở trang Bài học) |
-| `progress` | tick, ghi chú, đánh dấu từng ngày | có |
-| `quiz_attempts` | các lần thi, đáp án đã chọn, câu sai | có |
-| `activity` | nhật ký học lập trình: chuỗi ngày, thống kê | có |
-| `review_cards`, `mock_attempts` | lịch ôn câu hỏi; lịch sử thi thử | có |
-| `cards`, `highlights` | thẻ ghi nhớ; đoạn tô sáng | có |
-| `comments` | thảo luận dưới bài | không |
-| `follows`, `blocks`, `messages` | theo dõi, chặn, tin nhắn riêng | không |
-| `vocab_words`, `english_mistakes`, `english_log`, `english_tests`, `toeic_attempts` | phần tiếng Anh | có |
+| `users`, `data_protection_keys` | accounts; cookie signing keys | no |
+| `email_tokens`, `user_avatars` | verification and reset links (hashes only); avatars | no |
+| `test_points` | leaderboard points, written only when the server grades | no, so points cannot be added through a backup file |
+| `content_files` | programming lesson files | no (administrators download on the Bài học page) |
+| `progress` | ticks, notes, bookmarks per day | yes |
+| `quiz_attempts` | attempts, chosen answers, wrong questions | yes |
+| `activity` | programming study log: streaks, statistics | yes |
+| `review_cards`, `mock_attempts` | question review schedule; mock history | yes |
+| `cards`, `highlights` | flashcards; highlights | yes |
+| `comments` | lesson discussion | no |
+| `follows`, `blocks`, `messages` | follows, blocks, private messages | no |
+| `vocab_words`, `english_mistakes`, `english_log`, `english_tests`, `toeic_attempts` | English section | yes |
 
-## Thêm một tính năng
+## Adding a feature
 
-1. Bảng ở `DatabaseInitializer` → kiểu dữ liệu ở `Domain` → interface repository ở `Application/Abstractions/Persistence`, cài đặt ở `Infrastructure/Persistence/Repositories` → service ở `Application` → controller ở `Api` → đăng ký ở `DependencyInjection.cs` của project tương ứng.
-2. Bảng có `user_id`: xóa kèm ở `UserRepository.DeleteAsync`, ở `ResetTopicAsync` nếu thuộc một chủ đề, và thêm vào sao lưu.
-3. Đụng tới bài học thì chặn bài khóa bằng `LessonAccess.RequireOpenAsync`.
-4. Lệnh gọi ở `src/api/`, trang ở `features/<môn>/<tính năng>/`, route ở `app/routes.tsx`, menu ở `app/subjects.ts`.
-5. Thêm test ở `DevPath.UnitTests` hoặc `DevPath.IntegrationTests`, dòng endpoint ở [api.md](api.md).
-6. Nháp trong trình duyệt: dùng `readOwn`/`writeOwn`/`removeOwn` ở `lib/own.ts`, đừng gọi `localStorage` trực tiếp.
+1. Table in `DatabaseInitializer` → types in `Domain` → repository interface in `Application/Abstractions/Persistence`, implementation in `Infrastructure/Persistence/Repositories` → service in `Application` → controller in `Api` → registration in that project's `DependencyInjection.cs`.
+2. A table with `user_id`: delete it in `UserRepository.DeleteAsync`, in `ResetTopicAsync` if it belongs to a topic, and add it to the backup.
+3. If it touches lessons, block locked ones with `LessonAccess.RequireOpenAsync`.
+4. Calls in `src/api/`, page in `features/<subject>/<feature>/`, route in `app/routes.tsx`, menu in `app/subjects.ts`.
+5. Add a test in `DevPath.UnitTests` or `DevPath.IntegrationTests` and the endpoint line in [api.md](api.md).
+6. Browser drafts: use `readOwn`/`writeOwn`/`removeOwn` from `lib/own.ts`; do not call `localStorage` directly.

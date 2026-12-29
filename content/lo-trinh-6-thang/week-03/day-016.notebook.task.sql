@@ -8,7 +8,7 @@
 --
 -- Chạy trên PostgreSQL, database nào cũng được (bài tự tạo schema lab16, không đụng dữ liệu TPC-H).
 -- KHÔNG chạy trên DuckDB.
--- Đáp án: ngay-016-dap-an.sql (làm xong rồi mới mở).
+-- Đáp án: nút “Đáp án” của bài lab này (làm xong rồi mới mở).
 --
 -- BÀI NÀY CẦN HAI CỬA SỔ: A và B (hai kết nối riêng, như hai người dùng cùng lúc).
 --

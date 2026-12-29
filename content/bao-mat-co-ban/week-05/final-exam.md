@@ -12,6 +12,8 @@ Làm trong 90 phút, không tra cứu.
 6. Đội dùng 1.400 gói npm. Viết chính sách cập nhật và ứng phó lỗ hổng trong nửa trang.
 7. Phát hiện 2 GB dữ liệu khách bị tải ra lúc 4 giờ sáng qua một tài khoản nội bộ. Trình bày 24 giờ đầu.
 
+**Phần mở rộng**
+
 8. API nhận `PATCH /users/{id}` và gán thẳng mọi trường vào đối tượng. Nêu hai lỗi và sửa.
 9. Đăng nhập trả lời nhanh hơn rõ khi email không tồn tại. Lộ gì và sửa thế nào?
 
@@ -24,6 +26,8 @@ Tự chấm 14 điểm, mỗi câu 2 điểm, đạt từ 10.
 5. `unsafe-inline` làm CSP gần như vô dụng; CDN chung có thể chứa thư viện cũ giúp vượt qua. Viết lại: `script-src 'self' 'nonce-…'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'`, chạy chế độ báo cáo trước.
 6. File khóa và `npm ci`; chờ vài ngày với bản thường; hạn vá theo mức và theo việc có bị khai thác không; người chịu trách nhiệm; giảm số gói; SBOM để tra nhanh.
 7. Biên bản và phân vai → khóa tài khoản, hủy phiên, chặn đường ra → giữ nhật ký → xác định dữ liệu nào, của ai → tìm đường vào và cửa hậu → luật sư, thời hạn 72 giờ → chuẩn bị thông báo → theo dõi việc quay lại. Mất điểm nếu dọn máy trước khi giữ bằng chứng.
+
+**Phần mở rộng**
 
 8. Không kiểm quyền sở hữu `id` (IDOR) và cho sửa trường cấm như `role` (mass assignment). Lấy id từ phiên hoặc kiểm quyền, và nhận một DTO chỉ có trường được sửa.
 9. Kẻ tấn công dò được email nào có tài khoản. Vẫn chạy hàm băm với một hash giả, trả cùng thông báo, và giới hạn tốc độ.

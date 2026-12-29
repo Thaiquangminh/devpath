@@ -1,64 +1,64 @@
-# Cài đặt và chạy
+# Setup and running
 
-## Cần có
+## Requirements
 
-| Cách chạy | Cần |
+| Way of running | You need |
 |---|---|
-| Chỉ dùng | Docker Desktop |
-| Sửa code | .NET SDK 8 trở lên (kèm runtime 8), Node 22.18 trở lên, Docker (cho PostgreSQL) |
+| Just using it | Docker Desktop |
+| Editing code | .NET SDK 8 or later (with runtime 8), Node 22.18 or later, Docker (for PostgreSQL) |
 
-## 1. Chỉ dùng
+## 1. Just using it
 
     docker compose --profile full up --build
 
-Mở http://localhost:8080, đăng ký tài khoản, rồi cấp quyền quản trị cho nó như dưới đây.
+Open http://localhost:8080, register an account, then give it administrator rights as below.
 
-### Cấp quyền quản trị viên
-App không tự cấp quyền cho ai, kể cả người đăng ký đầu tiên, và không có API nào sửa được. Chỉ có một cách là sửa cột `is_admin` trong database:
+### Granting administrator rights
+The app never grants rights to anyone, not even the first registrant, and no API can change them. The only way is to edit the `is_admin` column in the database:
 
     docker compose exec db psql -U devpath -d devpath -c "UPDATE users SET is_admin = true WHERE username = 'ten-dang-nhap'"
 
-Đổi thành `false` để thu quyền. Có hiệu lực ngay ở lần gọi tiếp theo, không cần đăng nhập lại; tải lại trang để giao diện cập nhật.
+Set it to `false` to revoke. It applies on the next request without signing in again; reload the page to update the interface.
 
-## 2. Sửa code
+## 2. Editing code
 
-    docker compose up -d db                      # PostgreSQL ở cổng 5433
-    cd backend/src/DevPath.Api && dotnet run         # API ở http://localhost:5080
-    cd frontend && npm install && npm run dev    # mở http://localhost:5173
+    docker compose up -d db                      # PostgreSQL on port 5433
+    cd backend/src/DevPath.Api && dotnet run         # API at http://localhost:5080
+    cd frontend && npm install && npm run dev    # open http://localhost:5173
 
-Bảng tạo tự động. Bài học trong `content/` chỉ được nạp khi database **chưa có bài nào**; sau đó thêm chủ đề bằng cách nén thư mục thành zip rồi upload ở trang Bài học. Riêng `content/english/` đọc lại mỗi lần khởi động server.
+Tables are created automatically. Lessons in `content/` are loaded only when the database **has no lessons**; after that, add topics by zipping the folder and uploading it on the Bài học page. `content/english/` is re-read on every server start.
 
-Không dùng Docker: tạo database rồi sửa `ConnectionStrings:Default` trong `backend/src/DevPath.Api/appsettings.json`.
+Without Docker: create a database and edit `ConnectionStrings:Default` in `backend/src/DevPath.Api/appsettings.json`.
 
     CREATE USER devpath PASSWORD 'devpath';
     CREATE DATABASE devpath OWNER devpath;
 
-## 3. Cấu hình
+## 3. Configuration
 
-Đặt bằng biến môi trường (`__` thay cho `:`) hoặc trong `backend/src/DevPath.Api/appsettings.Local.json` (không lên git, và **được ưu tiên hơn** biến môi trường).
+Set with environment variables (`__` instead of `:`) or in `backend/src/DevPath.Api/appsettings.Local.json` (not committed, and **takes precedence over** environment variables).
 
-| Khóa | Mặc định | Việc |
+| Key | Default | Purpose |
 |---|---|---|
-| `ConnectionStrings__Default` | localhost:5433 | kết nối PostgreSQL |
-| `ContentDir` | `../../content` | thư mục bài học |
-| `Urls` | `http://localhost:5080` | địa chỉ server lắng nghe |
-| `Anthropic__ApiKey`, `Anthropic__Model` | trống, `claude-haiku-5-5` | trợ lý Claude |
-| `Gemini__ApiKey`, `Gemini__Model` | trống, `gemini-3.5-flash-lite` | dùng khi không có khóa Anthropic |
-| `Anthropic__PerHour` | 60 | số lượt hỏi AI mỗi giờ của một người (áp dụng cả khi dùng Gemini) |
-| `Anthropic__PerDay` | 500 | số lượt hỏi AI mỗi ngày của **cả server**, mọi tài khoản cộng lại; 0 là không giới hạn. Đếm trong bộ nhớ nên khởi động lại là đếm từ đầu |
-| `Auth__AllowRegister` | `true` | `false`: không ai tạo thêm tài khoản được (người đầu tiên vẫn đăng ký được) |
-| `Email__Host`, `Email__Port`, `Email__StartTls` | trống, 587, `true` | máy chủ SMTP; bỏ trống `Host` thì tắt xác minh email và quên mật khẩu |
-| `Email__User`, `Email__Password`, `Email__From` | trống, trống, `Miu <miu@localhost>` | tài khoản SMTP và người gửi |
-| `Email__PublicUrl` | `http://localhost:5173` | địa chỉ web dùng để ghép link trong email; đưa lên mạng thì **phải đổi** |
-| `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | tắt | đặt `true` khi đứng sau reverse proxy |
+| `ConnectionStrings__Default` | localhost:5433 | PostgreSQL connection |
+| `ContentDir` | `../../content` | lesson folder |
+| `Urls` | `http://localhost:5080` | listen address |
+| `Anthropic__ApiKey`, `Anthropic__Model` | empty, `claude-haiku-5-5` | Claude assistant |
+| `Gemini__ApiKey`, `Gemini__Model` | empty, `gemini-3.5-flash-lite` | used when there is no Anthropic key |
+| `Anthropic__PerHour` | 60 | AI requests per hour per user (also applies to Gemini) |
+| `Anthropic__PerDay` | 500 | AI requests per day for the **whole server**, all accounts together; 0 means unlimited. Counted in memory, so a restart resets it |
+| `Auth__AllowRegister` | `true` | `false`: no new accounts (the first person can still register) |
+| `Email__Host`, `Email__Port`, `Email__StartTls` | empty, 587, `true` | SMTP server; an empty `Host` turns off email verification and password reset |
+| `Email__User`, `Email__Password`, `Email__From` | empty, empty, `Miu <miu@localhost>` | SMTP account and sender |
+| `Email__PublicUrl` | `http://localhost:5173` | web address used to build links in emails; **must be changed** when deploying |
+| `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | off | set `true` behind a reverse proxy |
 
-Ví dụ `appsettings.Local.json`: `{ "Gemini": { "ApiKey": "..." } }`. Với Docker, đặt `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `AI_PER_DAY`, `ALLOW_REGISTER` trong file `.env` cạnh `docker-compose.yml`.
+Example `appsettings.Local.json`: `{ "Gemini": { "ApiKey": "..." } }`. With Docker, set `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `AI_PER_DAY`, `ALLOW_REGISTER` in a `.env` file next to `docker-compose.yml`.
 
-### Gửi email
+### Sending email
 
-Thử trên máy: `docker compose --profile mail up -d mail` bật hộp thư thử Mailpit, rồi đặt `"Email": { "Host": "localhost", "Port": 1025, "StartTls": false }` trong `appsettings.Local.json`. Mọi thư app gửi hiện ở http://localhost:8025, không ra ngoài. Bản Docker (`--profile full`) đã nối sẵn hộp thư này.
+Local testing: `docker compose --profile mail up -d mail` starts the Mailpit test inbox; then set `"Email": { "Host": "localhost", "Port": 1025, "StartTls": false }` in `appsettings.Local.json`. Every mail the app sends appears at http://localhost:8025 and goes nowhere else. The Docker setup (`--profile full`) is already wired to it.
 
-Gửi thật: dùng SMTP của nhà cung cấp bất kỳ, cổng 587 có STARTTLS (cổng 465 không dùng được). Ví dụ Gmail: bật xác minh hai bước, tạo "mật khẩu ứng dụng", rồi đặt trong `.env` cạnh `docker-compose.yml`:
+Real sending: use any provider's SMTP, port 587 with STARTTLS (port 465 does not work). For Gmail: enable two-step verification, create an "app password", then set in `.env` next to `docker-compose.yml`:
 
     SMTP_HOST=smtp.gmail.com
     SMTP_PORT=587
@@ -68,13 +68,13 @@ Gửi thật: dùng SMTP của nhà cung cấp bất kỳ, cổng 587 có STARTT
     SMTP_FROM=Miu <ten@gmail.com>
     PUBLIC_URL=https://dia-chi-web-cua-ban
 
-Gửi lỗi thì thử lại 3 lần và ghi vào log của server.
+Failed sends are retried 3 times and logged by the server.
 
-## 4. Đưa lên mạng
+## 4. Deploying
 
-1. Dùng `Dockerfile` (gồm cả web và API) và một PostgreSQL. Đặt `Urls=http://0.0.0.0:8080` và `ConnectionStrings__Default`. Image không kèm `content/`: gắn thư mục đó vào và đặt `ContentDir`, thiếu thì phần tiếng Anh không có nội dung.
-2. Đặt sau proxy có HTTPS và bật `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`. Thiếu biến này thì cookie không có cờ `Secure`, không có HSTS và giới hạn đăng nhập tính chung cho mọi người. Đừng bật khi không có proxy.
-   Proxy phải cho WebSocket đi qua ở `/api/live` và giữ nguyên `Host` (kèm cổng nếu không phải 443), nếu không tin nhắn không tới ngay. Caddy làm sẵn; với nginx:
+1. Use the `Dockerfile` (web and API together) and a PostgreSQL. Set `Urls=http://0.0.0.0:8080` and `ConnectionStrings__Default`. The image does not include `content/`: mount that folder and set `ContentDir`, otherwise the English section has no content.
+2. Put it behind an HTTPS proxy and set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`. Without it the cookie lacks the `Secure` flag, there is no HSTS and the login limit is shared by everyone. Do not enable it without a proxy.
+   The proxy must pass WebSocket on `/api/live` and keep `Host` unchanged (with the port if not 443), otherwise messages do not arrive live. Caddy does this out of the box; with nginx:
 
        location / {
            proxy_pass http://127.0.0.1:8080;
@@ -85,42 +85,42 @@ Gửi lỗi thì thử lại 3 lần và ghi vào log của server.
            proxy_set_header Upgrade $http_upgrade;
            proxy_set_header Connection $connection_upgrade;   # map $http_upgrade $connection_upgrade { default upgrade; '' close; }
        }
-3. Đăng ký tài khoản của bạn, rồi [cấp quyền quản trị viên](#cấp-quyền-quản-trị-viên) cho nó.
-4. Đủ người rồi thì đặt `Auth__AllowRegister=false`. Nếu để đăng ký mở, giữ `Anthropic__PerDay` ở mức bạn chịu được và đặt thêm hạn mức chi ở trang của nhà cung cấp AI.
-5. Đọc [review.md](review.md) để biết các giới hạn còn lại.
+3. Register your account, then [grant it administrator rights](#granting-administrator-rights).
+4. Once everyone has registered, set `Auth__AllowRegister=false`. If you keep registration open, keep `Anthropic__PerDay` at a level you can afford and also set a spending limit at the AI provider.
+5. Read [review.md](review.md) for the remaining limitations.
 
-Server tự gửi các header bảo mật (CSP, `nosniff`, chặn nhúng khung). CSP chỉ cho chạy mã của chính trang: muốn nhúng script, ảnh hay font từ nơi khác thì sửa `backend/src/DevPath.Api/Extensions/SecurityHeadersExtensions.cs`.
+The server sends security headers itself (CSP, `nosniff`, framing blocked). CSP only allows the site's own code: to embed scripts, images or fonts from elsewhere, edit `backend/src/DevPath.Api/Extensions/SecurityHeadersExtensions.cs`.
 
-### Nâng cấp từ bản cũ
+### Upgrading from an older version
 
-Chạy bản mới là đủ: lần khởi động đầu tự thêm cột và đổi mã câu hỏi trong lịch sử thi sang mã mới, điểm cũ giữ nguyên. Nên sao lưu trước:
+Just run the new version: on first start it adds columns and converts question ids in test history to the new scheme; old scores are kept. Back up first:
 
     docker compose exec db pg_dump -U devpath -Fc devpath > devpath.dump
 
-Đã nâng cấp thì đừng chạy lại bản cũ trên cùng database: bản cũ không hiểu mã câu hỏi mới nên phần "câu sai" sẽ lệch.
+After upgrading, do not run the old version against the same database: it does not understand the new question ids, so "wrong answers" would be off.
 
-## 5. Test
+## 5. Tests
 
-    cd backend && dotnet test                                     # tất cả
-    cd backend && dotnet test tests/DevPath.UnitTests             # chỉ phần không cần database, vài giây
-    cd backend && dotnet test tests/DevPath.IntegrationTests      # chỉ phần gọi API thật, khoảng 15 giây
-    cd frontend && npm test                                       # chấm nghe chép, bài nháp, bộ nhớ đệm, tô sáng, TOEIC, luật phụ thuộc giữa các thư mục
-    cd frontend && npx tsc --noEmit && npx vite build             # kiểu và bản build
+    cd backend && dotnet test                                     # everything
+    cd backend && dotnet test tests/DevPath.UnitTests             # no database needed, a few seconds
+    cd backend && dotnet test tests/DevPath.IntegrationTests      # real API calls, about 15 seconds
+    cd frontend && npm test                                       # dictation grading, drafts, cache, highlighting, TOEIC, folder dependency rules
+    cd frontend && npx tsc --noEmit && npx vite build             # types and production build
 
-Lỗi đã biết mà chưa sửa thì viết test với `[KnownBug("mã")]`: test bị bỏ qua, trừ khi chạy `DEVPATH_KNOWN_BUGS=1 dotnet test`. Hiện không có test nào như vậy.
+For a known, unfixed bug write a test with `[KnownBug("code")]`: it is skipped unless you run `DEVPATH_KNOWN_BUGS=1 dotnet test`. There is none at the moment.
 
-Test tích hợp tự bật một PostgreSQL tạm bằng Docker rồi xóa đi, không đụng database đang dùng và không gọi AI thật. Không có Docker thì chúng tự bỏ qua, hoặc đặt `DEVPATH_TEST_DB` trỏ tới một database riêng (tên phải có chữ `test`, **sẽ bị xóa sạch**).
+Integration tests start a temporary PostgreSQL with Docker and remove it afterwards; they do not touch your database or call a real AI. Without Docker they skip themselves, or set `DEVPATH_TEST_DB` to a separate database (its name must contain `test`; **it will be wiped**).
 
-## Lỗi hay gặp
+## Common problems
 
-| Hiện tượng | Nguyên nhân |
+| Symptom | Cause |
 |---|---|
-| Backend báo không kết nối được cổng 5433 | chưa chạy `docker compose up -d db` |
-| Sửa file trong `content/` mà bài không đổi | bài lập trình nằm trong database: upload lại ở trang Bài học |
-| Lệnh ghi bằng curl trả 400 "Yêu cầu không hợp lệ" | thiếu header `X-DevPath: 1` |
-| Nút hỏi AI báo chưa bật (503) | chưa đặt khóa, hoặc chưa khởi động lại backend |
-| Đăng nhập báo "Sai mật khẩu quá nhiều lần" | sai 10 lần trong 15 phút; đợi hết 15 phút hoặc khởi động lại backend |
-| Màn đăng nhập không có nút Đăng ký | `Auth__AllowRegister` đang là `false` |
-| Micro không chạy | cần Chrome, Edge hoặc Safari, trên HTTPS hoặc localhost |
+| Backend cannot connect to port 5433 | `docker compose up -d db` has not been run |
+| Edited a file in `content/` but the lesson did not change | programming lessons live in the database: upload again on the Bài học page |
+| A curl write returns 400 "Yêu cầu không hợp lệ" | missing header `X-DevPath: 1` |
+| The ask-AI button says not enabled (503) | no key set, or the backend was not restarted |
+| Login says "Sai mật khẩu quá nhiều lần" | 10 wrong attempts in 15 minutes; wait 15 minutes or restart the backend |
+| No register button on the login screen | `Auth__AllowRegister` is `false` |
+| Microphone does not work | needs Chrome, Edge or Safari, on HTTPS or localhost |
 
-Làm lại từ đầu: `docker compose down -v` (**xóa toàn bộ** tài khoản, tiến độ và bài đã upload).
+Start over: `docker compose down -v` (**deletes all** accounts, progress and uploaded lessons).

@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_018_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Làm trong schema lab. Mô phỏng hai người cùng sửa một hồ sơ mèo bằng cột version.
 -- =====================================================================
@@ -215,7 +215,8 @@ SELECT 'Phải đặt version trong WHERE của UPDATE; nếu chỉ SELECT kiể
 -- Bài 6.1
 -- Sửa: UPDATE meo SET version = version + 1 WHERE id = 1 AND version = '1' (so sánh sai kiểu).
 UPDATE meo SET version = version + 1 WHERE id = 1 AND version = (SELECT version FROM meo WHERE id = 1);
--- Giải thích: Version là số nguyên; giữ đúng kiểu.
+-- Giải thích: Version là số nguyên; giữ đúng kiểu. Lưu ý: PostgreSQL tự hiểu hằng '1' là số nên câu gốc vẫn chạy;
+--   lỗi chỉ lộ ra khi ứng dụng gửi tham số kiểu text (operator does not exist: integer = text).
 
 -- Bài 6.2
 -- Sửa: UPDATE ton_kho SET sl = sl - 1 WHERE id = 1 khi sl = 0 gây lỗi CHECK. Viết lại để trả 0 dòng thay vì lỗi.

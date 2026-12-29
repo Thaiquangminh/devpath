@@ -7,7 +7,7 @@ title: Test tuần 3: Compute
 - [ ] Chuyên GPU
 - [ ] Tối ưu bộ nhớ cho cơ sở dữ liệu lớn
 - [ ] Chỉ chạy được trên Windows
-> Họ t dùng cơ chế CPU credit; hết credit thì bị bóp hiệu năng.
+> Họ t dùng cơ chế CPU credit; hết credit thì bị bóp hiệu năng (standard) hoặc bị tính thêm phí (unlimited).
 
 ## Dữ liệu trên instance store sẽ ra sao khi máy bị dừng hoặc hỏng?
 - [x] Mất

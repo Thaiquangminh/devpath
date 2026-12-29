@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_014_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Tự đặt hẹn giờ 90 phút. Trộn các dạng bài của tuần 2. Mỗi bài cần EXPLAIN hoặc kết quả chứng minh.
 -- =====================================================================
@@ -116,7 +116,12 @@ EXPLAIN ANALYZE SELECT o.o_orderkey, sum(l.l_extendedprice) FROM lab.orders o JO
 -- Bài 3.4
 -- So sánh NOT IN và NOT EXISTS cho khách chưa mua hàng (EXPLAIN ANALYZE cả hai).
 EXPLAIN ANALYZE SELECT count(*) FROM lab.customer c WHERE NOT EXISTS (SELECT 1 FROM lab.orders o WHERE o.o_custkey = c.c_custkey);
-EXPLAIN ANALYZE SELECT count(*) FROM lab.customer c WHERE c.c_custkey NOT IN (SELECT o_custkey FROM lab.orders);
+-- Cẩn thận: với work_mem mặc định (4MB), bảng băm cho 1,5 triệu o_custkey không vừa bộ nhớ nên NOT IN quét lại
+-- danh sách cho từng khách và chạy rất lâu (hàng giờ). Xem plan đó bằng EXPLAIN, rồi tăng work_mem mới chạy thật.
+EXPLAIN SELECT count(*) FROM lab.customer c WHERE c.c_custkey NOT IN (SELECT o_custkey FROM lab.orders);   -- SubPlan thường
+SET work_mem = '256MB';
+EXPLAIN ANALYZE SELECT count(*) FROM lab.customer c WHERE c.c_custkey NOT IN (SELECT o_custkey FROM lab.orders);   -- hashed SubPlan
+RESET work_mem;
 
 -- Bài 3.5
 -- Thống kê: xem n_distinct của o_custkey và so với count(DISTINCT).
