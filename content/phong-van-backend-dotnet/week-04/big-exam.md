@@ -64,6 +64,14 @@ var sql = $"SELECT * FROM products WHERE name ILIKE '%{term}%' ORDER BY {sort}";
 21. Cookie `HttpOnly` chặn được XSS.
 22. `lock` bảo vệ được tài nguyên dùng chung giữa hai máy chủ.
 
+### Phần bổ sung
+1. Bộ nhớ của API tăng dần và bị diệt mỗi đêm. Trình bày cách điều tra và ba thủ phạm hay gặp trong .NET.
+2. Đồng nghiệp bọc mọi lời gọi async bằng `Task.Run` “cho nhanh”. Bạn giải thích thế nào?
+3. Endpoint xuất báo cáo làm chậm cả API. Đề xuất thiết kế lại.
+4. API trả 401 cho token hợp lệ sau khi sửa `Program.cs`. Kiểm những gì theo thứ tự?
+5. Thiết kế API đặt phòng: tài nguyên, mã trạng thái, chống đặt trùng khi bấm hai lần.
+6. Một truy vấn EF nhanh ở máy dev, chậm ở production. Nêu cách tìm khác biệt.
+
 <!-- answer -->
 Tự chấm 10 điểm, đạt khi từ 7 điểm.
 1. (1 điểm) Đủ DNS, TCP, TLS, cân bằng tải, Kestrel, middleware, action, pool kết nối, truy vấn; nêu được một chỗ có thể chậm.
@@ -96,3 +104,12 @@ Tự chấm 10 điểm, đạt khi từ 7 điểm.
 20. Index sắp theo `a` trước.
 21. Nó chỉ ngăn đọc trộm cookie; mã độc vẫn gửi request được.
 22. `lock` chỉ trong một tiến trình.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. Xem biểu đồ sau mỗi lần gen 2, lấy `dotnet-gcdump` hai thời điểm và so. Hay gặp: event không hủy, cache static không giới hạn, đối tượng disposable lấy từ provider gốc.
+2. I/O bất đồng bộ không cần luồng; `Task.Run` chỉ chuyển việc sang luồng pool khác, thêm chi phí. Nêu ngoại lệ: việc nặng CPU ngoài đường request.
+3. Nhận yêu cầu trả 202, đưa vào hàng đợi, worker tạo tệp, client hỏi trạng thái; giới hạn số báo cáo đồng thời; đọc từ replica.
+4. Thứ tự `UseAuthentication` trước `UseAuthorization`, lược đồ mặc định, cấu hình issuer/audience/khóa, đồng hồ lệch, log của handler.
+5. `POST /bookings` 201, 409 khi hết phòng; idempotency key lưu với `UNIQUE (user_id, key)`; ràng buộc loại trừ theo khoảng ngày; kiểm quyền sở hữu.
+6. Bật log SQL, so số câu (N+1), `EXPLAIN (ANALYZE, BUFFERS)` trên dữ liệu cỡ thật, thống kê, index, tham số khác phân bố.

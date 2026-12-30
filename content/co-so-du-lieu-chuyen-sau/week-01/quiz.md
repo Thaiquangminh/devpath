@@ -4,56 +4,140 @@ title: Test tuần 1: Mô hình dữ liệu và SQL nâng cao
 
 ## Vì sao kiểm tra trùng email ở ứng dụng là chưa đủ?
 - [x] Hai request cùng lúc có thể cùng thấy là chưa có
-- [ ] Ứng dụng không đọc được database
-- [ ] Email không so sánh được
-- [ ] Database luôn chậm hơn
-> Chỉ ràng buộc UNIQUE mới chặn được trường hợp đua.
+- [ ] Ứng dụng so sánh phân biệt hoa thường còn database thì không
+- [ ] Truy vấn kiểm tra có thể đọc từ bản sao bị trễ
+- [ ] Kiểm tra ở ứng dụng làm chậm thêm một vòng mạng
+> Chỉ ràng buộc UNIQUE mới chặn được trường hợp đua. Đọc bản sao trễ cũng gây lỗi, nhưng đọc máy chính thì trường hợp đua vẫn còn.
 
 ## Điều gì xảy ra khi NOT IN gặp một giá trị NULL trong danh sách?
 - [x] Kết quả thành không biết nên không dòng nào được trả về
-- [ ] NULL bị bỏ qua
-- [ ] Báo lỗi cú pháp
-- [ ] Trả về mọi dòng
-> Dùng NOT EXISTS để tránh.
+- [ ] NULL bị bỏ qua, các giá trị còn lại so như thường
+- [ ] PostgreSQL báo lỗi vì không so được với NULL
+- [ ] Mọi dòng được trả về, kể cả dòng có trong danh sách
+> Dùng NOT EXISTS để tránh. `NOT IN` là chuỗi `<>` nối bằng `AND`, một vế không biết thì không bao giờ ra đúng.
 
 ## Vì sao lưu giá vào dòng hàng của đơn không phải trùng lặp?
 - [x] Đó là giá tại thời điểm mua, không đổi theo giá hiện hành
-- [ ] Vì số không chiếm chỗ
-- [ ] Vì để join nhanh hơn
-- [ ] Vì PostgreSQL yêu cầu
-> Hỏi xem khi giá gốc đổi thì giá trị này có phải đổi theo không.
+- [ ] Đó là trùng lặp nhưng chấp nhận được vì đọc nhanh hơn
+- [ ] Đó là khóa ngoại tới bảng giá nên không tính là trùng
+- [ ] Đó là phi chuẩn hóa, cần trigger giữ khớp với giá gốc
+> Hỏi xem khi giá gốc đổi thì giá trị này có phải đổi theo không. Giữ khớp với giá gốc chính là làm sai hóa đơn cũ.
 
 ## Dùng gì để chặn hai lịch đặt phòng chồng giờ?
 - [x] Exclusion constraint trên phòng và khoảng thời gian
-- [ ] CHECK trên từng dòng
-- [ ] Khóa ngoại
-- [ ] Index thường
-> CHECK chỉ nhìn được một dòng.
+- [ ] `UNIQUE` trên phòng, giờ bắt đầu và giờ kết thúc
+- [ ] `CHECK` so giờ bắt đầu với các lịch khác
+- [ ] Index GiST trên phòng và khoảng thời gian
+> CHECK chỉ nhìn được một dòng. `UNIQUE` chỉ chặn hai lịch giống hệt; index GiST thường không cấm gì.
 
 ## sum bị nhân lên sau khi thêm một join, vì sao?
 - [x] Quan hệ một nhiều thứ hai làm mỗi dòng lặp lại
-- [ ] Kiểu dữ liệu tràn
-- [ ] Thiếu ORDER BY
-- [ ] Index hỏng
-> Gộp từng bên trước khi join.
+- [ ] `INNER JOIN` làm mất dòng nên phải cộng bù
+- [ ] Join thiếu index nên đọc lặp nhiều lần
+- [ ] `GROUP BY` thiếu cột của bảng vừa thêm
+> Gộp từng bên trước khi join. Thiếu index chỉ làm chậm, không làm sai số.
 
 ## Kiểu nào nên dùng cho thời điểm xảy ra sự kiện?
 - [x] timestamptz
-- [ ] timestamp
-- [ ] text
-- [ ] date
-> Nó đại diện cho một khoảnh khắc, không phụ thuộc múi giờ của phiên.
+- [ ] `timestamp`
+- [ ] `text` theo ISO 8601
+- [ ] `date` và `time` riêng
+> Nó đại diện cho một khoảnh khắc, không phụ thuộc múi giờ của phiên. `timestamp` không biết giờ đó thuộc múi nào.
 
 ## Nhược điểm chính của UUID v4 làm khóa chính?
 - [x] Ngẫu nhiên nên ghi rải khắp index
-- [ ] Dễ bị trùng
-- [ ] Không dùng được làm khóa ngoại
-- [ ] Chỉ dùng được với JSON
-> UUID v7 tăng theo thời gian nên khắc phục được.
+- [ ] Có thể đoán được giá trị kế tiếp
+- [ ] Dễ trùng khi nhiều máy cùng sinh
+- [ ] Không so sánh hay sắp xếp được
+> UUID v7 tăng theo thời gian nên khắc phục được. Đoán được là nhược điểm của id tăng dần; UUID v4 thì gần như không trùng.
 
 ## Phần nào nên để trong JSONB?
 - [x] Thuộc tính linh hoạt, ít khi lọc hoặc ràng buộc
-- [ ] Trạng thái đơn hàng
-- [ ] Khóa ngoại tới khách
-- [ ] Tổng tiền cần cộng báo cáo
-> Thứ hay lọc và cần ràng buộc phải là cột.
+- [ ] Mã tham chiếu tới bảng khác, cần khóa ngoại
+- [ ] Trạng thái được lọc và sửa trong mỗi request
+- [ ] Số tiền cần cộng trong báo cáo
+> Thứ hay lọc và cần ràng buộc phải là cột. JSONB không có khóa ngoại và mỗi lần sửa đều ghi lại cả giá trị.
+
+## `id NOT IN (SELECT khach_id FROM don)` trả rỗng dù có khách chưa mua. Nguyên nhân?
+- [x] Danh sách con có NULL
+- [ ] Kiểu của `id` và `khach_id` khác nhau
+- [ ] Danh sách con quá dài nên bị cắt
+- [ ] `don` thiếu index trên `khach_id`
+> Dùng `NOT EXISTS` thay thế. Khác kiểu thì báo lỗi, thiếu index thì chỉ chậm.
+
+## Cột `email UNIQUE` vẫn chứa nhiều dòng NULL. Giải thích?
+- [x] NULL không được coi là bằng nhau
+- [ ] Index `UNIQUE` bỏ qua cột cho phép NULL
+- [ ] NULL được lưu thành chuỗi rỗng khác nhau
+- [ ] Ràng buộc đang ở trạng thái `NOT VALID`
+> PostgreSQL 15 có `NULLS NOT DISTINCT`. NULL vẫn nằm trong index, chỉ là không coi là trùng nhau.
+
+## Bảng đơn lưu cả `ma_tinh` và `ten_tinh`. Vi phạm?
+- [x] 3NF
+- [ ] 1NF
+- [ ] 2NF
+- [ ] Không vi phạm
+> Cột phụ thuộc vào cột không phải khóa. 2NF nói về phụ thuộc vào một phần của khóa ghép; ở đây khóa chỉ là mã đơn.
+
+## Cột `so_dien_thoai` chứa nhiều số ngăn bằng dấu phẩy. Sửa?
+- [x] Tách thành bảng riêng mỗi số một dòng
+- [ ] Đổi sang cột mảng `text[]` có index GIN
+- [ ] Tạo ba cột `sdt1`, `sdt2`, `sdt3`
+- [ ] Giữ chuỗi, thêm index trigram để tìm
+> Mỗi ô một giá trị. Mảng tìm được nhưng không gắn thêm được loại số hay ràng buộc cho từng số.
+
+## Tổng doanh thu theo trạng thái trong một lần quét. Cú pháp gọn?
+- [x] `count(*) FILTER (WHERE ...)`
+- [ ] `count(*) OVER (PARTITION BY ...)`
+- [ ] `count(*) ... HAVING ...`
+- [ ] `count(DISTINCT ...)`
+> `FILTER` gọn hơn nhiều `CASE`. `OVER` không gộp dòng, còn `HAVING` lọc cả nhóm sau khi đếm.
+
+## Báo cáo theo ngày bị thiếu những ngày không có đơn. Sửa?
+- [x] `generate_series` rồi `LEFT JOIN`
+- [ ] `COALESCE(count(*), 0)`
+- [ ] `GROUP BY ROLLUP` theo ngày
+- [ ] `FULL JOIN` với bảng khách
+> Sinh đủ ngày trước rồi ghép. `ROLLUP` thêm dòng tổng, không thêm ngày bị thiếu.
+
+## Duyệt cây danh mục bằng `WITH RECURSIVE` bị chạy mãi. Thiếu gì?
+- [x] Chốt chặn vòng
+- [ ] `ORDER BY` ở phần đệ quy
+- [ ] Index trên cột cha
+- [ ] `DISTINCT` ở câu ngoài
+> Dùng `CYCLE` hoặc giới hạn độ sâu. Câu ngoài chỉ chạy khi phần đệ quy đã xong, mà nó thì không xong.
+
+## Ai cũng đoán được số đơn qua URL `id` tăng dần và xem đơn người khác. Sửa gốc?
+- [x] Kiểm tra quyền sở hữu
+- [ ] Đổi `id` sang UUID v4
+- [ ] Mã hóa `id` trước khi đưa vào URL
+- [ ] Giới hạn số request mỗi phút
+> Id khó đoán không phải bảo mật. UUID chỉ khó đoán; link bị chia sẻ hay lộ trong log thì vẫn xem được.
+
+## `timestamptz` lưu gì?
+- [x] Một thời điểm, quy về UTC
+- [ ] Thời điểm kèm tên múi giờ
+- [ ] Giờ địa phương của máy chủ
+- [ ] Thời điểm và khoảng lệch lúc nhập
+> Múi giờ không được lưu lại. Cần nhớ múi giờ gốc thì phải thêm một cột.
+
+## Khi nào nên kéo một khóa JSONB thành cột?
+- [x] Khi thường lọc hay ràng buộc theo nó
+- [ ] Khi giá trị của nó dài hơn 2 kB
+- [ ] Khi nó nằm sâu quá hai tầng
+- [ ] Khi nó chỉ có ở một số ít dòng
+> Cột cho thống kê và ràng buộc tốt hơn. Chỉ có ở ít dòng lại là lý do hợp để ở lại JSONB.
+
+## Lệch số ở cột tổng phi chuẩn hóa nên được phòng thế nào?
+- [x] Cập nhật trong cùng transaction
+- [ ] Cập nhật ngay sau khi commit
+- [ ] Đánh index trên cột tổng
+- [ ] Làm tròn khi so hai số
+> Hai thay đổi cùng thành công hoặc thất bại. Cập nhật sau commit thì tiến trình sập ở giữa là lệch.
+
+## EAV làm truy vấn năm thuộc tính thế nào?
+- [x] Cần nhiều lần tự join
+- [ ] Cần một index cho mỗi thuộc tính
+- [ ] Cần một truy vấn đệ quy
+- [ ] Cần đổi kiểu sang JSONB trước
+> Mỗi thuộc tính là một dòng riêng. Index `(attr, value)` chung vẫn dùng được, nhưng số lần join thì không giảm.

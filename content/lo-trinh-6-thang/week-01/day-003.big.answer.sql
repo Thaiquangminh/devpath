@@ -7,7 +7,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_003_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Chú ý nhân bản dòng khi JOIN và COUNT(*) khác COUNT(cột). Trong TPC-H, customer có c_custkey chia hết cho 3 KHÔNG có đơn hàng (tiện cho LEFT JOIN).
 -- =====================================================================

@@ -198,7 +198,7 @@
    {
     "word": "household",
     "pos": "n",
-    "meaning": "hộ gia đình; việc nhà",
+    "meaning": "hộ gia đình; (thuộc) trong nhà",
     "example": "Sharing household chores is important."
    },
    {
@@ -1656,7 +1656,7 @@
    {
     "word": "downtown",
     "pos": "adv",
-    "meaning": "trung tâm thành phố",
+    "meaning": "ở/đến trung tâm thành phố",
     "example": "The museum is downtown."
    },
    {
@@ -1967,25 +1967,25 @@
    },
    {
     "word": "do the laundry",
-    "pos": "idiom",
+    "pos": "phr",
     "meaning": "giặt đồ",
     "example": "I do the laundry on Saturdays."
    },
    {
     "word": "do the dishes",
-    "pos": "idiom",
+    "pos": "phr",
     "meaning": "rửa chén",
     "example": "He does the dishes after dinner."
    },
    {
     "word": "take out the trash",
-    "pos": "idiom",
+    "pos": "phr",
     "meaning": "đổ rác",
     "example": "Can you take out the trash?"
    },
    {
     "word": "run errands",
-    "pos": "idiom",
+    "pos": "phr",
     "meaning": "làm việc vặt",
     "example": "I ran errands all afternoon."
    },
@@ -1997,7 +1997,7 @@
    },
    {
     "word": "take a nap",
-    "pos": "idiom",
+    "pos": "phr",
     "meaning": "chợp mắt",
     "example": "The baby takes a nap after lunch."
    },
@@ -2486,7 +2486,7 @@
    },
    {
     "word": "raise awareness",
-    "pos": "idiom",
+    "pos": "phr",
     "meaning": "nâng cao nhận thức",
     "example": "The campaign raised awareness of plastic waste."
    },
@@ -2562,7 +2562,7 @@
    {
     "word": "elderly",
     "pos": "adj",
-    "meaning": "người già",
+    "meaning": "cao tuổi; (the elderly) người cao tuổi",
     "example": "The elderly need extra care."
    },
    {
@@ -2667,7 +2667,7 @@
    {
     "word": "cure",
     "pos": "n/v",
-    "meaning": "chữa khỏi",
+    "meaning": "cách chữa; chữa khỏi",
     "example": "There is still no cure for this disease."
    },
    {
@@ -3894,7 +3894,7 @@
    {
     "word": "rough",
     "pos": "adj",
-    "meaning": "thô ráp",
+    "meaning": "thô ráp; (biển) động",
     "example": "The sea was rough that night."
    },
    {
@@ -11019,7 +11019,7 @@
    {
     "word": "admit",
     "pos": "v",
-    "meaning": "nhập viện, cho vào",
+    "meaning": "cho nhập viện; cho vào",
     "example": "He was admitted to hospital last night."
    },
    {
@@ -11209,7 +11209,7 @@
     "word": "sense",
     "pos": "n",
     "meaning": "cảm giác; giác quan",
-    "example": "This cream gives a cooling sense on the skin."
+    "example": "Dogs have a very good sense of smell."
    },
    {
     "word": "volunteer",

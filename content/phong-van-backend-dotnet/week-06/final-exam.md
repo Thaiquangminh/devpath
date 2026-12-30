@@ -59,6 +59,14 @@ if (last.TryGetValue(s[i], out var seen)) start = seen + 1;
 
 18. Ứng dụng chat: 5 triệu người mỗi ngày, mỗi người gửi 50 tin, mỗi tin 300 byte. Tính tin mỗi giây, đỉnh gấp 4, dung lượng một năm chưa tính bản sao.
 
+### Phần bổ sung
+1. Sau phát hành, tỉ lệ lỗi 5xx là 3%. Nói thành lời những việc bạn làm trong 15 phút đầu.
+2. Đổi tên cột đang dùng mà không dừng hệ thống: trình bày các bước phát hành.
+3. Thiết kế hệ gửi thông báo 1 triệu người, không gửi trùng, OTP phải tới trước.
+4. Người phỏng vấn bảo “thiết kế của bạn sẽ sập ở điểm này”. Bạn phản ứng ra sao?
+5. Kể một lần bạn gây lỗi, theo STAR, trong hai phút.
+6. Được đề nghị lương thấp hơn mong đợi 15%. Trả lời thế nào?
+
 <!-- answer -->
 Tự chấm 30 điểm, đạt khi từ 21 điểm.
 
@@ -103,3 +111,12 @@ Tự chấm 30 điểm, đạt khi từ 21 điểm.
 
 **Phần G** (2 điểm):
 18. 250 triệu tin mỗi ngày ÷ 100.000 ≈ **2.500 mỗi giây**, đỉnh **10.000**. 250 triệu × 300 byte = 75 GB mỗi ngày, khoảng **27 TB mỗi năm**.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. Xác nhận phạm vi ảnh hưởng, báo cho đội, quay lui hoặc tắt cờ tính năng, theo dõi chỉ số, rồi mới điều tra bằng log và trace.
+2. Thêm cột mới, ghi cả hai, chép dữ liệu cũ theo lô, chuyển đọc, ngừng ghi cột cũ, xóa ở bản sau.
+3. Hàng đợi riêng theo kênh và ưu tiên, khóa duy nhất `(sự kiện, người nhận, kênh)`, outbox, thử lại và dead-letter, giới hạn tốc độ nhà cung cấp.
+4. Cảm ơn, hỏi rõ kịch bản, kiểm lại giả định, đề xuất cách sửa và nói cái giá; không cãi, không bỏ cuộc.
+5. Đủ bốn phần, nhận phần của mình, giảm thiệt hại trước, thay đổi hệ thống để không lặp lại, có kết quả.
+6. Cảm ơn, nêu căn cứ từ mặt bằng và phạm vi việc, đưa khoảng, hỏi cả gói và thời điểm xét lương, xin một hai ngày.

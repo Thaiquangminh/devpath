@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_007_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: LÀM KHÔNG XEM TÀI LIỆU, hẹn giờ 90 phút. Chấm theo đáp án rồi ghi lại lỗi sai và 3 câu hỏi cần tìm hiểu.
 -- =====================================================================
@@ -146,7 +146,9 @@ SELECT p_partkey, p_size, p_retailprice FROM public.part WHERE p_size = (SELECT 
 -- Bài 4.1
 -- [TPC-H] Customer có tổng chi tiêu lớn hơn trung bình tổng chi tiêu của customer cùng nation. Đếm.
 WITH tong AS (SELECT c.c_custkey, c.c_nationkey, sum(o.o_totalprice) AS t FROM public.customer c JOIN public.orders o ON o.o_custkey = c.c_custkey GROUP BY 1, 2)
-SELECT count(*) FROM tong a WHERE a.t > (SELECT avg(b.t) FROM tong b WHERE b.c_nationkey = a.c_nationkey);
+   , tb AS (SELECT c_nationkey, avg(t) AS tb FROM tong GROUP BY c_nationkey)
+SELECT count(*) FROM tong a JOIN tb USING (c_nationkey) WHERE a.t > tb.tb;
+-- Tính trung bình mỗi nước một lần rồi join. Subquery tương quan trên CTE sẽ quét lại cả CTE cho từng khách, chạy rất lâu.
 
 -- Bài 4.2
 -- [TPC-H] Mỗi năm, vùng nào có doanh thu cao nhất (dùng CTE + subquery max).
@@ -162,7 +164,10 @@ SELECT s.s_suppkey, s.s_name, sum(ps.ps_availqty*ps.ps_supplycost) AS gt FROM pu
 
 -- Bài 4.4
 -- [TPC-H] Tỉ lệ % customer có ít nhất 1 đơn, theo từng phân khúc.
-SELECT c.c_mktsegment, round(100.0 * count(*) FILTER (WHERE EXISTS (SELECT 1 FROM public.orders o WHERE o.o_custkey = c.c_custkey)) / count(*), 1) AS pct FROM public.customer c GROUP BY 1 ORDER BY 1;
+SELECT c.c_mktsegment, round(100.0 * count(o.o_custkey) / count(*), 1) AS pct
+FROM public.customer c LEFT JOIN (SELECT DISTINCT o_custkey FROM public.orders) o ON o.o_custkey = c.c_custkey
+GROUP BY 1 ORDER BY 1;
+-- EXISTS đặt trong FILTER không được đổi thành join: chưa có index trên o_custkey thì mỗi khách quét lại cả bảng orders.
 
 -- GHI CHÚ PHẦN 4:
 --   (Tham khảo phần Giải thích ở từng bài phía trên.)

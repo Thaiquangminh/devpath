@@ -1,90 +1,92 @@
-# Định dạng nội dung
+# Content format
 
-## Cách nhanh: một file .md là một chủ đề
+The lessons themselves are written in Vietnamese. The headings `## Bài:`, `### Bài tập`, `### Đáp án`, `### Trắc nghiệm` and `## Test` are read by the parser: keep them exactly as written.
 
-Trang **Bài học** có nút **Tải file mẫu** và ô gõ trực tiếp.
+## Quick way: one .md file is one topic
 
-    # Tên chủ đề
-    Một dòng mô tả
+The **Bài học** (Lessons) page has a **Tải file mẫu** (download template) button and a text box.
 
-    ## Bài: Tên bài
-    Lý thuyết
+    # Topic name
+    A one-line description
+
+    ## Bài: Lesson name
+    Theory
     ### Bài tập
-    Đề bài
+    Exercise
     ### Đáp án
-    Đáp án
+    Answer
     ### Trắc nghiệm
-    #### Câu hỏi?
-    - [x] Đúng
-    - [ ] Sai
-    > Giải thích
+    #### Question?
+    - [x] Right
+    - [ ] Wrong
+    > Explanation
 
     ## Test
-    ### Câu hỏi?
-    - [x] Đúng
-    - [ ] Sai
-    > Giải thích
+    ### Question?
+    - [x] Right
+    - [ ] Wrong
+    > Explanation
 
-Bài tập, đáp án, trắc nghiệm, test đều không bắt buộc. Mỗi phần Test kết thúc một tuần; không có Test thì cứ 7 bài thành một tuần. Upload lại file cùng tên chủ đề sẽ thay toàn bộ nội dung cũ, giữ tiến độ theo số thứ tự bài.
+Exercise, answer, quiz and test are all optional. Each Test section ends a week; without one, every 7 lessons form a week. Uploading a file with the same topic name replaces all old content and keeps progress by lesson number.
 
-Chỉ quản trị viên thêm, sửa, xóa và tải file bài học.
+Only administrators add, edit, delete and download lesson files.
 
-## Cách đầy đủ: nhiều file
+## Full way: many files
 
-Bài học nằm trong database. Thêm hoặc sửa bằng trang **Bài học**, có hiệu lực ngay, không cần khởi động lại. Sửa file trong `content/` trên máy **không** làm đổi bài đã nạp: hãy upload lại.
+Lessons live in the database. Add or edit them on the Lessons page; changes apply immediately without a restart. Editing files in `content/` on your machine does **not** change loaded lessons: upload again.
 
-Upload được:
-- một file `.zip` chứa thư mục chủ đề (tên thư mục là mã chủ đề: chữ thường không dấu, số, gạch ngang);
-- hoặc các file `.md`, `.sql` lẻ vào một chủ đề đã chọn. File có tên trùng nhau giữa các tuần (`week.md`, `quiz.md`) thì phải dùng zip.
+You can upload:
+- a `.zip` containing the topic folder (the folder name is the topic id: lowercase unaccented letters, digits, hyphens);
+- or individual `.md`, `.sql` files into a chosen topic. Files that share names across weeks (`week.md`, `quiz.md`) need a zip.
 
-Upload chỉ thêm và ghi đè file, không xóa file cũ. Muốn bỏ một file thì tải chủ đề về, xóa chủ đề, rồi upload lại bản đã bỏ file. Cả chủ đề được kiểm tra trước khi lưu; sai một chỗ thì không lưu gì. Giới hạn: 20 MB mỗi lần gửi, 30 MB sau khi giải nén.
+Upload only adds and overwrites files, never deletes. To remove one, download the topic, delete the topic, and upload the version without it. The whole topic is validated before saving; if anything is wrong, nothing is saved. Limits: 20 MB per request, 30 MB unzipped.
 
-    content/<chủ-đề>/topic.md
-    content/<chủ-đề>/week-01/week.md
-    content/<chủ-đề>/week-01/day-001.md
-    content/<chủ-đề>/week-01/quiz.md
-    content/<chủ-đề>/week-04/big-exam.md      (mỗi 4 tuần)
-    content/<chủ-đề>/week-26/final-exam.md    (tuần cuối)
+    content/<topic>/topic.md
+    content/<topic>/week-01/week.md
+    content/<topic>/week-01/day-001.md
+    content/<topic>/week-01/quiz.md
+    content/<topic>/week-04/big-exam.md      (every 4 weeks)
+    content/<topic>/week-26/final-exam.md    (last week)
 
 ## topic.md
 
     ---
     title: AWS chuyên sâu
-    description: Mô tả ngắn
+    description: Short description
     order: 2
-    status: ready        (soon = hiện "Sắp mở")
+    status: ready        (soon = shown as "Sắp mở", coming soon)
     ---
 
 ## week.md
-Phần đầu gồm `week`, `title`, `focus`.
+The front matter has `week`, `title`, `focus`.
 
 ## day-NNN.md
 
     ---
     day: 1
-    title: Tên bài
-    goal: Mục tiêu
-    output: Sản phẩm cần nộp
+    title: Lesson name
+    goal: Goal
+    output: What to hand in
     ---
 
     <!-- theory -->
-    Lý thuyết (Markdown)
+    Theory (Markdown)
 
     <!-- exercise -->
-    Đề bài
+    Exercise
 
     <!-- answer -->
-    Đáp án
+    Answer
 
     <!-- quiz -->
-    ## Câu hỏi?
-    - [x] Đúng
-    - [ ] Sai
-    > Giải thích
+    ## Question?
+    - [x] Right
+    - [ ] Wrong
+    > Explanation
 
-Phần `quiz` không bắt buộc, viết như `quiz.md` bên dưới. Học viên làm nó ngay dưới bài học và được chấm điểm. Các câu này cũng vào kho câu của tuần, nên xuất hiện cả trong test tuần, test lớn, thi thử và ôn tập; đừng chép lại câu đã có trong `quiz.md`.
+The `quiz` section is optional and written like `quiz.md` below. Learners take it under the lesson and are graded. These questions also join the week's pool, so they appear in weekly tests, big tests, mock exams and review; do not copy questions already in `quiz.md`.
 
-Bài lab SQL đặt cạnh file ngày, phải có đủ cặp đề và đáp án:
+SQL labs sit next to the day file and need both the task and answer:
 `day-001.notebook.task.sql` / `.answer.sql`, `day-001.big.task.sql` / `.answer.sql`.
 
 ## quiz.md
@@ -93,16 +95,16 @@ Bài lab SQL đặt cạnh file ngày, phải có đủ cặp đề và đáp á
     title: Test tuần 1
     ---
 
-    ## Câu hỏi?
-    - [x] Đáp án đúng (đúng một dòng được đánh dấu)
-    - [ ] Sai
-    - [ ] Sai
-    - [ ] Sai
-    > Giải thích
+    ## Question?
+    - [x] Correct answer (exactly one line is marked)
+    - [ ] Wrong
+    - [ ] Wrong
+    - [ ] Wrong
+    > Explanation
 
-Giữa câu hỏi và các đáp án có thể thêm Markdown tùy ý: đoạn code, bảng số liệu, mô tả tình huống. Chữ giữa hai dấu `` ` `` trong câu hỏi, đáp án, giải thích hiện thành code, giữa hai cặp `**` hiện in đậm. Vì đáp án bị xáo, đừng viết "đáp án đầu", "hai câu sau" trong lời giải thích.
+Any Markdown may go between the question and the answers: code, data tables, a scenario. Text between `` ` `` in questions, answers and explanations shows as code, between `**` as bold. Answers are shuffled, so do not write "the first answer" or "the last two" in explanations.
 
-    ## Đoạn code này in ra gì?
+    ## What does this code print?
 
     ```csharp
     Console.WriteLine(1 + 1);
@@ -110,11 +112,11 @@ Giữa câu hỏi và các đáp án có thể thêm Markdown tùy ý: đoạn c
 
     - [x] `2`
     - [ ] `11`
-    > Cộng hai số nguyên.
+    > Adding two integers.
 
-Test tuần lấy 20 câu, test lớn 50, test cuối khóa 60 (ít hơn nếu kho chưa đủ câu).
+A weekly test takes 40 questions, a big test 100, the final 120 (fewer if the pool is smaller).
 
-Vị trí đáp án được xáo khi ra đề. Không để đáp án trống. Lịch sử thi và lịch ôn gắn với **nội dung** câu hỏi, nên thêm, bớt hay đổi chỗ câu đều an toàn; sửa chữ trong câu (kể cả phần thêm) thì app coi là câu mới, kết quả cũ của câu đó không còn tính.
+Answer positions are shuffled when the paper is built. Do not leave an answer empty. Test history and review schedules are tied to a question's **content**, so adding, removing or reordering questions is safe; editing the text (including extra material) makes it a new question and the old results no longer count.
 
-## Thêm chủ đề mới
-Tạo thư mục theo cấu trúc trên, nén thành zip rồi upload; đánh số tuần liên tục từ 1 và số ngày không trùng nhau.
+## Adding a topic
+Create a folder with the structure above, zip it and upload; number weeks consecutively from 1 and keep day numbers unique.

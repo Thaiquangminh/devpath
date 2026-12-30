@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_164_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Dựng schema CatHub hoàn chỉnh trong schema lab, kiểm tra bằng truy vấn catalog, seed dữ liệu và viết checklist review. Mọi bài đều chạy được.
 -- =====================================================================

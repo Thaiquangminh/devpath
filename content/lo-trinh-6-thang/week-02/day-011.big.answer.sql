@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_011_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Mỗi bài có một plan để đọc. Ghi lại nút tốn thời gian nhất, rows ước lượng vs thực tế, và đề xuất cải thiện. Dùng bản sao lab.
 -- =====================================================================
@@ -124,7 +124,12 @@ EXPLAIN ANALYZE SELECT * FROM lab.orders WHERE o_totalprice > 300000;
 -- Bài 3.4
 -- Subquery tương quan: so sánh plan của NOT EXISTS và NOT IN cho khách chưa mua hàng.
 EXPLAIN ANALYZE SELECT count(*) FROM lab.customer c WHERE NOT EXISTS (SELECT 1 FROM lab.orders o WHERE o.o_custkey = c.c_custkey);
-EXPLAIN ANALYZE SELECT count(*) FROM lab.customer c WHERE c.c_custkey NOT IN (SELECT o_custkey FROM lab.orders);
+-- Cẩn thận: với work_mem mặc định (4MB), bảng băm cho 1,5 triệu o_custkey không vừa bộ nhớ nên NOT IN quét lại
+-- danh sách cho từng khách và chạy rất lâu (hàng giờ). Xem plan đó bằng EXPLAIN, rồi tăng work_mem mới chạy thật.
+EXPLAIN SELECT count(*) FROM lab.customer c WHERE c.c_custkey NOT IN (SELECT o_custkey FROM lab.orders);   -- SubPlan thường
+SET work_mem = '256MB';
+EXPLAIN ANALYZE SELECT count(*) FROM lab.customer c WHERE c.c_custkey NOT IN (SELECT o_custkey FROM lab.orders);   -- hashed SubPlan
+RESET work_mem;
 -- Giải thích: NOT IN thường chậm hơn (SubPlan) và nhạy cảm với NULL.
 
 -- Bài 3.5

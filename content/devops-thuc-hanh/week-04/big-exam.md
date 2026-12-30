@@ -28,6 +28,15 @@ CMD dotnet run --project src
 6. Bản mới đã lên production 10 phút, tỉ lệ lỗi tăng từ 0,1% lên 3%. Viết từng bước bạn làm, ai được báo, và điều kiện để phát hành lại.
 7. Bản sao lưu database chạy đều mỗi đêm. Viết cách chứng minh nó dùng được và ghi RPO, RTO đạt được.
 
+### Phần bổ sung
+
+8. Pod API bị `OOMKilled` vài lần mỗi ngày, limit 256 MB, không có request. Viết cách điều tra và cấu hình bạn đề xuất.
+9. `terraform plan` trong PR hiện `-/+` trên database production vì ai đó đổi một thuộc tính. Bạn làm gì?
+10. Workflow triển khai dùng khóa cloud trong secrets, `permissions: write-all`, action theo `@main`. Viết lại phần quyền và giải thích từng thay đổi.
+11. Worker đọc hàng đợi bị tồn 100.000 message dù HPA theo CPU không tăng Pod. Giải thích và thiết kế lại.
+12. Đội muốn chuyển sang GitOps. Viết kế hoạch chuyển, gồm bí mật, quyền và cách xử lý lúc sự cố.
+13. `docker compose` trên máy chủ duy nhất đang mở cổng database ra Internet. Nêu rủi ro, việc làm ngay và việc làm sau.
+
 <!-- answer -->
 Tự chấm 20 điểm, mỗi câu 4 điểm, đạt từ 14.
 
@@ -41,3 +50,14 @@ Tự chấm 20 điểm, mỗi câu 4 điểm, đạt từ 14.
 
 6. Đạt khi: quay lại trước, điều tra sau; kiểm tra migration còn tương thích; thông báo một kênh chung; giữ log và số liệu; chỉ phát hành lại khi tái hiện được lỗi và có test hoặc cảnh báo bắt nó.
 7. Khôi phục định kỳ ra môi trường riêng, đếm và đối chiếu vài bảng, chạy ứng dụng trên đó, đo thời gian. RPO là khoảng cách giữa hai lần sao lưu (tới 24 giờ), RTO là số đo được.
+
+### Phần bổ sung: đáp án và cách chấm
+
+Mỗi câu 4 điểm, tổng phần này 24, đạt từ 17.
+
+8. Xem `describe`, `logs --previous`, đồ thị bộ nhớ (1); phân biệt rò rỉ với mức dùng thật cao hay heap không chừa phần ngoài (1); đặt request bằng limit theo số đo, chừa khoảng 25% (1); cảnh báo trước ngưỡng và sửa gốc nếu rò rỉ (1).
+9. Không apply (1); đọc dòng `forces replacement` để biết thuộc tính nào (1); tìm cách đổi không tạo lại hoặc làm theo kiểu mở rộng rồi chuyển dữ liệu (1); thêm `prevent_destroy` và cờ chống xóa, kiểm bản sao lưu (1).
+10. `contents: read` mặc định, cấp thêm theo job (1); `id-token: write` chỉ cho job triển khai và dùng OIDC thay khóa (1); điều kiện tin cậy theo repo và nhánh hoặc environment (1); ghim action theo SHA (1).
+11. Việc chờ I/O nên CPU thấp trong khi hàng dài (1); co giãn theo độ dài hàng hoặc tuổi message, ví dụ KEDA (1); đặt trần theo sức chịu của database (1); xử lý chạy lại không sai và có hàng lỗi (1).
+12. Tách kho cấu hình, chuyển từng ứng dụng, bật `prune` sau cùng (1); bí mật mã hóa hoặc tham chiếu kho bí mật (1); bảo vệ nhánh, bot chỉ sửa tag ở nơi cho phép (1); quy trình tạm dừng đồng bộ, đưa bản sửa vào git, bật lại, có cảnh báo (1).
+13. Rủi ro dò mật khẩu, khai thác lỗ hổng, mất dữ liệu (1); đóng ngay bằng `127.0.0.1` hoặc bỏ `ports`, kiểm lại từ ngoài (1); đổi mật khẩu và xem log truy cập (1); sau đó sao lưu có thử khôi phục, mạng riêng, cập nhật (1).

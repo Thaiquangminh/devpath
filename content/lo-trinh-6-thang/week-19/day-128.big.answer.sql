@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_128_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Dựng schema thật cho dịch vụ ảnh (chỉ metadata, ảnh nằm ở S3) rồi viết các truy vấn chính. Làm trong schema lab.
 -- =====================================================================
@@ -109,8 +109,12 @@ SELECT a.id FROM anh a JOIN anh_the at ON at.anh_id = a.id JOIN the t ON t.id = 
 
 -- Bài 3.3
 -- Bước hoàn tất upload: cập nhật session → xong và tạo anh trong một transaction, idempotent khi gọi lại.
-WITH s AS (INSERT INTO upload_session (chu_id, ten_file, kich_thuoc) SELECT id, 'moi.jpg', 5000 FROM nguoi_dung LIMIT 1 RETURNING id, chu_id)
-INSERT INTO anh (chu_id, session_id, khoa_s3, mime, trang_thai) SELECT chu_id, id, 'uploads/' || id || '.jpg', 'image/jpeg', 'cho_xu_ly' FROM s ON CONFLICT (session_id) DO NOTHING RETURNING id, trang_thai;
+INSERT INTO upload_session (id, chu_id, ten_file, kich_thuoc) SELECT '00000000-0000-0000-0000-000000000001', id, 'moi.jpg', 5000 FROM nguoi_dung WHERE email = 'u1@x.com';  -- session đang chờ
+BEGIN;
+UPDATE upload_session SET trang_thai = 'xong' WHERE id = '00000000-0000-0000-0000-000000000001' AND trang_thai IN ('khoi_tao','dang_tai');
+INSERT INTO anh (chu_id, session_id, khoa_s3, mime, trang_thai) SELECT chu_id, id, 'uploads/' || id || '.jpg', 'image/jpeg', 'cho_xu_ly' FROM upload_session WHERE id = '00000000-0000-0000-0000-000000000001' AND trang_thai = 'xong' ON CONFLICT (session_id) DO NOTHING RETURNING id, trang_thai;
+COMMIT;
+-- Chạy lại khối BEGIN...COMMIT: UPDATE và INSERT đều ảnh hưởng 0 dòng.
 
 -- Bài 3.4
 -- Hàng đợi xử lý ảnh (tạo thumbnail): worker lấy ảnh cho_xu_ly bằng SKIP LOCKED và đánh dấu san_sang.

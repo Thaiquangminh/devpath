@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_137_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Mô phỏng đường đi của một tin nhắn: client gửi → server ghi DB → xác nhận → broadcast. Làm trong schema lab; các bài hai phiên ghi bằng comment.
 -- =====================================================================
@@ -124,6 +124,16 @@ DECLARE t0 timestamptz := clock_timestamp(); g int;
 BEGIN
   INSERT INTO tin_nhan (hoi_thoai_id, nguoi_gui_id, ma_client, noi_dung) SELECT 9, 1, gen_random_uuid(), 'b' FROM generate_series(1,1000);
   RAISE NOTICE '1000 tin 1 lenh: % ms', round(extract(epoch FROM clock_timestamp() - t0) * 1000, 1);
+END $$;
+-- Cách 2: 1000 transaction (COMMIT sau mỗi tin; chạy khối này ngoài BEGIN...COMMIT).
+DO $$
+DECLARE t0 timestamptz := clock_timestamp(); g int;
+BEGIN
+  FOR g IN 1..1000 LOOP
+    INSERT INTO tin_nhan (hoi_thoai_id, nguoi_gui_id, ma_client, noi_dung) VALUES (9, 1, gen_random_uuid(), 'c');
+    COMMIT;
+  END LOOP;
+  RAISE NOTICE '1000 transaction: % ms', round(extract(epoch FROM clock_timestamp() - t0) * 1000, 1);
 END $$;
 -- Giải thích: Gom nhiều tin thành một lô (group commit ở tầng app) giảm số fsync; nhưng đừng làm chậm tin đơn lẻ.
 

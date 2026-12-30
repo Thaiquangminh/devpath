@@ -9,7 +9,7 @@
 --   1. Mở file này trong DBeaver (File → Open File), gắn với kết nối PostgreSQL tpch.
 --   2. Làm lần lượt từng phần. Chỗ nào ghi  -- TODO  là chỗ bạn tự viết.
 --   3. Với bài dự đoán: viết DỰ ĐOÁN vào comment trước khi chạy.
---   4. Điền phần GHI CHÚ ở cuối mỗi phần. Đáp án ở ngay_016_dap_an.sql (chỉ xem sau khi làm).
+--   4. Điền phần GHI CHÚ ở cuối mỗi phần. Đáp án ở nút “Đáp án” của bài lab này (chỉ xem sau khi làm).
 --   Chạy 1 câu: đặt con trỏ vào câu đó → Ctrl+Enter.  Chạy cả khối: bôi đen → Ctrl+Enter.
 --
 -- LƯU Ý: Các bài "HAI PHIÊN" cần mở 2 cửa sổ psql (A và B) và chạy xen kẽ theo thứ tự trong comment. Trong file đáp án, phần HAI PHIÊN được viết thành comment; phần một phiên chạy được trực tiếp.

@@ -4,56 +4,140 @@ title: Test tuần 2: Mô hình chiến thuật
 
 ## Đặc điểm nào đúng với value object?
 - [x] Bất biến và so sánh theo giá trị
-- [ ] Có id riêng
-- [ ] Luôn là class có setter
-- [ ] Phải có bảng riêng
-> Đổi giá trị nghĩa là tạo đối tượng mới.
+- [ ] Có id riêng và so sánh theo id
+- [ ] Sửa được từng phần, so theo giá trị
+- [ ] Bất biến và so sánh theo tham chiếu
+> Đổi giá trị nghĩa là tạo đối tượng mới. So theo id là entity; sửa được từng phần thì mất bảo đảm hợp lệ.
 
 ## Điều gì quyết định ranh giới của aggregate?
 - [x] Các bất biến phải đúng ngay sau mỗi transaction
-- [ ] Số bảng trong database
-- [ ] Màn hình hiển thị
-- [ ] Số lượng lập trình viên
-> Điều gì được phép lệch vài giây thì không cần nằm chung.
+- [ ] Các bảng có khóa ngoại nối với nhau
+- [ ] Các dữ liệu thường được hiển thị cùng nhau
+- [ ] Các lớp do cùng một đội phụ trách
+> Điều gì được phép lệch vài giây thì không cần nằm chung. Khóa ngoại nói về liên hệ, không nói điều gì phải đúng cùng lúc.
 
 ## Aggregate tham chiếu aggregate khác bằng gì?
 - [x] Id
-- [ ] Đối tượng đầy đủ
-- [ ] Tên bảng
-- [ ] Repository
-> Giữ đối tượng khiến ranh giới phình to.
+- [ ] Đối tượng, nạp trễ khi cần
+- [ ] Interface của aggregate kia
+- [ ] Repository của aggregate kia
+> Giữ đối tượng khiến ranh giới phình to. Nạp trễ vẫn cho phép sửa xuyên ranh giới trong một transaction.
 
 ## Đơn hàng nên giữ gì về giá sản phẩm?
 - [x] Bản chụp giá lúc mua
-- [ ] Chỉ id rồi luôn đọc giá hiện tại
-- [ ] Không giữ gì
-- [ ] Liên kết tới bảng khuyến mãi
-> Đổi giá sau này không được làm đổi đơn cũ.
+- [ ] Id sản phẩm để tra giá hiện tại
+- [ ] Tham chiếu tới dòng giá mới nhất
+- [ ] Phần trăm giảm so với giá hiện tại
+> Đổi giá sau này không được làm đổi đơn cũ. Tra giá hiện tại thì hóa đơn năm ngoái đổi theo bảng giá hôm nay.
 
 ## Quy tắc cần dữ liệu của hai aggregate nên đặt ở đâu?
 - [x] Domain service dạng hàm thuần
-- [ ] Controller
-- [ ] Repository
-- [ ] Trigger database
-> Nạp dữ liệu trước rồi truyền vào.
+- [ ] Aggregate được sửa sau cùng
+- [ ] Domain service có tiêm repository
+- [ ] Application service của use case
+> Nạp dữ liệu trước rồi truyền vào. Domain service tiêm repository vẫn chạy nhưng quy tắc dính I/O, khó kiểm thử.
 
 ## Bảo đảm mỗi mèo chỉ có một hồ sơ được duyệt, cách đơn giản và chắc nhất?
 - [x] Unique index có điều kiện trong database
-- [ ] Kiểm tra bằng SELECT trước khi ghi
-- [ ] Khóa toàn bộ bảng
-- [ ] Nhắc nhân viên cẩn thận
-> SELECT trước không an toàn khi hai người duyệt cùng lúc.
+- [ ] `SELECT` kiểm tra trước rồi `UPDATE`
+- [ ] Khóa lạc quan trên từng hồ sơ
+- [ ] Kiểm tra trong phương thức `Approve`
+> SELECT trước không an toàn khi hai người duyệt cùng lúc. Khóa lạc quan theo hồ sơ không giúp, vì hai người sửa hai hồ sơ khác nhau.
 
 ## Vì sao không phát thẳng domain event ra module khác?
 - [x] Mô hình bên trong sẽ thành hợp đồng công khai khó đổi
-- [ ] Domain event quá chậm
-- [ ] C# không cho phép
-- [ ] Vì chúng luôn chứa mật khẩu
-> Hãy dịch sang integration event.
+- [ ] Module khác có thể không đọc được kiểu của nó
+- [ ] Domain event chỉ tồn tại trong một transaction
+- [ ] Broker giới hạn kích thước của mỗi sự kiện
+> Hãy dịch sang integration event. Không phải không gửi được, mà gửi rồi thì khó đổi lại.
 
 ## Email xác nhận sau khi duyệt nên gửi theo cách nào?
 - [x] Ghi outbox trong transaction rồi gửi sau
-- [ ] Gửi trong transaction trước khi commit
-- [ ] Gửi trong constructor của aggregate
-- [ ] Gửi từ trigger
-> Máy chủ mail hỏng không được làm hỏng việc duyệt.
+- [ ] Gửi trong transaction, lỗi thì hoàn tác việc duyệt
+- [ ] Gửi ngay sau khi commit trong cùng request
+- [ ] Gửi bằng `Task.Run` để không phải chờ
+> Máy chủ mail hỏng không được làm hỏng việc duyệt. Gửi sau commit hay `Task.Run` đều mất email nếu tiến trình tắt giữa chừng.
+
+## Phương thức `Charge(string customerId, string orderId, decimal amount)` hay bị truyền lộn hai mã. Cải thiện?
+- [x] Dùng kiểu `CustomerId` và `OrderId`
+- [ ] Gộp hai mã vào một kiểu `EntityId`
+- [ ] Kiểm tra hai mã khác nhau khi chạy
+- [ ] Đặt `using CustomerId = System.String`
+> Hai kiểu riêng khiến truyền lộn bị chặn ngay lúc biên dịch. Bí danh `using` chỉ là tên khác của `string`, trình biên dịch vẫn cho truyền lộn.
+
+## Aggregate `Customer` chứa mọi đơn hàng 10 năm. Vấn đề đầu tiên?
+- [x] Nạp nặng và xung đột khi ghi
+- [ ] Không xóa được khách đã có đơn
+- [ ] Đơn cũ bị tính lại theo giá mới
+- [ ] Truy vấn đơn phải qua hai bảng
+> Giữ aggregate nhỏ, đơn hàng tham chiếu bằng id. Thêm một đơn mới cũng phải nạp 10 năm lịch sử.
+
+## “Tổng các dòng phải bằng tổng đơn” gợi ý thiết kế nào?
+- [x] Đơn và dòng chung một aggregate
+- [ ] Sự kiện cập nhật tổng sau mỗi dòng
+- [ ] Domain service cộng lại mỗi đêm
+- [ ] Trigger tính tổng ở hai aggregate
+> Bất biến đúng ngay thì nằm chung ranh giới. Dùng sự kiện thì có khoảng thời gian tổng sai, trái với “phải bằng”.
+
+## Duyệt hồ sơ xong phải cập nhật thống kê trại, trễ được vài phút. Cách nào?
+- [x] Sự kiện qua outbox
+- [ ] Cùng transaction với hồ sơ
+- [ ] Gọi HTTP sang module thống kê
+- [ ] Đưa thống kê vào aggregate hồ sơ
+> Không phải bất biến nên được phép trễ. Cùng transaction thì mọi lượt duyệt tranh nhau dòng thống kê của trại.
+
+## Quy tắc “tối đa 2 hồ sơ đang mở mỗi người” và hai request tới cùng lúc. Chỉ đếm trước rồi ghi thì sao?
+- [x] Cả hai cùng qua và vượt giới hạn
+- [ ] Request sau chờ request đầu xong rồi đếm
+- [ ] Database tự hoàn tác request đến sau
+- [ ] Cả hai thấy đủ 2 nên cùng bị từ chối
+> Cần ràng buộc hoặc khóa ở database. Ở mức `READ COMMITTED`, hai câu đếm không khóa nhau nên cùng thấy số cũ.
+
+## Lập trình viên viết use case quên gọi phát sự kiện sau khi lưu. Thiết kế nào ngăn được?
+- [x] Repository ghi sự kiện khi lưu
+- [ ] Thêm mục nhắc vào checklist review
+- [ ] Aggregate tự gửi khi đổi trạng thái
+- [ ] Lớp nền có hàm `Publish` để gọi
+> Đường lưu duy nhất lo việc đó. Hàm có sẵn vẫn phải nhớ gọi, đúng là lỗi đang gặp.
+
+## Factory `Adoption.Request` và hàm dựng lại từ database khác nhau thế nào?
+- [x] Chỉ factory chạy quy tắc tạo mới
+- [ ] Chỉ hàm dựng lại được phép đặt id
+- [ ] Hàm dựng lại phải kiểm chặt hơn
+- [ ] Chúng như nhau, chỉ khác tên gọi
+> Dữ liệu cũ có thể hợp lệ theo luật cũ. Dựng lại mà kiểm theo luật mới thì hồ sơ cũ không mở ra được nữa.
+
+## Application service có `if (order.Total > 50_000_000 && !order.ManagerApproved)`. Nên chuyển đi đâu?
+- [x] Phương thức của aggregate đơn hàng
+- [ ] Validator của request tạo đơn
+- [ ] Domain service về đơn hàng
+- [ ] Middleware kiểm tra phân quyền
+> Đó là quy tắc nghiệp vụ trên trạng thái của đơn. Chỉ cần dữ liệu của chính đơn nên không cần domain service.
+
+## Value object `Weight` có đơn vị. Lợi ích so với `double`?
+- [x] Không cộng nhầm gram với kilogram
+- [ ] Tính toán nhanh hơn `double`
+- [ ] Hiển thị đúng định dạng địa phương
+- [ ] Lưu vào database ít cột hơn
+> Đơn vị đi cùng số nên lỗi nhầm bị chặn. Thường phải lưu thêm đơn vị nên không ít cột hơn.
+
+## Handler gửi email chạy trong transaction, máy chủ thư chậm 30 giây. Hậu quả?
+- [x] Giữ khóa lâu và kéo chậm việc chính
+- [ ] Email bị gửi lặp vì hết thời gian chờ
+- [ ] Transaction tự commit rồi mới gửi thư
+- [ ] Chỉ request đó chậm, còn lại bình thường
+> I/O ngoài không nên nằm trong transaction. Các request khác đụng cùng dòng cũng phải chờ, và kết nối bị chiếm.
+
+## `AdoptionApproved` được ghi trong aggregate nhưng lưu thất bại. Sự kiện nên ra sao?
+- [x] Không được phát đi
+- [ ] Vẫn phát, vì aggregate đã ghi nhận
+- [ ] Phát kèm cờ báo việc lưu thất bại
+- [ ] Giữ lại để phát ở lần lưu sau
+> Sự kiện chỉ có nghĩa khi thay đổi được commit. Lần sau phải nạp lại aggregate và chạy lại use case, sự kiện cũ bị bỏ.
+
+## Hai người nghiệp vụ nói quy tắc duyệt khác nhau giữa các trại. Mã nên phản ánh thế nào?
+- [x] Policy rõ ràng được chọn theo trại
+- [ ] Lấy quy tắc chặt nhất cho mọi trại
+- [ ] `if` theo mã trại ở những chỗ khác nhau
+- [ ] Cột `rule_type` để giao diện xử lý
+> Sự khác biệt là khái niệm nghiệp vụ, nên đặt tên. Lấy luật chặt nhất là tự đổi nghiệp vụ của các trại còn lại.

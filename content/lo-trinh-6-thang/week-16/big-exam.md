@@ -69,6 +69,14 @@ ALTER TABLE cats RENAME COLUMN name TO title;
    - Hai cảnh báo, mỗi cái đủ điều kiện, ảnh hưởng, việc cần làm.
    - Điều gì chỉ kiểm tra được trên AWS thật.
 
+### Phần bổ sung
+1. Container API khởi động rồi thoát ngay trên ECS, máy bạn chạy tốt. Nêu trình tự kiểm.
+2. CI mất 25 phút. Cần dữ liệu gì và đổi những gì theo thứ tự?
+3. Cần đổi `photo_url` (URL đầy đủ) thành `object_key` trên bảng đang chạy. Viết các bước.
+4. Người dùng báo tải ảnh xong nhưng trạng thái `pending` mãi. Lần theo luồng nào?
+5. Hóa đơn AWS tăng gấp ba trong tuần. Tìm nguyên nhân thế nào?
+6. Khóa truy cập AWS lỡ commit lên repo công khai. Việc làm trong 30 phút đầu.
+
 <!-- answer -->
 **Phần A**
 
@@ -111,6 +119,8 @@ UPDATE cats SET public_id = gen_random_uuid() WHERE id > $1 AND id <= $2 AND pub
 CREATE UNIQUE INDEX CONCURRENTLY ux_cats_public ON cats (public_id);     -- ngoài transaction
 ALTER TABLE cats ADD CONSTRAINT public_id_nn CHECK (public_id IS NOT NULL) NOT VALID;
 ALTER TABLE cats VALIDATE CONSTRAINT public_id_nn;
+ALTER TABLE cats ALTER COLUMN public_id SET NOT NULL;                    -- dùng lại kết quả đã kiểm tra
+ALTER TABLE cats DROP CONSTRAINT public_id_nn;
 -- theo lô: UPDATE cats SET city = trim(city) WHERE id > $1 AND id <= $2 AND city <> trim(city);
 -- đổi tên: thêm title, ghi cả hai, chép, chuyển đọc, để lần phát hành sau mới xóa name
 ```
@@ -137,3 +147,12 @@ ALTER TABLE cats VALIDATE CONSTRAINT public_id_nn;
    - **Chỉ AWS thật mới biết:** quyền của task role, tần suất Spot bị thu hồi, thời gian kéo image lúc tăng từ 0, chi phí truyền dữ liệu, CORS của bucket.
 
 **Thang điểm** (100): A 12; B 24 (mỗi câu 6); C 34 (câu 8: 14, câu 9: 13, câu 10: 7); D 30 (tải lên 7, chọn và tính tiền 7, hàng đợi 7, test 4, cảnh báo 3, AWS thật 2). Bỏ qua mật khẩu production ở câu 8 thì phần C tối đa 20.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. Lý do dừng và mã thoát của task, log CloudWatch, biến môi trường và secret, quyền execution role, kiến trúc image, cổng và health check.
+2. Đo từng bước, vẽ đường dài nhất; cache phụ thuộc theo lockfile, chạy song song, tách test chậm; đo lại sau mỗi thay đổi.
+3. Thêm cột, code ghi cả hai, chép theo lô, chuyển đọc, ngừng ghi cột cũ, xóa ở bản sau.
+4. Object có trên S3 không, sự kiện hoặc lời xác nhận, độ sâu queue và DLQ, log worker theo mã ảnh, câu cập nhật trạng thái.
+5. Cost Explorer theo dịch vụ, ngày, tag; soi NAT, truyền dữ liệu, log, tài nguyên quên tắt, vòng lặp Lambda.
+6. Vô hiệu khóa ngay, cấp cách xác thực tạm thời thay thế, xem CloudTrail, gỡ tài nguyên lạ, rồi mới dọn lịch sử Git.

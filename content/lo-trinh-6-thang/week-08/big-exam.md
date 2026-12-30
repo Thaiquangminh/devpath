@@ -56,6 +56,17 @@ app.MapPost("/import", async (IFormFile file, Db db, IConnectionMultiplexer redi
 
 10. *"Thông báo cho người theo dõi khi trạm đăng mèo mới. 200.000 người dùng, mỗi trạm trung bình 300 người theo dõi, trạm lớn nhất 40.000, 500 mèo mới mỗi ngày. Chậm 1 phút là được, không gửi trùng."* Nộp: 3 câu hỏi làm rõ, ước lượng, bảng dữ liệu, luồng xử lý, hành vi khi worker chết giữa chừng, và một điều kiện khiến bạn phải thiết kế lại.
 
+### Phần bổ sung
+
+Mỗi câu trả lời ngắn: nguyên nhân hoặc lựa chọn, lý do, và cách kiểm tra.
+
+11. Trang hồ sơ trạm gọi database, dịch vụ bản đồ và kho ảnh, mỗi nơi khoảng 120 ms, code `await` lần lượt. Đổi thế nào, phần nào được phép thiếu, và khi nào cách đổi này không còn giúp?
+12. Job gửi email nhắc lịch thỉnh thoảng gửi hai lần cho cùng một người. Có 3 worker, hạn thuê 1 phút, lô 500 email mất khoảng 90 giây. Giải thích và sửa.
+13. Ảnh tải bằng presigned URL nhưng nhiều bản ghi nằm mãi ở `pending`, trong kho lại có file. Nêu nguyên nhân và hai cách bù.
+14. Yêu cầu: "API gửi tin sẵn sàng 99,95%". Request đi qua load balancer 99,99%, API 99,95%, database 99,95% và dịch vụ kiểm duyệt 99,5% gọi đồng bộ. Ước tính availability và đề xuất thay đổi.
+15. Để chịu tải gấp đôi, nhóm tăng API từ 2 lên 8 instance, mỗi instance pool 50. Sau đó độ trễ tăng và có lỗi `too many clients already`. Vì sao, và bạn làm gì?
+16. Sau khi chuyển truy vấn đọc sang read replica, người dùng sửa tên mèo xong tải lại vẫn thấy tên cũ. Giải thích và nêu hai cách xử lý.
+
 <!-- answer -->
 **Phần A**
 
@@ -90,3 +101,14 @@ Worker chết giữa chừng: chạy lại từ con trỏ đã lưu, hoặc từ
 Thiết kế lại khi: có trạm trên 1 triệu người theo dõi (chuyển sang tính lúc đọc cho trạm đó), hoặc yêu cầu dưới 1 giây.
 
 **Thang điểm:** A 20, B 25, C 25, D 30. Từ 70 trở lên là vững. Dưới 50 ở phần nào thì làm lại lab của tuần tương ứng: B tuần 5, A tuần 6, C tuần 7, D tuần 8.
+
+### Phần bổ sung
+
+**Cách chấm:** mỗi câu 2 điểm: 1 điểm cho đúng nguyên nhân hoặc lựa chọn, 1 điểm cho cách làm được và kiểm tra được.
+
+11. Tạo cả ba Task rồi `await Task.WhenAll`, tổng còn gần 120 ms. Dữ liệu trạm là bắt buộc; bản đồ và ảnh bắt lỗi riêng, đặt timeout ngắn và trả trang thiếu phần đó. Khi các việc cùng giành một pool hoặc một dịch vụ đã đầy tải thì lợi ích mất.
+12. Lô chạy lâu hơn hạn thuê nên worker khác lấy lại khi worker đầu còn đang gửi. Thuê lô nhỏ hơn hoặc gia hạn định kỳ, kiểm tra quyền giữ khi báo xong, ghi dấu đã gửi theo từng email và dùng khóa idempotency nếu nhà cung cấp hỗ trợ.
+13. Client tải xong nhưng không gọi `complete`, ví dụ đóng tab hoặc mất mạng. Cách bù: nhận sự kiện từ kho file, hoặc job định kỳ kiểm tra bản ghi `pending` cũ, object hợp lệ thì chuyển `ready`, không có thì xóa.
+14. 99,99% × 99,95% × 99,95% × 99,5% ≈ 99,39%, không đạt. Đưa kiểm duyệt ra khỏi đường chính bằng hàng đợi thì còn khoảng 99,89%, vẫn thấp hơn 99,95%: cần dự phòng thêm cho API và database, hoặc thỏa thuận lại mục tiêu.
+15. 8 × 50 = 400 kết nối, vượt `max_connections` mặc định 100 và làm database tranh CPU. Đo xem nút thắt ở đâu, chia tổng pool theo sức database cho số instance, tối ưu truy vấn và cache, cân nhắc PgBouncer.
+16. Replica chép dữ liệu có độ trễ. Đọc từ primary trong vài giây sau khi người đó ghi, trả dữ liệu mới ngay trong response của lệnh ghi, hoặc chỉ đưa các truy vấn chịu được dữ liệu cũ sang replica. Kiểm tra bằng cách sửa rồi đọc lại liên tục và đo độ trễ sao chép.

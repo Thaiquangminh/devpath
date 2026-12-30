@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_016_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Các bài "HAI PHIÊN" cần mở 2 cửa sổ psql (A và B) và chạy xen kẽ theo thứ tự trong comment. Trong file đáp án, phần HAI PHIÊN được viết thành comment; phần một phiên chạy được trực tiếp.
 -- =====================================================================
@@ -183,6 +183,8 @@ UPDATE truc SET dang_truc = false WHERE ten = 'An' AND (SELECT count(*) FROM tru
 COMMIT;
 SELECT * FROM truc ORDER BY ten;
 -- Giải thích: Khóa tường minh biến xung đột ẩn thành xung đột thật.
+--   Đoạn trên chạy ở READ COMMITTED (BEGIN thường): phiên sau chờ khóa, rồi câu UPDATE đếm lại và thấy chỉ còn 1.
+--   Nếu chạy ở REPEATABLE READ, phiên sau nhận lỗi 40001 ngay ở FOR UPDATE và phải thử lại.
 
 -- GHI CHÚ PHẦN 3:
 --   (Tham khảo phần Giải thích ở từng bài phía trên.)
@@ -240,6 +242,8 @@ SELECT 1;
 SELECT pg_current_snapshot();
 COMMIT;
 -- Giải thích: Snapshot được tạo ở câu lệnh truy vấn đầu tiên, không phải ở BEGIN.
+--   Muốn thấy tận mắt cần HAI PHIÊN: A: BEGIN ISOLATION LEVEL REPEATABLE READ;  B: sửa một dòng (tự commit);
+--   A: SELECT dòng đó → thấy giá trị MỚI của B (lúc BEGIN chưa chụp);  B: sửa tiếp;  A: SELECT lại → vẫn giá trị cũ.
 
 -- GHI CHÚ PHẦN 4:
 --   (Tham khảo phần Giải thích ở từng bài phía trên.)

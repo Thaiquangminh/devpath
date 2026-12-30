@@ -4,56 +4,140 @@ title: Test tuần 5: Quay lui, quy hoạch động và tham lam
 
 ## Trong quay lui, vì sao phải thêm bản sao của current vào kết quả?
 - [x] Vì current còn bị sửa tiếp, thêm thẳng thì mọi kết quả trỏ tới cùng một danh sách
-- [ ] Để tiết kiệm bộ nhớ
-- [ ] Vì List không cho thêm List
-- [ ] Để kết quả được sắp xếp
-> List là kiểu tham chiếu.
+- [ ] Vì `current` được cấp trên ngăn xếp nên mất khi hàm trả về
+- [ ] Vì kết quả cần kích thước cố định còn `current` thì đang lớn dần
+- [ ] Vì `RemoveAt` làm đổi thứ tự các phần tử trong kết quả đã thêm vào
+> `List` là kiểu tham chiếu: thêm thẳng thì mọi kết quả là cùng một danh sách, còn bị sửa tiếp. Danh sách nằm trên heap nên không mất.
 
 ## Hai dấu hiệu của bài dùng được quy hoạch động là gì?
 - [x] Bài toán con lặp lại và lời giải tối ưu ghép từ lời giải tối ưu của bài con
-- [ ] Mảng đã sắp xếp và không có phần tử trùng
-- [ ] Đồ thị có trọng số âm và có vòng
-- [ ] Dữ liệu là chuỗi và rất ngắn
-> Không lặp lại thì ghi nhớ không có tác dụng.
+- [ ] Bài toán chia được thành các phần nhỏ độc lập rồi ghép kết quả lại với nhau
+- [ ] Lựa chọn tốt nhất ở từng bước luôn dẫn tới lời giải tốt nhất chung
+- [ ] Số trạng thái là hữu hạn và mỗi trạng thái chỉ được xét đúng một lần
+> Không lặp lại thì ghi nhớ không có tác dụng: các phần độc lập là chia để trị. Tốt nhất từng bước là tham lam.
 
 ## Với đồng xu [1, 3, 4] và số tiền 6, số đồng ít nhất là bao nhiêu?
 - [x] 2
 - [ ] 3
 - [ ] 4
-- [ ] 6
+- [ ] 1
 > 3 + 3. Tham lam lấy 4 + 1 + 1 cho kết quả 3 đồng, không tối ưu.
 
 ## Trong ba lô 0/1 dùng mảng một chiều, vì sao duyệt sức chứa từ lớn xuống nhỏ?
 - [x] Để mỗi món chỉ được lấy tối đa một lần
-- [ ] Để chạy nhanh hơn
-- [ ] Để tránh chỉ số âm
-- [ ] Để kết quả được sắp xếp
-> Duyệt xuôi sẽ dùng lại giá trị đã tính cả món hiện tại.
+- [ ] Để ô nhỏ được tính trước khi ô lớn cần tới
+- [ ] Để lần ngược được các món đã chọn
+- [ ] Để dừng sớm khi `w` nhỏ hơn cân nặng
+> Duyệt xuôi sẽ dùng lại giá trị đã tính cả món hiện tại. Đi từ lớn xuống thì ô nhỏ vẫn còn là giá trị của các món **trước**.
 
 ## Trong LCS, khi hai ký tự cuối giống nhau thì dp[i, j] bằng gì?
 - [x] dp[i-1, j-1] + 1
-- [ ] dp[i-1, j] + dp[i, j-1]
-- [ ] max(dp[i-1, j], dp[i, j-1]) + 1
-- [ ] dp[i-1, j-1]
-> Ghép ký tự chung vào LCS của hai phần còn lại.
+- [ ] `max(dp[i-1, j], dp[i, j-1]) + 1`
+- [ ] `dp[i-1, j-1]`
+- [ ] `max(dp[i-1, j], dp[i, j-1])`
+> Ghép ký tự chung vào LCS của hai phần còn lại. Cộng 1 vào ô bên cạnh thì một ký tự có thể bị dùng hai lần.
 
 ## Muốn chọn nhiều cuộc họp nhất không chồng nhau, sắp xếp theo gì?
 - [x] Thời điểm kết thúc tăng dần
 - [ ] Thời điểm bắt đầu tăng dần
 - [ ] Độ dài tăng dần
-- [ ] Độ dài giảm dần
-> Kết thúc sớm nhất để lại nhiều chỗ trống nhất.
+- [ ] Thời điểm kết thúc giảm dần
+> Kết thúc sớm nhất để lại nhiều chỗ trống nhất. Sắp theo bắt đầu là của bài gộp khoảng.
 
 ## Khi gộp khoảng đã sắp theo điểm đầu, vì sao lấy Max của hai điểm cuối?
 - [x] Khoảng sau có thể nằm lọt trong khoảng trước
-- [ ] Để tránh số âm
-- [ ] Vì khoảng sau luôn dài hơn
-- [ ] Để đếm số khoảng
-> Ví dụ (1, 10) và (2, 3): kết quả phải là (1, 10).
+- [ ] Khoảng sau có thể bắt đầu cùng lúc khoảng trước
+- [ ] Khoảng sau có thể chỉ chạm vào đầu mút
+- [ ] Khoảng trước có thể đã gộp từ nhiều khoảng
+> Ví dụ (1, 10) và (2, 3): kết quả phải là (1, 10), lấy điểm cuối của khoảng sau thì sai.
 
 ## Quay lui sinh mọi hoán vị của n phần tử tốn bao nhiêu?
 - [x] O(n · n!)
-- [ ] O(n²)
-- [ ] O(2^n)
+- [ ] O(n!)
+- [ ] O(n · 2^n)
+- [ ] O(n^n)
+> Có n! hoán vị, chép mỗi hoán vị tốn n. O(n · 2^n) là của sinh tập con.
+
+## Số hoán vị của n phần tử khác nhau cỡ?
+- [x] n!
+- [ ] 2^n
+- [ ] n^n
+- [ ] n · (n − 1) / 2
+> Vị trí đầu có n lựa chọn, vị trí sau bớt dần một. n^n là khi được lặp lại, 2^n là số tập con.
+
+## Cắt nhánh trong quay lui nên làm khi nào?
+- [x] Ngay khi biết hết hy vọng
+- [ ] Khi đã đi quá nửa độ sâu
+- [ ] Khi quay lui về tầng trên
+- [ ] Khi tổng số nhánh quá lớn
+> Biết sớm chừng nào thì cắt sớm chừng đó, vì cây con ở gần gốc lớn nhất.
+
+## Được chọn lại một phần tử nhiều lần trong tổ hợp. Gọi đệ quy?
+- [x] `Go(i)`
+- [ ] `Go(i + 1)`
+- [ ] `Go(0)`
+- [ ] `Go(start + 1)`
+> Giữ nguyên chỉ số hiện tại. `Go(0)` cũng cho chọn lại nhưng sinh trùng tổ hợp theo thứ tự khác.
+
+## Khi nào bài toán hợp quy hoạch động?
+- [x] Bài con trùng nhau
+- [ ] Bài con độc lập với nhau
+- [ ] Mỗi bước có một lựa chọn tốt nhất
+- [ ] Bài con giảm một nửa mỗi lần
+> Bài con phải được gọi lại nhiều lần thì ghi nhớ mới có ích. Bài con độc lập là chia để trị.
+
+## Ghi nhớ kết quả đưa Fibonacci về chi phí?
+- [x] O(n)
 - [ ] O(n log n)
-> Có n! hoán vị, chép mỗi hoán vị tốn n.
+- [ ] O(log n)
+- [ ] O(n²)
+> Mỗi giá trị tính một lần. O(log n) là cách lũy thừa ma trận.
+
+## Đổi tiền không đổi được, ô `dp` nên giữ gì?
+- [x] Giá trị vô cực đánh dấu
+- [ ] Số 0
+- [ ] `int.MaxValue`, rồi cộng 1 như thường
+- [ ] −1, rồi lấy min như thường
+> Số 0 hay −1 sẽ thắng khi lấy min; `int.MaxValue` cộng 1 thì tràn thành số âm. Dùng `amount + 1` là gọn.
+
+## Bảng DP hai chiều chỉ dùng hàng trước thì nén còn?
+- [x] Hai hàng hoặc một hàng
+- [ ] Một biến
+- [ ] Đường chéo
+- [ ] Bảng nửa trên
+> Mỗi hàng chỉ cần hàng ngay trước nên giữ hai hàng, hoặc một hàng nếu duyệt đúng chiều. Một biến là khi chỉ phụ thuộc một ô.
+
+## Muốn in ra chuỗi con chung chứ không chỉ độ dài. Cần?
+- [x] Giữ bảng rồi lần ngược
+- [ ] Lưu ký tự mỗi khi `dp` tăng
+- [ ] Giữ hai hàng cuối rồi lần ngược
+- [ ] Đánh dấu mọi cặp ký tự giống nhau
+> Bảng ghi lại đường đi. Lưu mỗi khi `dp` tăng sẽ lẫn các nhánh không thuộc lời giải cuối.
+
+## Ba lô được chia nhỏ món, cách đúng?
+- [x] Tham lam theo giá trên cân
+- [ ] Tham lam theo giá trị lớn nhất
+- [ ] Tham lam theo cân nhẹ nhất
+- [ ] DP như ba lô 0/1
+> Chia nhỏ được nên luôn lấp đầy bằng món đáng giá nhất trên mỗi cân, và đổi chỗ chứng minh được. DP không áp dụng thẳng vì lượng lấy là số thực.
+
+## Lập luận "đổi chỗ" dùng để làm gì?
+- [x] Chứng minh tham lam đúng
+- [ ] Chứng minh hai bài toán tương đương
+- [ ] Tìm phản ví dụ cho tham lam
+- [ ] Chứng minh DP đủ trạng thái
+> Thay từng bước của lời giải tối ưu bằng bước tham lam mà không tệ đi.
+
+## Trạm xăng: hết xăng ở i khi xuất phát từ s thì thử tiếp từ?
+- [x] i + 1
+- [ ] s + 1
+- [ ] i
+- [ ] s − 1
+> Các trạm ở giữa cũng thất bại, và chính i là chỗ không đi tiếp được. Thử từ s + 1 thì đúng nhưng chậm.
+
+## Khoảng `[1,3]` và `[3,5]` có tính là chồng?
+- [x] Tùy đề, phải hỏi rõ
+- [ ] Có, vì cùng chứa điểm 3
+- [ ] Không, vì độ dài phần chung là 0
+- [ ] Có khi gộp, không khi đếm phòng
+> Đầu mút chạm là ca biên: khoảng đóng thì có, khoảng nửa mở như lịch họp thì không. Quy ước do đề, không do loại bài.

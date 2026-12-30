@@ -1,125 +1,125 @@
-# Miu: học lập trình và tiếng Anh cùng chú mèo Miu
+# Miu: learn programming and English with Miu the cat
 
-React (frontend), C# .NET 8 (backend), PostgreSQL 16 (bài học và tiến độ học). Linh vật là Miu, một chú mèo cam: chào bạn ở trang chủ, mừng khi bạn làm đúng, buồn ngủ khi khuya mà chưa học. Tên trong mã nguồn vẫn là DevPath.
+React (frontend), C# .NET 8 (backend), PostgreSQL 16 (lessons and progress). The mascot is Miu, an orange cat: it greets you on the home page, celebrates when you get things right, and gets sleepy when it is late and you have not studied. The name inside the source code is still DevPath. The app's interface and lessons are in Vietnamese.
 
-Bài học được upload ở trang **Bài học** (file .zip hoặc .md lẻ) và có hiệu lực ngay. Thư mục `content/` chỉ dùng để nạp lần đầu khi database chưa có bài nào.
+Lessons are uploaded on the **Bài học** (Lessons) page as a .zip or single .md files and take effect immediately. The `content/` folder is only used for the first load, when the database has no lessons yet.
 
-## Chạy nhanh bằng Docker (chỉ cần Docker Desktop)
+## Quick start with Docker (only Docker Desktop needed)
 
     docker compose --profile full up --build
 
-Mở http://localhost:8080
+Open http://localhost:8080
 
-## Chạy để sửa code
+## Running for development
 
-Cần: .NET SDK 8 trở lên, Node 22.18 trở lên, Docker (cho Postgres). Chi tiết, cấu hình và lỗi hay gặp: [docs/cai-dat.md](docs/cai-dat.md).
+You need: .NET SDK 8 or later, Node 22.18 or later, Docker (for Postgres). Details, configuration and common problems: [docs/cai-dat.md](docs/cai-dat.md).
 
 1. Database: `docker compose up -d db`
-2. Backend: `cd backend/src/DevPath.Api` rồi `dotnet run` (chạy ở http://localhost:5080)
-3. Frontend (cửa sổ khác): `cd frontend`, `npm install`, `npm run dev`
-4. Mở http://localhost:5173
-5. Chạy test: `cd backend` rồi `dotnet test`; `cd frontend` rồi `npm test`
+2. Backend: `cd backend/src/DevPath.Api`, then `dotnet run` (runs at http://localhost:5080)
+3. Frontend (another terminal): `cd frontend`, `npm install`, `npm run dev`
+4. Open http://localhost:5173
+5. Tests: `cd backend` then `dotnet test`; `cd frontend` then `npm test`
 
-### Dùng PostgreSQL đã cài sẵn thay cho Docker
-Chạy trong psql bằng tài khoản quản trị:
+### Using an installed PostgreSQL instead of Docker
+Run in psql with an administrator account:
 
     CREATE USER devpath PASSWORD 'devpath';
     CREATE DATABASE devpath OWNER devpath;
 
-Sau đó đổi `Port=5433` thành cổng của bạn (thường là 5432) trong `backend/src/DevPath.Api/appsettings.json`. Bảng được tạo tự động khi backend chạy.
+Then change `Port=5433` to your port (usually 5432) in `backend/src/DevPath.Api/appsettings.json`. Tables are created automatically when the backend starts.
 
-## Trợ lý Claude (tùy chọn)
-Hỏi đáp, chấm bài tự luận và tạo thẻ tự động gọi API của Anthropic từ server; khóa không bao giờ gửi xuống trình duyệt. Không có khóa thì các nút này báo "chưa bật", mọi thứ khác vẫn chạy.
+## Claude assistant (optional)
+Questions, essay grading and automatic flashcards call the Anthropic API from the server; the key is never sent to the browser. Without a key these buttons say "chưa bật" (not enabled) and everything else still works.
 
-- Dùng Gemini (khóa miễn phí ở https://aistudio.google.com): dán khóa vào `backend/src/DevPath.Api/appsettings.Local.json` (file này không lên git) hoặc đặt `Gemini__ApiKey` (Docker: `GEMINI_API_KEY`). Có cả hai khóa thì dùng Claude.
-- Hoặc tạo khóa ở https://console.anthropic.com rồi đặt biến môi trường `Anthropic__ApiKey` (Docker: `ANTHROPIC_API_KEY=... docker compose --profile full up`).
-- Mô hình mặc định `claude-haiku-5-5` (nhanh, rẻ); đổi bằng `Anthropic__Model`. Mỗi lượt hỏi tính tiền theo lượng chữ gửi đi và nhận về.
-- Mỗi người tối đa 60 lượt mỗi giờ (`Anthropic__PerHour`), cả server tối đa 500 lượt mỗi ngày (`Anthropic__PerDay`) để chi phí không vượt tầm kiểm soát. Chỉ hỏi được về bài đã mở khóa.
-- Nội dung bài và bài làm chỉ được gửi tới Anthropic (hoặc Google nếu dùng khóa Gemini) khi bạn bấm hỏi hoặc chấm.
+- Gemini (free key at https://aistudio.google.com): paste the key into `backend/src/DevPath.Api/appsettings.Local.json` (not committed to git) or set `Gemini__ApiKey` (Docker: `GEMINI_API_KEY`). If both keys are set, Claude is used.
+- Or create a key at https://console.anthropic.com and set the environment variable `Anthropic__ApiKey` (Docker: `ANTHROPIC_API_KEY=... docker compose --profile full up`).
+- The default model is `claude-haiku-5-5` (fast, cheap); change it with `Anthropic__Model`. Each request is billed by the amount of text sent and received.
+- Each user gets at most 60 requests per hour (`Anthropic__PerHour`) and the whole server at most 500 per day (`Anthropic__PerDay`), so cost stays under control. You can only ask about unlocked lessons.
+- Lesson content and your answers are sent to Anthropic (or Google with a Gemini key) only when you press ask or grade.
 
-## Hai môn: Lập trình và Tiếng Anh
+## Two subjects: Programming and English
 
-Bấm vào **Miu | tên môn** ở góc trên bên trái để đổi môn. Mỗi môn có menu, trang chủ và mục tiêu hằng ngày riêng.
+Tap **Miu | subject name** in the top left to switch. Each subject has its own menu, home page and daily goal.
 
-Tiếng Anh (trình độ B1–B2):
-- **Từ vựng**: hơn 90 bộ từ có sẵn (50 bộ TOEIC theo chủ đề, còn lại là giao tiếp), thêm từ riêng (Claude tra nghĩa theo ngữ cảnh), ôn theo lịch ngắt quãng, kiểm tra 3 kiểu (chọn nghĩa, nghe chọn từ, nghe rồi gõ đúng chính tả). Mỗi ngày có một "từ của ngày".
-- **Ngữ pháp**: 19 chủ điểm người Việt hay sai (hiện tại hoàn thành, tương lai, câu điều kiện, bị động, mệnh đề quan hệ, câu tường thuật, động từ khuyết thiếu, V-ing/to V, mạo từ…), lý thuyết ngắn, ví dụ nghe được, 8 câu luyện chấm ngay có giải thích.
-- **Đọc to**: đọc đoạn văn bằng micro, từ đọc sai gạch đỏ, bỏ sót gạch cam; chạm từ để nghe lại và lưu; câu hỏi đọc hiểu.
-- **Nghe chép và nói theo**: nghe một câu rồi gõ lại đúng từng chữ, hoặc nói lại cả câu để chấm phát âm.
-- **Nói chuyện với AI**: 6 tình huống (phỏng vấn IT, daily standup, quán cà phê, du lịch, tranh luận, tự do), sửa lỗi ngay dưới câu bạn nói, dịch, đọc to, chế độ rảnh tay; bấm **Tổng kết** để Miu chấm điểm và gợi ý từ nên học.
-- **Thi thử**: 20 phút, 23 câu, 4 phần (từ vựng, ngữ pháp, đọc hiểu, nghe), mỗi lần một đề mới.
-- **Luyện thi TOEIC**: đề 200 câu bấm giờ như thi thật (hoặc luyện riêng từng phần), giọng đọc của trình duyệt, điểm quy đổi thang 990 (ước tính), xem lại lời thoại và giải thích.
-- **Luyện viết**: 14 tình huống (email, tin nhắn, đoạn văn), AI chỉ lỗi, gợi ý cách nói tự nhiên hơn và viết lại; có bài mẫu để tự so khi chưa có khóa AI.
-- **Câu từng sai**: câu sai ở ngữ pháp, bài đọc, kiểm tra nhanh và TOEIC tự vào lịch ôn ngắt quãng.
-- **Tiến bộ**: điểm từng kỹ năng, biểu đồ điểm thi, số từ đã thuộc, lịch học.
+English (level B1–B2):
+- **Vocabulary**: more than 90 built-in word sets (50 TOEIC sets by topic, the rest conversational), your own words (Claude looks up the meaning in context), spaced repetition, three quiz types (pick the meaning, listen and pick, listen and spell). One "word of the day".
+- **Grammar**: 19 topics Vietnamese learners often get wrong (present perfect, future, conditionals, passive, relative clauses, reported speech, modals, V-ing/to V, articles…), short theory, playable examples, 8 exercises graded instantly with explanations.
+- **Read aloud**: read a passage into the microphone; mispronounced words are underlined red, skipped words orange; tap a word to hear and save it; comprehension questions.
+- **Dictation and shadowing**: listen to a sentence and type it exactly, or repeat it to have your pronunciation graded.
+- **Talk with AI**: 6 scenarios (IT interview, daily standup, coffee shop, travel, debate, free talk), corrections under each sentence you say, translation, read aloud, hands-free mode; press **Tổng kết** (Summary) to get a score and words to learn.
+- **Mock test**: 20 minutes, 23 questions, 4 parts (vocabulary, grammar, reading, listening), a new paper every time.
+- **TOEIC practice**: 200-question timed tests like the real exam (or one part at a time), browser speech for listening, estimated score on the 990 scale, review of transcripts and explanations.
+- **Writing**: 14 situations (email, message, paragraph); the AI points out mistakes, suggests more natural wording and rewrites; sample answers to compare with when no AI key is set.
+- **Past mistakes**: wrong answers in grammar, reading, quick tests and TOEIC go into the spaced review schedule.
+- **Progress**: score per skill, test score chart, words learned, study calendar.
 
-Hội thoại, tra nghĩa, tổng kết và chấm bài viết cần khóa Anthropic hoặc Gemini; phần còn lại chạy không cần. Thêm bộ từ, bài đọc, chủ điểm ngữ pháp, bộ câu nghe bằng cách sửa các file trong `content/english/` rồi khởi động lại server. Nhận giọng dùng Web Speech API: Chrome, Edge, Safari.
+Conversation, word lookup, summaries and writing feedback need an Anthropic or Gemini key; the rest works without one. Add word sets, reading passages, grammar topics and listening sets by editing the files in `content/english/` and restarting the server. Speech recognition uses the Web Speech API: Chrome, Edge, Safari.
 
-Khi luyện tập, Miu ló ra ở mép màn hình khen khi bạn trả lời đúng, động viên khi sai và nhảy mừng khi đúng liền 3, 5, 10 câu. Học liên tiếp nhiều ngày để mở đồ cho Miu (khăn quàng 3 ngày, kính 7 ngày, tai nghe 14 ngày, mũ tốt nghiệp 30 ngày, vương miện 60 ngày); chọn đồ trong **Cài đặt → Tủ đồ của Miu**.
+While you practise, Miu peeks in from the edge of the screen to praise correct answers, encourage you after wrong ones and jump for joy at 3, 5 and 10 in a row. Studying several days in a row unlocks items for Miu (scarf 3 days, glasses 7, headphones 14, graduation cap 30, crown 60); pick them in **Cài đặt → Tủ đồ của Miu** (Settings → Miu's wardrobe).
 
-Âm thanh đúng/sai, Miu cổ vũ và mục tiêu hằng ngày của từng môn chỉnh trong **Cài đặt**. Bản sao lưu (Cài đặt → Sao lưu) gồm cả từ vựng, điểm luyện tập và các lần thi thử tiếng Anh.
+Right/wrong sounds, Miu's cheering and each subject's daily goal are set in **Cài đặt** (Settings). The backup (Cài đặt → Sao lưu) includes vocabulary, practice scores and English mock tests.
 
-## Ứng dụng điện thoại
-Web đã dùng tốt trên điện thoại (thanh điều hướng dưới đáy) và cài được như app (PWA). Muốn có app thật trên iOS/Android, xem [docs/mobile-app.md](docs/mobile-app.md).
+## Mobile app
+The web app already works well on phones (bottom navigation) and can be installed as a PWA. For a real iOS/Android app, see [docs/mobile-app.md](docs/mobile-app.md).
 
-## Tài khoản
-- Mỗi người có tài khoản riêng (đăng ký bằng tên đăng nhập và mật khẩu); tiến độ, ghi chú, kết quả test tách riêng theo từng người.
-- **Quản trị viên** được thêm, sửa, xóa và tải file bài học (file có đáp án test), và mở được mọi bài, không bị khóa theo thứ tự. Quyền này chỉ cấp bằng tay ở cột `users.is_admin` trong database, xem [docs/cai-dat.md](docs/cai-dat.md#cấp-quyền-quản-trị-viên).
-- Người đăng ký đầu tiên nhận toàn bộ tiến độ có từ trước khi app có tài khoản.
-- Phiên đăng nhập lưu bằng cookie 30 ngày. Đổi mật khẩu thì các thiết bị khác bị đăng xuất. Đăng nhập/đăng ký bị giới hạn 20 lần mỗi phút; sai mật khẩu 10 lần thì tên đó phải đợi 15 phút.
-- Muốn đóng đăng ký: đặt `Auth__AllowRegister=false`.
-- Nhiều người dùng chung một máy thì bài làm dở của ai người nấy thấy.
+## Accounts
+- Everyone has their own account (username and password); progress, notes and test results are separate per person.
+- **Administrators** can add, edit, delete and download lesson files (which contain test answers) and can open every lesson regardless of order. The role is granted only by hand in the `users.is_admin` database column, see [docs/cai-dat.md](docs/cai-dat.md#granting-administrator-rights).
+- The first person to register receives all progress recorded before the app had accounts.
+- Sessions are kept in a cookie for 30 days. Changing the password signs out other devices. Login/registration is limited to 20 per minute; after 10 wrong passwords that username must wait 15 minutes.
+- To close registration: set `Auth__AllowRegister=false`.
+- When several people share one computer, each sees only their own drafts.
 
-## Tính năng
-- **Học hôm nay**: một buổi 10–15 phút gộp mọi thứ đến hạn ôn của cả hai môn (câu hỏi, thẻ, từ vựng, câu tiếng Anh từng sai).
-- **Chạy SQL ngay trong bài**: PostgreSQL chạy trong trình duyệt với bộ TPC-H thu nhỏ, không cần cài gì (lần đầu tải khoảng 6 MB). Số dòng ít hơn bộ sf=1 mà đề ghi; bài cần hai phiên cùng lúc thì vẫn làm trên máy.
-- **Phỏng vấn thử với AI**: 6 chủ đề, 3 cấp bậc, tiếng Việt hoặc tiếng Anh, gõ hoặc nói; cuối buổi có điểm và câu trả lời gợi ý.
-- **Tìm kiếm** mọi bài học không cần gõ dấu (`Ctrl K` hoặc `/`), kiêm bảng lệnh.
-- **Thống kê**: chuỗi ngày học, lịch học 12 tháng, mục tiêu mỗi ngày, điểm test, hoạt động gần đây, 14 **huy hiệu**.
-- **Đua top**: bảng xếp hạng theo tuần, tháng, mọi lúc, tính từ điểm các bài test của cả hai môn.
-- **Tài khoản**: ảnh đại diện, xác minh email, đăng nhập bằng email, quên mật khẩu, đăng xuất thiết bị khác.
-- **Đồng hồ tập trung** (Pomodoro) ở thanh bên: chạy tiếp khi chuyển trang, báo khi hết giờ.
-- **Ghi chú và đánh dấu**: ghi chú tự lưu trong từng bài, gom về một trang, lọc và xuất ra .md; ngôi sao để đánh dấu bài cần xem lại.
-- **Ôn tập**: luyện lại câu hỏi đang sai, từng sai hoặc mọi câu đã học, xem đáp án ngay, không tính điểm.
-- **Ôn tập ngắt quãng**: mỗi câu hỏi có hộp nhớ riêng, trả lời đúng thì lâu hơn mới gặp lại (1 đến 60 ngày), sai thì gặp lại ngay. Trang chủ nhắc số câu cần ôn hôm nay.
-- **Học hiệu quả hơn** (bôi đen chữ trong bài lý thuyết để dùng):
-  - **Tô sáng** 4 màu, lưu theo từng người, gom ở Ghi chú > Đoạn đã tô.
-  - **Hỏi Claude** về đoạn đang chọn: "giải thích đơn giản hơn", "cho ví dụ khác" hoặc câu hỏi riêng; câu trả lời hiện dần và hỏi tiếp được (cần khóa API, xem bên dưới).
-  - **Thẻ ghi nhớ**: bôi đen và bấm Tạo thẻ (Claude soạn giúp hoặc tự viết). Thẻ ôn theo lịch ngắt quãng ở trang Thẻ ghi nhớ.
-  - **Chấm bài tự luận**: ở tab Thực hành, dán bài làm, Claude so với đáp án mẫu và nêu chỗ còn thiếu.
-  - **Thi thử**: đề ngẫu nhiên từ các tuần đã học xong, đồng hồ đếm ngược, điểm theo từng tuần để thấy chỗ yếu, câu sai vào lịch ôn.
-  - **Câu sai của tôi**: gom mọi câu từng sai ở mọi chủ đề (test, ôn tập, thi thử) để luyện riêng.
-- **Thảo luận** dưới mỗi bài: mọi người dùng đã mở bài đó đều bình luận được; người viết hoặc quản trị viên xóa được.
-- **Cộng đồng và tin nhắn**: tìm bạn học, theo dõi, nhắn tin riêng có báo ngay (đang gõ, đã xem, đang có mặt), chặn người làm phiền.
-- **Nghe bài học** bằng giọng đọc có sẵn của trình duyệt, chỉnh được tốc độ; app **nhớ chỗ đang đọc** dở của từng bài.
-- **Tốc độ học và ngày dự kiến xong** từng chủ đề; **pháo giấy** khi xong bài hoặc đạt test, **thông báo** khi nhận huy hiệu mới.
-- **Cài app** lên máy hoặc điện thoại (PWA) ở Cài đặt, mở như một ứng dụng riêng.
-- **Làm test**: bảng chuyển câu, đồng hồ, lịch sử các lần thi, bài làm dở được giữ khi tải lại trang (cả thi thử và TOEIC).
-- **Đọc bài**: mục lục, thời gian đọc, nút chép code, chế độ tập trung, chỉnh cỡ chữ, in gọn.
-- **Giao diện sáng/tối** (theo máy hoặc tự chọn), dùng tốt trên điện thoại.
-- **Sao lưu/khôi phục** dữ liệu học ra file JSON (gồm cả lịch ôn câu hỏi và lịch sử thi thử); **học lại từ đầu** một chủ đề.
-- **Phím tắt**: bấm `?` để xem.
+## Features
+- **Study today**: one 10–15 minute session with everything due for review in both subjects (questions, cards, vocabulary, English sentences you got wrong).
+- **Run SQL inside a lesson**: PostgreSQL runs in the browser with a small TPC-H dataset, nothing to install (about 6 MB on first load). It has fewer rows than the sf=1 set the lessons mention; exercises needing two concurrent sessions must still be done locally.
+- **AI mock interview**: 6 topics, 3 levels, Vietnamese or English, typed or spoken; a score and suggested answers at the end.
+- **Search** all lessons without typing diacritics (`Ctrl K` or `/`), also a command palette.
+- **Statistics**: study streak, 12-month calendar, daily goal, test scores, recent activity, 14 **badges**.
+- **Leaderboard**: weekly, monthly and all time, from test scores in both subjects.
+- **Profile**: avatar, email verification, sign in by email, forgotten password, sign out other devices.
+- **Focus timer** (Pomodoro) in the sidebar: keeps running across pages and alerts when time is up.
+- **Notes and bookmarks**: notes save automatically per lesson, are gathered on one page, can be filtered and exported to .md; a star marks lessons to revisit.
+- **Practice**: redo questions you currently get wrong, ever got wrong, or all learned ones, with instant answers and no score.
+- **Spaced repetition**: each question has its own memory box; correct answers push it further out (1 to 60 days), wrong ones bring it straight back. The home page shows how many are due today.
+- **Study aids** (select text in the theory to use them):
+  - **Highlights** in 4 colours, per user, collected under Notes > Highlights.
+  - **Ask Claude** about the selection: "explain more simply", "give another example" or your own question; the answer streams in and you can follow up (needs an API key, see above).
+  - **Flashcards**: select text and press Create card (Claude drafts it or you write it). Reviewed on the Flashcards page with spaced repetition.
+  - **Essay grading**: on the Practice tab, paste your work; Claude compares it with the model answer and lists what is missing.
+  - **Mock exam**: a random paper from completed weeks, countdown timer, score per week to show weak spots, wrong answers go into review.
+  - **My mistakes**: every question you ever got wrong in any topic (tests, review, mock) for focused practice.
+- **Discussion** under each lesson: any user who has unlocked it can comment; the author or an administrator can delete.
+- **Community and messages**: find study partners, follow, send private messages with live updates (typing, seen, online), block people.
+- **Listen to lessons** with the browser's voice, adjustable speed; the app **remembers where you were reading**.
+- **Study pace and expected finish date** per topic; **confetti** when you finish a lesson or pass a test, a **notification** for new badges.
+- **Install** on a computer or phone (PWA) from Settings.
+- **Taking tests**: question navigator, timer, attempt history, unfinished work survives a reload (including mock exams and TOEIC).
+- **Reading**: table of contents, reading time, copy-code button, focus mode, font size, compact printing.
+- **Light/dark theme** (follow the system or choose), good on phones.
+- **Backup/restore** your study data as JSON (including review schedules and mock history); **restart a topic**.
+- **Keyboard shortcuts**: press `?`.
 
-## Luật học
-- Một ngày xong khi tick cả **Lý thuyết** và **Thực hành**. Chưa xong thì các bài sau bị khóa (server chặn, không chỉ ẩn trên giao diện).
-- Bài nào có **trắc nghiệm ngày** thì làm ngay dưới bài học, chấm điểm, đạt từ 70%, làm lại thoải mái. Không bắt buộc để mở bài sau; câu sai vào lịch ôn.
-- Hết 7 ngày có **test tuần**: 20 câu, đạt từ 70%.
-- Sau mỗi 4 tuần có **test lớn**: 50 câu trộn của 4 tuần, đạt từ 70%, kèm phần thực hành tự chấm có đáp án.
-- Sau tuần 26 có **test cuối khóa**: 60 câu.
-- **Thi vượt**: đã học rồi thì thi test của tuần hiện tại, đạt từ 80% thì cả tuần được tính là xong.
+## Study rules
+- A day is complete when both **Lý thuyết** (Theory) and **Thực hành** (Practice) are ticked. Until then later lessons are locked (enforced by the server, not just hidden).
+- Lessons with a **daily quiz** show it below the lesson, graded, pass at 70%, unlimited retries. It is not required to unlock the next lesson; wrong answers go into review.
+- After 7 days comes the **weekly test**: 40 questions, pass at 70%.
+- Every 4 weeks there is a **big test**: 100 mixed questions, pass at 70%, plus self-graded practical work with model answers.
+- After week 26 there is the **final test**: 120 questions.
+- **Test out**: if you already know the material, take the current week's test; 80% or more marks the whole week complete.
 
-## Tài liệu
+## Documentation
 
-| File | Nội dung |
+| File | Contents |
 |---|---|
-| [docs/cai-dat.md](docs/cai-dat.md) | cài đặt, cấu hình, đưa lên mạng, chạy test, lỗi hay gặp |
-| [docs/cau-truc.md](docs/cau-truc.md) | thư mục, cách khóa bài và ra đề, bảng dữ liệu, cách thêm tính năng |
-| [docs/api.md](docs/api.md) | mọi endpoint |
-| [docs/noi-dung.md](docs/noi-dung.md) | định dạng bài học để upload |
-| [docs/review.md](docs/review.md) | các giới hạn đã biết và phần chưa kiểm thử |
-| [docs/mobile-app.md](docs/mobile-app.md) | ứng dụng iOS và Android |
-| [CLAUDE.md](CLAUDE.md) | bản đồ code cho AI: sửa gì thì mở file nào |
+| [docs/cai-dat.md](docs/cai-dat.md) | setup, configuration, deployment, tests, common problems |
+| [docs/cau-truc.md](docs/cau-truc.md) | folders, lesson locking and test generation, tables, adding features |
+| [docs/api.md](docs/api.md) | every endpoint |
+| [docs/noi-dung.md](docs/noi-dung.md) | lesson file format for upload |
+| [docs/review.md](docs/review.md) | known limitations and untested areas |
+| [docs/mobile-app.md](docs/mobile-app.md) | iOS and Android app |
+| [CLAUDE.md](CLAUDE.md) | code map for AI: which file to open for which change |
 
-App chạy HTTP thường. Nếu muốn mở cho người khác dùng qua mạng, hãy đặt sau một reverse proxy có HTTPS và bật `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` (xem [docs/cai-dat.md](docs/cai-dat.md)), nếu không mật khẩu sẽ đi qua mạng ở dạng đọc được.
+The app serves plain HTTP. To let others use it over a network, put it behind an HTTPS reverse proxy and set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` (see [docs/cai-dat.md](docs/cai-dat.md)), otherwise passwords travel in readable form.
 
-Làm lại từ đầu: `docker compose down -v` (xóa toàn bộ tiến độ và bài đã upload).
+Start over: `docker compose down -v` (deletes all progress and uploaded lessons).

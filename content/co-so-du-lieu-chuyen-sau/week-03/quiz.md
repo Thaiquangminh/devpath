@@ -4,56 +4,140 @@ title: Test tuần 3: Transaction, khóa và độ bền
 
 ## Ở Read Committed, mẫu đọc ra rồi ghi số tuyệt đối gây ra gì?
 - [x] Mất cập nhật khi hai người làm cùng lúc
-- [ ] Deadlock luôn luôn
-- [ ] Lỗi cú pháp
-- [ ] Dirty read
-> Dùng cập nhật tương đối có điều kiện hoặc FOR UPDATE.
+- [ ] Deadlock khi hai người làm cùng lúc
+- [ ] Đọc thấy dữ liệu chưa commit
+- [ ] Lỗi 40001 và phải thử lại
+> Dùng cập nhật tương đối có điều kiện hoặc FOR UPDATE. Không có lỗi nào được báo, nên khó phát hiện.
 
 ## Write skew là gì?
 - [x] Hai transaction đọc chung, ghi hai dòng khác nhau và cùng phá một quy tắc
-- [ ] Hai transaction ghi cùng một dòng
-- [ ] Đọc dữ liệu chưa commit
-- [ ] Index bị lệch
-> Chỉ Serializable hoặc khóa rõ ràng mới chặn được.
+- [ ] Hai transaction cùng ghi một dòng, người sau đè lên người trước
+- [ ] Một transaction đọc hai lần cùng điều kiện và thấy thêm dòng mới
+- [ ] Hai transaction khóa chéo hai dòng và cùng chờ nhau mãi
+> Chỉ Serializable hoặc khóa rõ ràng mới chặn được. Đè lên nhau là lost update; thấy thêm dòng là phantom.
 
 ## Nhận lỗi 40001 thì ứng dụng nên làm gì?
 - [x] Chạy lại cả transaction từ đầu
-- [ ] Chạy lại câu lệnh cuối
-- [ ] Bỏ qua
-- [ ] Tăng RAM
-> Quyết định trước đó dựa trên ảnh chụp đã cũ.
+- [ ] Thử lại câu lệnh vừa bị lỗi
+- [ ] Báo người dùng dữ liệu bị hỏng
+- [ ] Tăng thời gian chờ khóa
+> Quyết định trước đó dựa trên ảnh chụp đã cũ. Transaction đã bị hủy nên không chạy tiếp riêng một câu được.
 
 ## ALTER TABLE rất nhanh vẫn có thể làm đứng hệ thống vì sao?
 - [x] Nó chờ khóa và mọi truy vấn sau phải xếp hàng phía sau
-- [ ] Nó luôn chép lại bảng
-- [ ] Nó tắt WAL
-- [ ] Nó xóa bộ đệm
-> Đặt lock_timeout trước khi chạy.
+- [ ] Nó sửa danh mục hệ thống nên khóa cả database
+- [ ] Nó viết lại bảng sau khi đã báo xong
+- [ ] Nó làm thống kê mất hiệu lực nên mọi kế hoạch đều chậm
+> Đặt lock_timeout trước khi chạy. Phần chạy vẫn nhanh, cái hại nằm ở lúc chờ.
 
 ## SKIP LOCKED dùng để làm gì?
 - [x] Nhiều worker lấy việc mà không trùng và không chờ nhau
-- [ ] Bỏ qua mọi khóa khi ghi
-- [ ] Đọc dữ liệu chưa commit
-- [ ] Tránh dùng index
-> Dòng đang bị người khác giữ thì bỏ qua, lấy dòng kế tiếp.
+- [ ] Đọc cả những dòng chưa commit để không phải chờ
+- [ ] Báo lỗi ngay khi gặp dòng đang bị khóa
+- [ ] Bỏ qua khóa để cập nhật dòng gấp
+> Dòng đang bị người khác giữ thì bỏ qua, lấy dòng kế tiếp. Báo lỗi ngay là `NOWAIT`.
 
 ## Vì sao ghi WAL trước nhanh hơn ghi thẳng trang dữ liệu?
 - [x] Ghi tuần tự một chỗ và gộp được nhiều commit
-- [ ] WAL nằm trong RAM
-- [ ] WAL không cần fsync
-- [ ] WAL được nén trước
-> Trang dữ liệu nằm rải rác, ghi sau khi rảnh.
+- [ ] WAL nằm trong RAM nên không phải chờ đĩa
+- [ ] WAL được nén nhỏ hơn trang dữ liệu
+- [ ] WAL ghi song song trên nhiều ổ đĩa
+> Trang dữ liệu nằm rải rác, ghi sau khi rảnh. WAL vẫn phải `fsync` xuống đĩa ở mỗi commit.
 
 ## VACUUM thường có trả chỗ cho hệ điều hành không?
 - [x] Hầu như không, chỗ được dùng lại trong bảng
-- [ ] Luôn trả hết
-- [ ] Chỉ khi có index
-- [ ] Chỉ khi tắt autovacuum
-> VACUUM FULL trả chỗ nhưng khóa cả bảng.
+- [ ] Có, trả lại ngay sau khi dọn xong
+- [ ] Có, nhưng chỉ khi chạy tay thay vì tự động
+- [ ] Không, trừ khi chạy kèm `ANALYZE`
+> VACUUM FULL trả chỗ nhưng khóa cả bảng. Ngoại lệ duy nhất là các trang trống nằm đúng cuối file.
 
 ## Điều gì chặn VACUUM dọn dòng chết trên cả database?
 - [x] Một transaction mở quá lâu
-- [ ] Có quá nhiều index
-- [ ] Bảng không có khóa chính
-- [ ] Dùng SSD
-> Ảnh chụp cũ nhất quyết định mốc được dọn.
+- [ ] Một bảng không có khóa chính
+- [ ] Một index đang bị phình to
+- [ ] Một truy vấn đang chờ khóa dòng
+> Ảnh chụp cũ nhất quyết định mốc được dọn. Chờ khóa một lúc không sao; điều đáng ngại là ảnh chụp cũ sống lâu.
+
+## Người dùng mở form 20 phút rồi lưu, muốn phát hiện ai đã sửa trước. Dùng?
+- [x] Khóa lạc quan bằng cột version
+- [ ] `FOR UPDATE` khi mở form
+- [ ] Mức Repeatable Read
+- [ ] `updated_at` ghi lúc lưu
+> Không giữ khóa khi chờ người. Chỉ ghi `updated_at` mà không so với lúc mở form thì vẫn đè lên nhau.
+
+## Read Committed chụp ảnh khi nào?
+- [x] Mỗi câu lệnh
+- [ ] Lúc `BEGIN`
+- [ ] Câu lệnh đầu tiên
+- [ ] Lúc commit
+> Nên hai `SELECT` có thể khác nhau. Chụp một lần ở câu lệnh đầu là Repeatable Read.
+
+## `SELECT` có bị `UPDATE` đang chạy chặn không?
+- [x] Không, đọc phiên bản cũ
+- [ ] Có, tới khi `UPDATE` commit
+- [ ] Có, nếu cùng đọc dòng đó
+- [ ] Không, đọc luôn bản mới
+> MVCC cho đọc và ghi không chặn nhau. Bản mới chưa commit thì không ai khác thấy được.
+
+## Lệnh nào chặn cả `SELECT`?
+- [x] `ALTER TABLE` thêm cột
+- [ ] `CREATE INDEX` thường
+- [ ] `VACUUM` thường
+- [ ] `UPDATE` cả bảng
+> Nó lấy `ACCESS EXCLUSIVE`. `CREATE INDEX` thường chặn ghi nhưng vẫn cho đọc.
+
+## Tránh DDL treo cả hệ thống vì chờ khóa bằng gì?
+- [x] `lock_timeout` ngắn rồi thử lại
+- [ ] `statement_timeout` thật dài
+- [ ] Chạy DDL trong nhiều phiên
+- [ ] `deadlock_timeout` ngắn
+> Bỏ cuộc sớm để hàng đợi không dồn. `deadlock_timeout` chỉ dò vòng chờ, mà đây chỉ là một hàng dài.
+
+## Commit trả về thành công khi nào với cấu hình mặc định?
+- [x] WAL đã xuống đĩa
+- [ ] Trang dữ liệu đã xuống đĩa
+- [ ] WAL đã vào bộ nhớ đệm
+- [ ] Replica đã nhận WAL
+> Trang dữ liệu ghi sau. WAL mới vào bộ nhớ đệm mà đã báo là `synchronous_commit = off`.
+
+## `fsync = off` trên production gây?
+- [x] Có thể hỏng cả database
+- [ ] Mất vài commit cuối
+- [ ] Ghi chậm hơn trước
+- [ ] Replica bị ngắt
+> Khác hẳn `synchronous_commit = off`. Chỉ mất vài commit cuối là khi tắt `synchronous_commit`.
+
+## Transaction ID gần cạn 2 tỉ mà không freeze thì sao?
+- [x] Database ngừng nhận ghi
+- [ ] Bộ đếm tự quay về 0
+- [ ] Dòng cũ tự bị xóa
+- [ ] Chuyển sang id 64 bit
+> Cần VACUUM đóng băng dòng cũ. Nếu cứ quay về 0 thì dòng cũ thành “tương lai” và biến mất, nên nó dừng trước.
+
+## `idle in transaction` kéo dài ảnh hưởng gì?
+- [x] VACUUM không dọn được
+- [ ] `SELECT` thường bị chặn
+- [ ] WAL không được ghi
+- [ ] Thống kê bị xóa
+> Ảnh chụp cũ giữ dòng chết. `SELECT` thường chỉ bị chặn nếu phiên đó giữ khóa của lệnh đổi cấu trúc.
+
+## Cần dọn bloat mà không khóa bảng lâu. Công cụ?
+- [x] `pg_repack`
+- [ ] `VACUUM FULL`
+- [ ] `CLUSTER`
+- [ ] `ANALYZE`
+> Chép lại bảng với khóa ngắn. `VACUUM FULL` thu gọn được nhưng khóa bảng suốt lúc chạy.
+
+## Hai người đặt cùng phòng, quy tắc “không có dòng nào trùng”. Chặn chắc?
+- [x] Ràng buộc loại trừ
+- [ ] `SELECT ... FOR UPDATE` trước
+- [ ] `UNIQUE (phong, gio_bat_dau)`
+- [ ] Cột `version` trên bảng đặt
+> Không có dòng thì không khóa được. `UNIQUE` theo giờ bắt đầu không thấy hai lịch lệch giờ mà chồng nhau.
+
+## CDC đọc thay đổi từ đâu?
+- [x] WAL
+- [ ] Trigger
+- [ ] Bảng `pg_stat`
+- [ ] Cột `updated_at`
+> Giải mã logic từ nhật ký ghi. Dò theo `updated_at` bỏ sót dòng bị xóa và các lần đổi ở giữa.

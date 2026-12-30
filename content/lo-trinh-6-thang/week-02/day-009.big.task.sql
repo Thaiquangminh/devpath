@@ -9,7 +9,7 @@
 --   1. Mở file này trong DBeaver (File → Open File), gắn với kết nối PostgreSQL tpch.
 --   2. Làm lần lượt từng phần. Chỗ nào ghi  -- TODO  là chỗ bạn tự viết.
 --   3. Với bài dự đoán: viết DỰ ĐOÁN vào comment trước khi chạy.
---   4. Điền phần GHI CHÚ ở cuối mỗi phần. Đáp án ở ngay_009_dap_an.sql (chỉ xem sau khi làm).
+--   4. Điền phần GHI CHÚ ở cuối mỗi phần. Đáp án ở nút “Đáp án” của bài lab này (chỉ xem sau khi làm).
 --   Chạy 1 câu: đặt con trỏ vào câu đó → Ctrl+Enter.  Chạy cả khối: bôi đen → Ctrl+Enter.
 --
 -- LƯU Ý: Làm trên lab.orders. Với mỗi bài EXPLAIN, ghi lại: có Index Scan không, có Sort không, Filter hay Index Cond.

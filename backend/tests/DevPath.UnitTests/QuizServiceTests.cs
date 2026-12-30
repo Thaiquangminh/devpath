@@ -113,7 +113,7 @@ public class QuizServiceTests
     {
         Assert.Empty(await New().Quizzes.GetReviewAsync(T));
         var pool = await New().Finish(1, 2).Quizzes.GetReviewAsync(T);
-        Assert.Equal(24, pool.Count);
+        Assert.Equal(20, pool.Count);
         Assert.All(pool, q => Assert.Equal(1, q.Week));
     }
 
@@ -235,6 +235,6 @@ public class QuizServiceTests
         await world.Quizzes.AnswerReviewAsync(T, "w1-1", new ReviewAnswerRequest(false, World.Today));
         await world.Quizzes.AnswerReviewAsync(T, "w1-2", new ReviewAnswerRequest(true, World.Today));
         var due = Assert.Single(await world.Quizzes.GetReviewSummaryAsync(World.Today));
-        Assert.Equal((1, 22), (due.Due, due.Fresh));
+        Assert.Equal((1, 18), (due.Due, due.Fresh));
     }
 }

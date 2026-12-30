@@ -26,6 +26,21 @@ SET max_parallel_workers_per_gather = 0;
 SET jit = off;
 
 SELECT COUNT(*) AS so_dong FROM public.orders;                       -- 1500000
+-- Đặt đúng tên khóa chính mà lab dùng (pk_orders, pk_customer). Chạy lại nhiều lần cũng không sao.
+DO $$
+DECLARE r record; ten_cu text;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES ('public.orders', 'pk_orders', 'o_orderkey'),
+                                 ('public.customer', 'pk_customer', 'c_custkey')) AS v(bang, ten, cot)
+  LOOP
+    SELECT conname INTO ten_cu FROM pg_constraint WHERE conrelid = r.bang::regclass AND contype = 'p';
+    IF ten_cu IS NULL THEN
+      EXECUTE format('ALTER TABLE %s ADD CONSTRAINT %I PRIMARY KEY (%I)', r.bang, r.ten, r.cot);
+    ELSIF ten_cu <> r.ten THEN
+      EXECUTE format('ALTER TABLE %s RENAME CONSTRAINT %I TO %I', r.bang, ten_cu, r.ten);
+    END IF;
+  END LOOP;
+END $$;
 SELECT indexname FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'orders';   -- chỉ pk_orders
 ANALYZE public.orders;
 

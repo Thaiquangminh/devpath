@@ -8,7 +8,7 @@
 -- CÁCH DÙNG FILE ĐÁP ÁN
 --   Chỉ mở sau khi đã tự làm. Đối chiếu KẾT QUẢ, không cần giống hệt câu chữ.
 --   Cách viết khác nhưng ra cùng kết quả vẫn là đúng (dùng kỹ thuật EXCEPT để kiểm).
---   Đề nằm ở ngay_160_bai_tap.sql
+--   Đề nằm ở nút “Đề bài” của bài lab này.
 --
 -- LƯU Ý: Dựng một "hệ thống có vấn đề" (index trùng, thiếu, không dùng) trên bản sao lab rồi rà soát bằng catalog và số đo. Mỗi đề xuất phải kèm số liệu trước/sau.
 -- =====================================================================

@@ -4,196 +4,252 @@ title: Test tuần 12: Architecture và clean boundaries
 
 ## Trong Clean Architecture, chiều phụ thuộc hướng về đâu?
 - [x] Vào trong, về domain
-- [ ] Ra hạ tầng
-- [ ] Về UI
-- [ ] Hai chiều
+- [ ] Ra ngoài, về phía hạ tầng
+- [ ] Về tầng API, nơi khởi động app
+- [ ] Hai chiều qua các interface
 > Domain không biết DB hay HTTP.
 
 ## Quy tắc "mèo chỉ được nhận nuôi khi còn available" thuộc tầng nào?
 - [x] Domain
-- [ ] Controller
-- [ ] Frontend
-- [ ] Migration
+- [ ] Application
+- [ ] API
+- [ ] Infrastructure
 > Đây là quy tắc nghiệp vụ.
 
 ## Fat controller là gì?
 - [x] Controller ôm cả nghiệp vụ và truy vấn
-- [ ] Controller có nhiều route
-- [ ] File lớn do comment
-- [ ] Controller không có constructor
+- [ ] Controller có quá nhiều endpoint khác nhau
+- [ ] Controller nhận quá nhiều service qua constructor
+- [ ] Controller trả thẳng entity ra response
 > Khó test và khó thay đổi.
 
 ## DbContext của EF Core đã đóng vai trò gì?
 - [x] Unit of Work, DbSet gần giống repository
-- [ ] Load balancer
-- [ ] Message broker
-- [ ] Logger
+- [ ] Identity Map thay cho second-level cache
+- [ ] Specification, DbSet là query object
+- [ ] Data Mapper, còn repository phải tự viết
 > Thêm lớp bọc cần có lý do.
 
 ## CQRS mức vừa đủ là?
 - [x] Tách model đọc và ghi, không bắt buộc hai DB
-- [ ] Bắt buộc event sourcing
-- [ ] Hai ngôn ngữ
-- [ ] Hai frontend
+- [ ] Tách database đọc và ghi, đồng bộ bằng event
+- [ ] Mỗi command và query đi qua một bus riêng
+- [ ] Lưu event làm nguồn sự thật, đọc từ projection
 > Chỉ tách khi mang lại lợi ích.
 
 ## Value object khác entity?
 - [x] So sánh theo giá trị, không có định danh
-- [ ] Luôn có id
-- [ ] Luôn là bảng riêng
-- [ ] Luôn thay đổi được
+- [ ] Có định danh riêng và so theo id
+- [ ] Được lưu thành bảng riêng có khóa chính
+- [ ] Thay đổi được trong suốt vòng đời
 > Ví dụ Money, Address.
 
 ## Anemic domain model là?
 - [x] Đối tượng chỉ có dữ liệu, quy tắc nằm rải bên ngoài
-- [ ] Domain quá nhiều method
-- [ ] Không có database
-- [ ] Domain dùng enum
+- [ ] Domain phụ thuộc trực tiếp vào EF Core
+- [ ] Một aggregate chứa quá nhiều đối tượng
+- [ ] Đối tượng giữ cả quy tắc lẫn truy vấn SQL
 > Quy tắc dễ bị lặp và bỏ sót.
 
 ## Ranh giới module tốt nghĩa là?
 - [x] Module giao tiếp qua hợp đồng công khai
-- [ ] Truy cập thẳng bảng của nhau
-- [ ] Mọi class public
-- [ ] Dùng chung biến static
+- [ ] Module đọc bảng của nhau qua `DbContext` chung
+- [ ] Module giao tiếp qua entity dùng chung
+- [ ] Mỗi module là một thư mục trong cùng project
 > Đổi bên trong không lan ra ngoài.
 
 ## Trong layered architecture, tầng nào chứa quy tắc nghiệp vụ thuần?
 - [x] Domain
-- [ ] Presentation
+- [ ] Application
 - [ ] Infrastructure
-- [ ] Middleware
+- [ ] Presentation
 > Domain không biết HTTP hay database.
 
 ## Dấu hiệu của fat controller là gì?
 - [x] Logic nghiệp vụ nằm trong controller
-- [ ] Controller chỉ gọi một service rồi trả về
-- [ ] Controller dùng DTO cho đầu vào và ra
-- [ ] Controller có thuộc tính phân quyền rõ
+- [ ] Controller gọi một handler rồi ánh xạ kết quả
+- [ ] Controller kiểm định dạng đầu vào của request
+- [ ] Controller lấy id người dùng từ token
 > Khó test và khó tái sử dụng.
 
 ## Dependency rule của Clean Architecture là gì?
 - [x] Phụ thuộc chỉ hướng vào phía trong
-- [ ] Domain phải tham chiếu tới hạ tầng
-- [ ] Mọi tầng được tham chiếu lẫn nhau
-- [ ] Controller truy cập thẳng database
+- [ ] Domain tham chiếu Infrastructure qua interface
+- [ ] Application tham chiếu project chứa SQL
+- [ ] Tầng trong biết tầng ngoài, không ngược lại
 > Tầng trong không biết tầng ngoài.
 
 ## Interface IEmailSender nên được định nghĩa ở đâu?
 - [x] Tầng Application sử dụng nó
-- [ ] Tầng Infrastructure cài đặt nó
-- [ ] Trong thư viện SMTP bên ngoài
-- [ ] Trong controller gọi tới nó
+- [ ] Tầng Infrastructure, cạnh lớp cài đặt
+- [ ] Tầng API, cạnh chỗ đăng ký DI
+- [ ] Một project Shared cho mọi tầng
 > Đảo ngược phụ thuộc.
 
 ## Khi nào bốn lớp Clean Architecture là thừa?
 - [x] Ứng dụng CRUD rất đơn giản
-- [ ] Nghiệp vụ nhiều quy tắc phức tạp
-- [ ] Cần thay nhiều nhà cung cấp ngoài
-- [ ] Cần test domain không có database
+- [ ] Nghiệp vụ nhiều trạng thái và quy tắc
+- [ ] Có nhiều nhà cung cấp ngoài cần thay
+- [ ] Nhiều đội cùng sửa quy tắc nghiệp vụ
 > Lớp và mapping là cái giá phải trả.
 
 ## Entity khác value object ở điểm nào?
 - [x] Entity có định danh riêng
-- [ ] Entity luôn bất biến tuyệt đối
-- [ ] Value object có vòng đời và id
-- [ ] Value object so sánh theo địa chỉ
+- [ ] Entity so sánh theo toàn bộ giá trị
+- [ ] Value object được theo dõi bằng id
+- [ ] Entity không được đổi sau khi tạo
 > Value object so theo giá trị.
 
 ## Invariant là gì?
 - [x] Điều kiện nghiệp vụ phải luôn đúng
-- [ ] Biến không được phép khai báo lại
-- [ ] Cấu hình chỉ đọc khi khởi động
-- [ ] Index không bao giờ được xây lại
+- [ ] Điều kiện kiểm một lần khi nhận request
+- [ ] Giá trị không được gán lại sau khi tạo
+- [ ] Ràng buộc chỉ cần đúng sau khi job chạy
 > Mô hình có trách nhiệm bảo vệ nó.
 
 ## Vì sao nên có request.Approve() thay vì setter công khai?
 - [x] Quy tắc được kiểm tra tại một chỗ
-- [ ] Setter công khai làm code không biên dịch
-- [ ] Phương thức tự tạo transaction phân tán
-- [ ] EF Core không đọc được thuộc tính có set
+- [ ] Để EF Core theo dõi được thay đổi trạng thái
+- [ ] Để tự mở transaction cho mỗi lần duyệt
+- [ ] Để tránh hai người cùng duyệt một đơn
 > Tránh logic rải rác.
 
 ## Domain model "anemic" là gì?
 - [x] Chỉ có dữ liệu, thiếu hành vi
-- [ ] Có quá nhiều hành vi trong một lớp
-- [ ] Không được lưu xuống database nào
-- [ ] Chỉ dùng value object bất biến
+- [ ] Có hành vi nhưng không lưu dữ liệu nào
+- [ ] Gộp quá nhiều hành vi vào một aggregate
+- [ ] Chỉ gồm value object bất biến
 > Logic bị đẩy hết ra service.
 
 ## Trong EF Core, DbContext tương ứng với mẫu nào?
 - [x] Unit of Work
-- [ ] Circuit Breaker
-- [ ] Load Balancer
-- [ ] Outbox
+- [ ] Active Record
+- [ ] Data Transfer Object
+- [ ] Domain Service
 > DbSet gần với repository.
 
 ## Vì sao IRepository<T> generic bọc EF thường kém giá trị?
 - [x] Thêm lớp mà che mất sức mạnh LINQ
-- [ ] Nó làm EF không mở được transaction
-- [ ] Nó khiến mọi truy vấn chạy đồng bộ
-- [ ] Nó không dùng được với dependency injection
+- [ ] Nó khiến EF không dùng được transaction
+- [ ] Nó buộc mọi truy vấn phải tải cả bảng
+- [ ] Nó làm mock trong test không viết được
 > EF đã là repository.
 
 ## Repository hợp lý nên tổ chức theo gì?
 - [x] Aggregate
-- [ ] Từng bảng
-- [ ] Từng cột
-- [ ] Từng controller
+- [ ] Bảng
+- [ ] Endpoint
+- [ ] Màn hình
 > Theo đơn vị nghiệp vụ cần nhất quán.
 
 ## Trong CQRS, Command khác Query thế nào?
 - [x] Command đổi trạng thái, Query chỉ đọc
-- [ ] Command chỉ đọc, Query dùng để ghi
-- [ ] Command chạy nền, Query chạy đồng bộ
-- [ ] Command dùng SQL, Query dùng NoSQL
+- [ ] Command trả DTO, Query trả entity để sửa
+- [ ] Command chạy qua queue, Query chạy đồng bộ
+- [ ] Command dùng EF, Query bắt buộc dùng Dapper
 > Tách ý định ghi và đọc.
 
 ## CQRS "vừa đủ" có cần hai database không?
 - [x] Không, tách ở mức code là được
-- [ ] Có, bắt buộc một đọc một ghi
-- [ ] Có, kèm theo event sourcing đầy đủ
-- [ ] Có, mỗi query một database riêng
+- [ ] Có, một database ghi và một replica đọc
+- [ ] Có, vì read model phải lưu ở kho riêng
+- [ ] Không, nhưng bắt buộc có event sourcing
 > Tách DB là bước nặng, chỉ làm khi cần.
 
 ## Query phía đọc trong CQRS có thể làm gì?
 - [x] Projection thẳng ra DTO
-- [ ] Bắt buộc nạp aggregate đầy đủ
-- [ ] Cập nhật trạng thái khi đọc
-- [ ] Gọi lại command để lấy dữ liệu
+- [ ] Nạp aggregate đầy đủ rồi map trong bộ nhớ
+- [ ] Đi qua phương thức domain để kiểm quy tắc
+- [ ] Ghi lại read model trong lúc đang đọc
 > Đọc không cần qua domain.
 
 ## Ownership dữ liệu trong modular monolith nghĩa là gì?
 - [x] Mỗi bảng thuộc đúng một module
-- [ ] Mọi module JOIN thoải mái mọi bảng
-- [ ] Mỗi người dùng sở hữu một database
-- [ ] Một module sở hữu toàn bộ các bảng
+- [ ] Mọi module được đọc, chỉ một module được ghi
+- [ ] Mỗi module có một server database riêng
+- [ ] Module nào tạo dòng thì sở hữu dòng đó
 > Module khác đi qua giao diện công khai.
 
 ## Công cụ nào giúp kiểm tra ranh giới module tự động?
 - [x] Test kiến trúc như ArchUnitNET
-- [ ] Công cụ load test như k6
-- [ ] Trình quản lý container Docker
-- [ ] Lệnh EXPLAIN của PostgreSQL
+- [ ] Analyzer đo độ phủ test
+- [ ] Công cụ so OpenAPI trong CI
+- [ ] EXPLAIN trên từng truy vấn
 > Vi phạm ranh giới làm test đỏ.
 
 ## Characterization test dùng để làm gì?
 - [x] Khóa hành vi hiện tại trước khi refactor
-- [ ] Đo latency p99 của endpoint mới viết
-- [ ] Kiểm tra giao diện trên nhiều trình duyệt
-- [ ] Sinh dữ liệu giả cho môi trường staging
+- [ ] Kiểm hành vi mong muốn sau khi sửa bug
+- [ ] Kiểm từng lớp mới được tách ra
+- [ ] Đo hiệu năng trước khi refactor
 > Làm lưới an toàn.
 
 ## Refactor là gì?
 - [x] Đổi cấu trúc, giữ nguyên hành vi
-- [ ] Thêm tính năng mới cho người dùng
-- [ ] Sửa schema và đổi kết quả API
-- [ ] Viết lại hệ thống bằng ngôn ngữ khác
+- [ ] Đổi cấu trúc và sửa luôn bug gặp phải
+- [ ] Đổi cấu trúc và hợp đồng API cho gọn
+- [ ] Viết lại phần cũ với hành vi tốt hơn
 > Hành vi bên ngoài không đổi.
 
 ## Vì sao không trộn refactor với thêm tính năng trong một commit?
 - [x] Khó review và khó tìm nguồn lỗi
-- [ ] Git không cho phép commit hai loại
-- [ ] Trình biên dịch sẽ báo lỗi xung đột
-- [ ] Test không chạy được trên commit lớn
+- [ ] Git không revert được một phần commit nào
+- [ ] Characterization test chỉ chạy được cho một loại
+- [ ] CI không thể build commit sửa nhiều file
 > Tách ra để review và revert dễ.
+
+## Sếp nghiệp vụ hiểu và có quyền đổi quy tắc "tối đa 3 đơn đang chờ". Đặt ở đâu?
+- [x] Domain
+- [ ] API
+- [ ] Cấu hình pipeline HTTP
+- [ ] Infrastructure
+> Quy tắc nghiệp vụ thuộc lõi.
+
+## Mở `.csproj` của Domain thấy gói `Npgsql`. Kết luận?
+- [ ] Đúng nếu chỉ dùng kiểu dữ liệu của gói
+- [ ] Bình thường vì entity cần được lưu
+- [ ] Chỉ sai khi Domain tự mở kết nối
+- [x] Luật phụ thuộc đã bị phá
+> Tham chiếu trong mã đã đi ra ngoài.
+
+## Bắt lỗi `23505` từ unique index "một đơn duyệt" thì trả gì?
+- [ ] 200 vì đơn kia đã được duyệt thành công
+- [ ] Tự retry cho tới khi lệnh chạy được
+- [x] Cùng lỗi nghiệp vụ như khi domain từ chối
+- [ ] 500 vì database ném ngoại lệ ngoài dự kiến
+> Người dùng không cần biết lớp nào đã chặn.
+
+## `ExecuteUpdateAsync` đứng trước một `SaveChanges` và muốn cả hai cùng thành bại. Cần gì?
+- [ ] Đổi thứ tự để `SaveChanges` chạy đầu
+- [ ] Không cần gì vì cùng một `DbContext`
+- [x] Mở transaction bao cả hai
+- [ ] Gọi `SaveChanges` thêm một lần trước
+> `ExecuteUpdateAsync` chạy ngay, không đợi `SaveChanges`.
+
+## Khi nào endpoint và `DbContext` là đủ, không cần bốn tầng?
+- [ ] Phần nhiều người cùng sửa luật
+- [ ] Luồng duyệt đơn nhiều trạng thái
+- [ ] Phần gọi cổng thanh toán ngoài
+- [x] CRUD danh mục không có quy tắc
+> Một ứng dụng có thể dùng hai mức kiến trúc.
+
+## Trộn sửa bug vào commit refactor gây khó gì?
+- [ ] Git không cho revert commit có nhiều loại thay đổi
+- [ ] Characterization test không chạy được trên commit đó
+- [ ] Công cụ biên dịch phải dựng lại toàn bộ project
+- [x] Người review không biết hành vi đổi có chủ đích không
+> Tách ra thì mỗi commit chỉ cần trả lời một câu hỏi.
+
+## Nên refactor phần code nào trước?
+- [ ] Xấu nhất, kể cả khi không ai đụng tới
+- [ ] Phần mới viết gần đây nhất của nhóm
+- [ ] File dài nhất trong toàn bộ repository
+- [x] Vừa khó đọc vừa bị sửa thường xuyên
+> Công sức sinh lời ở chỗ hay thay đổi.
+
+## Làm sao giữ module này không đọc bảng module kia một cách chắc nhất?
+- [x] Cấp quyền database theo schema của module
+- [ ] Ghi quy tắc vào README và nhắc khi review
+- [ ] Tách mỗi module thành một thư mục riêng
+- [ ] Đặt tiền tố tên module vào tên từng bảng
+> Vi phạm thành lỗi ngay khi chạy.

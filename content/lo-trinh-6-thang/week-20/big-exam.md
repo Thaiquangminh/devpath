@@ -34,6 +34,13 @@ public async Task Send(long conversationId, long senderId, string body)
 8. SLO 99,9% trong 30 ngày. Một sự cố làm 20% request lỗi suốt 45 phút, tải đều. Đã dùng bao nhiêu phần ngân sách lỗi?
 9. 2.000.000 tin mỗi ngày, mỗi tin 500 byte kể cả index. Tính tin mỗi giây trung bình và dung lượng một năm.
 
+### Phần bổ sung
+1. Cổng thanh toán chậm 20 giây làm cả trang đặt hàng treo. Thiết kế lại timeout, retry, breaker.
+2. Cảnh báo lỗi kêu lúc 2 giờ sáng. Kể 15 phút đầu của bạn.
+3. Dịch vụ ảnh: một người nổi tiếng đăng ảnh, lượt xem tăng 100 lần. Điểm nào chịu trước?
+4. Chat: người dùng thấy tin bị đảo thứ tự trên hai thiết bị. Nguyên nhân và cách sửa.
+5. Viết SLO cho việc gửi tin chat, kèm cách đo và ngân sách lỗi.
+6. Database bị xóa nhầm một bảng lúc 10:00, phát hiện lúc 10:40. Kế hoạch khôi phục.
 
 <!-- answer -->
 1. Ví dụ: 99,9% request không lỗi 5xx trong 30 ngày; 95% request đọc dưới 300ms.
@@ -61,3 +68,12 @@ public async Task Send(long conversationId, long senderId, string body)
 
 8. Ngân sách là 0,1% của 43.200 phút, tức 43,2 phút lỗi toàn phần. Sự cố bằng `45 × 0,2 = 9` phút, dùng khoảng 21%.
 9. Khoảng 23 tin/giây. `2.000.000 × 500 × 365 ≈ 365 GB/năm`.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. Timeout ngắn theo ngân sách request, retry có jitter chỉ khi có idempotency key, breaker, trả trạng thái "đang xử lý" và đối soát.
+2. Xác nhận ảnh hưởng, nhận vai điều phối, xem thay đổi gần nhất, giảm thiệt hại (quay lui, tắt cờ), báo tình hình, ghi mốc thời gian.
+3. Băng thông và tỉ lệ hit của CDN, khóa nóng ở cache metadata, rồi database; dùng CDN, gộp request khi nạp cache.
+4. Sắp theo giờ client hoặc theo lúc tới; dùng `seq` do server cấp theo phòng, client sắp theo `seq` và lấp chỗ hổng.
+5. Ví dụ: 99,9% tin được lưu và ACK dưới 500 ms trong 30 ngày; đo ở server và client; ngân sách 0,1% số tin.
+6. Chặn ghi liên quan, PITR ra instance mới tại 09:59, xuất bảng, nạp lại, đối chiếu dữ liệu sau 10:00, ghi nhận RPO và RTO thật.

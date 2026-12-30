@@ -25,6 +25,15 @@ Thời gian 100 phút. Phần C làm trong lab, không tra bài.
 11. `systemctl status` cho thấy dịch vụ khởi động lại liên tục rồi dừng hẳn với `start-limit-hit`. Giải thích và các bước xử lý.
 12. Một script chạy tay thì đúng, chạy bằng timer thì lỗi `command not found`. Vì sao?
 
+### Phần bổ sung
+
+13. Máy chủ database bỗng chậm từ sáng nay. Viết 10 lệnh đầu tiên theo thứ tự và điều bạn tìm ở mỗi lệnh.
+14. Một dịch vụ chạy tốt ba ngày rồi treo, CPU gần 0, không log. Nêu hai giả thuyết và cách chụp bằng chứng trước khi khởi động lại.
+15. Viết kế hoạch diễn tập "máy chủ biến mất", gồm thứ cần chuẩn bị, các bước và tiêu chí đạt.
+16. Đĩa đầy inode do thư mục phiên làm việc. Nêu cách xác nhận, dọn an toàn và phòng tái diễn.
+17. Sau khi khởi động lại máy, API không tự lên dù hôm qua vẫn chạy. Nêu các khả năng và lệnh kiểm từng cái.
+18. Một người lỡ `chmod -R 777` lên thư mục ứng dụng trên máy chủ. Đánh giá rủi ro, cách khôi phục và cách phòng.
+
 <!-- answer -->
 Tổng 30 điểm, đạt từ 21.
 
@@ -43,3 +52,14 @@ Tổng 30 điểm, đạt từ 21.
 
 11. Nó thoát quá nhiều lần trong một khoảng nên systemd ngừng thử. Đọc `journalctl -u`, sửa nguyên nhân gốc, rồi `systemctl reset-failed` và khởi động lại.
 12. Môi trường khác: `PATH` ngắn, không nạp file cấu hình shell, thư mục làm việc khác. Dùng đường dẫn đầy đủ hoặc khai báo `Environment=` trong unit.
+
+### Phần bổ sung: đáp án và cách chấm
+
+Mỗi câu 3 điểm, tổng phần này 18, đạt từ 13.
+
+13. `uptime`, `dmesg`, `vmstat`, `mpstat`, `pidstat`, `iostat`, `free`, `sar`, `ss`, `df`; nêu đúng điều cần nhìn (2) theo thứ tự hợp lý và có hỏi "vừa đổi gì" (1).
+14. Deadlock hoặc cạn thread pool, hoặc chờ một dịch vụ ngoài không có timeout (1). Chụp stack các luồng vài lần, `ss -tanp`, `/proc/<pid>/status`, `strace` ngắn (1). Giữ một máy ngoài load balancer để điều tra (1).
+15. Chuẩn bị: mã thiết lập, bản sao lưu ở nơi khác, bí mật lấy lại được, tài liệu (1). Bước: dựng máy mới, chạy script, khôi phục, đổi địa chỉ, kiểm tra (1). Đạt khi người khác làm theo được trong thời gian mục tiêu và mức mất dữ liệu nằm trong giới hạn (1).
+16. `df -i` rồi đếm file theo thư mục (1). Xóa file cũ theo tuổi bằng `find ... -mtime ... -delete` sau khi xem danh sách trước (1). Đặt hạn cho phiên, việc dọn định kỳ, cảnh báo inode (1).
+17. Unit chưa `enable` (`systemctl is-enabled`) (1). Khởi động sớm hơn mạng hoặc ổ đĩa, database (`journalctl -b -u`, xem `After=`, `Wants=`, `Restart=`) (1). Phụ thuộc vào thứ chỉ làm tay: mount không có trong `fstab`, biến môi trường hay tiến trình chạy trong phiên SSH (1).
+18. Ai cũng sửa được mã và đọc được bí mật, nên coi bí mật đã lộ; SSH và một số dịch vụ còn từ chối file khóa quá mở (1). Khôi phục quyền đúng bằng cách triển khai lại hoặc theo quyền từ bản chuẩn, đổi bí mật (1). Phòng: ứng dụng chạy user riêng, quyền đặt trong mã triển khai, không sửa tay trên máy chủ (1).

@@ -22,6 +22,14 @@ Thiết kế cho **CatHub 100.000 người dùng/ngày** (đỉnh gấp 8 lần 
 13. Tính sẵn sàng của chuỗi ALB 99,99% → API 99,95% → database 99,95%.
 14. Sau khi xoay mật khẩu database, một nửa request lỗi xác thực. Giải thích và sửa.
 
+### Phần bổ sung
+1. Khách bị trừ cọc hai lần trong một đợt mạng chập chờn. Phân tích đường đi và vá.
+2. Một access key của CI cũ xuất hiện trên mạng. Kế hoạch 1 giờ đầu và việc dài hạn.
+3. Ứng dụng chậm lúc 20:00 mỗi ngày. Nêu cách dùng số đo để khoanh vùng từ CloudFront tới database.
+4. Yêu cầu RPO 5 phút, RTO 1 giờ cho database ở Region khác. Đề xuất và cách diễn tập.
+5. Chi phí cần giảm 30% mà không hạ SLO. Trình tự việc làm.
+6. DLQ tăng đều suốt đêm không ai biết. Thiết kế phát hiện và xử lý.
+
 <!-- answer -->
 Tự chấm, mỗi mục 1 điểm, đạt khi từ 8 điểm:
 1. Tài khoản riêng cho `management`, `dev`, `prod`, `log-archive`/`security`; đăng nhập qua Identity Center với permission set; SCP chặn Region và hành động nguy hiểm.
@@ -41,3 +49,12 @@ Tự chấm, mỗi mục 1 điểm, đạt khi từ 8 điểm:
 12. Thời gian chờ phụ thuộc: số kết nối và độ trễ database, pool cạn, lời gọi dịch vụ ngoài, trace trong X-Ray để biết đoạn nào chiếm thời gian.
 13. 0,9999 × 0,9995 × 0,9995 ≈ 99,89%.
 14. Task giữ mật khẩu cũ (biến môi trường nạp lúc khởi động hoặc cache). Đọc lại secret khi gặp lỗi xác thực, phát hành lại service, hoặc dùng kiểu xoay hai user.
+
+### Phần bổ sung
+Mỗi câu 3 điểm, tổng 18, đạt từ 13.
+1. Client thử lại và message lặp; khóa idempotency từ client tới cổng thanh toán, ràng buộc duy nhất ở database, đối soát và hoàn tiền.
+2. Vô hiệu khóa, xem CloudTrail mọi Region, xóa tài nguyên lạ, báo người liên quan; sau đó chuyển sang OIDC, quét bí mật, SCP, cảnh báo.
+3. So p99 theo từng tầng: cache hit, ALB target time, CPU và bộ nhớ task, kết nối và wait của database, trace; kiểm việc định kỳ chạy lúc đó.
+4. Sao lưu hoặc replica chéo Region cộng PITR, hạ tầng bằng mã, đo thời gian khôi phục thật theo lịch, có đường quay về.
+5. Đo theo dịch vụ và tag, xóa thứ không dùng, rightsizing, endpoint và cache, rồi Savings Plans; theo dõi SLO sau mỗi bước.
+6. Alarm trên số message và tuổi message của DLQ, người trực và runbook, sửa lỗi rồi redrive, consumer idempotent.

@@ -35,6 +35,17 @@ app.MapGet("/getApplications", (int page, int size, string sort, CatHubDb db) =>
 
 9. Mỗi request giữ kết nối database 25 ms, pool có 30 kết nối. Tối đa bao nhiêu request mỗi giây? Muốn phục vụ 2.000 request mỗi giây mà không tăng pool thì phải giảm thời gian giữ xuống bao nhiêu?
 
+### Phần bổ sung
+
+Mỗi câu trả lời ngắn: nguyên nhân, cách xác nhận, cách sửa.
+
+10. Sau khi thêm `LEFT JOIN photos`, báo cáo "số đơn mỗi mèo" tăng gấp nhiều lần. Giải thích bằng số dòng và viết lại câu truy vấn.
+11. Trang admin lọc `WHERE created_at::date = @day` trên bảng 3 triệu dòng, đã có index `(created_at)` mà vẫn đọc cả bảng. Sửa câu lệnh, và nói rõ xử lý múi giờ Việt Nam thế nào.
+12. Hai nhân viên duyệt hai đơn khác nhau của cùng một con mèo trong cùng một giây, cả hai đều thành công. Nêu hai cách chặn ở database và mã HTTP cho người đến sau.
+13. Một service Singleton nhận `CatHubDb` qua constructor. Trên máy lập trình viên ứng dụng không khởi động được, trên production lại chạy nhưng thỉnh thoảng báo "A second operation was started". Giải thích cả hai hiện tượng.
+14. Client `POST` đơn, chờ 30 giây rồi hết thời gian. Client được phép thử lại trong điều kiện nào, và server phải làm gì để việc đó an toàn?
+15. Ngoại lệ 500 có trong log nhưng dòng đó không mang correlation id, các dòng khác thì có. Nguyên nhân và cách sửa?
+
 <!-- answer -->
 ```sql
 CREATE TABLE users (id bigint generated always as identity primary key, email text not null unique);
@@ -79,3 +90,14 @@ Truy vấn này cần index `(cat_id, id DESC)`.
 **Phần D**
 
 9. 30 / 0,025 = **1.200** request mỗi giây. Muốn 2.000 thì 30 / 2.000 = 0,015 giây, tức là giữ không quá **15 ms**.
+
+### Phần bổ sung
+
+**Cách chấm:** mỗi câu 2 điểm: 1 điểm cho đúng nguyên nhân, 1 điểm cho cách sửa làm được.
+
+10. Mỗi đơn lặp lại theo số ảnh của mèo (3 đơn × 4 ảnh = 12 dòng). Gộp từng bảng con theo `cat_id` bằng CTE rồi mới `LEFT JOIN`, hoặc dùng `count(DISTINCT a.id)`.
+11. Ép kiểu trên cột làm index không tìm được. Viết khoảng nửa mở `created_at >= @start AND created_at < @end`, với `@start`, `@end` là đầu ngày và đầu ngày sau theo múi giờ Việt Nam rồi đổi sang UTC.
+12. Unique index một phần `(cat_id) WHERE status = 'approved'`, hoặc `UPDATE cats ... WHERE id = @id AND status = 'available'` trong transaction và kiểm số dòng bằng 1. Người đến sau nhận 409.
+13. Đây là captive dependency. Môi trường Development tự bật `ValidateScopes` nên báo lỗi ngay; Production không bật nên một context bị dùng chung cho mọi request. Đổi service thành Scoped, hoặc tiêm `IServiceScopeFactory` / `IDbContextFactory`.
+14. Chỉ thử lại khi gửi kèm cùng một `Idempotency-Key`. Server lưu khóa bằng ràng buộc duy nhất trong cùng transaction với đơn và trả lại kết quả cũ; client giãn dần thời gian giữa các lần.
+15. Middleware gắn id đứng sau `UseExceptionHandler`, nên scope đã đóng khi handler ghi log. Đặt middleware gắn id lên đầu pipeline.

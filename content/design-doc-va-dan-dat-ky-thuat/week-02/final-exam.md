@@ -22,6 +22,14 @@ Bài làm dạng tình huống, 2 giờ, viết như đang làm thật.
 11. Người bạn đang kèm xin đổi sang đội khác. Viết những gì bạn nói trong 5 phút đầu.
 12. Quản lý bảo "cứ làm đi, không cần viết tài liệu" cho một thay đổi cấu trúc dữ liệu khó đảo ngược. Viết câu trả lời, tối đa 5 câu.
 
+### Phần bổ sung
+13. Đang viết design doc thì đội khác đổi API mà bạn phụ thuộc. Viết đoạn cập nhật gửi người liên quan.
+14. Dự án 6 tuần, hết tuần 3 mới xong 30%. Viết tin cho quản lý gồm các lựa chọn.
+15. Hai senior trong đội bất đồng về việc tách service đã một tuần. Bạn dẫn dắt thế nào để ra quyết định?
+16. Cảnh báo kêu nhiều tới mức cả đội tắt thông báo, rồi lỡ một sự cố thật. Đề xuất việc cần làm.
+17. Bạn được giao kèm một người đã đi làm 8 năm nhưng mới vào lĩnh vực. Lập kế hoạch tháng đầu.
+18. Giám đốc muốn hứa với khách một ngày phát hành trước khi đội ước lượng. Bạn trao đổi thế nào?
+
 <!-- answer -->
 Tự chấm 24 điểm, mỗi câu 4 điểm, đạt từ 17.
 1. Hỏi giám đốc (thành công là gì, vì sao quý sau), hỏi **người học đã bỏ** (kể lại tuần đầu). Số liệu: tỉ lệ còn học theo ngày 1, 3, 7; bước nào rời đi nhiều nhất; khác nhau giữa các nguồn đăng ký.
@@ -40,3 +48,11 @@ Tự chấm 24 điểm, mỗi câu 4 điểm, đạt từ 17.
 11. Cảm ơn vì nói thẳng; hỏi họ đang tìm điều gì; không trách, không níu bằng lời hứa mơ hồ; hỏi có gì ở đội hiện tại nên sửa; đề nghị giúp chuyển giao.
 12. Nêu cái giá cụ thể của việc làm sai, đề nghị bản rất ngắn (nửa trang, nửa ngày) gồm cấu trúc mới, cách chuyển dữ liệu, cách quay lui; nếu vẫn không, ghi lại quyết định trong một ADR ngắn rồi làm.
 
+### Phần bổ sung
+Mỗi câu 4 điểm, tổng 24, đạt từ 17.
+13. Nêu điều đã đổi, phần thiết kế bị ảnh hưởng, việc đang làm để xác minh, quyết định cần ai đưa ra và trước ngày nào.
+14. Nói con số thật và lý do, đưa ít nhất hai lựa chọn (cắt phạm vi cụ thể, lùi hạn cụ thể), khuyến nghị một, hẹn mốc kiểm tra lại.
+15. Phân biệt bất đồng về dữ kiện, ưu tiên hay sở thích; đặt tiêu chí và hạn; đo điều đo được; chỉ định người quyết; ghi ADR và cả hai cam kết.
+16. Phân loại cảnh báo theo việc phải làm ngay; bỏ hoặc hạ cấp cái không hành động được; báo động theo triệu chứng người dùng; rà hằng tuần; có người nhận và hạn.
+17. Hỏi họ đã biết gì; mục tiêu theo tuần với một thay đổi nhỏ được phát hành sớm; từ điển nghiệp vụ và sơ đồ hệ thống; lịch trao đổi cố định; để họ góp ý ngược lại.
+18. Hỏi ngày đó phục vụ điều gì; nêu khoảng ước lượng sơ bộ và độ chắc chắn; đề nghị vài ngày để làm rõ rồi mới hứa; phân biệt mục tiêu với cam kết.
