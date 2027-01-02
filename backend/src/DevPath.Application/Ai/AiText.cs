@@ -50,6 +50,19 @@ public static partial class AiText
             ? (int)Math.Round(number, MidpointRounding.AwayFromZero) : null;
     }
 
+    /// <summary>Số có phần lẻ (band 6.5); nhận cả số viết trong chuỗi.</summary>
+    public static double? Number(JsonElement e, string name)
+    {
+        if (!e.TryGetProperty(name, out var v)) return null;
+        var text = v.ValueKind switch
+        {
+            JsonValueKind.Number => v.GetRawText(),
+            JsonValueKind.String => v.GetString()!.Split('/')[0].Trim(),
+            _ => "",
+        };
+        return double.TryParse(text, System.Globalization.CultureInfo.InvariantCulture, out var number) && double.IsFinite(number) ? number : null;
+    }
+
     public static List<string> Strings(JsonElement e, string name, int max) =>
         Items(e, name).Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString()!.Trim()).Where(x => x.Length > 0).Take(max).ToList();
 

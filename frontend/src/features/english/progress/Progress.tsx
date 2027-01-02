@@ -9,7 +9,7 @@ import { useTitle } from '@/hooks/useTitle'
 
 const kindNames: Record<string, string> = {
   review: 'lượt ôn từ', 'vocab-quiz': 'bài kiểm tra từ', read: 'lần đọc to', passage: 'bài đọc hiểu', talk: 'lượt nói với AI',
-  grammar: 'bài ngữ pháp', dictation: 'bộ nghe chép', shadowing: 'bộ nói theo', test: 'lần thi thử', toeic: 'lần luyện TOEIC', mistake: 'câu sai đã ôn', writing: 'bài viết',
+  grammar: 'bài ngữ pháp', dictation: 'bộ nghe chép', shadowing: 'bộ nói theo', test: 'lần thi thử', toeic: 'lần luyện TOEIC', ielts: 'lần luyện IELTS', 'ielts-writing': 'bài viết IELTS', 'ielts-speaking': 'câu trả lời IELTS', mistake: 'câu sai đã ôn', writing: 'bài viết',
 }
 
 const shortDate = (iso: string) => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}` }

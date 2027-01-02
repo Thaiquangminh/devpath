@@ -4379,5 +4379,6024 @@
         "explain": "police là số nhiều."
       }
     ]
+  },
+  {
+    "id": "toeic-part1",
+    "title": "Part 1: mô tả tranh",
+    "level": "B1",
+    "summary": "Cách nghe 6 câu tả tranh và loại các phương án bẫy về hành động, đồ vật và âm thanh gần giống.",
+    "rules": [
+      {
+        "title": "Xem tranh trước khi nghe",
+        "text": "Trong lúc băng đọc hướng dẫn, xác định có người hay không, họ đang làm gì, đồ vật nằm ở đâu. Chuẩn bị sẵn vài động từ và giới từ vị trí.",
+        "examples": [
+          "A woman is watering some plants.",
+          "Some chairs are arranged around a table."
+        ]
+      },
+      {
+        "title": "Bẫy being + V3",
+        "text": "'is being V3' nghĩa là đang có người làm việc đó. Nếu tranh không có ai tác động lên đồ vật thì gần như chắc chắn sai. Ngoại lệ hay gặp: is being displayed.",
+        "examples": [
+          "A car is being washed. (phải có người đang rửa)",
+          "Shoes are being displayed in a window."
+        ]
+      },
+      {
+        "title": "Trạng thái khác hành động",
+        "text": "wearing là đang mặc sẵn trên người, putting on là đang mặc vào. holding khác picking up.",
+        "examples": [
+          "He is wearing a helmet.",
+          "He is putting on his jacket."
+        ]
+      },
+      {
+        "title": "Bẫy âm gần giống và suy diễn",
+        "text": "Loại phương án chứa từ nghe giống (walking/working) hoặc nói về cảm xúc, ý định mà tranh không cho thấy.",
+        "examples": [
+          "They are working on the road.",
+          "They are walking along the road."
+        ]
+      },
+      {
+        "title": "Tranh không có người",
+        "text": "Chú ý câu dạng There is/are, have been V3, và giới từ: next to, against, along, above.",
+        "examples": [
+          "A ladder is leaning against the wall.",
+          "Boxes have been stacked on the floor."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-part1-1",
+        "type": "gap",
+        "text": "The man is ___ (put) on his coat. (đang mặc vào)",
+        "answers": [
+          "putting"
+        ],
+        "explain": "Hiện tại tiếp diễn: put gấp đôi t thành putting."
+      },
+      {
+        "id": "toeic-part1-2",
+        "type": "choice",
+        "text": "A bicycle is leaning ___ a fence.",
+        "options": [
+          "into",
+          "among",
+          "against",
+          "between"
+        ],
+        "correct": 2,
+        "explain": "Tựa vào dùng against."
+      },
+      {
+        "id": "toeic-part1-3",
+        "type": "choice",
+        "text": "Câu nào dùng 'is being' mà vẫn đúng khi tranh không có người tác động?",
+        "options": [
+          "A window is being repaired.",
+          "Some products are being displayed on shelves.",
+          "The floor is being swept.",
+          "A wall is being painted."
+        ],
+        "correct": 1,
+        "explain": "'being displayed' tả trạng thái trưng bày, không cần người đang thao tác."
+      },
+      {
+        "id": "toeic-part1-4",
+        "type": "choice",
+        "text": "Phương án nào nên nghi ngờ vì suy diễn?",
+        "options": [
+          "The woman is typing on a keyboard.",
+          "The woman is seated at a desk.",
+          "The woman is looking at a screen.",
+          "The woman is pleased with her new job."
+        ],
+        "correct": 3,
+        "explain": "Tranh không thể cho biết cô ấy hài lòng với công việc mới."
+      },
+      {
+        "id": "toeic-part1-5",
+        "type": "choice",
+        "text": "Nghe thấy 'A man is filing some papers' trong khi tranh là người đang điền giấy. Bẫy ở đây là gì?",
+        "options": [
+          "sai thì của câu",
+          "sai số nhiều",
+          "filing và filling nghe gần giống nhau",
+          "sai giới từ"
+        ],
+        "correct": 2,
+        "explain": "file là cất hồ sơ, fill là điền; hai âm gần nhau."
+      },
+      {
+        "id": "toeic-part1-6",
+        "type": "choice",
+        "text": "Người đàn ông đang đứng, trên mặt đã đeo kính từ trước. Câu đúng là:",
+        "options": [
+          "He is cleaning his glasses.",
+          "He is picking up glasses.",
+          "He is putting on glasses.",
+          "He is wearing glasses."
+        ],
+        "correct": 3,
+        "explain": "wearing tả trạng thái đang đeo."
+      },
+      {
+        "id": "toeic-part1-7",
+        "type": "choice",
+        "text": "Tranh chỉ có một chiếc bàn đã dọn sẵn, không có ai. Câu nào có khả năng đúng nhất?",
+        "options": [
+          "A waiter is setting the table.",
+          "People are eating at the table.",
+          "The table has been set for a meal.",
+          "The table is being set."
+        ],
+        "correct": 2,
+        "explain": "Không có người nên loại mọi câu mô tả hành động đang diễn ra; 'has been set' tả kết quả."
+      },
+      {
+        "id": "toeic-part1-8",
+        "type": "choice",
+        "text": "Nên làm gì trong lúc băng đang đọc phần hướng dẫn Part 1?",
+        "options": [
+          "Nghỉ mắt",
+          "Xem trước các bức tranh",
+          "Tô sẵn đáp án ngẫu nhiên",
+          "Đọc Part 7"
+        ],
+        "correct": 1,
+        "explain": "Xem tranh trước giúp đoán từ vựng sẽ nghe."
+      },
+      {
+        "id": "toeic-part1-9",
+        "type": "gap",
+        "text": "There ___ some documents on the desk.",
+        "answers": [
+          "are",
+          "were"
+        ],
+        "explain": "documents số nhiều nên dùng are."
+      },
+      {
+        "id": "toeic-part1-10",
+        "type": "choice",
+        "text": "Some boxes have been ___ on top of each other.",
+        "options": [
+          "stick",
+          "stacked",
+          "stocking",
+          "staked"
+        ],
+        "correct": 1,
+        "explain": "stack là xếp chồng."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-part2",
+    "title": "Part 2: hỏi và đáp",
+    "level": "B1",
+    "summary": "25 câu chỉ nghe, không in chữ: bắt từ để hỏi và nhận ra câu trả lời gián tiếp.",
+    "rules": [
+      {
+        "title": "Bắt từ đầu câu",
+        "text": "Who hỏi người, Where nơi chốn, When thời điểm, Why lý do, How long khoảng thời gian, How often tần suất. Lỡ từ đầu là rất khó chọn.",
+        "examples": [
+          "When is the meeting? At three.",
+          "Where is the meeting? In Room B."
+        ]
+      },
+      {
+        "title": "Câu hỏi Wh- không đáp Yes/No",
+        "text": "Câu hỏi bắt đầu bằng What, Where, Who... thì loại ngay phương án mở đầu bằng Yes hoặc No.",
+        "examples": [
+          "Who called? Someone from accounting."
+        ]
+      },
+      {
+        "title": "Câu trả lời gián tiếp",
+        "text": "Đáp án đúng thường không trả lời thẳng: 'Tôi không biết', 'Hỏi người khác', 'Chưa quyết'.",
+        "examples": [
+          "When does the train leave? Let me check the board.",
+          "Who's leading the project? It hasn't been announced."
+        ]
+      },
+      {
+        "title": "Bẫy lặp từ",
+        "text": "Phương án nhắc lại đúng từ hoặc âm trong câu hỏi thường là sai.",
+        "examples": [
+          "Did you book the room? This book is great. (bẫy)"
+        ]
+      },
+      {
+        "title": "Câu đề nghị và câu hỏi lựa chọn",
+        "text": "Would you like / Why don't we: đáp bằng đồng ý hoặc từ chối lịch sự. Câu A or B: có thể đáp Either is fine, không đáp Yes.",
+        "examples": [
+          "Coffee or tea? Either is fine.",
+          "Why don't we take a taxi? Good idea."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-part2-1",
+        "type": "choice",
+        "text": "Why was the flight delayed?",
+        "options": [
+          "Because of the heavy fog.",
+          "At gate twelve.",
+          "A window seat, please.",
+          "For two hours."
+        ],
+        "correct": 0,
+        "explain": "Why hỏi lý do."
+      },
+      {
+        "id": "toeic-part2-2",
+        "type": "choice",
+        "text": "Who is going to train the new staff?",
+        "options": [
+          "I think Ms. Park volunteered.",
+          "Next Monday.",
+          "In the staff room.",
+          "The train leaves at six."
+        ],
+        "correct": 0,
+        "explain": "'The train leaves' là bẫy lặp từ train."
+      },
+      {
+        "id": "toeic-part2-3",
+        "type": "choice",
+        "text": "Should we meet in the morning or after lunch?",
+        "options": [
+          "Yes, we should.",
+          "In the meeting room.",
+          "Either is fine with me.",
+          "I had a sandwich."
+        ],
+        "correct": 2,
+        "explain": "Câu hỏi lựa chọn không đáp Yes/No."
+      },
+      {
+        "id": "toeic-part2-4",
+        "type": "choice",
+        "text": "When will the repairs be finished?",
+        "options": [
+          "In the basement.",
+          "It was Mr. Lee.",
+          "The technician didn't say.",
+          "Yes, they are."
+        ],
+        "correct": 2,
+        "explain": "Câu trả lời gián tiếp cho câu hỏi thời gian."
+      },
+      {
+        "id": "toeic-part2-5",
+        "type": "gap",
+        "text": "___ don't we ask the supplier for a discount? – Good idea.",
+        "answers": [
+          "why"
+        ],
+        "explain": "Why don't we... là câu đề nghị."
+      },
+      {
+        "id": "toeic-part2-6",
+        "type": "choice",
+        "text": "How long have you worked here?",
+        "options": [
+          "At nine o'clock.",
+          "Five kilometres.",
+          "Every day.",
+          "Almost five years."
+        ],
+        "correct": 3,
+        "explain": "How long hỏi khoảng thời gian."
+      },
+      {
+        "id": "toeic-part2-7",
+        "type": "gap",
+        "text": "___ often do you back up your files? – Once a week.",
+        "answers": [
+          "how"
+        ],
+        "explain": "Once a week là tần suất nên hỏi How often."
+      },
+      {
+        "id": "toeic-part2-8",
+        "type": "choice",
+        "text": "Would you like some help with those boxes?",
+        "options": [
+          "That would be great, thanks.",
+          "He helped me yesterday.",
+          "Yes, it is a box.",
+          "They are made of cardboard."
+        ],
+        "correct": 0,
+        "explain": "Đáp lời đề nghị bằng cách nhận hoặc từ chối."
+      },
+      {
+        "id": "toeic-part2-9",
+        "type": "choice",
+        "text": "You've seen the new schedule, haven't you?",
+        "options": [
+          "At the station.",
+          "By the manager's car.",
+          "A new printer.",
+          "Not yet. Is it online?"
+        ],
+        "correct": 3,
+        "explain": "Đáp án tự nhiên: chưa xem và hỏi lại."
+      },
+      {
+        "id": "toeic-part2-10",
+        "type": "choice",
+        "text": "Where did you put the invoices?",
+        "options": [
+          "In the top drawer.",
+          "By Friday.",
+          "About fifty dollars.",
+          "Yes, I did."
+        ],
+        "correct": 0,
+        "explain": "Hỏi nơi chốn."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-part34",
+    "title": "Part 3 và 4: hội thoại và bài nói",
+    "level": "B2",
+    "summary": "Đọc trước câu hỏi, nghe theo thứ tự và nhận ra ý được diễn đạt lại.",
+    "rules": [
+      {
+        "title": "Đọc trước ba câu hỏi",
+        "text": "Mỗi đoạn có 3 câu. Đọc trước câu hỏi của đoạn sắp nghe, gạch trong đầu từ khóa. Chọn xong thì chuyển ngay sang đọc đoạn kế.",
+        "examples": [
+          "What does the man ask the woman to do?",
+          "Where most likely are the listeners?"
+        ]
+      },
+      {
+        "title": "Thứ tự thông tin",
+        "text": "Đáp án thường xuất hiện theo thứ tự câu hỏi: chủ đề ở đầu, yêu cầu hoặc việc sắp làm ở cuối.",
+        "examples": [
+          "I'm calling about your order.",
+          "Could you send me the form?"
+        ]
+      },
+      {
+        "title": "Diễn đạt lại",
+        "text": "Đáp án đúng hiếm khi lặp nguyên từ trong băng.",
+        "examples": [
+          "băng: We're short-staffed. → đáp án: There are not enough employees.",
+          "băng: Let's push it back. → đáp án: postpone a meeting"
+        ]
+      },
+      {
+        "title": "Câu hỏi ý ngầm",
+        "text": "Với câu 'What does the speaker mean when she says...', xét câu đứng trước và sau, không dịch từng chữ.",
+        "examples": [
+          "'Tell me about it.' = tôi cũng thấy vậy"
+        ]
+      },
+      {
+        "title": "Câu có biểu đồ",
+        "text": "Nhìn bảng trước, xem cột nào nghe được và cột nào là đáp án: băng thường nói thông tin ở cột này để bạn tra cột kia.",
+        "examples": [
+          "Nghe giờ khởi hành, tra ra số cổng."
+        ]
+      },
+      {
+        "title": "Mở đầu Part 4",
+        "text": "Câu giới thiệu cho biết loại bài: announcement, voicemail, advertisement, tour, news report. Từ đó đoán người nói và người nghe.",
+        "examples": [
+          "Attention, shoppers.",
+          "Hi, this is Dana returning your call."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-part34-1",
+        "type": "gap",
+        "text": "'We're short-staffed' means there are not enough ___.",
+        "answers": [
+          "employees",
+          "workers",
+          "staff"
+        ],
+        "explain": "short-staffed là thiếu người."
+      },
+      {
+        "id": "toeic-part34-2",
+        "type": "choice",
+        "text": "Khi lỡ một câu trong Part 3, nên làm gì?",
+        "options": [
+          "Để trống cả đoạn sau",
+          "Nghĩ tiếp đến khi nhớ ra",
+          "Lật lại Part 2",
+          "Chọn một đáp án rồi chuyển sang câu mới"
+        ],
+        "correct": 3,
+        "explain": "Băng không phát lại, nghĩ lâu sẽ mất thêm câu."
+      },
+      {
+        "id": "toeic-part34-3",
+        "type": "choice",
+        "text": "'Attention, passengers' cho biết người nghe nhiều khả năng ở đâu?",
+        "options": [
+          "In a classroom",
+          "In a library",
+          "At a bank",
+          "At a station or an airport"
+        ],
+        "correct": 3,
+        "explain": "passengers là hành khách."
+      },
+      {
+        "id": "toeic-part34-4",
+        "type": "choice",
+        "text": "Đồng nghiệp than 'This traffic is terrible', người kia đáp 'Tell me about it.' Ý là:",
+        "options": [
+          "I haven't noticed.",
+          "I completely agree.",
+          "Call the police.",
+          "Please explain the traffic."
+        ],
+        "correct": 1,
+        "explain": "Thành ngữ thể hiện đồng tình."
+      },
+      {
+        "id": "toeic-part34-5",
+        "type": "choice",
+        "text": "Bạn nên đọc câu hỏi của đoạn tiếp theo khi nào?",
+        "options": [
+          "Ngay sau khi trả lời xong đoạn hiện tại",
+          "Sau khi đoạn tiếp theo phát xong",
+          "Sau khi hết Part 4",
+          "Chỉ khi có biểu đồ"
+        ],
+        "correct": 0,
+        "explain": "Tận dụng thời gian băng đọc câu hỏi để đọc trước."
+      },
+      {
+        "id": "toeic-part34-6",
+        "type": "choice",
+        "text": "Câu hỏi về việc người nói sẽ làm tiếp theo thường có đáp án ở đâu?",
+        "options": [
+          "Trong phần hướng dẫn",
+          "Giữa đoạn",
+          "Cuối đoạn",
+          "Câu đầu tiên"
+        ],
+        "correct": 2,
+        "explain": "Kế hoạch tiếp theo thường nói cuối."
+      },
+      {
+        "id": "toeic-part34-7",
+        "type": "gap",
+        "text": "Part 3 và 4: mỗi đoạn có ___ câu hỏi. (viết số)",
+        "answers": [
+          "3",
+          "three"
+        ],
+        "explain": "Mỗi hội thoại hoặc bài nói đi kèm ba câu."
+      },
+      {
+        "id": "toeic-part34-8",
+        "type": "choice",
+        "text": "Băng nói 'The copier is out of order again.' Đáp án nào diễn đạt lại đúng?",
+        "options": [
+          "An order was placed twice.",
+          "A schedule is wrong.",
+          "Some copies are missing.",
+          "A machine is not working."
+        ],
+        "correct": 3,
+        "explain": "out of order nghĩa là hỏng."
+      },
+      {
+        "id": "toeic-part34-9",
+        "type": "choice",
+        "text": "Băng nói 'We'll have to put off the launch.' nghĩa là:",
+        "options": [
+          "The launch will be advertised.",
+          "The launch will be cancelled.",
+          "The launch will be postponed.",
+          "The launch will be moved earlier."
+        ],
+        "correct": 2,
+        "explain": "put off = postpone."
+      },
+      {
+        "id": "toeic-part34-10",
+        "type": "choice",
+        "text": "Băng: 'Our clinic is fully booked today.' Đáp án đúng:",
+        "options": [
+          "The doctor is on holiday.",
+          "A book is on sale.",
+          "No appointments are available.",
+          "The clinic is closed for repairs."
+        ],
+        "correct": 2,
+        "explain": "fully booked = kín lịch."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-part5",
+    "title": "Part 5: quy trình làm câu điền từ",
+    "level": "B1",
+    "summary": "Nhìn đáp án trước để biết câu đang hỏi gì, rồi mới quyết định có cần dịch cả câu không.",
+    "rules": [
+      {
+        "title": "Phân loại câu qua đáp án",
+        "text": "Bốn dạng cùng gốc từ: câu từ loại. Bốn dạng của một động từ: câu thì hoặc thể. Bốn từ khác nhau: câu từ vựng hoặc liên từ, giới từ.",
+        "examples": [
+          "decide / decision / decisive / decisively",
+          "send / sent / was sent / sending"
+        ]
+      },
+      {
+        "title": "Câu từ loại: nhìn hai bên chỗ trống",
+        "text": "Sau mạo từ và trước giới từ thường là danh từ; trước danh từ là tính từ; bổ nghĩa động từ, tính từ là trạng từ.",
+        "examples": [
+          "the completion of the project",
+          "a highly skilled team"
+        ]
+      },
+      {
+        "title": "Câu động từ: tìm chủ ngữ và mốc thời gian",
+        "text": "Xác định chủ ngữ thật (bỏ qua cụm giới từ chen giữa), câu đã có động từ chính chưa, rồi tìm từ chỉ thời gian.",
+        "examples": [
+          "The list of names is attached."
+        ]
+      },
+      {
+        "title": "Câu từ vựng: học cụm",
+        "text": "Đề hay hỏi cụm cố định. Chọn theo từ đi kèm chứ không theo nghĩa rời.",
+        "examples": [
+          "meet a deadline",
+          "place an order",
+          "conduct a survey"
+        ]
+      },
+      {
+        "title": "Giữ nhịp",
+        "text": "30 câu nên làm trong khoảng 10–12 phút. Câu bí thì chọn, đánh dấu và đi tiếp.",
+        "examples": [
+          "Khoảng 20 giây một câu."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-part5-1",
+        "type": "choice",
+        "text": "The team worked late to ___ the deadline.",
+        "options": [
+          "catch",
+          "reach out",
+          "touch",
+          "meet"
+        ],
+        "correct": 3,
+        "explain": "meet a deadline."
+      },
+      {
+        "id": "toeic-part5-2",
+        "type": "choice",
+        "text": "The research firm will ___ a survey of customers.",
+        "options": [
+          "conduct",
+          "perform on",
+          "behave",
+          "lead up"
+        ],
+        "correct": 0,
+        "explain": "conduct a survey."
+      },
+      {
+        "id": "toeic-part5-3",
+        "type": "choice",
+        "text": "The box of samples ___ delivered this morning.",
+        "options": [
+          "have",
+          "were",
+          "are being",
+          "was"
+        ],
+        "correct": 3,
+        "explain": "Chủ ngữ thật là The box, số ít."
+      },
+      {
+        "id": "toeic-part5-4",
+        "type": "choice",
+        "text": "Đáp án là: arrange / arranged / arrangement / arranging. Đây là dạng câu gì?",
+        "options": [
+          "Từ loại hoặc dạng từ",
+          "Liên từ",
+          "Đại từ",
+          "Giới từ"
+        ],
+        "correct": 0,
+        "explain": "Bốn lựa chọn cùng gốc."
+      },
+      {
+        "id": "toeic-part5-5",
+        "type": "choice",
+        "text": "The manager reviewed the report very ___.",
+        "options": [
+          "carefully",
+          "care",
+          "caring",
+          "careful"
+        ],
+        "correct": 0,
+        "explain": "Bổ nghĩa động từ reviewed cần trạng từ."
+      },
+      {
+        "id": "toeic-part5-6",
+        "type": "choice",
+        "text": "Please submit your ___ before Friday.",
+        "options": [
+          "apply",
+          "applicable",
+          "applicably",
+          "application"
+        ],
+        "correct": 3,
+        "explain": "Sau tính từ sở hữu cần danh từ."
+      },
+      {
+        "id": "toeic-part5-7",
+        "type": "choice",
+        "text": "We need to ___ an order for more paper.",
+        "options": [
+          "place",
+          "make out",
+          "do",
+          "take on"
+        ],
+        "correct": 0,
+        "explain": "Cụm cố định: place an order."
+      },
+      {
+        "id": "toeic-part5-8",
+        "type": "gap",
+        "text": "The new software is very ___ (use).",
+        "answers": [
+          "useful"
+        ],
+        "explain": "Sau very và động từ to be cần tính từ useful."
+      },
+      {
+        "id": "toeic-part5-9",
+        "type": "gap",
+        "text": "Thank you for your ___ (cooperate).",
+        "answers": [
+          "cooperation"
+        ],
+        "explain": "Sau your cần danh từ."
+      },
+      {
+        "id": "toeic-part5-10",
+        "type": "choice",
+        "text": "All employees must wear identification badges at all ___.",
+        "options": [
+          "hours on",
+          "moments",
+          "periods of",
+          "times"
+        ],
+        "correct": 3,
+        "explain": "at all times: mọi lúc."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-part6",
+    "title": "Part 6: điền vào đoạn văn",
+    "level": "B2",
+    "summary": "Bốn đoạn, mỗi đoạn 4 chỗ trống; cần đọc cả ngữ cảnh, đặc biệt câu chèn và từ nối.",
+    "rules": [
+      {
+        "title": "Đọc từ đầu, không nhảy vào chỗ trống",
+        "text": "Thì, đại từ và từ nối phụ thuộc câu trước và sau.",
+        "examples": [
+          "We moved last month. Our new office is larger."
+        ]
+      },
+      {
+        "title": "Thì theo ngữ cảnh",
+        "text": "Một câu riêng có thể hợp nhiều thì; xem ngày gửi thư và sự kiện trong đoạn.",
+        "examples": [
+          "The workshop will be held next week. Lunch will be provided."
+        ]
+      },
+      {
+        "title": "Câu chèn",
+        "text": "Đáp án phải nối được ý trước và sau. Kiểm tra this, these, they, however trong câu định chèn trỏ vào đâu.",
+        "examples": [
+          "...a new parking system. It will begin on May 1."
+        ]
+      },
+      {
+        "title": "Từ nối",
+        "text": "However: trái ý. Therefore: kết quả. In addition: bổ sung. For example: ví dụ. Otherwise: nếu không thì.",
+        "examples": [
+          "Sales rose. However, profits fell.",
+          "Please register early. Otherwise, you may not get a seat."
+        ]
+      },
+      {
+        "title": "Thời gian",
+        "text": "16 câu nên làm trong khoảng 8–10 phút.",
+        "examples": [
+          "Câu từ loại làm trước, câu chèn làm sau cùng trong mỗi đoạn."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-part6-1",
+        "type": "gap",
+        "text": "If you have any questions, please do not hesitate ___ contact us.",
+        "answers": [
+          "to"
+        ],
+        "explain": "hesitate to do something."
+      },
+      {
+        "id": "toeic-part6-2",
+        "type": "choice",
+        "text": "Our website will be down on Sunday. ___, orders can still be placed by phone.",
+        "options": [
+          "For example",
+          "However",
+          "Therefore",
+          "Otherwise"
+        ],
+        "correct": 1,
+        "explain": "Hai ý tương phản."
+      },
+      {
+        "id": "toeic-part6-3",
+        "type": "choice",
+        "text": "The hotel offers free breakfast. ___, guests may use the gym at no charge.",
+        "options": [
+          "Even so",
+          "In addition",
+          "Otherwise",
+          "Instead"
+        ],
+        "correct": 1,
+        "explain": "Bổ sung thêm quyền lợi."
+      },
+      {
+        "id": "toeic-part6-4",
+        "type": "choice",
+        "text": "(Thư mời gửi trước sự kiện) The ceremony ___ in the main hall next Friday.",
+        "options": [
+          "will be held",
+          "has held",
+          "was held",
+          "holds"
+        ],
+        "correct": 0,
+        "explain": "Sự kiện tương lai, bị động."
+      },
+      {
+        "id": "toeic-part6-5",
+        "type": "choice",
+        "text": "Ms. Cho joined us in 2019. ___ has since led three major projects.",
+        "options": [
+          "They",
+          "Hers",
+          "She",
+          "Her"
+        ],
+        "correct": 2,
+        "explain": "Cần đại từ chủ ngữ số ít."
+      },
+      {
+        "id": "toeic-part6-6",
+        "type": "choice",
+        "text": "The road will be closed all week. ___, drivers should use Elm Street.",
+        "options": [
+          "Therefore",
+          "Meanwhile not",
+          "However",
+          "Nevertheless"
+        ],
+        "correct": 0,
+        "explain": "Ý sau là kết quả."
+      },
+      {
+        "id": "toeic-part6-7",
+        "type": "choice",
+        "text": "Sales fell last quarter. ___, the company will increase its advertising.",
+        "options": [
+          "Likewise",
+          "As a result",
+          "In contrast",
+          "For example"
+        ],
+        "correct": 1,
+        "explain": "Quan hệ nguyên nhân – kết quả."
+      },
+      {
+        "id": "toeic-part6-8",
+        "type": "choice",
+        "text": "Please bring your ticket. ___, you will not be admitted.",
+        "options": [
+          "Moreover",
+          "For instance",
+          "Similarly",
+          "Otherwise"
+        ],
+        "correct": 3,
+        "explain": "Nếu không thì sẽ không được vào."
+      },
+      {
+        "id": "toeic-part6-9",
+        "type": "choice",
+        "text": "Câu 'These changes will take effect in June.' phải đứng sau câu nào?",
+        "options": [
+          "Please call if you are lost.",
+          "We are updating our travel policy in two ways.",
+          "Our office is on the second floor.",
+          "Thank you for your message."
+        ],
+        "correct": 1,
+        "explain": "These changes phải trỏ tới thay đổi đã nhắc."
+      },
+      {
+        "id": "toeic-part6-10",
+        "type": "gap",
+        "text": "We are pleased to announce ___ opening of our new branch.",
+        "answers": [
+          "the"
+        ],
+        "explain": "Danh từ opening được xác định bởi of."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-part7",
+    "title": "Part 7: đọc hiểu",
+    "level": "B2",
+    "summary": "54 câu chiếm phần lớn thời gian đọc: đọc câu hỏi trước, tìm thông tin và đối chiếu giữa các văn bản.",
+    "rules": [
+      {
+        "title": "Nhận loại văn bản",
+        "text": "Email, thông báo, quảng cáo, tin nhắn, bài báo: tiêu đề, người gửi, ngày thường trả lời được một câu.",
+        "examples": [
+          "To: All staff",
+          "Subject: Office closure"
+        ]
+      },
+      {
+        "title": "Đọc câu hỏi rồi quét",
+        "text": "Lấy từ khóa là tên, ngày, số tiền rồi tìm trong bài, đọc kỹ hai câu quanh đó.",
+        "examples": [
+          "What will happen on June 5?"
+        ]
+      },
+      {
+        "title": "Câu NOT / TRUE",
+        "text": "Đối chiếu từng phương án với bài, loại những gì bài có nói. Tốn thời gian nên đừng sa lầy.",
+        "examples": [
+          "What is NOT mentioned as a benefit?"
+        ]
+      },
+      {
+        "title": "Đoạn đôi, đoạn ba",
+        "text": "Thường có câu phải ghép thông tin ở hai văn bản: quy định ở bài này, trường hợp cụ thể ở bài kia.",
+        "examples": [
+          "Quảng cáo: giảm giá cho đơn trên $50. Email: đơn $60."
+        ]
+      },
+      {
+        "title": "Từ đồng nghĩa trong ngữ cảnh",
+        "text": "Câu 'closest in meaning' hỏi nghĩa của từ trong câu đó, không phải nghĩa phổ biến nhất.",
+        "examples": [
+          "address a problem = deal with a problem"
+        ]
+      },
+      {
+        "title": "Câu suy luận",
+        "text": "Chọn điều chắc chắn rút ra được từ bài, không thêm giả định.",
+        "examples": [
+          "What is suggested about Mr. Kim?"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-part7-1",
+        "type": "choice",
+        "text": "Quảng cáo: 'Free delivery on orders over $40.' Đơn của An là $35. Kết luận đúng:",
+        "options": [
+          "The shop does not deliver.",
+          "An has to pay for delivery.",
+          "An gets free delivery.",
+          "An gets a refund."
+        ],
+        "correct": 1,
+        "explain": "35 không vượt 40."
+      },
+      {
+        "id": "toeic-part7-2",
+        "type": "choice",
+        "text": "Với câu hỏi NOT mentioned, cách làm đúng là:",
+        "options": [
+          "Chọn ý mình thấy vô lý",
+          "Đối chiếu từng phương án với bài",
+          "Chọn phương án dài nhất",
+          "Chỉ đọc tiêu đề"
+        ],
+        "correct": 1,
+        "explain": "Loại những ý bài có nhắc."
+      },
+      {
+        "id": "toeic-part7-3",
+        "type": "choice",
+        "text": "Email viết: 'As this is your first visit, please collect a pass at reception.' Có thể suy ra người nhận:",
+        "options": [
+          "works at reception",
+          "is a new manager",
+          "has not been to the building before",
+          "lost a pass"
+        ],
+        "correct": 2,
+        "explain": "first visit."
+      },
+      {
+        "id": "toeic-part7-4",
+        "type": "gap",
+        "text": "Part 7 có ___ câu hỏi. (viết số)",
+        "answers": [
+          "54",
+          "fifty-four",
+          "fifty four"
+        ],
+        "explain": "Part 7 gồm 54 câu."
+      },
+      {
+        "id": "toeic-part7-5",
+        "type": "choice",
+        "text": "In 'The company will cover your travel costs', 'cover' means:",
+        "options": [
+          "report on",
+          "pay for",
+          "hide",
+          "replace"
+        ],
+        "correct": 1,
+        "explain": "cover costs = chi trả."
+      },
+      {
+        "id": "toeic-part7-6",
+        "type": "choice",
+        "text": "In 'The offer is good until May 1', 'good' is closest in meaning to:",
+        "options": [
+          "tasty",
+          "valid",
+          "kind",
+          "skilled"
+        ],
+        "correct": 1,
+        "explain": "good ở đây là còn hiệu lực."
+      },
+      {
+        "id": "toeic-part7-7",
+        "type": "choice",
+        "text": "In 'We will address this issue tomorrow', 'address' is closest in meaning to:",
+        "options": [
+          "speak loudly",
+          "write to",
+          "live at",
+          "deal with"
+        ],
+        "correct": 3,
+        "explain": "address an issue = xử lý vấn đề."
+      },
+      {
+        "id": "toeic-part7-8",
+        "type": "gap",
+        "text": "In 'Please find the file attached', the file is sent ___ the email.",
+        "answers": [
+          "with",
+          "in"
+        ],
+        "explain": "attached: gửi kèm với thư."
+      },
+      {
+        "id": "toeic-part7-9",
+        "type": "choice",
+        "text": "Câu hỏi mục đích (Why was the email written?) thường trả lời được nhờ:",
+        "options": [
+          "lời chào tạm biệt",
+          "chữ ký cuối thư",
+          "số điện thoại",
+          "dòng tiêu đề và đoạn mở đầu"
+        ],
+        "correct": 3,
+        "explain": "Mục đích nêu sớm."
+      },
+      {
+        "id": "toeic-part7-10",
+        "type": "choice",
+        "text": "Lịch: hội thảo 9–11 giờ. Tin nhắn: 'My train arrives at 10.' Người này sẽ:",
+        "options": [
+          "arrive before the workshop",
+          "miss the start of the workshop",
+          "lead the workshop",
+          "miss nothing"
+        ],
+        "correct": 1,
+        "explain": "Đến lúc 10 giờ, sau giờ bắt đầu."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-time",
+    "title": "Quản lý thời gian khi thi",
+    "level": "B1",
+    "summary": "Phần Reading 75 phút không có băng dẫn nhịp, cần tự chia giờ và không bỏ trống câu nào.",
+    "rules": [
+      {
+        "title": "Khung thi",
+        "text": "Listening khoảng 45 phút, 100 câu. Reading 75 phút, 100 câu. Mỗi phần quy đổi 5–495 điểm.",
+        "examples": [
+          "Tổng điểm 10–990."
+        ]
+      },
+      {
+        "title": "Chia giờ Reading",
+        "text": "Part 5: 10–12 phút. Part 6: 8–10 phút. Còn lại khoảng 53–57 phút cho Part 7.",
+        "examples": [
+          "Bắt đầu lúc 0, xong Part 5 trước phút 12."
+        ]
+      },
+      {
+        "title": "Không trừ điểm câu sai",
+        "text": "Luôn tô đủ đáp án, kể cả đoán.",
+        "examples": [
+          "Còn 2 phút thì tô hết câu chưa làm."
+        ]
+      },
+      {
+        "title": "Bỏ qua đúng lúc",
+        "text": "Quá một phút mà chưa ra thì đoán, đánh dấu và đi tiếp. Mọi câu đáng điểm gần như nhau.",
+        "examples": [
+          "Đừng đổi 3 câu dễ lấy 1 câu khó."
+        ]
+      },
+      {
+        "title": "Tô phiếu ngay",
+        "text": "Tô theo từng câu hoặc từng đoạn, không dồn cuối giờ để khỏi lệch dòng.",
+        "examples": [
+          "Tô xong mỗi đoạn Part 7."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-time-1",
+        "type": "gap",
+        "text": "Listening có ___ câu. (viết số)",
+        "answers": [
+          "100",
+          "one hundred",
+          "a hundred"
+        ],
+        "explain": "100 câu nghe."
+      },
+      {
+        "id": "toeic-time-2",
+        "type": "choice",
+        "text": "Trả lời sai trong TOEIC Listening & Reading thì:",
+        "options": [
+          "bị trừ nửa điểm",
+          "hủy cả phần",
+          "bị trừ 1 điểm",
+          "không bị trừ điểm"
+        ],
+        "correct": 3,
+        "explain": "Nên đoán thay vì bỏ trống."
+      },
+      {
+        "id": "toeic-time-3",
+        "type": "choice",
+        "text": "Phần nào thường cần nhiều thời gian nhất trong Reading?",
+        "options": [
+          "Part 5",
+          "Part 7",
+          "Part 6",
+          "Phần hướng dẫn"
+        ],
+        "correct": 1,
+        "explain": "54 câu kèm văn bản dài."
+      },
+      {
+        "id": "toeic-time-4",
+        "type": "gap",
+        "text": "Part 5 có ___ câu. (viết số)",
+        "answers": [
+          "30",
+          "thirty"
+        ],
+        "explain": "30 câu điền câu đơn."
+      },
+      {
+        "id": "toeic-time-5",
+        "type": "choice",
+        "text": "Phần Reading kéo dài bao lâu?",
+        "options": [
+          "60 phút",
+          "45 phút",
+          "75 phút",
+          "90 phút"
+        ],
+        "correct": 2,
+        "explain": "Reading 75 phút."
+      },
+      {
+        "id": "toeic-time-6",
+        "type": "choice",
+        "text": "Còn 2 phút, còn 12 câu chưa đọc. Việc nên làm:",
+        "options": [
+          "Đọc kỹ một câu rồi bỏ 11 câu",
+          "Kiểm tra lại Part 5",
+          "Ngồi chờ",
+          "Tô đáp án cho cả 12 câu"
+        ],
+        "correct": 3,
+        "explain": "Không trừ điểm nên tô hết."
+      },
+      {
+        "id": "toeic-time-7",
+        "type": "choice",
+        "text": "Bạn kẹt một câu từ vựng đã 70 giây. Nên:",
+        "options": [
+          "đoán, đánh dấu và làm tiếp",
+          "nghĩ thêm năm phút",
+          "bỏ trống vĩnh viễn",
+          "làm lại từ câu đầu"
+        ],
+        "correct": 0,
+        "explain": "Giữ nhịp quan trọng hơn một câu."
+      },
+      {
+        "id": "toeic-time-8",
+        "type": "choice",
+        "text": "Điểm tối đa của bài TOEIC Listening & Reading là:",
+        "options": [
+          "100",
+          "800",
+          "900",
+          "990"
+        ],
+        "correct": 3,
+        "explain": "495 + 495."
+      },
+      {
+        "id": "toeic-time-9",
+        "type": "choice",
+        "text": "Vì sao nên tô phiếu dần?",
+        "options": [
+          "Giám thị yêu cầu tô cuối",
+          "Để được nghe lại băng",
+          "Tránh hết giờ hoặc lệch dòng",
+          "Được cộng điểm"
+        ],
+        "correct": 2,
+        "explain": "Dồn cuối dễ nhầm."
+      },
+      {
+        "id": "toeic-time-10",
+        "type": "choice",
+        "text": "Nên dành khoảng bao lâu cho Part 5?",
+        "options": [
+          "10–12 phút",
+          "2–3 phút",
+          "25–30 phút",
+          "40 phút"
+        ],
+        "correct": 0,
+        "explain": "Part 5 cần làm nhanh để dành giờ cho Part 7."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-word-forms",
+    "title": "Từ loại ở Part 5–6",
+    "level": "B1",
+    "summary": "Nhận ra chỗ trống cần danh từ, động từ, tính từ hay trạng từ dựa vào vị trí.",
+    "rules": [
+      {
+        "title": "Vị trí danh từ",
+        "text": "Sau a/an/the, tính từ, sở hữu; làm chủ ngữ hoặc tân ngữ. Đuôi hay gặp: -tion, -ment, -ness, -ity, -ance.",
+        "examples": [
+          "a detailed explanation",
+          "their availability"
+        ]
+      },
+      {
+        "title": "Vị trí tính từ",
+        "text": "Trước danh từ, sau be, seem, become, remain. Đuôi: -able, -ive, -ful, -al, -ous.",
+        "examples": [
+          "a reliable supplier",
+          "Prices remain stable."
+        ]
+      },
+      {
+        "title": "Vị trí trạng từ",
+        "text": "Bổ nghĩa động từ, tính từ, trạng từ hoặc cả câu; thường đuôi -ly. Hay đứng giữa trợ động từ và V3.",
+        "examples": [
+          "has recently opened",
+          "completely free"
+        ]
+      },
+      {
+        "title": "Bẫy đuôi từ",
+        "text": "-ly không phải lúc nào cũng là trạng từ: friendly, costly, timely là tính từ. -al có thể là danh từ: proposal, approval.",
+        "examples": [
+          "a timely reply",
+          "a new proposal"
+        ]
+      },
+      {
+        "title": "Người hay vật",
+        "text": "Cùng gốc có danh từ chỉ người và chỉ việc: applicant/application. Xem mạo từ và số ít/nhiều.",
+        "examples": [
+          "Each applicant must send an application."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-word-forms-1",
+        "type": "choice",
+        "text": "Thank you for your ___ reply.",
+        "options": [
+          "timely",
+          "timing",
+          "time",
+          "timer"
+        ],
+        "correct": 0,
+        "explain": "timely là tính từ."
+      },
+      {
+        "id": "toeic-word-forms-2",
+        "type": "choice",
+        "text": "The museum has ___ reopened to the public.",
+        "options": [
+          "officially",
+          "official",
+          "office",
+          "officiate"
+        ],
+        "correct": 0,
+        "explain": "Trạng từ giữa has và V3."
+      },
+      {
+        "id": "toeic-word-forms-3",
+        "type": "choice",
+        "text": "The instructions are very ___.",
+        "options": [
+          "clearly",
+          "clarify",
+          "clear",
+          "clarity"
+        ],
+        "correct": 2,
+        "explain": "Sau very, sau be cần tính từ."
+      },
+      {
+        "id": "toeic-word-forms-4",
+        "type": "gap",
+        "text": "Please read the contract ___ (careful).",
+        "answers": [
+          "carefully"
+        ],
+        "explain": "Bổ nghĩa động từ read."
+      },
+      {
+        "id": "toeic-word-forms-5",
+        "type": "choice",
+        "text": "The company is known for its ___ service.",
+        "options": [
+          "rely",
+          "reliability",
+          "reliably",
+          "reliable"
+        ],
+        "correct": 3,
+        "explain": "Trước danh từ service cần tính từ."
+      },
+      {
+        "id": "toeic-word-forms-6",
+        "type": "choice",
+        "text": "Sales have increased ___ this year.",
+        "options": [
+          "significantly",
+          "significant",
+          "significance",
+          "signify"
+        ],
+        "correct": 0,
+        "explain": "Bổ nghĩa động từ cần trạng từ."
+      },
+      {
+        "id": "toeic-word-forms-7",
+        "type": "gap",
+        "text": "The ___ (develop) of the product took two years.",
+        "answers": [
+          "development"
+        ],
+        "explain": "Sau The, trước of cần danh từ."
+      },
+      {
+        "id": "toeic-word-forms-8",
+        "type": "choice",
+        "text": "Each ___ will be interviewed next week.",
+        "options": [
+          "applicant",
+          "application",
+          "applicable",
+          "apply"
+        ],
+        "correct": 0,
+        "explain": "Được phỏng vấn là người."
+      },
+      {
+        "id": "toeic-word-forms-9",
+        "type": "choice",
+        "text": "The board gave its ___ to the plan.",
+        "options": [
+          "approving",
+          "approve",
+          "approvingly",
+          "approval"
+        ],
+        "correct": 3,
+        "explain": "approval là danh từ dù đuôi -al."
+      },
+      {
+        "id": "toeic-word-forms-10",
+        "type": "choice",
+        "text": "We appreciate your ___ in this matter.",
+        "options": [
+          "assistant",
+          "assist",
+          "assistance",
+          "assisted"
+        ],
+        "correct": 2,
+        "explain": "Sau your cần danh từ chỉ việc."
+      },
+      {
+        "id": "toeic-word-forms-11",
+        "type": "gap",
+        "text": "The new manager is very ___ (friend).",
+        "answers": [
+          "friendly"
+        ],
+        "explain": "friendly là tính từ."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-tenses",
+    "title": "Thì động từ hay ra",
+    "level": "B1",
+    "summary": "Chọn thì theo mốc thời gian và chú ý mệnh đề thời gian, điều kiện.",
+    "rules": [
+      {
+        "title": "Hiện tại đơn và tiếp diễn",
+        "text": "usually, every, each chỉ thói quen; now, currently, at the moment chỉ việc đang diễn ra.",
+        "examples": [
+          "The store opens at nine every day.",
+          "We are currently hiring."
+        ]
+      },
+      {
+        "title": "Quá khứ đơn và hiện tại hoàn thành",
+        "text": "yesterday, last, ago dùng quá khứ; since, for, so far, over the past... dùng hoàn thành.",
+        "examples": [
+          "We launched it last year.",
+          "Sales have risen over the past month."
+        ]
+      },
+      {
+        "title": "Tương lai",
+        "text": "tomorrow, next, soon, as of + ngày tương lai: will hoặc be going to.",
+        "examples": [
+          "The office will close next Monday."
+        ]
+      },
+      {
+        "title": "Mệnh đề thời gian và điều kiện",
+        "text": "Sau when, if, once, as soon as, before, until dùng hiện tại dù nói tương lai.",
+        "examples": [
+          "We will call you once the parts arrive."
+        ]
+      },
+      {
+        "title": "Quá khứ hoàn thành và tương lai hoàn thành",
+        "text": "By the time + quá khứ đi với had V3; by + mốc tương lai đi với will have V3.",
+        "examples": [
+          "By the time we arrived, the talk had ended.",
+          "By June, she will have worked here ten years."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-tenses-1",
+        "type": "choice",
+        "text": "The seminar ___ next Thursday.",
+        "options": [
+          "takes placed",
+          "will take place",
+          "has taken place",
+          "took place"
+        ],
+        "correct": 1,
+        "explain": "next: tương lai."
+      },
+      {
+        "id": "toeic-tenses-2",
+        "type": "choice",
+        "text": "If the package ___ late, we will refund the fee.",
+        "options": [
+          "arrived",
+          "arrives",
+          "will arrive",
+          "would arrive"
+        ],
+        "correct": 1,
+        "explain": "Sau if dùng hiện tại."
+      },
+      {
+        "id": "toeic-tenses-3",
+        "type": "choice",
+        "text": "Our team ___ a new design at the moment.",
+        "options": [
+          "tested",
+          "tests",
+          "has test",
+          "is testing"
+        ],
+        "correct": 3,
+        "explain": "at the moment: tiếp diễn."
+      },
+      {
+        "id": "toeic-tenses-4",
+        "type": "gap",
+        "text": "I will email you as soon as I ___ (receive) the file.",
+        "answers": [
+          "receive",
+          "have received"
+        ],
+        "explain": "Sau as soon as dùng hiện tại."
+      },
+      {
+        "id": "toeic-tenses-5",
+        "type": "choice",
+        "text": "By the time the manager arrived, the meeting ___.",
+        "options": [
+          "starts",
+          "had started",
+          "will start",
+          "has started"
+        ],
+        "correct": 1,
+        "explain": "Xảy ra trước một mốc quá khứ."
+      },
+      {
+        "id": "toeic-tenses-6",
+        "type": "choice",
+        "text": "We ___ with this supplier since 2018.",
+        "options": [
+          "worked",
+          "are working",
+          "have worked",
+          "work"
+        ],
+        "correct": 2,
+        "explain": "since: hiện tại hoàn thành."
+      },
+      {
+        "id": "toeic-tenses-7",
+        "type": "choice",
+        "text": "By the end of this year, we ___ five new stores.",
+        "options": [
+          "will have opened",
+          "have opened",
+          "had opened",
+          "opened"
+        ],
+        "correct": 0,
+        "explain": "by + mốc tương lai."
+      },
+      {
+        "id": "toeic-tenses-8",
+        "type": "choice",
+        "text": "Over the past decade, the city ___ rapidly.",
+        "options": [
+          "will grow",
+          "has grown",
+          "grows",
+          "is growing up"
+        ],
+        "correct": 1,
+        "explain": "over the past: hoàn thành."
+      },
+      {
+        "id": "toeic-tenses-9",
+        "type": "choice",
+        "text": "Mr. Tan ___ the report yesterday.",
+        "options": [
+          "will submit",
+          "submitted",
+          "has submitted",
+          "submits"
+        ],
+        "correct": 1,
+        "explain": "yesterday: quá khứ đơn."
+      },
+      {
+        "id": "toeic-tenses-10",
+        "type": "gap",
+        "text": "She ___ (join) the company three years ago.",
+        "answers": [
+          "joined"
+        ],
+        "explain": "ago: quá khứ đơn."
+      },
+      {
+        "id": "toeic-tenses-11",
+        "type": "gap",
+        "text": "The bus usually ___ (leave) at 7.",
+        "answers": [
+          "leaves"
+        ],
+        "explain": "Thói quen, chủ ngữ số ít."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-prepositions",
+    "title": "Giới từ hay ra",
+    "level": "B1",
+    "summary": "Giới từ chỉ thời gian, nơi chốn và các cụm cố định thường gặp trong văn bản công sở.",
+    "rules": [
+      {
+        "title": "at / on / in",
+        "text": "at + giờ, on + thứ và ngày, in + tháng, năm, khoảng. Nơi chốn: at điểm, on bề mặt, in bên trong.",
+        "examples": [
+          "at 5 p.m., on Monday, in July"
+        ]
+      },
+      {
+        "title": "by / until",
+        "text": "by: xong trước hạn. until: kéo dài liên tục đến mốc.",
+        "examples": [
+          "Submit it by Friday.",
+          "The shop is open until 9."
+        ]
+      },
+      {
+        "title": "for / during / within",
+        "text": "for + khoảng thời gian; during + danh từ sự kiện; within: trong vòng.",
+        "examples": [
+          "for two weeks",
+          "during the meeting",
+          "within three days"
+        ]
+      },
+      {
+        "title": "Cụm với tính từ, động từ",
+        "text": "interested in, responsible for, capable of, depend on, comply with, apply for.",
+        "examples": [
+          "She is responsible for training."
+        ]
+      },
+      {
+        "title": "Cụm giới từ",
+        "text": "due to, in spite of, according to, in addition to, instead of, prior to: theo sau là danh từ hoặc V-ing.",
+        "examples": [
+          "due to bad weather",
+          "prior to joining us"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-prepositions-1",
+        "type": "gap",
+        "text": "He applied ___ the position of sales manager.",
+        "answers": [
+          "for"
+        ],
+        "explain": "apply for."
+      },
+      {
+        "id": "toeic-prepositions-2",
+        "type": "choice",
+        "text": "Ms. Vo is responsible ___ the budget.",
+        "options": [
+          "of",
+          "with",
+          "for",
+          "to"
+        ],
+        "correct": 2,
+        "explain": "responsible for."
+      },
+      {
+        "id": "toeic-prepositions-3",
+        "type": "choice",
+        "text": "Your order will arrive ___ five business days.",
+        "options": [
+          "within",
+          "since",
+          "until",
+          "at"
+        ],
+        "correct": 0,
+        "explain": "within: trong vòng."
+      },
+      {
+        "id": "toeic-prepositions-4",
+        "type": "gap",
+        "text": "According ___ the report, costs fell.",
+        "answers": [
+          "to"
+        ],
+        "explain": "according to."
+      },
+      {
+        "id": "toeic-prepositions-5",
+        "type": "choice",
+        "text": "The event was cancelled ___ heavy rain.",
+        "options": [
+          "in spite",
+          "because",
+          "due to",
+          "instead"
+        ],
+        "correct": 2,
+        "explain": "due to + danh từ."
+      },
+      {
+        "id": "toeic-prepositions-6",
+        "type": "choice",
+        "text": "All staff must comply ___ the safety rules.",
+        "options": [
+          "for",
+          "with",
+          "to",
+          "on"
+        ],
+        "correct": 1,
+        "explain": "comply with."
+      },
+      {
+        "id": "toeic-prepositions-7",
+        "type": "choice",
+        "text": "The library stays open ___ midnight during exams.",
+        "options": [
+          "on",
+          "by",
+          "within",
+          "until"
+        ],
+        "correct": 3,
+        "explain": "Kéo dài đến mốc."
+      },
+      {
+        "id": "toeic-prepositions-8",
+        "type": "choice",
+        "text": "No phones are allowed ___ the performance.",
+        "options": [
+          "among",
+          "during",
+          "while",
+          "for"
+        ],
+        "correct": 1,
+        "explain": "during + danh từ."
+      },
+      {
+        "id": "toeic-prepositions-9",
+        "type": "choice",
+        "text": "Please return the form ___ March 3 at the latest.",
+        "options": [
+          "until",
+          "since",
+          "during",
+          "by"
+        ],
+        "correct": 3,
+        "explain": "Hạn chót dùng by."
+      },
+      {
+        "id": "toeic-prepositions-10",
+        "type": "choice",
+        "text": "The meeting is scheduled ___ Tuesday.",
+        "options": [
+          "by the",
+          "in",
+          "at",
+          "on"
+        ],
+        "correct": 3,
+        "explain": "Thứ trong tuần dùng on."
+      },
+      {
+        "id": "toeic-prepositions-11",
+        "type": "gap",
+        "text": "We are very interested ___ your proposal.",
+        "answers": [
+          "in"
+        ],
+        "explain": "interested in."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-conjunctions",
+    "title": "Liên từ và cách phân biệt với giới từ",
+    "level": "B2",
+    "summary": "Nhìn phía sau chỗ trống: mệnh đề thì dùng liên từ, cụm danh từ thì dùng giới từ.",
+    "rules": [
+      {
+        "title": "Liên từ hay giới từ",
+        "text": "because / because of, although / despite, while / during. Liên từ + S + V; giới từ + danh từ, V-ing.",
+        "examples": [
+          "because it rained",
+          "because of the rain"
+        ]
+      },
+      {
+        "title": "Quan hệ ý nghĩa",
+        "text": "Nguyên nhân: because, since. Tương phản: although, whereas. Điều kiện: if, unless, provided that. Mục đích: so that.",
+        "examples": [
+          "Unless you register, you cannot attend."
+        ]
+      },
+      {
+        "title": "Cặp tương liên",
+        "text": "both...and, either...or, neither...nor, not only...but also.",
+        "examples": [
+          "Both the price and the quality are good."
+        ]
+      },
+      {
+        "title": "Trạng từ nối không nối được hai mệnh đề",
+        "text": "however, therefore, moreover cần dấu chấm hoặc chấm phẩy.",
+        "examples": [
+          "It was late; however, we continued."
+        ]
+      },
+      {
+        "title": "Rút gọn",
+        "text": "when, while, before, after có thể đi với V-ing khi cùng chủ ngữ.",
+        "examples": [
+          "Before leaving, turn off the lights."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-conjunctions-1",
+        "type": "choice",
+        "text": "You may use the room ___ you book it in advance.",
+        "options": [
+          "rather than",
+          "provided that",
+          "in case of",
+          "despite"
+        ],
+        "correct": 1,
+        "explain": "Điều kiện."
+      },
+      {
+        "id": "toeic-conjunctions-2",
+        "type": "gap",
+        "text": "Both the hotel ___ the flight are included.",
+        "answers": [
+          "and"
+        ],
+        "explain": "both...and."
+      },
+      {
+        "id": "toeic-conjunctions-3",
+        "type": "gap",
+        "text": "Not only is it cheap, ___ also very durable. (một từ)",
+        "answers": [
+          "but"
+        ],
+        "explain": "not only...but also."
+      },
+      {
+        "id": "toeic-conjunctions-4",
+        "type": "choice",
+        "text": "___ the traffic was heavy, we arrived on time.",
+        "options": [
+          "Because of",
+          "During",
+          "Although",
+          "Despite"
+        ],
+        "correct": 2,
+        "explain": "Sau là mệnh đề, ý tương phản."
+      },
+      {
+        "id": "toeic-conjunctions-5",
+        "type": "choice",
+        "text": "The flight was delayed ___ a technical problem.",
+        "options": [
+          "because of",
+          "since when",
+          "so that",
+          "because"
+        ],
+        "correct": 0,
+        "explain": "Sau là danh từ."
+      },
+      {
+        "id": "toeic-conjunctions-6",
+        "type": "choice",
+        "text": "Neither the manager ___ the assistant was available.",
+        "options": [
+          "or",
+          "but",
+          "nor",
+          "and"
+        ],
+        "correct": 2,
+        "explain": "neither...nor."
+      },
+      {
+        "id": "toeic-conjunctions-7",
+        "type": "choice",
+        "text": "Sales were strong in Asia, ___ they were weak in Europe.",
+        "options": [
+          "whereas",
+          "due to",
+          "therefore of",
+          "despite"
+        ],
+        "correct": 0,
+        "explain": "Đối chiếu hai mệnh đề."
+      },
+      {
+        "id": "toeic-conjunctions-8",
+        "type": "choice",
+        "text": "___ the heavy traffic, we arrived on time.",
+        "options": [
+          "Despite",
+          "Whereas",
+          "Even though",
+          "Although"
+        ],
+        "correct": 0,
+        "explain": "Sau là cụm danh từ."
+      },
+      {
+        "id": "toeic-conjunctions-9",
+        "type": "choice",
+        "text": "Please speak slowly ___ everyone can follow.",
+        "options": [
+          "in order",
+          "because of",
+          "so that",
+          "unless"
+        ],
+        "correct": 2,
+        "explain": "Mục đích + mệnh đề."
+      },
+      {
+        "id": "toeic-conjunctions-10",
+        "type": "choice",
+        "text": "___ you have a receipt, we cannot give a refund.",
+        "options": [
+          "Unless",
+          "If",
+          "So that",
+          "Because"
+        ],
+        "correct": 0,
+        "explain": "Trừ khi có hóa đơn."
+      },
+      {
+        "id": "toeic-conjunctions-11",
+        "type": "gap",
+        "text": "Either you pay now ___ you pay on arrival.",
+        "answers": [
+          "or"
+        ],
+        "explain": "either...or."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-pronouns",
+    "title": "Đại từ",
+    "level": "B1",
+    "summary": "Chọn đúng dạng chủ ngữ, tân ngữ, sở hữu, phản thân và đại từ bất định.",
+    "rules": [
+      {
+        "title": "Bốn dạng chính",
+        "text": "Chủ ngữ (he), tân ngữ (him), tính từ sở hữu (his + danh từ), đại từ sở hữu (his, hers, mine đứng một mình).",
+        "examples": [
+          "This is her desk. The desk is hers."
+        ]
+      },
+      {
+        "title": "Đại từ phản thân",
+        "text": "Dùng khi chủ ngữ và tân ngữ là một, hoặc để nhấn mạnh. by oneself = tự mình.",
+        "examples": [
+          "She introduced herself.",
+          "He fixed it by himself."
+        ]
+      },
+      {
+        "title": "Hòa hợp với danh từ",
+        "text": "Xem từ được thay là số ít hay nhiều, người hay vật.",
+        "examples": [
+          "The company changed its logo."
+        ]
+      },
+      {
+        "title": "another / other / the other",
+        "text": "another + danh từ số ít; other + số nhiều; the other: cái còn lại.",
+        "examples": [
+          "another day",
+          "other options"
+        ]
+      },
+      {
+        "title": "those / anyone",
+        "text": "those who = những người mà; anyone who đi với động từ số ít.",
+        "examples": [
+          "Those who wish to attend must register."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-pronouns-1",
+        "type": "gap",
+        "text": "We value ___ (we) customers.",
+        "answers": [
+          "our"
+        ],
+        "explain": "Trước danh từ dùng our."
+      },
+      {
+        "id": "toeic-pronouns-2",
+        "type": "choice",
+        "text": "The firm has raised ___ prices.",
+        "options": [
+          "it",
+          "it's",
+          "its",
+          "their own's"
+        ],
+        "correct": 2,
+        "explain": "firm số ít; its là sở hữu."
+      },
+      {
+        "id": "toeic-pronouns-3",
+        "type": "choice",
+        "text": "Please send the file to ___.",
+        "options": [
+          "I",
+          "mine",
+          "my",
+          "me"
+        ],
+        "correct": 3,
+        "explain": "Sau giới từ dùng tân ngữ."
+      },
+      {
+        "id": "toeic-pronouns-4",
+        "type": "choice",
+        "text": "This printer is broken. Please use ___ one.",
+        "options": [
+          "other",
+          "others",
+          "another",
+          "each other"
+        ],
+        "correct": 2,
+        "explain": "another + số ít."
+      },
+      {
+        "id": "toeic-pronouns-5",
+        "type": "choice",
+        "text": "The staff organized the party ___.",
+        "options": [
+          "their",
+          "them",
+          "themselves",
+          "theirs"
+        ],
+        "correct": 2,
+        "explain": "Tự tổ chức."
+      },
+      {
+        "id": "toeic-pronouns-6",
+        "type": "choice",
+        "text": "The two managers often help ___.",
+        "options": [
+          "another",
+          "each other",
+          "others of",
+          "themself"
+        ],
+        "correct": 1,
+        "explain": "Giúp lẫn nhau."
+      },
+      {
+        "id": "toeic-pronouns-7",
+        "type": "choice",
+        "text": "Mr. Ho will present ___ findings tomorrow.",
+        "options": [
+          "his",
+          "he",
+          "himself",
+          "him"
+        ],
+        "correct": 0,
+        "explain": "Trước danh từ cần tính từ sở hữu."
+      },
+      {
+        "id": "toeic-pronouns-8",
+        "type": "gap",
+        "text": "She did all the work by ___.",
+        "answers": [
+          "herself"
+        ],
+        "explain": "by herself."
+      },
+      {
+        "id": "toeic-pronouns-9",
+        "type": "choice",
+        "text": "___ who arrive late must wait outside.",
+        "options": [
+          "They",
+          "That",
+          "Those",
+          "Them"
+        ],
+        "correct": 2,
+        "explain": "Those who."
+      },
+      {
+        "id": "toeic-pronouns-10",
+        "type": "choice",
+        "text": "This laptop is not ___; it belongs to Nam.",
+        "options": [
+          "me",
+          "myself",
+          "mine",
+          "my"
+        ],
+        "correct": 2,
+        "explain": "Đại từ sở hữu."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-relative",
+    "title": "Mệnh đề quan hệ",
+    "level": "B2",
+    "summary": "Chọn who, whom, whose, which, that, where theo danh từ đứng trước và vai trò trong mệnh đề.",
+    "rules": [
+      {
+        "title": "who / which / that",
+        "text": "who chỉ người, which chỉ vật, that thay cả hai trong mệnh đề xác định.",
+        "examples": [
+          "the man who called",
+          "the report that I sent"
+        ]
+      },
+      {
+        "title": "whom và whose",
+        "text": "whom làm tân ngữ, đứng sau giới từ; whose + danh từ chỉ sở hữu.",
+        "examples": [
+          "the client to whom we wrote",
+          "a firm whose sales doubled"
+        ]
+      },
+      {
+        "title": "where / when",
+        "text": "where = in/at which, sau nó là mệnh đề đầy đủ.",
+        "examples": [
+          "the room where we met"
+        ]
+      },
+      {
+        "title": "Có dấu phẩy",
+        "text": "Mệnh đề bổ sung không dùng that.",
+        "examples": [
+          "Our office, which opened in May, is downtown."
+        ]
+      },
+      {
+        "title": "Rút gọn",
+        "text": "Chủ động: V-ing. Bị động: V3.",
+        "examples": [
+          "employees working remotely",
+          "documents signed by the director"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-relative-1",
+        "type": "gap",
+        "text": "Anyone ___ wants to join may sign up.",
+        "answers": [
+          "who",
+          "that"
+        ],
+        "explain": "Anyone là người."
+      },
+      {
+        "id": "toeic-relative-2",
+        "type": "choice",
+        "text": "The software ___ we bought is very fast.",
+        "options": [
+          "who",
+          "that",
+          "whose",
+          "where"
+        ],
+        "correct": 1,
+        "explain": "Vật, làm tân ngữ."
+      },
+      {
+        "id": "toeic-relative-3",
+        "type": "choice",
+        "text": "The woman ___ manages our account is on leave.",
+        "options": [
+          "whose",
+          "who",
+          "whom",
+          "which"
+        ],
+        "correct": 1,
+        "explain": "Người, làm chủ ngữ."
+      },
+      {
+        "id": "toeic-relative-4",
+        "type": "choice",
+        "text": "The person to ___ you spoke is our director.",
+        "options": [
+          "that",
+          "whom",
+          "which",
+          "who"
+        ],
+        "correct": 1,
+        "explain": "Sau giới từ dùng whom."
+      },
+      {
+        "id": "toeic-relative-5",
+        "type": "gap",
+        "text": "The company ___ head office is in Hanoi is hiring.",
+        "answers": [
+          "whose"
+        ],
+        "explain": "Sở hữu của company."
+      },
+      {
+        "id": "toeic-relative-6",
+        "type": "choice",
+        "text": "The report, ___ was released today, shows growth.",
+        "options": [
+          "what",
+          "that",
+          "which",
+          "who"
+        ],
+        "correct": 2,
+        "explain": "Sau dấu phẩy không dùng that."
+      },
+      {
+        "id": "toeic-relative-7",
+        "type": "choice",
+        "text": "Items ___ online can be returned in store.",
+        "options": [
+          "are purchased",
+          "purchasing",
+          "purchase",
+          "purchased"
+        ],
+        "correct": 3,
+        "explain": "Rút gọn bị động."
+      },
+      {
+        "id": "toeic-relative-8",
+        "type": "choice",
+        "text": "Passengers ___ to Osaka should go to gate 4.",
+        "options": [
+          "travel",
+          "travelled",
+          "who travelling",
+          "travelling"
+        ],
+        "correct": 3,
+        "explain": "Rút gọn chủ động."
+      },
+      {
+        "id": "toeic-relative-9",
+        "type": "choice",
+        "text": "The author ___ book won the prize will speak.",
+        "options": [
+          "that",
+          "whose",
+          "who",
+          "whom"
+        ],
+        "correct": 1,
+        "explain": "Sở hữu."
+      },
+      {
+        "id": "toeic-relative-10",
+        "type": "choice",
+        "text": "This is the hall ___ the ceremony will be held.",
+        "options": [
+          "what",
+          "which",
+          "where",
+          "whose"
+        ],
+        "correct": 2,
+        "explain": "Sau là mệnh đề đầy đủ."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-passive",
+    "title": "Câu bị động",
+    "level": "B1",
+    "summary": "Chủ ngữ chịu tác động thì dùng be + V3, chia be theo thì.",
+    "rules": [
+      {
+        "title": "Nhận biết",
+        "text": "Sau chỗ trống không có tân ngữ và chủ ngữ là vật thì thường là bị động.",
+        "examples": [
+          "The invoice was sent.",
+          "We sent the invoice."
+        ]
+      },
+      {
+        "title": "Chia theo thì",
+        "text": "is done, was done, will be done, has been done, is being done.",
+        "examples": [
+          "The road is being repaired."
+        ]
+      },
+      {
+        "title": "Sau động từ khuyết thiếu",
+        "text": "modal + be + V3.",
+        "examples": [
+          "Forms must be signed."
+        ]
+      },
+      {
+        "title": "Nội động từ không bị động",
+        "text": "arrive, happen, occur, remain, rise không có dạng bị động.",
+        "examples": [
+          "The package arrived. (không nói: was arrived)"
+        ]
+      },
+      {
+        "title": "Bị động + giới từ",
+        "text": "be interested in, be satisfied with, be known for, be located in.",
+        "examples": [
+          "The shop is located in the city centre."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-passive-1",
+        "type": "choice",
+        "text": "Customers were satisfied ___ the service.",
+        "options": [
+          "with",
+          "for",
+          "at to",
+          "by of"
+        ],
+        "correct": 0,
+        "explain": "satisfied with."
+      },
+      {
+        "id": "toeic-passive-2",
+        "type": "choice",
+        "text": "The museum ___ for its modern art collection.",
+        "options": [
+          "is knowing",
+          "has knew",
+          "knows",
+          "is known"
+        ],
+        "correct": 3,
+        "explain": "be known for."
+      },
+      {
+        "id": "toeic-passive-3",
+        "type": "gap",
+        "text": "The office ___ (clean) every evening.",
+        "answers": [
+          "is cleaned"
+        ],
+        "explain": "Hiện tại đơn bị động."
+      },
+      {
+        "id": "toeic-passive-4",
+        "type": "choice",
+        "text": "The report ___ by the finance team right now.",
+        "options": [
+          "is being prepared",
+          "prepared",
+          "is preparing",
+          "prepares"
+        ],
+        "correct": 0,
+        "explain": "Đang được chuẩn bị."
+      },
+      {
+        "id": "toeic-passive-5",
+        "type": "gap",
+        "text": "The parcels will be ___ (deliver) tomorrow.",
+        "answers": [
+          "delivered"
+        ],
+        "explain": "be + V3."
+      },
+      {
+        "id": "toeic-passive-6",
+        "type": "choice",
+        "text": "The accident ___ early this morning.",
+        "options": [
+          "is occurred",
+          "occurred",
+          "has been occurred",
+          "was occurred"
+        ],
+        "correct": 1,
+        "explain": "occur không dùng bị động."
+      },
+      {
+        "id": "toeic-passive-7",
+        "type": "choice",
+        "text": "The new policy ___ last week.",
+        "options": [
+          "announced",
+          "was announced",
+          "has announce",
+          "was announcing"
+        ],
+        "correct": 1,
+        "explain": "Chính sách được công bố, có last week."
+      },
+      {
+        "id": "toeic-passive-8",
+        "type": "choice",
+        "text": "The director ___ the award to Ms. Dang.",
+        "options": [
+          "is presented",
+          "presented",
+          "was presented",
+          "been presented"
+        ],
+        "correct": 1,
+        "explain": "Sau chỗ trống có tân ngữ nên chủ động."
+      },
+      {
+        "id": "toeic-passive-9",
+        "type": "gap",
+        "text": "The bridge has ___ closed since Monday.",
+        "answers": [
+          "been"
+        ],
+        "explain": "has been + V3."
+      },
+      {
+        "id": "toeic-passive-10",
+        "type": "choice",
+        "text": "Your application ___ and we will reply soon.",
+        "options": [
+          "has been received",
+          "has received",
+          "receives",
+          "is receiving"
+        ],
+        "correct": 0,
+        "explain": "Đơn đã được nhận."
+      },
+      {
+        "id": "toeic-passive-11",
+        "type": "choice",
+        "text": "All visitors must ___ at the front desk.",
+        "options": [
+          "been registered",
+          "registering",
+          "registration",
+          "be registered"
+        ],
+        "correct": 3,
+        "explain": "must + be + V3."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-agreement",
+    "title": "Hòa hợp chủ ngữ và động từ",
+    "level": "B2",
+    "summary": "Tìm đúng danh từ chính và nhớ các chủ ngữ luôn số ít hoặc luôn số nhiều.",
+    "rules": [
+      {
+        "title": "Bỏ cụm chen giữa",
+        "text": "Cụm giới từ, mệnh đề sau danh từ không đổi số của chủ ngữ.",
+        "examples": [
+          "The price of the tickets is high."
+        ]
+      },
+      {
+        "title": "Luôn số ít",
+        "text": "each, every, everyone, someone, nobody, danh từ không đếm được, V-ing làm chủ ngữ.",
+        "examples": [
+          "Each member has a card.",
+          "This information is useful."
+        ]
+      },
+      {
+        "title": "a number of / the number of",
+        "text": "a number of + số nhiều + động từ số nhiều; the number of + số nhiều + động từ số ít.",
+        "examples": [
+          "A number of people are waiting.",
+          "The number of users has grown."
+        ]
+      },
+      {
+        "title": "or / nor",
+        "text": "either...or, neither...nor: chia theo chủ ngữ gần động từ.",
+        "examples": [
+          "Neither the boss nor the workers are here."
+        ]
+      },
+      {
+        "title": "as well as, along with",
+        "text": "Không làm chủ ngữ thành số nhiều.",
+        "examples": [
+          "The manager, along with her team, is attending."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-agreement-1",
+        "type": "choice",
+        "text": "Each of the rooms ___ a projector.",
+        "options": [
+          "has",
+          "have",
+          "are having",
+          "having"
+        ],
+        "correct": 0,
+        "explain": "Each + số ít."
+      },
+      {
+        "id": "toeic-agreement-2",
+        "type": "choice",
+        "text": "The number of visitors ___ increased.",
+        "options": [
+          "has",
+          "were",
+          "are",
+          "have"
+        ],
+        "correct": 0,
+        "explain": "the number of: số ít."
+      },
+      {
+        "id": "toeic-agreement-3",
+        "type": "choice",
+        "text": "Neither the manager nor the clerks ___ aware of the error.",
+        "options": [
+          "has",
+          "were",
+          "is",
+          "was"
+        ],
+        "correct": 1,
+        "explain": "Chia theo clerks."
+      },
+      {
+        "id": "toeic-agreement-4",
+        "type": "gap",
+        "text": "The documents in the blue folder ___ (be) confidential. (hiện tại)",
+        "answers": [
+          "are"
+        ],
+        "explain": "Chủ ngữ documents số nhiều."
+      },
+      {
+        "id": "toeic-agreement-5",
+        "type": "gap",
+        "text": "Everyone ___ (be) ready now.",
+        "answers": [
+          "is"
+        ],
+        "explain": "everyone số ít, now."
+      },
+      {
+        "id": "toeic-agreement-6",
+        "type": "choice",
+        "text": "Working from home ___ time.",
+        "options": [
+          "save",
+          "are saving",
+          "saves",
+          "have saved"
+        ],
+        "correct": 2,
+        "explain": "V-ing làm chủ ngữ: số ít."
+      },
+      {
+        "id": "toeic-agreement-7",
+        "type": "choice",
+        "text": "A number of employees ___ asked for flexible hours.",
+        "options": [
+          "have",
+          "has",
+          "is",
+          "was"
+        ],
+        "correct": 0,
+        "explain": "a number of: số nhiều."
+      },
+      {
+        "id": "toeic-agreement-8",
+        "type": "choice",
+        "text": "The list of candidates ___ on the board.",
+        "options": [
+          "are",
+          "were being",
+          "is",
+          "have"
+        ],
+        "correct": 2,
+        "explain": "Chủ ngữ là list."
+      },
+      {
+        "id": "toeic-agreement-9",
+        "type": "choice",
+        "text": "The CEO, as well as two directors, ___ the meeting.",
+        "options": [
+          "attend",
+          "are attending",
+          "have attended",
+          "is attending"
+        ],
+        "correct": 3,
+        "explain": "Chủ ngữ là CEO."
+      },
+      {
+        "id": "toeic-agreement-10",
+        "type": "choice",
+        "text": "The new equipment ___ expensive.",
+        "options": [
+          "were",
+          "have",
+          "is",
+          "are"
+        ],
+        "correct": 2,
+        "explain": "equipment không đếm được."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "toeic-comparisons",
+    "title": "So sánh",
+    "level": "B1",
+    "summary": "So sánh bằng, hơn, nhất và các từ nhấn mạnh hay ra.",
+    "rules": [
+      {
+        "title": "So sánh hơn",
+        "text": "Tính từ ngắn + er, dài dùng more; đi với than.",
+        "examples": [
+          "cheaper than",
+          "more efficient than"
+        ]
+      },
+      {
+        "title": "So sánh nhất",
+        "text": "the + -est / most; dấu hiệu: of all, in the company, ever.",
+        "examples": [
+          "the busiest day of the week"
+        ]
+      },
+      {
+        "title": "So sánh bằng",
+        "text": "as + tính từ/trạng từ nguyên dạng + as; twice as ... as.",
+        "examples": [
+          "twice as large as the old one"
+        ]
+      },
+      {
+        "title": "Từ nhấn mạnh",
+        "text": "much, far, even, significantly đứng trước so sánh hơn; very không dùng trước so sánh hơn.",
+        "examples": [
+          "much faster",
+          "by far the best"
+        ]
+      },
+      {
+        "title": "Bất quy tắc và mẫu kép",
+        "text": "good–better–best, bad–worse–worst; the more..., the more....",
+        "examples": [
+          "The sooner, the better."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "toeic-comparisons-1",
+        "type": "choice",
+        "text": "This year's sales are not as high ___ last year's.",
+        "options": [
+          "like as",
+          "than",
+          "as",
+          "to"
+        ],
+        "correct": 2,
+        "explain": "not as...as."
+      },
+      {
+        "id": "toeic-comparisons-2",
+        "type": "choice",
+        "text": "Of the three plans, this one is the ___.",
+        "options": [
+          "cheap",
+          "more cheap",
+          "cheaper",
+          "cheapest"
+        ],
+        "correct": 3,
+        "explain": "Ba phương án: so sánh nhất."
+      },
+      {
+        "id": "toeic-comparisons-3",
+        "type": "gap",
+        "text": "It was the ___ (bad) service I have ever had.",
+        "answers": [
+          "worst"
+        ],
+        "explain": "bad → worst."
+      },
+      {
+        "id": "toeic-comparisons-4",
+        "type": "choice",
+        "text": "The results were ___ than we had expected.",
+        "options": [
+          "good",
+          "better",
+          "best",
+          "more well"
+        ],
+        "correct": 1,
+        "explain": "good → better."
+      },
+      {
+        "id": "toeic-comparisons-5",
+        "type": "choice",
+        "text": "She is the ___ experienced member of the team.",
+        "options": [
+          "more",
+          "much",
+          "most",
+          "very"
+        ],
+        "correct": 2,
+        "explain": "the most + tính từ dài."
+      },
+      {
+        "id": "toeic-comparisons-6",
+        "type": "choice",
+        "text": "This model is ___ than the previous one.",
+        "options": [
+          "lightest",
+          "light",
+          "more lightly",
+          "lighter"
+        ],
+        "correct": 3,
+        "explain": "Có than."
+      },
+      {
+        "id": "toeic-comparisons-7",
+        "type": "gap",
+        "text": "Today is ___ (hot) than yesterday.",
+        "answers": [
+          "hotter"
+        ],
+        "explain": "Gấp đôi phụ âm t."
+      },
+      {
+        "id": "toeic-comparisons-8",
+        "type": "choice",
+        "text": "The more you practise, the ___ you become.",
+        "options": [
+          "more confident",
+          "most confident",
+          "confidently",
+          "confidence"
+        ],
+        "correct": 0,
+        "explain": "the more..., the more...."
+      },
+      {
+        "id": "toeic-comparisons-9",
+        "type": "choice",
+        "text": "The new office is twice as ___ as the old one.",
+        "options": [
+          "large",
+          "largely",
+          "largest",
+          "larger"
+        ],
+        "correct": 0,
+        "explain": "as + nguyên dạng + as."
+      },
+      {
+        "id": "toeic-comparisons-10",
+        "type": "choice",
+        "text": "Online orders are ___ faster than before.",
+        "options": [
+          "more",
+          "most",
+          "very",
+          "much"
+        ],
+        "correct": 3,
+        "explain": "much nhấn so sánh hơn."
+      }
+    ],
+    "group": "TOEIC"
+  },
+  {
+    "id": "ielts-listening-completion",
+    "title": "Listening: điền form, ghi chú, bảng, câu",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Cách nghe và điền từ còn thiếu: đoán loại từ trước khi nghe, bám câu bị diễn đạt lại và không mất điểm vì chính tả hay quá số từ.",
+    "rules": [
+      {
+        "title": "Đọc giới hạn số từ trước tiên",
+        "text": "NO MORE THAN TWO WORDS AND/OR A NUMBER nghĩa là tối đa hai từ, có thể kèm một con số. Viết quá là sai dù ý đúng. Đừng chép lại từ đã có sẵn trước hoặc sau ô trống. Từ có gạch nối tính là một từ.",
+        "examples": [
+          "Form: a ___ ticket. Answer: return (not \"return ticket\").",
+          "ONE WORD ONLY: car park is wrong, parking is possible.",
+          "A well-known artist: \"well-known\" counts as one word."
+        ]
+      },
+      {
+        "title": "Đoán loại từ trong lúc chờ",
+        "text": "Dùng khoảng lặng trước mỗi phần để gạch chân từ khóa và ghi cạnh ô: danh từ số ít hay số nhiều, động từ, tính từ, con số, tên riêng. Mạo từ a/an báo danh từ số ít; are, many báo số nhiều.",
+        "examples": [
+          "Visitors must bring a ___. (singular noun)",
+          "There are two ___ near the entrance. (plural noun)",
+          "The fee is £___ per month. (number)"
+        ]
+      },
+      {
+        "title": "Từ khóa bị diễn đạt lại",
+        "text": "Băng hiếm khi đọc đúng chữ trên đề. Hãy nghe ý tương đương, còn từ cần điền thì thường được đọc nguyên văn.",
+        "examples": [
+          "Question: The course is free for ___. Audio: Students don't pay anything.",
+          "Question: closed on ___. Audio: We don't open on Mondays.",
+          "Question: main problem. Audio: What worries us most is the noise."
+        ]
+      },
+      {
+        "title": "Bẫy tự sửa lời",
+        "text": "Người nói đưa ra một thông tin rồi đổi. Đáp án là thông tin sau cùng được xác nhận. Nghe thấy actually, sorry, no wait, I mean, but thì chuẩn bị sửa đáp án.",
+        "examples": [
+          "It's on the 15th. Sorry, I mean the 16th.",
+          "We used to charge ten pounds, but now it's twelve.",
+          "Shall we say Tuesday? Actually, Thursday suits me better."
+        ]
+      },
+      {
+        "title": "Số, chữ cái và chính tả",
+        "text": "Luyện riêng số điện thoại (double four, oh), giá tiền, ngày tháng và tên đánh vần. Phân biệt thirteen/thirty bằng trọng âm. Sai chính tả là mất điểm.",
+        "examples": [
+          "My number is oh seven double four two.",
+          "It starts at a quarter past nine.",
+          "That's Hayes: H-A-Y-E-S."
+        ]
+      },
+      {
+        "title": "Nghe một lần, lỡ thì bỏ",
+        "text": "Băng chỉ phát một lần và các câu đi theo thứ tự. Luôn nhìn trước hai ô. Lỡ một ô thì chuyển ngay sang ô sau. Cuối bài kiểm lại số ít, số nhiều và đừng bỏ trống, vì đoán sai không bị trừ điểm.",
+        "examples": [
+          "First, let's look at the location.",
+          "Now, moving on to the cost.",
+          "Finally, a word about safety."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ilc1",
+        "type": "choice",
+        "text": "Đề ghi ONE WORD ONLY: \"You need to bring a ___.\" Audio: \"Don't forget to bring a warm jacket.\" Viết gì?",
+        "options": [
+          "a jacket",
+          "warm jacket",
+          "jacket",
+          "a warm jacket"
+        ],
+        "correct": 2,
+        "explain": "Chỉ được một từ; mạo từ a đã có trên đề."
+      },
+      {
+        "id": "ilc2",
+        "type": "choice",
+        "text": "Audio: \"The tour starts at 9.30. Oh no, sorry, that's the weekend time. On weekdays it's 10.15.\" Đề: \"Weekday tour starts at ___.\"",
+        "options": [
+          "10.15",
+          "9.15",
+          "10.30",
+          "9.30"
+        ],
+        "correct": 0,
+        "explain": "9.30 là giờ cuối tuần, người nói đã sửa lại."
+      },
+      {
+        "id": "ilc3",
+        "type": "choice",
+        "text": "Ô trống trong câu \"There are several ___ on the ground floor\" cần loại từ nào?",
+        "options": [
+          "trạng từ",
+          "danh từ số nhiều",
+          "danh từ số ít",
+          "động từ thêm -ing"
+        ],
+        "correct": 1,
+        "explain": "several + danh từ số nhiều."
+      },
+      {
+        "id": "ilc4",
+        "type": "choice",
+        "text": "Đề: \"The museum is closed on ___.\" Câu nào trong băng cho đáp án?",
+        "options": [
+          "Guided tours run on Tuesday.",
+          "Tuesday is our busiest day.",
+          "Tickets are cheaper on Tuesday.",
+          "We're open every day apart from Tuesday."
+        ],
+        "correct": 3,
+        "explain": "open every day apart from Tuesday = closed on Tuesday."
+      },
+      {
+        "id": "ilc5",
+        "type": "choice",
+        "text": "Giới hạn là NO MORE THAN TWO WORDS AND/OR A NUMBER. Đáp án nào vi phạm?",
+        "options": [
+          "small blue boxes",
+          "12 boxes",
+          "blue boxes",
+          "12 blue boxes"
+        ],
+        "correct": 0,
+        "explain": "small blue boxes có ba từ."
+      },
+      {
+        "id": "ilc6",
+        "type": "choice",
+        "text": "Bạn lỡ mất câu 14 và băng đã sang câu 15. Nên làm gì?",
+        "options": [
+          "Chờ băng phát lại",
+          "Để trống câu 14 vì đoán sai bị trừ điểm",
+          "Dừng lại cố nhớ câu 14",
+          "Bỏ câu 14, nghe câu 15, cuối bài đoán câu 14"
+        ],
+        "correct": 3,
+        "explain": "Băng phát một lần; đoán sai không bị trừ điểm."
+      },
+      {
+        "id": "ilc7",
+        "type": "choice",
+        "text": "\"My postcode ends in double three, oh.\" Ba ký tự cuối là gì?",
+        "options": [
+          "230",
+          "330",
+          "303",
+          "233"
+        ],
+        "correct": 1,
+        "explain": "double three = 33, oh = 0."
+      },
+      {
+        "id": "ilc8",
+        "type": "gap",
+        "text": "Audio: \"The room costs eighty-five pounds. Well, it did last year. It's ninety now.\" Điền số: Price of room: £___",
+        "answers": [
+          "90",
+          "ninety"
+        ],
+        "explain": "now báo giá hiện tại là 90."
+      },
+      {
+        "id": "ilc9",
+        "type": "gap",
+        "text": "Audio: \"You can pay by card, but we don't accept cheques.\" Đề: \"Payment: by ___ only\" (ONE WORD)",
+        "answers": [
+          "card"
+        ],
+        "explain": "Cheques không được nhận nên chỉ còn card."
+      },
+      {
+        "id": "ilc10",
+        "type": "gap",
+        "text": "Audio: \"The surname is Lowe: L-O-W-E.\" Điền họ: Mr ___",
+        "answers": [
+          "Lowe"
+        ],
+        "explain": "Viết đúng theo phần đánh vần, không viết Low."
+      },
+      {
+        "id": "ilc11",
+        "type": "gap",
+        "text": "Audio: \"Everyone should wear strong boots.\" Đề: \"Visitors need strong ___.\" (ONE WORD)",
+        "answers": [
+          "boots"
+        ],
+        "explain": "Giữ đúng số nhiều: boots, không phải boot."
+      },
+      {
+        "id": "ilc12",
+        "type": "gap",
+        "text": "Audio: \"The library moved to Park Street in 2015, and the café opened two years later.\" Đề: \"Café opened in ___.\" (năm, viết bằng số)",
+        "answers": [
+          "2017"
+        ],
+        "explain": "2015 cộng hai năm."
+      }
+    ]
+  },
+  {
+    "id": "ielts-listening-choice",
+    "title": "Listening: trắc nghiệm, nối thông tin, bản đồ",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Cách loại phương án nhiễu khi mọi lựa chọn đều được nhắc tới, và cách theo đường đi trên bản đồ.",
+    "rules": [
+      {
+        "title": "Trắc nghiệm: nghe hết ý rồi mới chọn",
+        "text": "Cả ba phương án A, B, C thường đều được nhắc. Nghe thấy một từ giống trên đề không có nghĩa là đúng. Hỏi: người nói có khẳng định ý này cho đúng câu hỏi không?",
+        "examples": [
+          "We thought about the beach, but it was too far.",
+          "I'd love to go by train, although the bus is what we can afford.",
+          "It isn't the price that bothers me; it's the service."
+        ]
+      },
+      {
+        "title": "Gạch chân điểm khác nhau",
+        "text": "Đọc câu hỏi, gạch chân chủ thể và thời gian (at first, now, in future). Rồi tóm mỗi phương án thành một hai từ để so nhanh trong lúc nghe.",
+        "examples": [
+          "What does the woman like most about the course?",
+          "Why did the man change his plan?",
+          "What will they do next?"
+        ]
+      },
+      {
+        "title": "Tín hiệu bác bỏ và chốt ý",
+        "text": "Bác bỏ: but, however, although, used to, instead of, apart from. Chốt: so, in the end, what really matters, let's go with. Đáp án thường nằm sau các tín hiệu này.",
+        "examples": [
+          "In the end, we chose the smaller hall.",
+          "What really surprised me was the silence.",
+          "OK, let's go with the second option."
+        ]
+      },
+      {
+        "title": "Chọn HAI đáp án",
+        "text": "Loại này hỏi hai ý đúng trong năm. Hai đáp án có thể đến theo thứ tự khác trên đề. Nghe cả đoạn, đánh dấu từng ý có hay không, đừng dừng ở ý thứ nhất.",
+        "examples": [
+          "Which TWO facilities are new this year?",
+          "The pool has always been here, but the gym has just been added.",
+          "We've also built a climbing wall."
+        ]
+      },
+      {
+        "title": "Nối thông tin (matching)",
+        "text": "Danh sách đánh số đi theo thứ tự băng, còn các lựa chọn A–H thì không. Nghĩ trước cách nói khác cho từng lựa chọn. Hai người cùng bàn thì ý kiến cuối cùng mà cả hai đồng ý mới là đáp án.",
+        "examples": [
+          "Option: too difficult. Audio: I couldn't follow half of it.",
+          "Option: good value. Audio: You get a lot for your money.",
+          "Yes, you're right, it was rather short."
+        ]
+      },
+      {
+        "title": "Bản đồ và sơ đồ",
+        "text": "Tìm điểm xuất phát và hướng nhìn (You are here, entrance), xem có la bàn không, rồi dùng bút đi theo lời nói. Học chắc cụm chỉ vị trí.",
+        "examples": [
+          "Go past the fountain and take the second turning on the left.",
+          "It's directly opposite the café.",
+          "The office is at the far end of the corridor.",
+          "The garden lies to the north of the lake."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ilm1",
+        "type": "choice",
+        "text": "Audio: \"I expected the food to be the best part, but it was the guide who made the trip.\" Điều gì người nói thích nhất?",
+        "options": [
+          "the hotel",
+          "the weather",
+          "the guide",
+          "the food"
+        ],
+        "correct": 2,
+        "explain": "Sau but là ý thật: chính người hướng dẫn làm chuyến đi đáng nhớ."
+      },
+      {
+        "id": "ilm2",
+        "type": "choice",
+        "text": "Audio: \"We used to meet on Mondays, then tried Fridays, and now we've settled on Wednesdays.\" Câu hỏi: When does the club meet now?",
+        "options": [
+          "Mondays",
+          "Wednesdays",
+          "Fridays",
+          "Mondays and Fridays"
+        ],
+        "correct": 1,
+        "explain": "now we've settled on = lịch hiện tại."
+      },
+      {
+        "id": "ilm3",
+        "type": "choice",
+        "text": "Phương án \"It was hard to understand\" khớp với câu nào?",
+        "options": [
+          "It cost more than I expected.",
+          "I had to order it online.",
+          "I got completely lost after the first chapter.",
+          "I couldn't put the book down."
+        ],
+        "correct": 2,
+        "explain": "got lost ở đây là không theo kịp nội dung."
+      },
+      {
+        "id": "ilm4",
+        "type": "choice",
+        "text": "Audio: \"Go through the main gate. The shop is the first building on your right, just before the bridge.\" Cửa hàng ở đâu?",
+        "options": [
+          "bên phải, chưa tới cầu",
+          "bên phải, qua khỏi cầu",
+          "bên trái, qua khỏi cầu",
+          "bên trái, chưa tới cầu"
+        ],
+        "correct": 0,
+        "explain": "on your right; just before the bridge."
+      },
+      {
+        "id": "ilm5",
+        "type": "choice",
+        "text": "A: \"The title is weak.\" B: \"Hmm, I like the title. It's the ending that needs work.\" A: \"Actually, yes, the title is fine. Let's fix the ending.\" Họ sẽ sửa gì?",
+        "options": [
+          "the title",
+          "nothing",
+          "both the title and the ending",
+          "the ending"
+        ],
+        "correct": 3,
+        "explain": "Cuối cùng cả hai đồng ý sửa phần kết."
+      },
+      {
+        "id": "ilm6",
+        "type": "choice",
+        "text": "Câu hỏi: Why did the man leave his job? Audio: \"The pay was decent and my colleagues were great, but I was spending three hours a day on the bus.\"",
+        "options": [
+          "low pay",
+          "the long journey to work",
+          "unfriendly colleagues",
+          "too much overtime"
+        ],
+        "correct": 1,
+        "explain": "Ba tiếng trên xe buýt mỗi ngày; lương và đồng nghiệp đều được khen."
+      },
+      {
+        "id": "ilm7",
+        "type": "choice",
+        "text": "Trong dạng nối thông tin, phần nào đi theo thứ tự băng?",
+        "options": [
+          "cả hai",
+          "các lựa chọn A–H",
+          "các câu đánh số",
+          "không phần nào"
+        ],
+        "correct": 2,
+        "explain": "Các câu đánh số theo thứ tự; danh sách chữ cái thì không."
+      },
+      {
+        "id": "ilm8",
+        "type": "gap",
+        "text": "Điền giới từ: The bank is ___ the corner of King Street and Mill Road.",
+        "answers": [
+          "on",
+          "at"
+        ],
+        "explain": "on the corner / at the corner đều dùng cho góc phố."
+      },
+      {
+        "id": "ilm9",
+        "type": "gap",
+        "text": "Điền một từ nghĩa là \"đối diện\": The café is directly o___ the library. (viết cả từ)",
+        "answers": [
+          "opposite"
+        ],
+        "explain": "opposite không đi với to trong cách nói này."
+      },
+      {
+        "id": "ilm10",
+        "type": "gap",
+        "text": "Điền từ: Walk ___ the fountain and keep going; don't stop there. (đi ngang qua, 4 chữ cái, bắt đầu bằng p)",
+        "answers": [
+          "past"
+        ],
+        "explain": "go/walk past = đi ngang qua."
+      },
+      {
+        "id": "ilm11",
+        "type": "gap",
+        "text": "Audio: \"Parking is free, and so is the map, but you pay for the audio guide.\" Điền một từ: Visitors must pay for the audio ___.",
+        "answers": [
+          "guide"
+        ],
+        "explain": "Chỉ audio guide mất tiền."
+      },
+      {
+        "id": "ilm12",
+        "type": "gap",
+        "text": "Điền giới từ: Take the second turning ___ the left.",
+        "answers": [
+          "on"
+        ],
+        "explain": "on the left / on the right."
+      }
+    ]
+  },
+  {
+    "id": "ielts-reading-tfng",
+    "title": "Reading: True, False, Not Given và Yes, No, Not Given",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Phân biệt False với Not Given bằng một câu hỏi duy nhất: bài có nói ngược lại hay chỉ là không nói gì?",
+    "rules": [
+      {
+        "title": "Ba định nghĩa phải thuộc",
+        "text": "TRUE: bài nói cùng ý. FALSE: bài nói ý trái ngược, hai bên không thể cùng đúng. NOT GIVEN: bài không đủ thông tin để kết luận. Chỉ dựa vào bài đọc, không dùng kiến thức riêng.",
+        "examples": [
+          "Text: The bridge opened in 1932. Statement: It opened in the 1930s. TRUE",
+          "Text: The bridge opened in 1932. Statement: It opened after 1940. FALSE",
+          "Text: The bridge opened in 1932. Statement: It was expensive to build. NOT GIVEN"
+        ]
+      },
+      {
+        "title": "True/False khác Yes/No",
+        "text": "True/False/Not Given hỏi về sự kiện trong bài. Yes/No/Not Given hỏi về quan điểm của tác giả. Viết đúng loại chữ đề yêu cầu: đề cần YES mà viết TRUE có thể mất điểm.",
+        "examples": [
+          "Fact: Sales fell in 2019.",
+          "Writer's view: The decision was a serious mistake.",
+          "The policy, in my view, came far too late."
+        ]
+      },
+      {
+        "title": "Quy trình ba bước",
+        "text": "1) Gạch chân từ khóa dễ tìm: tên, năm, số. 2) Tìm câu trong bài; các câu hỏi đi theo thứ tự bài. 3) So từng phần của câu: ai, làm gì, bao nhiêu, khi nào. Một phần trái là False; một phần không được nhắc là Not Given.",
+        "examples": [
+          "Statement: All the workers were local.",
+          "Text: Most of the workers came from nearby villages.",
+          "\"Most\" is not \"all\", so the answer is FALSE."
+        ]
+      },
+      {
+        "title": "Từ giới hạn quyết định đáp án",
+        "text": "Chú ý all, only, always, never, most, some, first, may, must. Chỉ một từ này đủ biến True thành False.",
+        "examples": [
+          "Some species can swim. / All species can swim.",
+          "The drug may help. / The drug helps.",
+          "It was one of the first schools. / It was the first school."
+        ]
+      },
+      {
+        "title": "Bẫy so sánh và nguyên nhân",
+        "text": "Đề thêm một phép so sánh hoặc quan hệ nhân quả không có trong bài thì đáp án là Not Given, dù cả hai sự vật đều được nhắc.",
+        "examples": [
+          "Text: Both cities have large parks. Statement: City A has more parks than City B. NOT GIVEN",
+          "Text: He moved to Rome and began painting. Statement: He moved to Rome in order to paint. NOT GIVEN"
+        ]
+      },
+      {
+        "title": "Giới hạn thời gian",
+        "text": "Tìm đúng chỗ mà một phút vẫn không thấy thông tin thì nghiêng về Not Given và đi tiếp. Câu trước và câu sau giúp khoanh vùng chỗ cần đọc.",
+        "examples": [
+          "The answer to question 5 lies between questions 4 and 6 in the text.",
+          "If you cannot underline evidence, consider NOT GIVEN."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "irt1",
+        "type": "choice",
+        "text": "Text: \"Few visitors reach the island in winter.\" Statement: \"The island receives many visitors in winter.\"",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "correct": 1,
+        "explain": "few trái ngược với many."
+      },
+      {
+        "id": "irt2",
+        "type": "choice",
+        "text": "Text: \"The museum was founded by two brothers in 1887.\" Statement: \"The museum is over a hundred years old.\"",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "correct": 0,
+        "explain": "Từ 1887 đến nay đã hơn một trăm năm."
+      },
+      {
+        "id": "irt3",
+        "type": "choice",
+        "text": "Text: \"The museum was founded by two brothers in 1887.\" Statement: \"The brothers were wealthy.\"",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "correct": 2,
+        "explain": "Bài không nói gì về tài sản của họ; đừng suy đoán."
+      },
+      {
+        "id": "irt4",
+        "type": "choice",
+        "text": "Text: \"Researchers believe the paint may have come from plants.\" Statement: \"It is certain that the paint was made from plants.\"",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "correct": 1,
+        "explain": "may have và believe cho thấy chưa chắc, trái với certain."
+      },
+      {
+        "id": "irt5",
+        "type": "choice",
+        "text": "Text: \"Tea and coffee are both grown in the region.\" Statement: \"More tea than coffee is grown in the region.\"",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "correct": 2,
+        "explain": "Bài không so sánh sản lượng."
+      },
+      {
+        "id": "irt6",
+        "type": "choice",
+        "text": "Text: \"The railway cut the journey from three days to six hours.\" Statement: \"The railway made travel faster.\"",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "correct": 0,
+        "explain": "Từ ba ngày còn sáu giờ là nhanh hơn."
+      },
+      {
+        "id": "irt7",
+        "type": "choice",
+        "text": "Text (tác giả viết): \"It is hard to see how such a costly scheme can be justified.\" Statement: \"The writer supports the scheme.\"",
+        "options": [
+          "YES",
+          "NO",
+          "NOT GIVEN"
+        ],
+        "correct": 1,
+        "explain": "hard to see how … can be justified = phản đối."
+      },
+      {
+        "id": "irt8",
+        "type": "choice",
+        "text": "Text: \"Apart from the kitchen, every room has been restored.\" Statement: \"The whole house has been restored.\"",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "correct": 1,
+        "explain": "Nhà bếp chưa được phục hồi."
+      },
+      {
+        "id": "irt9",
+        "type": "gap",
+        "text": "Text: \"Nearly all the birds survived.\" Statement: \"All the birds survived.\" Viết TRUE, FALSE hoặc NOT GIVEN. ___",
+        "answers": [
+          "FALSE",
+          "F"
+        ],
+        "explain": "nearly all nghĩa là có một số ít không sống sót."
+      },
+      {
+        "id": "irt10",
+        "type": "gap",
+        "text": "Text: \"The factory closed in 1990.\" Statement: \"The factory closed because of falling demand.\" Viết TRUE, FALSE hoặc NOT GIVEN. ___",
+        "answers": [
+          "NOT GIVEN",
+          "NG"
+        ],
+        "explain": "Bài không nêu lý do đóng cửa."
+      },
+      {
+        "id": "irt11",
+        "type": "gap",
+        "text": "Text: \"Entry is free for children under five.\" Statement: \"A four-year-old does not need to pay.\" Viết TRUE, FALSE hoặc NOT GIVEN. ___",
+        "answers": [
+          "TRUE",
+          "T"
+        ],
+        "explain": "Bốn tuổi là dưới năm tuổi."
+      },
+      {
+        "id": "irt12",
+        "type": "gap",
+        "text": "Đề hỏi quan điểm của tác giả và bạn thấy tác giả đồng ý. Đáp án đúng loại phải viết là gì (một từ tiếng Anh)? ___",
+        "answers": [
+          "YES",
+          "Y"
+        ],
+        "explain": "Hỏi quan điểm thì dùng YES/NO/NOT GIVEN."
+      }
+    ]
+  },
+  {
+    "id": "ielts-reading-headings",
+    "title": "Reading: nối tiêu đề, tìm thông tin, nối đặc điểm",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Tìm ý chính của đoạn thay vì bắt từ giống nhau, và chọn thứ tự làm bài để đỡ phải đọc lại.",
+    "rules": [
+      {
+        "title": "Ba dạng nối, ba mục tiêu",
+        "text": "Matching headings: ý chính cả đoạn. Matching information: một chi tiết nằm ở đoạn nào. Matching features: ai hoặc cái gì gắn với phát biểu nào. Đọc kỹ đề để biết mình đang tìm ý lớn hay chi tiết.",
+        "examples": [
+          "Choose the correct heading for each paragraph.",
+          "Which paragraph contains a reference to a failed experiment?",
+          "Match each statement with the correct researcher."
+        ]
+      },
+      {
+        "title": "Cách làm matching headings",
+        "text": "Đọc đoạn trước, tự tóm thành vài từ, rồi mới nhìn danh sách. Ý chính hay nằm ở một hai câu đầu, nhưng nếu có but/however thì ý chính thường ở sau. Đoạn dễ làm trước, gạch tiêu đề đã dùng.",
+        "examples": [
+          "Many people think deserts are empty. In fact, they are full of life.",
+          "Main idea: life in the desert, not emptiness."
+        ]
+      },
+      {
+        "title": "Nhận ra tiêu đề nhiễu",
+        "text": "Tiêu đề sai thường chứa từ có trong đoạn nhưng chỉ đúng với một câu, hoặc rộng quá mức đoạn nói. Hỏi: phần lớn số câu trong đoạn có phục vụ tiêu đề này không?",
+        "examples": [
+          "Too narrow: The price of one early model",
+          "Too broad: The history of transport",
+          "Right size: Why early bicycles were unpopular"
+        ]
+      },
+      {
+        "title": "Chức năng của đoạn",
+        "text": "Nhiều tiêu đề mô tả việc đoạn đang làm: nguyên nhân, giải pháp, so sánh, phản đối, dự đoán. Dựa vào từ báo hiệu để nhận ra.",
+        "examples": [
+          "One reason for this is the soft soil. (cause)",
+          "Critics, however, point to the cost. (objection)",
+          "By 2050, most farms may use robots. (prediction)"
+        ]
+      },
+      {
+        "title": "Matching information",
+        "text": "Các câu không theo thứ tự bài và một đoạn có thể dùng nhiều lần nếu đề ghi NB. Nên làm sau các dạng khác vì lúc đó đã quen bài. Tìm loại thông tin: ví dụ, con số, lý do, so sánh.",
+        "examples": [
+          "NB You may use any letter more than once.",
+          "a comparison between two methods",
+          "an example of a plant used as medicine"
+        ]
+      },
+      {
+        "title": "Matching features",
+        "text": "Khoanh mọi tên người trong bài, đọc câu có tên và câu liền sau. Phát biểu trên đề luôn là lời diễn đạt lại. Có tên được dùng hai lần và có tên không được dùng.",
+        "examples": [
+          "Text: Ortiz doubts that sleep alone explains the result.",
+          "Statement: Other factors besides sleep may be involved."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "irh1",
+        "type": "choice",
+        "text": "Đoạn: \"Early bicycles had no brakes. Riders sat very high and falls were common. Many towns banned them.\" Tiêu đề hợp nhất?",
+        "options": [
+          "The dangers of early bicycles",
+          "How brakes were invented",
+          "Transport through the ages",
+          "The first bicycle factory"
+        ],
+        "correct": 0,
+        "explain": "Các câu đều nói về nguy hiểm và hậu quả."
+      },
+      {
+        "id": "irh2",
+        "type": "choice",
+        "text": "Đoạn: \"Many believe that bats are blind. In fact, all bats can see, and some see very well at dusk.\" Ý chính?",
+        "options": [
+          "How bats find food",
+          "Animals that cannot see",
+          "Why bats are feared",
+          "A common belief that is wrong"
+        ],
+        "correct": 3,
+        "explain": "Sau In fact là ý bác bỏ niềm tin phổ biến."
+      },
+      {
+        "id": "irh3",
+        "type": "choice",
+        "text": "Dạng nào cần tìm ý chính của cả đoạn?",
+        "options": [
+          "matching headings",
+          "matching features",
+          "matching information",
+          "short-answer questions"
+        ],
+        "correct": 0,
+        "explain": "Tiêu đề phải bao trùm cả đoạn."
+      },
+      {
+        "id": "irh4",
+        "type": "choice",
+        "text": "Câu hỏi \"a prediction about future costs\" khớp với câu nào?",
+        "options": [
+          "Prices halved in the 1990s.",
+          "Costs vary between regions.",
+          "Prices are likely to halve within a decade.",
+          "The high price surprised buyers."
+        ],
+        "correct": 2,
+        "explain": "likely to … within a decade là dự đoán."
+      },
+      {
+        "id": "irh5",
+        "type": "choice",
+        "text": "Text: \"Lim argues that the tools were traded rather than made locally.\" Phát biểu nào là của Lim?",
+        "options": [
+          "The tools were produced on the site.",
+          "The tools are impossible to date.",
+          "The tools were used for hunting.",
+          "The tools came from another area."
+        ],
+        "correct": 3,
+        "explain": "traded rather than made locally = đến từ nơi khác."
+      },
+      {
+        "id": "irh6",
+        "type": "choice",
+        "text": "Một tiêu đề đúng với đúng một câu ví dụ trong đoạn. Nên làm gì?",
+        "options": [
+          "Chọn, vì có từ trùng",
+          "Loại, vì quá hẹp",
+          "Chọn, vì ví dụ là ý chính",
+          "Dùng cho hai đoạn"
+        ],
+        "correct": 1,
+        "explain": "Tiêu đề phải bao trùm cả đoạn."
+      },
+      {
+        "id": "irh7",
+        "type": "choice",
+        "text": "\"NB You may use any letter more than once\" nghĩa là gì?",
+        "options": [
+          "Mọi đoạn đều phải được dùng",
+          "Có thể viết hai chữ cái vào một ô",
+          "Một đoạn có thể là đáp án của nhiều câu",
+          "Mỗi câu có nhiều đáp án"
+        ],
+        "correct": 2,
+        "explain": "Một chữ cái được lặp lại ở nhiều câu, không bắt buộc."
+      },
+      {
+        "id": "irh8",
+        "type": "choice",
+        "text": "Đoạn mở bằng \"Several measures have been introduced to tackle the problem.\" Đoạn này có chức năng gì?",
+        "options": [
+          "nêu phản đối",
+          "nêu giải pháp",
+          "nêu lịch sử",
+          "nêu nguyên nhân"
+        ],
+        "correct": 1,
+        "explain": "measures to tackle = biện pháp giải quyết."
+      },
+      {
+        "id": "irh9",
+        "type": "gap",
+        "text": "Điền một từ báo ý trái ngược (bắt đầu bằng H): The plan was cheap. ___, it failed within a year.",
+        "answers": [
+          "However"
+        ],
+        "explain": "However báo ý chính có thể ở phía sau."
+      },
+      {
+        "id": "irh10",
+        "type": "gap",
+        "text": "Điền một từ: One ___ for the decline is overfishing. (nguyên nhân, bắt đầu bằng r)",
+        "answers": [
+          "reason"
+        ],
+        "explain": "one reason for = một nguyên nhân của."
+      },
+      {
+        "id": "irh11",
+        "type": "gap",
+        "text": "Đoạn A nói về nguyên nhân, B về hậu quả, C về giải pháp. Tiêu đề \"Ways to reduce the damage\" thuộc đoạn nào? (một chữ cái) ___",
+        "answers": [
+          "C"
+        ],
+        "explain": "Ways to reduce = giải pháp."
+      },
+      {
+        "id": "irh12",
+        "type": "gap",
+        "text": "Viết một từ tiếng Anh: matching features thường yêu cầu nối phát biểu với ___ của các nhà nghiên cứu (tên, số nhiều).",
+        "answers": [
+          "names"
+        ],
+        "explain": "Khoanh tên người trong bài trước."
+      }
+    ]
+  },
+  {
+    "id": "ielts-reading-completion",
+    "title": "Reading: điền tóm tắt, trả lời ngắn và trắc nghiệm",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Dùng ngữ pháp quanh ô trống để khoanh vùng đáp án, chép đúng từ trong bài và loại phương án sai có lý do.",
+    "rules": [
+      {
+        "title": "Hai kiểu điền",
+        "text": "Kiểu 1: lấy từ trong bài, phải chép nguyên dạng, không đổi số hay thì. Kiểu 2: chọn từ trong khung cho sẵn, từ thường là đồng nghĩa với bài. Đọc đề để biết mình làm kiểu nào.",
+        "examples": [
+          "Choose ONE WORD ONLY from the passage.",
+          "Complete the summary using the list of words, A–H, below."
+        ]
+      },
+      {
+        "title": "Ngữ pháp quanh ô trống",
+        "text": "Trước khi tìm, xác định từ loại: sau a/the là danh từ, sau to là động từ nguyên mẫu, trước danh từ thường là tính từ. Điền xong đọc lại cả câu xem có đúng ngữ pháp không.",
+        "examples": [
+          "The shells were used as ___. (noun)",
+          "The leaves are ___ and bitter. (adjective)",
+          "Farmers began to ___ the seeds. (base verb)"
+        ]
+      },
+      {
+        "title": "Tìm chỗ cần đọc",
+        "text": "Tóm tắt thường nói về một phần bài, theo thứ tự bài. Tìm từ khó thay thế (tên riêng, năm, thuật ngữ) để đến đúng đoạn, sau đó so nghĩa từng câu.",
+        "examples": [
+          "Summary: In dry years, villagers depended on ___.",
+          "Text: When the rains failed, people relied on stored grain."
+        ]
+      },
+      {
+        "title": "Trả lời ngắn",
+        "text": "Trả lời bằng cụm từ trong bài, không viết cả câu, không vượt số từ. Từ để hỏi cho biết loại đáp án: who là người, how long là khoảng thời gian.",
+        "examples": [
+          "What did sailors use to measure speed? A knotted rope.",
+          "How long did the trial last? Six weeks."
+        ]
+      },
+      {
+        "title": "Trắc nghiệm: bốn kiểu phương án sai",
+        "text": "Sai vì trái bài; sai vì bài không nhắc; sai vì đúng sự thật nhưng không trả lời câu hỏi; sai vì nói quá (always, only). Tìm câu trong bài trước, tự trả lời, rồi mới so với A–D.",
+        "examples": [
+          "Question: Why was the road built?",
+          "True but irrelevant: The road is forty kilometres long.",
+          "Correct: It was built to carry salt to the coast."
+        ]
+      },
+      {
+        "title": "Chia 60 phút",
+        "text": "Ba bài, 40 câu, không có thêm giờ chép đáp án. Thử mức 17, 20, 23 phút vì bài sau thường khó hơn. Câu nào quá một phút rưỡi thì đánh dấu, đoán tạm rồi đi tiếp.",
+        "examples": [
+          "Spend about 17 minutes on Passage 1.",
+          "Never leave a blank: there is no penalty for a wrong answer."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "irs1",
+        "type": "choice",
+        "text": "Bài: \"The seeds are dried in the sun before being ground into powder.\" Tóm tắt: \"After drying, the seeds are made into a ___.\"",
+        "options": [
+          "powder",
+          "ground",
+          "sun",
+          "seed"
+        ],
+        "correct": 0,
+        "explain": "Sau mạo từ a cần danh từ chỉ sản phẩm cuối: powder."
+      },
+      {
+        "id": "irs2",
+        "type": "choice",
+        "text": "Đề: ONE WORD ONLY from the passage. Bài viết \"fishing nets\". Tóm tắt: \"The fibre was used to make fishing ___.\"",
+        "options": [
+          "net",
+          "ropes",
+          "fishing nets",
+          "nets"
+        ],
+        "correct": 3,
+        "explain": "Chép nguyên dạng số nhiều và không lặp lại fishing."
+      },
+      {
+        "id": "irs3",
+        "type": "choice",
+        "text": "Ô trống trong \"The birds were able to ___ long distances\" cần gì?",
+        "options": [
+          "động từ thêm -ed",
+          "tính từ",
+          "động từ nguyên mẫu",
+          "danh từ số nhiều"
+        ],
+        "correct": 2,
+        "explain": "be able to + động từ nguyên mẫu."
+      },
+      {
+        "id": "irs4",
+        "type": "choice",
+        "text": "Bài: \"Glass was chosen not for its beauty but because it was easy to clean.\" Why was glass chosen?",
+        "options": [
+          "It was the only material available.",
+          "It was the cheapest material.",
+          "It looked attractive.",
+          "It was simple to keep clean."
+        ],
+        "correct": 3,
+        "explain": "not for its beauty loại phương án đẹp; giá không được nhắc."
+      },
+      {
+        "id": "irs5",
+        "type": "choice",
+        "text": "Phương án \"The method always succeeds\" so với bài \"The method usually succeeds\" sai kiểu nào?",
+        "options": [
+          "nói quá mức bài viết",
+          "trái ngược hoàn toàn",
+          "đúng nhưng không trả lời câu hỏi",
+          "không được nhắc tới"
+        ],
+        "correct": 0,
+        "explain": "usually bị đẩy lên thành always."
+      },
+      {
+        "id": "irs6",
+        "type": "choice",
+        "text": "Khung từ cho sẵn có \"scarce\". Nó hợp với ý nào trong bài?",
+        "options": [
+          "There was plenty of water.",
+          "There was very little water.",
+          "The water was dirty.",
+          "The water was deep."
+        ],
+        "correct": 1,
+        "explain": "scarce = khan hiếm."
+      },
+      {
+        "id": "irs7",
+        "type": "choice",
+        "text": "Khi điền từ lấy từ bài, việc nào được phép?",
+        "options": [
+          "chép nguyên từ trong bài",
+          "đổi danh từ thành động từ",
+          "thay bằng từ đồng nghĩa",
+          "đổi số ít thành số nhiều"
+        ],
+        "correct": 0,
+        "explain": "Dạng này yêu cầu chép đúng từ trong bài."
+      },
+      {
+        "id": "irs8",
+        "type": "gap",
+        "text": "Bài: \"Honey was the main sweetener until sugar arrived.\" Điền ONE WORD: Before sugar, people mostly used ___ to sweeten food.",
+        "answers": [
+          "honey"
+        ],
+        "explain": "main sweetener = thứ dùng chủ yếu để làm ngọt."
+      },
+      {
+        "id": "irs9",
+        "type": "gap",
+        "text": "Bài: \"The trial ran from March to May and involved 40 patients.\" Hỏi: How many patients took part? (viết số) ___",
+        "answers": [
+          "40",
+          "forty"
+        ],
+        "explain": "involved 40 patients = có 40 bệnh nhân tham gia."
+      },
+      {
+        "id": "irs10",
+        "type": "gap",
+        "text": "Bài: \"The walls were covered with clay to keep out insects.\" Điền ONE WORD: Clay protected the house from ___.",
+        "answers": [
+          "insects"
+        ],
+        "explain": "keep out = ngăn không cho vào."
+      },
+      {
+        "id": "irs11",
+        "type": "gap",
+        "text": "Bài: \"The oldest boats were carved from a single tree.\" Điền ONE WORD: The earliest boats were made from one ___.",
+        "answers": [
+          "tree"
+        ],
+        "explain": "a single = one; oldest = earliest."
+      },
+      {
+        "id": "irs12",
+        "type": "gap",
+        "text": "Bài: \"Salt was so valuable that soldiers were sometimes paid with it.\" Điền ONE WORD: Soldiers sometimes received ___ as payment.",
+        "answers": [
+          "salt"
+        ],
+        "explain": "it thay cho salt."
+      }
+    ]
+  },
+  {
+    "id": "ielts-task1-trends",
+    "title": "Writing Task 1: biểu đồ đường và xu hướng",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Cấu trúc bốn đoạn cho Task 1, cách viết overview và cách tả tăng, giảm mà không liệt kê từng con số.",
+    "rules": [
+      {
+        "title": "Yêu cầu và thời gian",
+        "text": "Ít nhất 150 từ, nên dành khoảng 20 phút; Task 2 nặng điểm gấp đôi. Chỉ tả điều nhìn thấy: không nêu lý do, không ý kiến riêng. Viết khoảng 160–190 từ là vừa.",
+        "examples": [
+          "Summarise the information by selecting and reporting the main features.",
+          "Do not write: This is because people became richer."
+        ]
+      },
+      {
+        "title": "Bốn đoạn",
+        "text": "1) Mở bài: viết lại đề bằng lời của mình. 2) Overview: hai đặc điểm lớn nhất, chưa cần số. 3) và 4) Hai đoạn chi tiết, nhóm những đường giống nhau.",
+        "examples": [
+          "The line graph shows how many people visited three museums between 2000 and 2020.",
+          "Overall, visits to the city museum rose sharply, while the other two lost visitors.",
+          "Turning to the details, the city museum started at 20,000 visitors."
+        ]
+      },
+      {
+        "title": "Overview ăn điểm",
+        "text": "Thiếu overview rõ ràng thì điểm Task Achievement khó vượt band 5. Trả lời hai câu: xu hướng chung là gì, và cái nào cao nhất, thấp nhất hoặc thay đổi nhiều nhất?",
+        "examples": [
+          "Overall, car use increased, whereas cycling declined.",
+          "It is also clear that buses remained the least popular option throughout."
+        ]
+      },
+      {
+        "title": "Hai khuôn câu tả xu hướng",
+        "text": "Khuôn 1: chủ ngữ + động từ + trạng từ. Khuôn 2: There was a + tính từ + danh từ + in + chủ ngữ. Xen kẽ hai khuôn để không lặp.",
+        "examples": [
+          "Sales rose sharply in 2010.",
+          "There was a sharp rise in sales in 2010.",
+          "Prices fell slightly and then levelled off.",
+          "The figure fluctuated between 10% and 15%."
+        ]
+      },
+      {
+        "title": "Giới từ với con số",
+        "text": "from … to … là điểm đầu và điểm cuối; by là mức chênh; at là mức đang đứng; of đi sau danh từ. Nhầm by với to làm sai cả số liệu.",
+        "examples": [
+          "It rose from 20 to 50.",
+          "It rose by 30.",
+          "It stood at 50 in 2020.",
+          "There was an increase of 30."
+        ]
+      },
+      {
+        "title": "Chọn thì",
+        "text": "Năm đã qua: quá khứ đơn. Mốc dự báo: is expected to, is projected to, will. Không có thời gian: hiện tại đơn. by + năm quá khứ thường đi với quá khứ hoàn thành.",
+        "examples": [
+          "In 1990, 40% of homes had a phone.",
+          "By 2010, the figure had doubled.",
+          "The number is projected to reach 2 million by 2040."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "itt1",
+        "type": "choice",
+        "text": "Câu nào là overview tốt?",
+        "options": [
+          "In 2001, coffee sales were 12 tonnes.",
+          "Coffee sales rose because people were busy.",
+          "Overall, coffee sales rose while tea sales fell.",
+          "I think coffee is better than tea."
+        ],
+        "correct": 2,
+        "explain": "Nêu xu hướng lớn, không lý do, không ý kiến, chưa đi vào số lẻ."
+      },
+      {
+        "id": "itt2",
+        "type": "choice",
+        "text": "Số liệu đi từ 20 lên 50. Câu nào đúng?",
+        "options": [
+          "It rose by 50.",
+          "It rose by 30.",
+          "It rose to 30.",
+          "It rose at 30."
+        ],
+        "correct": 1,
+        "explain": "by chỉ mức chênh: 50 − 20 = 30."
+      },
+      {
+        "id": "itt3",
+        "type": "choice",
+        "text": "\"There was a ___ in the number of visitors.\" Điền gì?",
+        "options": [
+          "gradual declined",
+          "gradually declined",
+          "gradually decline",
+          "gradual decline"
+        ],
+        "correct": 3,
+        "explain": "a + tính từ + danh từ."
+      },
+      {
+        "id": "itt4",
+        "type": "choice",
+        "text": "Câu nào KHÔNG nên có trong Task 1?",
+        "options": [
+          "The two lines crossed in 2005.",
+          "Car use doubled over the period.",
+          "This happened because petrol was cheap.",
+          "The figure peaked at 80 in 1998."
+        ],
+        "correct": 2,
+        "explain": "Biểu đồ không cho biết nguyên nhân."
+      },
+      {
+        "id": "itt5",
+        "type": "choice",
+        "text": "Đường đi ngang sau khi tăng. Động từ nào đúng?",
+        "options": [
+          "plunged",
+          "levelled off",
+          "soared",
+          "fluctuated"
+        ],
+        "correct": 1,
+        "explain": "level off = chững lại, đi ngang."
+      },
+      {
+        "id": "itt6",
+        "type": "choice",
+        "text": "\"The population ___ 9 million by 2045.\" (số dự báo)",
+        "options": [
+          "is projected to reach",
+          "reached",
+          "has reached",
+          "was reaching"
+        ],
+        "correct": 0,
+        "explain": "Số dự báo: is projected to."
+      },
+      {
+        "id": "itt7",
+        "type": "choice",
+        "text": "Chọn câu đúng nghĩa với \"Prices fluctuated\".",
+        "options": [
+          "Prices stayed the same.",
+          "Prices fell to their lowest point.",
+          "Prices rose steadily.",
+          "Prices went up and down repeatedly."
+        ],
+        "correct": 3,
+        "explain": "fluctuate = dao động."
+      },
+      {
+        "id": "itt8",
+        "type": "gap",
+        "text": "Điền giới từ: The figure stood ___ 45% in 2010.",
+        "answers": [
+          "at"
+        ],
+        "explain": "stand at + mức."
+      },
+      {
+        "id": "itt9",
+        "type": "gap",
+        "text": "Điền giới từ: There was an increase ___ 15% in sales, from 20% to 35%.",
+        "answers": [
+          "of"
+        ],
+        "explain": "Danh từ increase + of + mức thay đổi."
+      },
+      {
+        "id": "itt10",
+        "type": "gap",
+        "text": "Đổi sang trạng từ: There was a dramatic fall in sales. = Sales fell ___.",
+        "answers": [
+          "dramatically"
+        ],
+        "explain": "Động từ fall đi với trạng từ."
+      },
+      {
+        "id": "itt11",
+        "type": "gap",
+        "text": "Chia động từ: Between 1990 and 2000, the number of farms ___ (fall) from 900 to 600.",
+        "answers": [
+          "fell"
+        ],
+        "explain": "Khoảng thời gian đã kết thúc: quá khứ đơn."
+      },
+      {
+        "id": "itt12",
+        "type": "gap",
+        "text": "Chia quá khứ hoàn thành: By 2005, the figure ___ (double), from 10 to 20.",
+        "answers": [
+          "had doubled"
+        ],
+        "explain": "by + mốc quá khứ: had + phân từ hai."
+      }
+    ]
+  },
+  {
+    "id": "ielts-task1-compare",
+    "title": "Writing Task 1: cột, tròn, bảng và so sánh số liệu",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Cách nhóm số liệu, so sánh bằng nhiều cấu trúc và tránh lỗi về number, amount, percentage.",
+    "rules": [
+      {
+        "title": "Nhóm trước khi viết",
+        "text": "Bảng có 20 con số thì chỉ chọn khoảng 8 đến 10. Tìm cao nhất, thấp nhất, gần bằng nhau, ngoại lệ. Chia hai đoạn theo nhóm (cao và thấp, tăng và giảm), không theo thứ tự cột.",
+        "examples": [
+          "The countries fall into two groups.",
+          "Spain and Italy show a similar pattern.",
+          "Norway is the clear exception."
+        ]
+      },
+      {
+        "title": "Cấu trúc so sánh",
+        "text": "Dùng xen kẽ so sánh hơn, nhất, bằng và số lần. Thêm mức độ: far, slightly, nearly, just over.",
+        "examples": [
+          "Food accounted for a far larger share than clothing.",
+          "Nearly twice as many men as women cycled to work.",
+          "Rent was the highest cost, at 35%.",
+          "Spending on books was three times higher in Japan than in Brazil."
+        ]
+      },
+      {
+        "title": "Nối hai vế đối lập",
+        "text": "while, whereas nối hai mệnh đề trong một câu; in contrast, by comparison mở câu mới. compared with/to đi với danh từ.",
+        "examples": [
+          "Adults preferred news, whereas teenagers chose music.",
+          "In contrast, only 5% of teenagers read newspapers.",
+          "Women worked 30 hours, compared with 38 for men."
+        ]
+      },
+      {
+        "title": "Number, amount, percentage",
+        "text": "the number of + danh từ đếm được số nhiều; the amount of + không đếm được; the percentage/proportion of + cả hai. Chủ ngữ phải là con số, không phải người hay vật.",
+        "examples": [
+          "The number of cars increased.",
+          "The amount of waste fell.",
+          "The proportion of students who smoked was low.",
+          "Wrong: The cars increased from 10% to 20%."
+        ]
+      },
+      {
+        "title": "Diễn đạt phần",
+        "text": "Với biểu đồ tròn, đổi số thành phân số và dùng account for, make up, constitute. Đừng đổi quá tay: 48% là just under half, không phải half.",
+        "examples": [
+          "Heating made up just under half of the total.",
+          "A quarter of the budget went on transport.",
+          "The vast majority of users were under 30."
+        ]
+      },
+      {
+        "title": "Hai biểu đồ hoặc hai mốc thời gian",
+        "text": "Overview phải nói được mối liên hệ hoặc thay đổi chính. Khi có hai năm, tả thay đổi chứ không tả hết năm một rồi hết năm hai.",
+        "examples": [
+          "The share of coal halved, from 40% to 20%, over the period.",
+          "Although income rose, spending on food changed little."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "itc1",
+        "type": "choice",
+        "text": "\"The ___ of water used by farms doubled.\"",
+        "options": [
+          "amount",
+          "many",
+          "few",
+          "number"
+        ],
+        "correct": 0,
+        "explain": "water không đếm được: the amount of."
+      },
+      {
+        "id": "itc2",
+        "type": "choice",
+        "text": "Nam 40%, nữ 20%. Câu nào đúng?",
+        "options": [
+          "The figure for men was two times as women.",
+          "The figure for men was twice as high as that for women.",
+          "The figure for women was twice as high as that for men.",
+          "Men were twice than women."
+        ],
+        "correct": 1,
+        "explain": "40 gấp đôi 20; twice as … as, và that thay cho the figure."
+      },
+      {
+        "id": "itc3",
+        "type": "choice",
+        "text": "24% nên viết thế nào?",
+        "options": [
+          "almost a third",
+          "exactly a quarter",
+          "just under a quarter",
+          "just over a quarter"
+        ],
+        "correct": 2,
+        "explain": "25% là a quarter; 24% thấp hơn một chút."
+      },
+      {
+        "id": "itc4",
+        "type": "choice",
+        "text": "Chọn câu đúng:",
+        "options": [
+          "The amount of tourists increased to 2 million.",
+          "The tourists number was increased to 2 million.",
+          "The tourists increased to 2 million people number.",
+          "The number of tourists increased to 2 million."
+        ],
+        "correct": 3,
+        "explain": "Đếm được nên dùng the number of."
+      },
+      {
+        "id": "itc5",
+        "type": "choice",
+        "text": "\"Older people watched TV daily, ___ younger people preferred videos online.\"",
+        "options": [
+          "compared with",
+          "despite",
+          "in contrast",
+          "whereas"
+        ],
+        "correct": 3,
+        "explain": "whereas nối hai mệnh đề; in contrast cần mở câu mới."
+      },
+      {
+        "id": "itc6",
+        "type": "choice",
+        "text": "Cách chia đoạn nào tốt nhất cho bảng 6 nước?",
+        "options": [
+          "mỗi nước một đoạn",
+          "nhóm nước cao và nhóm nước thấp",
+          "liệt kê mọi số trong một đoạn",
+          "theo thứ tự chữ cái"
+        ],
+        "correct": 1,
+        "explain": "Nhóm theo đặc điểm cho thấy bạn biết chọn lọc và so sánh."
+      },
+      {
+        "id": "itc7",
+        "type": "choice",
+        "text": "Biểu đồ tròn: \"Transport ___ 30% of total spending.\"",
+        "options": [
+          "accounted",
+          "was accounted",
+          "accounted for",
+          "consisted"
+        ],
+        "correct": 2,
+        "explain": "account for + phần trăm."
+      },
+      {
+        "id": "itc8",
+        "type": "gap",
+        "text": "Điền một từ: Three times as ___ women as men took the course. (women đếm được)",
+        "answers": [
+          "many"
+        ],
+        "explain": "as many + danh từ đếm được + as."
+      },
+      {
+        "id": "itc9",
+        "type": "gap",
+        "text": "Điền giới từ: Rent was the largest item, ___ 35% of the budget.",
+        "answers": [
+          "at"
+        ],
+        "explain": "at + con số để chú thích mức."
+      },
+      {
+        "id": "itc10",
+        "type": "gap",
+        "text": "Điền một từ: Women spent 5 hours on housework, ___ with 2 hours for men. (compare)",
+        "answers": [
+          "compared"
+        ],
+        "explain": "compared with = so với."
+      },
+      {
+        "id": "itc11",
+        "type": "gap",
+        "text": "So sánh hơn của low: The rate in Japan was much ___ (low) than in Chile.",
+        "answers": [
+          "lower"
+        ],
+        "explain": "much + so sánh hơn."
+      },
+      {
+        "id": "itc12",
+        "type": "gap",
+        "text": "Điền một từ: The unemployment rate in Spain was higher than ___ in Germany. (thay cho \"the rate\")",
+        "answers": [
+          "that"
+        ],
+        "explain": "that thay cho danh từ số ít đã nhắc."
+      }
+    ]
+  },
+  {
+    "id": "ielts-task1-process-map",
+    "title": "Writing Task 1: quy trình và bản đồ",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Tả các bước bằng câu bị động và từ nối thứ tự; tả thay đổi trên bản đồ bằng động từ xây dựng và cụm chỉ vị trí.",
+    "rules": [
+      {
+        "title": "Quy trình: đếm bước rồi viết overview",
+        "text": "Overview nêu số bước chính, bắt đầu và kết thúc ở đâu. Xem là quy trình nhân tạo (có máy, người) hay tự nhiên (vòng đời, vòng nước). Phải tả đủ mọi bước.",
+        "examples": [
+          "Overall, the process consists of seven stages, beginning with picking and ending with packing.",
+          "It is a cycle that starts and ends in the sea."
+        ]
+      },
+      {
+        "title": "Bị động hiện tại đơn",
+        "text": "Quy trình nhân tạo không cần nói ai làm: is/are + phân từ hai. Quy trình tự nhiên thường dùng chủ động.",
+        "examples": [
+          "The leaves are dried for two days.",
+          "The mixture is then heated to 90 degrees.",
+          "The eggs hatch after a week."
+        ]
+      },
+      {
+        "title": "Nối các bước",
+        "text": "Đổi giữa trạng từ, liên từ và mệnh đề quan hệ, đừng bắt đầu câu nào cũng bằng Then. Có thể gộp hai bước bằng before/after + V-ing.",
+        "examples": [
+          "Once the clay has dried, it is fired in an oven.",
+          "The fruit is washed before being sliced.",
+          "The juice is filtered, after which it is bottled."
+        ]
+      },
+      {
+        "title": "Bản đồ: overview và động từ",
+        "text": "Overview nói nơi đó thay đổi theo hướng nào: đông đúc hơn, hiện đại hơn, ít cây hơn. Động từ hay dùng: be built, be demolished, be replaced by, be converted into, be extended.",
+        "examples": [
+          "Overall, the village became far more residential.",
+          "The old mill was demolished to make way for flats.",
+          "The barn was converted into a café."
+        ]
+      },
+      {
+        "title": "Thì cho bản đồ",
+        "text": "Hai năm quá khứ: quá khứ đơn. Một năm quá khứ và hiện nay: hiện tại hoàn thành. Bản quy hoạch: will be + phân từ hai hoặc is going to be.",
+        "examples": [
+          "A bridge was built in 1995.",
+          "The fields have been replaced by houses.",
+          "A car park will be constructed next to the station."
+        ]
+      },
+      {
+        "title": "Vị trí",
+        "text": "in the north (bên trong), to the north of (bên ngoài), on the coast, along the river, next to, opposite. Tả theo vùng, từ nơi thay đổi nhiều đến nơi giữ nguyên.",
+        "examples": [
+          "A hotel was built in the north-east of the island.",
+          "A forest lies to the west of the town.",
+          "The church remained unchanged."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "itp1",
+        "type": "choice",
+        "text": "\"The beans ___ in large ovens.\" (quy trình sản xuất)",
+        "options": [
+          "are roasted",
+          "have roasted",
+          "are roasting",
+          "roast"
+        ],
+        "correct": 0,
+        "explain": "Bị động hiện tại đơn."
+      },
+      {
+        "id": "itp2",
+        "type": "choice",
+        "text": "Câu overview tốt cho quy trình:",
+        "options": [
+          "First, the beans are picked by hand.",
+          "The oven is heated to 200 degrees.",
+          "The process has six stages, from harvesting to delivery.",
+          "The process is very interesting."
+        ],
+        "correct": 2,
+        "explain": "Nêu số bước, điểm đầu và điểm cuối."
+      },
+      {
+        "id": "itp3",
+        "type": "choice",
+        "text": "\"The glass is crushed before ___.\"",
+        "options": [
+          "is melting",
+          "melted it",
+          "be melted",
+          "being melted"
+        ],
+        "correct": 3,
+        "explain": "before + being + phân từ hai (bị động)."
+      },
+      {
+        "id": "itp4",
+        "type": "choice",
+        "text": "Một nhà kho cũ nay là thư viện, cùng tòa nhà. Câu nào đúng?",
+        "options": [
+          "The library was converted into a warehouse.",
+          "The warehouse was converted into a library.",
+          "The warehouse was extended by a library.",
+          "The warehouse was demolished."
+        ],
+        "correct": 1,
+        "explain": "convert A into B: tòa nhà giữ lại, đổi công dụng."
+      },
+      {
+        "id": "itp5",
+        "type": "choice",
+        "text": "Bản đồ 1990 và hiện nay. Câu nào đúng thì?",
+        "options": [
+          "The park has been replaced by a car park.",
+          "The park will be replaced by a car park.",
+          "The park had replaced a car park.",
+          "The park is replacing by a car park."
+        ],
+        "correct": 0,
+        "explain": "Thay đổi từ quá khứ đến nay: hiện tại hoàn thành bị động."
+      },
+      {
+        "id": "itp6",
+        "type": "choice",
+        "text": "Sân bay nằm ngoài thành phố, phía nam. Câu nào đúng?",
+        "options": [
+          "The airport lies on the south the city.",
+          "The airport lies to the south of the city.",
+          "The airport lies in the south of the city.",
+          "The airport lies south in the city."
+        ],
+        "correct": 1,
+        "explain": "to the south of = ở ngoài, về phía nam."
+      },
+      {
+        "id": "itp7",
+        "type": "choice",
+        "text": "Quy trình tự nhiên: \"The young fish ___ to the sea after a year.\"",
+        "options": [
+          "swim",
+          "are swum",
+          "are swimming by",
+          "is swimming"
+        ],
+        "correct": 0,
+        "explain": "Tự nhiên và chủ ngữ tự làm: chủ động, hiện tại đơn."
+      },
+      {
+        "id": "itp8",
+        "type": "gap",
+        "text": "Điền phân từ hai: The bottles are ___ (fill) by a machine.",
+        "answers": [
+          "filled"
+        ],
+        "explain": "are + phân từ hai."
+      },
+      {
+        "id": "itp9",
+        "type": "gap",
+        "text": "Điền một từ (ngay khi, sau khi; 4 chữ cái, bắt đầu bằng O): ___ the paper has dried, it is cut into sheets.",
+        "answers": [
+          "Once"
+        ],
+        "explain": "Once + hiện tại hoàn thành để nối hai bước."
+      },
+      {
+        "id": "itp10",
+        "type": "gap",
+        "text": "Điền giới từ: The houses were replaced ___ a shopping centre.",
+        "answers": [
+          "by",
+          "with"
+        ],
+        "explain": "be replaced by/with."
+      },
+      {
+        "id": "itp11",
+        "type": "gap",
+        "text": "Bản quy hoạch, dùng will: A new school ___ (build) here next year.",
+        "answers": [
+          "will be built"
+        ],
+        "explain": "Tương lai bị động: will be + phân từ hai."
+      },
+      {
+        "id": "itp12",
+        "type": "gap",
+        "text": "Điền giới từ: The factory was converted ___ apartments.",
+        "answers": [
+          "into",
+          "to"
+        ],
+        "explain": "convert into/to = chuyển thành."
+      }
+    ]
+  },
+  {
+    "id": "ielts-task2-types",
+    "title": "Writing Task 2: nhận dạng đề và lập dàn ý",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Năm kiểu đề Task 2 hay gặp, mỗi kiểu phải trả lời gì và cách lập dàn ý trong năm phút để không lạc đề.",
+    "rules": [
+      {
+        "title": "Yêu cầu chung",
+        "text": "Ít nhất 250 từ, khoảng 40 phút, nặng điểm gấp đôi Task 1. Chia 5 phút dàn ý, 30 phút viết, 5 phút soát lỗi. Bốn đoạn: mở, hai đoạn thân, kết.",
+        "examples": [
+          "Write at least 250 words.",
+          "Give reasons for your answer and include any relevant examples."
+        ]
+      },
+      {
+        "title": "Đề ý kiến (opinion)",
+        "text": "To what extent do you agree or disagree? Nêu rõ mức đồng ý ngay mở bài và giữ nguyên đến kết bài. Có thể đồng ý một phần, nhưng phải nói rõ phần nào.",
+        "examples": [
+          "I completely agree that public transport should be free.",
+          "While I accept that fees limit demand, I believe the benefits are greater."
+        ]
+      },
+      {
+        "title": "Đề bàn hai phía (discussion)",
+        "text": "Discuss both views and give your own opinion. Có ba việc: phía thứ nhất, phía thứ hai, ý của bạn. Thiếu một việc là mất điểm Task Response.",
+        "examples": [
+          "Some people argue that exams are fair.",
+          "Others feel that coursework shows real ability.",
+          "In my view, a mixture of both works best."
+        ]
+      },
+      {
+        "title": "Đề lợi và hại",
+        "text": "Chỉ hỏi advantages and disadvantages thì tả cả hai. Hỏi Do the advantages outweigh the disadvantages? thì phải kết luận bên nào nặng hơn và vì sao.",
+        "examples": [
+          "The main advantage is flexibility.",
+          "I believe these drawbacks are outweighed by the gains."
+        ]
+      },
+      {
+        "title": "Đề nguyên nhân và giải pháp",
+        "text": "Mỗi đoạn một phần. Giải pháp phải nhắm đúng nguyên nhân vừa nêu, kèm người thực hiện.",
+        "examples": [
+          "The main cause is the lack of affordable housing.",
+          "Governments could tackle this by building more homes."
+        ]
+      },
+      {
+        "title": "Đề hai câu hỏi trực tiếp",
+        "text": "Hai dấu hỏi là hai câu phải trả lời. Mỗi đoạn thân trả lời một câu. Hãy chép cả hai câu vào dàn ý để không quên.",
+        "examples": [
+          "Why do people move to cities? Is this a positive development?",
+          "Body 1 answers why; Body 2 judges whether it is positive."
+        ]
+      },
+      {
+        "title": "Đọc kỹ giới hạn của đề",
+        "text": "Gạch chân chủ đề, phạm vi (young people, in cities, only) và việc phải làm. Viết về công nghệ nói chung khi đề hỏi điện thoại trong lớp học là lạc đề.",
+        "examples": [
+          "Topic: mobile phones. Limit: in classrooms. Task: agree or disagree.",
+          "Some people say the ONLY way to improve health is exercise."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "iwt1",
+        "type": "choice",
+        "text": "\"Some think museums should be free. Others disagree. Discuss both views and give your own opinion.\" Phải viết mấy phần nội dung?",
+        "options": [
+          "chỉ hai quan điểm",
+          "nguyên nhân và giải pháp",
+          "chỉ ý kiến của bạn",
+          "hai quan điểm và ý kiến của bạn"
+        ],
+        "correct": 3,
+        "explain": "Đề nêu rõ cả ba việc."
+      },
+      {
+        "id": "iwt2",
+        "type": "choice",
+        "text": "\"Do the advantages outweigh the disadvantages?\" cần gì?",
+        "options": [
+          "chỉ liệt kê lợi ích",
+          "kể một câu chuyện",
+          "kết luận bên nào nặng hơn",
+          "nêu giải pháp"
+        ],
+        "correct": 2,
+        "explain": "outweigh = nặng hơn, phải phán xét."
+      },
+      {
+        "id": "iwt3",
+        "type": "choice",
+        "text": "Đề: \"Why is this happening? What can be done about it?\" Dàn ý nào hợp?",
+        "options": [
+          "thân 1 lợi ích, thân 2 tác hại",
+          "thân 1 lịch sử, thân 2 tương lai",
+          "thân 1 nguyên nhân, thân 2 giải pháp",
+          "thân 1 đồng ý, thân 2 không đồng ý"
+        ],
+        "correct": 2,
+        "explain": "Hai câu hỏi: vì sao và làm gì."
+      },
+      {
+        "id": "iwt4",
+        "type": "choice",
+        "text": "Nguyên nhân: \"Junk food is cheaper than fresh food.\" Giải pháp nào khớp nhất?",
+        "options": [
+          "Lower the price of fruit and vegetables.",
+          "Build more swimming pools.",
+          "Make school days shorter.",
+          "Ban cars near schools."
+        ],
+        "correct": 0,
+        "explain": "Giải pháp phải nhắm vào giá."
+      },
+      {
+        "id": "iwt5",
+        "type": "choice",
+        "text": "Đề hỏi về \"university students\", đoạn văn bàn về trẻ mẫu giáo. Lỗi gì?",
+        "options": [
+          "quá trang trọng",
+          "sai ngữ pháp",
+          "thiếu từ nối",
+          "lạc phạm vi đề"
+        ],
+        "correct": 3,
+        "explain": "Ví dụ và ý phải nằm trong phạm vi đề."
+      },
+      {
+        "id": "iwt6",
+        "type": "choice",
+        "text": "Câu nào thể hiện đồng ý một phần rõ ràng?",
+        "options": [
+          "I agree and I disagree.",
+          "I agree for primary schools, but not for universities.",
+          "This is a difficult question.",
+          "There are many opinions about this."
+        ],
+        "correct": 1,
+        "explain": "Nói rõ đồng ý phần nào, không đồng ý phần nào."
+      },
+      {
+        "id": "iwt7",
+        "type": "choice",
+        "text": "Với đề có chữ \"the only way\", cách phản biện tự nhiên nhất là:",
+        "options": [
+          "Exercise helps, but diet matters just as much.",
+          "I do exercise every day.",
+          "Exercise was invented long ago.",
+          "Exercise is popular in my country."
+        ],
+        "correct": 0,
+        "explain": "Chỉ ra còn cách khác cũng quan trọng."
+      },
+      {
+        "id": "iwt8",
+        "type": "gap",
+        "text": "Số từ tối thiểu của Task 2 (viết bằng số): ___",
+        "answers": [
+          "250"
+        ],
+        "explain": "Task 1 là 150, Task 2 là 250."
+      },
+      {
+        "id": "iwt9",
+        "type": "gap",
+        "text": "Điền một từ: To what ___ do you agree or disagree?",
+        "answers": [
+          "extent"
+        ],
+        "explain": "Cụm cố định trong đề ý kiến."
+      },
+      {
+        "id": "iwt10",
+        "type": "gap",
+        "text": "Điền một từ: Discuss both ___ and give your own opinion. (quan điểm, số nhiều, bắt đầu bằng v)",
+        "answers": [
+          "views"
+        ],
+        "explain": "both + danh từ số nhiều."
+      },
+      {
+        "id": "iwt11",
+        "type": "gap",
+        "text": "Điền giới từ: One solution ___ this problem is better public transport.",
+        "answers": [
+          "to"
+        ],
+        "explain": "a solution to a problem."
+      },
+      {
+        "id": "iwt12",
+        "type": "gap",
+        "text": "Điền một từ (dạng nguyên mẫu, nghĩa \"nặng hơn, lớn hơn\"): Do the benefits ___ the drawbacks?",
+        "answers": [
+          "outweigh"
+        ],
+        "explain": "outweigh = vượt trội hơn."
+      }
+    ]
+  },
+  {
+    "id": "ielts-task2-intro-conclusion",
+    "title": "Writing Task 2: mở bài và kết bài",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Mở bài hai câu, kết bài một hai câu: viết lại đề, nêu lập trường và chốt lại mà không thêm ý mới.",
+    "rules": [
+      {
+        "title": "Mở bài hai câu là đủ",
+        "text": "Câu 1 viết lại đề bằng lời khác. Câu 2 trả lời đề (thesis). Khoảng 40–60 từ. Bỏ câu chung chung kiểu \"từ xưa đến nay\".",
+        "examples": [
+          "It is often argued that children should learn to cook at school.",
+          "I agree, because it improves health and builds independence."
+        ]
+      },
+      {
+        "title": "Viết lại đề",
+        "text": "Đổi từ loại, đổi chủ động sang bị động, đổi trật tự. Giữ nguyên thuật ngữ khó thay; ép từ đồng nghĩa sai nghĩa còn hại hơn lặp lại.",
+        "examples": [
+          "Prompt: Governments should spend more on public transport.",
+          "Paraphrase: It is suggested that more public money should go into buses and trains.",
+          "Keep \"climate change\"; do not write \"weather transformation\"."
+        ]
+      },
+      {
+        "title": "Thesis rõ ràng",
+        "text": "Người chấm phải biết ngay bạn nghĩ gì. Nêu lập trường và hai lý do sẽ thành hai đoạn thân.",
+        "examples": [
+          "This essay argues that the benefits clearly outweigh the risks.",
+          "I disagree, since the policy would be costly and unfair.",
+          "Weak: I will discuss this topic in this essay."
+        ]
+      },
+      {
+        "title": "Mở bài theo kiểu đề",
+        "text": "Discussion: nhắc hai phía rồi nêu ý mình. Cause–solution: nêu nguyên nhân chính và hướng xử lý. Hai câu hỏi: trả lời ngắn cả hai.",
+        "examples": [
+          "While some favour exams, I side with those who prefer coursework.",
+          "This is mainly due to rising rents, and the best response is to build more homes."
+        ]
+      },
+      {
+        "title": "Kết bài",
+        "text": "Nhắc lại lập trường bằng lời khác, tóm hai ý chính. Không thêm ý mới, ví dụ mới hay số liệu mới. Hết giờ vẫn phải có một câu kết.",
+        "examples": [
+          "In conclusion, although the plan is expensive, its long-term gains justify the cost.",
+          "To conclude, both parents and schools share this responsibility."
+        ]
+      },
+      {
+        "title": "Câu học thuộc bị mất tác dụng",
+        "text": "Mở bài dài dòng, học thuộc không được tính điểm từ vựng. Viết thẳng vào đề.",
+        "examples": [
+          "Avoid: In this day and age, it is a hotly debated issue.",
+          "Better: Many cities now charge drivers to enter the centre."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "iwi1",
+        "type": "choice",
+        "text": "Đề: \"Children should start school later.\" Cách viết lại nào giữ đúng nghĩa?",
+        "options": [
+          "It is argued that school should finish later in the day.",
+          "It is argued that older children dislike school.",
+          "It is argued that children should spend more years at school.",
+          "It is argued that children ought to begin school at an older age."
+        ],
+        "correct": 3,
+        "explain": "start later = bắt đầu ở tuổi lớn hơn."
+      },
+      {
+        "id": "iwi2",
+        "type": "choice",
+        "text": "Câu thesis tốt nhất cho đề ý kiến:",
+        "options": [
+          "Bans are a topic in many countries.",
+          "This essay will discuss the topic.",
+          "I disagree, as such a ban would be costly and hard to enforce.",
+          "There are two sides to every story."
+        ],
+        "correct": 2,
+        "explain": "Có lập trường và hai lý do."
+      },
+      {
+        "id": "iwi3",
+        "type": "choice",
+        "text": "Câu nào KHÔNG nên nằm trong kết bài?",
+        "options": [
+          "To sum up, its gains outweigh its costs.",
+          "Another benefit is that it creates jobs.",
+          "Overall, parents should lead by example.",
+          "In conclusion, I believe the scheme is worthwhile."
+        ],
+        "correct": 1,
+        "explain": "Another benefit là ý mới, phải nằm ở thân bài."
+      },
+      {
+        "id": "iwi4",
+        "type": "choice",
+        "text": "Cụm nào nên giữ nguyên thay vì cố tìm từ đồng nghĩa?",
+        "options": [
+          "very important",
+          "climate change",
+          "many people",
+          "I think"
+        ],
+        "correct": 1,
+        "explain": "Thuật ngữ cố định, đổi dễ sai nghĩa."
+      },
+      {
+        "id": "iwi5",
+        "type": "choice",
+        "text": "Kết bài nào khớp với mở bài \"I completely agree that zoos should close\"?",
+        "options": [
+          "In conclusion, zoos should get more money.",
+          "In conclusion, it depends on each person.",
+          "In conclusion, zoos should no longer exist.",
+          "In conclusion, zoos have good and bad sides."
+        ],
+        "correct": 2,
+        "explain": "Lập trường phải nhất quán."
+      },
+      {
+        "id": "iwi6",
+        "type": "choice",
+        "text": "Đề discussion. Mở bài nào đầy đủ?",
+        "options": [
+          "Some prefer living alone while others value sharing; I believe sharing is better for young adults.",
+          "Living alone is a modern trend.",
+          "Some people live alone and some do not.",
+          "I live with my family."
+        ],
+        "correct": 0,
+        "explain": "Nhắc cả hai phía và nêu ý kiến."
+      },
+      {
+        "id": "iwi7",
+        "type": "choice",
+        "text": "Còn một phút mà chưa có kết bài. Nên làm gì?",
+        "options": [
+          "sửa lại mở bài cho hay",
+          "bắt đầu đoạn thân thứ ba",
+          "viết thêm một ví dụ vào thân bài",
+          "viết một câu chốt lập trường"
+        ],
+        "correct": 3,
+        "explain": "Thiếu kết bài là thiếu một phần cấu trúc."
+      },
+      {
+        "id": "iwi8",
+        "type": "gap",
+        "text": "Điền một từ: In ___, I believe the advantages are greater. (bắt đầu bằng c)",
+        "answers": [
+          "conclusion"
+        ],
+        "explain": "In conclusion mở kết bài."
+      },
+      {
+        "id": "iwi9",
+        "type": "gap",
+        "text": "Viết bị động: People often argue that… = It ___ (argue) that homework is useful. (hiện tại đơn, không thêm trạng từ)",
+        "answers": [
+          "is argued"
+        ],
+        "explain": "It is argued that…"
+      },
+      {
+        "id": "iwi10",
+        "type": "gap",
+        "text": "Điền một từ: I agree ___ this view for two reasons.",
+        "answers": [
+          "with"
+        ],
+        "explain": "agree with + ý kiến."
+      },
+      {
+        "id": "iwi11",
+        "type": "gap",
+        "text": "Điền danh từ của \"grow\": Prompt: Cities are growing fast. = The rapid ___ of cities is a concern.",
+        "answers": [
+          "growth"
+        ],
+        "explain": "Đổi từ loại là cách viết lại đề an toàn."
+      },
+      {
+        "id": "iwi12",
+        "type": "gap",
+        "text": "Điền giới từ: This trend is mainly due ___ rising rents.",
+        "answers": [
+          "to"
+        ],
+        "explain": "due to + danh từ."
+      }
+    ]
+  },
+  {
+    "id": "ielts-task2-body",
+    "title": "Writing Task 2: viết đoạn thân bài",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Một đoạn một ý, triển khai đến nơi: câu chủ đề, giải thích, ví dụ, nối lại với đề.",
+    "rules": [
+      {
+        "title": "Khuôn một đoạn",
+        "text": "Câu chủ đề nêu ý, 1–2 câu giải thích vì sao, một ví dụ cụ thể, một câu hệ quả nối về đề. Khoảng 90–110 từ.",
+        "examples": [
+          "Topic: Working from home saves employees a great deal of time.",
+          "Explain: This is because they no longer travel at rush hour.",
+          "Example: For instance, a clerk in Hanoi may gain two hours a day.",
+          "Link: As a result, they have more time for family and rest."
+        ]
+      },
+      {
+        "title": "Một ý sâu hơn ba ý nông",
+        "text": "Liệt kê firstly, secondly, thirdly trong một đoạn mà không giải thích thì điểm Task Response thấp. Tự hỏi \"vì sao?\" và \"rồi sao nữa?\" hai lần.",
+        "examples": [
+          "Idea: Parks are useful.",
+          "Why? They give people a free place to exercise.",
+          "So what? Fewer people suffer from heart disease."
+        ]
+      },
+      {
+        "title": "Câu chủ đề phải trả lời đề",
+        "text": "Câu chủ đề nêu lập luận, không chỉ nêu sự thật. Đọc riêng hai câu chủ đề, người đọc phải đoán được lập trường của bạn.",
+        "examples": [
+          "Fact only: Many people own a car.",
+          "Argument: Cars should be restricted because they make cities dangerous."
+        ]
+      },
+      {
+        "title": "Ví dụ không cần số liệu thật",
+        "text": "Không bịa nghiên cứu hay phần trăm nghe giả. Ví dụ tiêu biểu, cụ thể là đủ. Tránh kể chuyện cá nhân dài.",
+        "examples": [
+          "For example, in many coastal towns, hotels hire staff only in summer.",
+          "Weak: According to research, 97.3% of people agree."
+        ]
+      },
+      {
+        "title": "Thừa nhận rồi phản biện",
+        "text": "Nhắc ý đối phương rồi đáp lại cho thấy lập luận chín chắn. Dùng Admittedly, It is true that… However.",
+        "examples": [
+          "Admittedly, online courses are cheaper. However, many students never finish them.",
+          "Although critics worry about cost, prevention is cheaper than treatment."
+        ]
+      },
+      {
+        "title": "Dùng lời vừa phải",
+        "text": "Khẳng định tuyệt đối dễ bị bác. Dùng can, may, tend to, in many cases khi nói chung.",
+        "examples": [
+          "Too strong: Video games make children violent.",
+          "Better: Violent games may affect some children's behaviour.",
+          "People who eat well tend to live longer."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "iwb1",
+        "type": "choice",
+        "text": "Câu nào là câu chủ đề tốt cho đoạn phản đối bài tập về nhà?",
+        "options": [
+          "Firstly, homework.",
+          "Homework is given in many countries.",
+          "Homework often harms children by cutting into their sleep.",
+          "My brother has homework every night."
+        ],
+        "correct": 2,
+        "explain": "Có lập luận rõ, trả lời đề."
+      },
+      {
+        "id": "iwb2",
+        "type": "choice",
+        "text": "Câu nào giải thích cho \"Libraries help poorer families\"?",
+        "options": [
+          "Many writers love libraries.",
+          "Some libraries close on Sundays.",
+          "Libraries are often old buildings.",
+          "They offer books and internet access at no cost."
+        ],
+        "correct": 3,
+        "explain": "Giải thích vì sao có ích cho người nghèo: miễn phí."
+      },
+      {
+        "id": "iwb3",
+        "type": "choice",
+        "text": "Câu nào dùng lời vừa phải nhất?",
+        "options": [
+          "Social media makes all teenagers lonely.",
+          "Social media can make some teenagers feel lonely.",
+          "Everybody knows social media is evil.",
+          "Social media always destroys friendships."
+        ],
+        "correct": 1,
+        "explain": "can và some giới hạn phạm vi."
+      },
+      {
+        "id": "iwb4",
+        "type": "choice",
+        "text": "Vì sao nên tránh viết \"According to a study, 98.6% of people…\" nếu tự bịa?",
+        "options": [
+          "nghe giả và không làm lập luận mạnh hơn",
+          "vì IELTS cấm số trong Task 2",
+          "vì số làm bài quá ngắn",
+          "vì phải dùng biểu đồ"
+        ],
+        "correct": 0,
+        "explain": "Số được phép, nhưng số bịa không thuyết phục."
+      },
+      {
+        "id": "iwb5",
+        "type": "choice",
+        "text": "Sắp xếp đúng thứ tự trong đoạn:",
+        "options": [
+          "topic sentence, explanation, example, link",
+          "example, link, topic sentence, explanation",
+          "link, example, explanation, topic sentence",
+          "explanation, link, example, topic sentence"
+        ],
+        "correct": 0,
+        "explain": "Đi từ ý chính đến giải thích, ví dụ và kết nối."
+      },
+      {
+        "id": "iwb6",
+        "type": "choice",
+        "text": "\"___, electric cars are expensive. However, prices are falling every year.\"",
+        "options": [
+          "Therefore",
+          "For instance",
+          "As a result",
+          "Admittedly"
+        ],
+        "correct": 3,
+        "explain": "Admittedly thừa nhận một điểm trước khi phản biện."
+      },
+      {
+        "id": "iwb7",
+        "type": "choice",
+        "text": "Một đoạn có bốn ý, mỗi ý một câu. Sửa thế nào?",
+        "options": [
+          "bỏ câu chủ đề",
+          "thêm ý thứ năm",
+          "giữ một hai ý và giải thích kỹ",
+          "tách thành bốn đoạn một câu"
+        ],
+        "correct": 2,
+        "explain": "Điểm nằm ở việc triển khai, không phải số lượng ý."
+      },
+      {
+        "id": "iwb8",
+        "type": "gap",
+        "text": "Điền một từ: For ___, many cafés now refuse plastic cups. (bắt đầu bằng i)",
+        "answers": [
+          "instance"
+        ],
+        "explain": "For instance = ví dụ."
+      },
+      {
+        "id": "iwb9",
+        "type": "gap",
+        "text": "Điền một từ: People who exercise ___ to sleep better. (có xu hướng; bắt đầu bằng t)",
+        "answers": [
+          "tend"
+        ],
+        "explain": "tend to + động từ: nói chung mà không tuyệt đối."
+      },
+      {
+        "id": "iwb10",
+        "type": "gap",
+        "text": "Điền một từ: As a ___, traffic has fallen. (kết quả là)",
+        "answers": [
+          "result"
+        ],
+        "explain": "As a result nêu hệ quả."
+      },
+      {
+        "id": "iwb11",
+        "type": "gap",
+        "text": "Điền một từ: This is ___ buses are slow and crowded. (bởi vì)",
+        "answers": [
+          "because"
+        ],
+        "explain": "This is because + mệnh đề giải thích."
+      },
+      {
+        "id": "iwb12",
+        "type": "gap",
+        "text": "Điền giới từ: This policy would have a positive effect ___ public health.",
+        "answers": [
+          "on"
+        ],
+        "explain": "an effect on something."
+      }
+    ]
+  },
+  {
+    "id": "ielts-speaking-part1",
+    "title": "Speaking Part 1: trả lời câu hỏi quen thuộc",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Trả lời hai đến bốn câu, tự nhiên, đúng thì: trả lời thẳng, thêm lý do và một chi tiết.",
+    "rules": [
+      {
+        "title": "Phần 1 diễn ra thế nào",
+        "text": "4–5 phút, hỏi về bản thân: nhà cửa, công việc, học hành, sở thích và vài chủ đề quen. Câu hỏi ngắn và đổi nhanh. Giám khảo ngắt lời là bình thường.",
+        "examples": [
+          "Do you work or are you a student?",
+          "Let's talk about music.",
+          "How often do you cook?"
+        ]
+      },
+      {
+        "title": "Khuôn trả lời: thẳng, lý do, chi tiết",
+        "text": "Câu đầu trả lời đúng câu hỏi, câu sau nêu lý do, câu cuối thêm ví dụ hoặc đối chiếu. Hai đến bốn câu là vừa.",
+        "examples": [
+          "Yes, I do, mainly because it helps me relax.",
+          "I usually listen on the bus.",
+          "I'm not a big fan, to be honest."
+        ]
+      },
+      {
+        "title": "Bám đúng thì của câu hỏi",
+        "text": "Nghe trợ động từ: do (thói quen), did (quá khứ), have you ever (trải nghiệm), would (giả định), will/going to (tương lai). Trả lời cùng thì.",
+        "examples": [
+          "Did you enjoy science at school? Yes, I loved it.",
+          "Have you ever been abroad? Yes, I went to Laos in 2022.",
+          "Would you like to live by the sea? I'd love to."
+        ]
+      },
+      {
+        "title": "Diễn đạt ở mức 6.5+",
+        "text": "Dùng cụm tự nhiên thay cho I like và very. Một hai cụm đúng chỗ tốt hơn nhiều thành ngữ gượng.",
+        "examples": [
+          "I'm really into photography.",
+          "I can't stand crowded places.",
+          "It depends on my mood.",
+          "I used to play football, but I don't have the time now."
+        ]
+      },
+      {
+        "title": "Câu giờ tự nhiên và hỏi lại",
+        "text": "Được phép xin nhắc lại. Dùng cụm mở đầu ngắn để nghĩ, không im lặng lâu.",
+        "examples": [
+          "Sorry, could you say that again?",
+          "Let me think.",
+          "I've never really thought about that."
+        ]
+      },
+      {
+        "title": "Bốn tiêu chí chấm",
+        "text": "Trôi chảy và mạch lạc, từ vựng, ngữ pháp, phát âm; mỗi tiêu chí một phần tư. Giọng Việt không sao, miễn rõ âm cuối và trọng âm. Học thuộc câu trả lời dễ lộ và bị hạ điểm.",
+        "examples": [
+          "Pronounce final sounds: worked, books, changed.",
+          "Stress the key word: I REALLY enjoyed it."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "isp1",
+        "type": "choice",
+        "text": "\"Do you like cooking?\" Câu trả lời nào tốt nhất?",
+        "options": [
+          "Yes, I like cooking because I like cooking.",
+          "Yes, quite a lot, because it helps me unwind after work.",
+          "Yes.",
+          "Cooking was invented thousands of years ago."
+        ],
+        "correct": 1,
+        "explain": "Trả lời thẳng, có lý do, tự nhiên."
+      },
+      {
+        "id": "isp2",
+        "type": "choice",
+        "text": "\"Did you have a favourite teacher at school?\" Chọn câu đúng thì.",
+        "options": [
+          "Yes, I will like my history teacher.",
+          "Yes, I really liked my history teacher.",
+          "Yes, I have liked history teacher.",
+          "Yes, I really like my history teacher now."
+        ],
+        "correct": 1,
+        "explain": "Hỏi did: trả lời bằng quá khứ đơn."
+      },
+      {
+        "id": "isp3",
+        "type": "choice",
+        "text": "Bạn không nghe rõ câu hỏi. Nói gì?",
+        "options": [
+          "What?",
+          "Next question.",
+          "Sorry, could you repeat that, please?",
+          "I don't know English."
+        ],
+        "correct": 2,
+        "explain": "Xin nhắc lại lịch sự, không bị trừ điểm."
+      },
+      {
+        "id": "isp4",
+        "type": "choice",
+        "text": "\"Have you ever tried skiing?\"",
+        "options": [
+          "Yes, I have tried it yesterday.",
+          "No, I didn't never.",
+          "No, I don't.",
+          "No, never, but I'd love to give it a go."
+        ],
+        "correct": 3,
+        "explain": "Hỏi have you ever; yesterday không đi với hiện tại hoàn thành."
+      },
+      {
+        "id": "isp5",
+        "type": "choice",
+        "text": "Cụm nào nghĩa là \"rất thích\"?",
+        "options": [
+          "I'm really into it.",
+          "I can't stand it.",
+          "I'm fed up with it.",
+          "I could do without it."
+        ],
+        "correct": 0,
+        "explain": "be into something = mê, thích."
+      },
+      {
+        "id": "isp6",
+        "type": "choice",
+        "text": "\"Would you like to live in another country?\"",
+        "options": [
+          "I like another country.",
+          "I'm living in Vietnam since 2000.",
+          "I'd probably try it for a year or two.",
+          "I lived there last year."
+        ],
+        "correct": 2,
+        "explain": "would hỏi giả định: trả lời I'd…"
+      },
+      {
+        "id": "isp7",
+        "type": "choice",
+        "text": "Câu trả lời Part 1 nên dài chừng nào?",
+        "options": [
+          "hai đến bốn câu",
+          "khoảng hai phút",
+          "một từ",
+          "càng dài càng tốt"
+        ],
+        "correct": 0,
+        "explain": "Một từ thì thiếu, hai phút là của Part 2."
+      },
+      {
+        "id": "isp8",
+        "type": "gap",
+        "text": "Điền một từ: I ___ to play chess, but I gave it up. (thói quen cũ)",
+        "answers": [
+          "used"
+        ],
+        "explain": "used to + động từ nguyên mẫu."
+      },
+      {
+        "id": "isp9",
+        "type": "gap",
+        "text": "Điền giới từ: It depends ___ the weather.",
+        "answers": [
+          "on",
+          "upon"
+        ],
+        "explain": "depend on/upon."
+      },
+      {
+        "id": "isp10",
+        "type": "gap",
+        "text": "Điền một từ: I can't ___ noisy restaurants. (rất ghét; bắt đầu bằng s)",
+        "answers": [
+          "stand"
+        ],
+        "explain": "can't stand = không chịu nổi."
+      },
+      {
+        "id": "isp11",
+        "type": "gap",
+        "text": "Chia động từ: I enjoy ___ (read) before bed.",
+        "answers": [
+          "reading"
+        ],
+        "explain": "enjoy + V-ing."
+      },
+      {
+        "id": "isp12",
+        "type": "gap",
+        "text": "Điền giới từ: I'm really ___ jazz at the moment. (mê, 4 chữ cái)",
+        "answers": [
+          "into"
+        ],
+        "explain": "be into = mê."
+      }
+    ]
+  },
+  {
+    "id": "ielts-speaking-part2",
+    "title": "Speaking Part 2: nói hai phút theo thẻ",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Dùng một phút chuẩn bị để ghi từ khóa, kể theo khung có mở, thân, cảm nghĩ và không hết ý giữa chừng.",
+    "rules": [
+      {
+        "title": "Luật chơi",
+        "text": "Nhận thẻ có chủ đề và vài gạch đầu dòng, chuẩn bị 1 phút, nói 1–2 phút. Cứ nói đến khi giám khảo dừng. Sau đó có thể có một hai câu hỏi ngắn.",
+        "examples": [
+          "Describe a place you like to visit.",
+          "You should say where it is and why you like it."
+        ]
+      },
+      {
+        "title": "Ghi từ khóa, không ghi câu",
+        "text": "Một phút chỉ đủ viết khoảng 10–15 từ. Mỗi gạch đầu dòng hai ba từ khóa, cộng một từ vựng hay. Nghĩ xem chuyện dùng thì gì.",
+        "examples": [
+          "Notes: lake, 2 hrs bus / Dad, fishing / quiet, reset",
+          "Say: My dad used to take me fishing there."
+        ]
+      },
+      {
+        "title": "Khung nói hai phút",
+        "text": "Mở (giới thiệu) 15 giây, bối cảnh 30 giây, chi tiết chính 45 giây, cảm nghĩ và vì sao 30 giây. Gạch cuối (explain why) là chỗ nói được nhiều nhất.",
+        "examples": [
+          "I'd like to talk about a lake near my hometown.",
+          "I first went there when I was about ten.",
+          "What I love most about it is the silence."
+        ]
+      },
+      {
+        "title": "Chuyển ý khi kể",
+        "text": "Dùng cụm nối nói, không dùng từ nối của văn viết như furthermore.",
+        "examples": [
+          "As for the people I went with, they were old school friends.",
+          "The thing is, I nearly missed the bus.",
+          "Looking back, it was the best day of that year."
+        ]
+      },
+      {
+        "title": "Khi sắp hết ý",
+        "text": "Mở rộng bằng quá khứ so với hiện tại, một chi tiết giác quan, một tình huống, hoặc dự định tương lai.",
+        "examples": [
+          "It used to be empty, but now it's full of cafés.",
+          "I can still remember the smell of the pine trees.",
+          "If I get the chance, I'll go back next summer."
+        ]
+      },
+      {
+        "title": "Đề lạ: chọn chuyện thật gần nhất",
+        "text": "Không có trải nghiệm đúng y thẻ thì chọn chuyện gần nhất hoặc thêm thắt. Giám khảo chấm tiếng Anh, không kiểm sự thật. Chuẩn bị vài câu chuyện dùng được cho nhiều thẻ.",
+        "examples": [
+          "One trip can fit: a place, a person, a challenge, a happy memory.",
+          "To be honest, I don't have a hero, but I really admire my aunt."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ist1",
+        "type": "choice",
+        "text": "Trong một phút chuẩn bị nên làm gì?",
+        "options": [
+          "hỏi giám khảo đổi thẻ",
+          "ghi từ khóa cho từng gạch đầu dòng",
+          "viết nguyên đoạn văn",
+          "ngồi nhẩm câu đầu tiên"
+        ],
+        "correct": 1,
+        "explain": "Một phút không đủ viết câu; từ khóa giúp nói mạch lạc."
+      },
+      {
+        "id": "ist2",
+        "type": "choice",
+        "text": "Câu mở nào tự nhiên?",
+        "options": [
+          "Trip. Last year. Good.",
+          "Hello everyone, today I present.",
+          "The topic of my speech is as follows.",
+          "I'd like to tell you about a trip I took last year."
+        ],
+        "correct": 3,
+        "explain": "Tự nhiên và vào thẳng chủ đề."
+      },
+      {
+        "id": "ist3",
+        "type": "choice",
+        "text": "Thẻ: \"Describe a time you helped someone.\" Thì chính?",
+        "options": [
+          "tương lai hoàn thành",
+          "quá khứ đơn",
+          "tương lai đơn",
+          "hiện tại đơn"
+        ],
+        "correct": 1,
+        "explain": "a time là một chuyện đã xảy ra."
+      },
+      {
+        "id": "ist4",
+        "type": "choice",
+        "text": "Cụm nào hợp để chuyển ý khi nói?",
+        "options": [
+          "As for the food, it was amazing.",
+          "The aforementioned food was good.",
+          "In conclusion to the food.",
+          "Furthermore, notwithstanding the food."
+        ],
+        "correct": 0,
+        "explain": "As for… tự nhiên trong văn nói."
+      },
+      {
+        "id": "ist5",
+        "type": "choice",
+        "text": "Nói được 50 giây thì hết ý. Cách nào hay nhất?",
+        "options": [
+          "nói \"That's all\" và im lặng",
+          "hỏi giám khảo nghĩ gì",
+          "lặp lại câu đầu",
+          "so sánh ngày ấy với bây giờ"
+        ],
+        "correct": 3,
+        "explain": "So sánh quá khứ và hiện tại kéo dài bài và dùng thêm cấu trúc."
+      },
+      {
+        "id": "ist6",
+        "type": "choice",
+        "text": "Giám khảo cắt lời khi bạn đang nói ở phút thứ hai. Nghĩa là gì?",
+        "options": [
+          "phải nói lại từ đầu",
+          "bài bị hủy",
+          "hết giờ, bình thường",
+          "bạn trả lời sai"
+        ],
+        "correct": 2,
+        "explain": "Part 2 tối đa hai phút, giám khảo phải dừng bạn."
+      },
+      {
+        "id": "ist7",
+        "type": "choice",
+        "text": "Câu nào diễn tả cảm nghĩ khi nhìn lại?",
+        "options": [
+          "It is ten kilometres away.",
+          "I go there at nine.",
+          "The bus was blue.",
+          "Looking back, I'm glad I said yes."
+        ],
+        "correct": 3,
+        "explain": "Looking back = nhìn lại."
+      },
+      {
+        "id": "ist8",
+        "type": "gap",
+        "text": "Điền một từ: ___ I love most about the place is the view. (câu nhấn mạnh, bắt đầu bằng W)",
+        "answers": [
+          "What"
+        ],
+        "explain": "What I love most … is … để nhấn mạnh."
+      },
+      {
+        "id": "ist9",
+        "type": "gap",
+        "text": "Chia động từ: I ___ (meet) her when I was at university.",
+        "answers": [
+          "met"
+        ],
+        "explain": "Chuyện đã xong trong quá khứ."
+      },
+      {
+        "id": "ist10",
+        "type": "gap",
+        "text": "Điền một từ: I can still remember ___ (arrive) at the station that night. (nhớ việc đã làm)",
+        "answers": [
+          "arriving"
+        ],
+        "explain": "remember + V-ing: nhớ việc đã xảy ra."
+      },
+      {
+        "id": "ist11",
+        "type": "gap",
+        "text": "Chia quá khứ tiếp diễn: It ___ (rain) when we got to the top.",
+        "answers": [
+          "was raining"
+        ],
+        "explain": "Hành động đang diễn ra khi việc khác xen vào."
+      },
+      {
+        "id": "ist12",
+        "type": "gap",
+        "text": "Điền một từ: If I ___ the chance, I'll go back. (get)",
+        "answers": [
+          "get"
+        ],
+        "explain": "Điều kiện loại 1: if + hiện tại đơn."
+      }
+    ]
+  },
+  {
+    "id": "ielts-speaking-part3",
+    "title": "Speaking Part 3: thảo luận và nêu quan điểm",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Trả lời câu hỏi trừu tượng: nói về xã hội chứ không về bản thân, lập luận, so sánh và dự đoán.",
+    "rules": [
+      {
+        "title": "Part 3 khác Part 1 ở đâu",
+        "text": "4–5 phút, câu hỏi rộng nối với chủ đề Part 2. Nói về people, society, young people, không chỉ I và my family. Mỗi câu 4–6 câu.",
+        "examples": [
+          "Part 1: Do you like shopping?",
+          "Part 3: Why do some people buy things they don't need?"
+        ]
+      },
+      {
+        "title": "Khuôn trả lời",
+        "text": "Ý chính, lý do, ví dụ, rồi mặt khác hoặc kết luận. Giống đoạn thân Task 2 nhưng bằng giọng nói.",
+        "examples": [
+          "I'd say it mostly comes down to advertising.",
+          "People see new things on their phones all day.",
+          "Take trainers, for example.",
+          "That said, not everyone is affected in the same way."
+        ]
+      },
+      {
+        "title": "Nêu ý kiến với mức chắc chắn khác nhau",
+        "text": "Đổi cách nói thay cho I think. Chọn mức phù hợp.",
+        "examples": [
+          "I'm convinced that schools should teach this.",
+          "I'd say it depends on the job.",
+          "I suppose older people might disagree.",
+          "It's hard to say, but I doubt it."
+        ]
+      },
+      {
+        "title": "So sánh xưa và nay",
+        "text": "Dùng used to, compared to, far more/less, no longer, hiện tại hoàn thành.",
+        "examples": [
+          "People used to shop at markets, whereas now they order online.",
+          "Families are far smaller than they were fifty years ago.",
+          "Children no longer play outside as much."
+        ]
+      },
+      {
+        "title": "Dự đoán tương lai",
+        "text": "will + probably, be likely to, might well, và câu điều kiện để nêu hệ quả.",
+        "examples": [
+          "Cash is likely to disappear within twenty years.",
+          "We might well see fewer offices.",
+          "If prices keep rising, people will move out."
+        ]
+      },
+      {
+        "title": "Khi câu hỏi khó",
+        "text": "Câu giờ bằng một câu có nghĩa, diễn đạt lại câu hỏi, hoặc nhận là chưa rành rồi vẫn nêu ý.",
+        "examples": [
+          "That's an interesting question.",
+          "Do you mean in schools or at work?",
+          "I'm no expert, but I imagine cost is the main reason."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ish1",
+        "type": "choice",
+        "text": "\"Why do young people leave the countryside?\" Câu mở nào hợp Part 3?",
+        "options": [
+          "My cousin is young.",
+          "Yes, they do.",
+          "I'd say it's mainly because there are more jobs in cities.",
+          "I left my village in 2019."
+        ],
+        "correct": 2,
+        "explain": "Nói về xã hội và trả lời đúng câu hỏi why."
+      },
+      {
+        "id": "ish2",
+        "type": "choice",
+        "text": "Câu nào tỏ ý không chắc?",
+        "options": [
+          "It definitely helps.",
+          "I suppose it might help a little.",
+          "There's no doubt it helps.",
+          "I'm convinced it will help."
+        ],
+        "correct": 1,
+        "explain": "suppose và might đều giảm mức chắc chắn."
+      },
+      {
+        "id": "ish3",
+        "type": "choice",
+        "text": "\"Will people still read paper books in fifty years?\"",
+        "options": [
+          "They probably will, though far fewer people will buy them.",
+          "They would read if they were people.",
+          "They have read paper books.",
+          "They read paper books."
+        ],
+        "correct": 0,
+        "explain": "Hỏi tương lai: will probably."
+      },
+      {
+        "id": "ish4",
+        "type": "choice",
+        "text": "Cụm nào mở ý trái chiều trong văn nói?",
+        "options": [
+          "For example,",
+          "That said,",
+          "In other words,",
+          "That's why"
+        ],
+        "correct": 1,
+        "explain": "That said = tuy vậy."
+      },
+      {
+        "id": "ish5",
+        "type": "choice",
+        "text": "Câu nào so sánh xưa và nay đúng ngữ pháp?",
+        "options": [
+          "People are used to wrote letters before.",
+          "People use to write letters, now texting.",
+          "People used to writing letters but now text.",
+          "People used to write letters, whereas now they text."
+        ],
+        "correct": 3,
+        "explain": "used to + động từ nguyên mẫu cho thói quen đã hết."
+      },
+      {
+        "id": "ish6",
+        "type": "choice",
+        "text": "Không hiểu câu hỏi rộng, cách hỏi lại tốt nhất?",
+        "options": [
+          "Do you mean in general, or in my country?",
+          "Too difficult, skip.",
+          "No.",
+          "Why do you ask me?"
+        ],
+        "correct": 0,
+        "explain": "Hỏi làm rõ là kỹ năng giao tiếp tốt."
+      },
+      {
+        "id": "ish7",
+        "type": "choice",
+        "text": "\"It mostly comes down to money\" nghĩa là gì?",
+        "options": [
+          "Tiền rơi xuống.",
+          "Tiền đang giảm giá.",
+          "Tiền là nguyên nhân chính.",
+          "Tiền không quan trọng."
+        ],
+        "correct": 2,
+        "explain": "come down to = rốt cuộc là do."
+      },
+      {
+        "id": "ish8",
+        "type": "gap",
+        "text": "Điền một từ: Robots are ___ to replace some jobs. (có khả năng; bắt đầu bằng l)",
+        "answers": [
+          "likely"
+        ],
+        "explain": "be likely to + động từ."
+      },
+      {
+        "id": "ish9",
+        "type": "gap",
+        "text": "Điền một từ: Children no ___ play outside as much. (không còn nữa)",
+        "answers": [
+          "longer"
+        ],
+        "explain": "no longer đứng trước động từ chính."
+      },
+      {
+        "id": "ish10",
+        "type": "gap",
+        "text": "Điền một từ: I'm no ___, but I think tax is the reason. (chuyên gia)",
+        "answers": [
+          "expert"
+        ],
+        "explain": "I'm no expert, but… để mở lời khiêm tốn."
+      },
+      {
+        "id": "ish11",
+        "type": "gap",
+        "text": "Chia động từ: If rents keep rising, more people ___ (leave) the city. (dùng will)",
+        "answers": [
+          "will leave"
+        ],
+        "explain": "Điều kiện loại 1."
+      },
+      {
+        "id": "ish12",
+        "type": "gap",
+        "text": "Điền giới từ: Compared ___ the past, people travel more.",
+        "answers": [
+          "to",
+          "with"
+        ],
+        "explain": "compared to/with."
+      }
+    ]
+  },
+  {
+    "id": "ielts-grammar-complex",
+    "title": "Ngữ pháp band 6.5+: câu phức và câu nhấn mạnh",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Những cấu trúc nâng điểm Grammatical Range: mệnh đề quan hệ, phân từ, nhượng bộ, đảo ngữ, và cách dùng mà không sai.",
+    "rules": [
+      {
+        "title": "Band 6.5+ cần gì",
+        "text": "Trộn câu đơn và câu phức, và phần lớn câu không lỗi. Hai ba cấu trúc nâng cao dùng đúng tốt hơn nhồi nhiều mà sai. Viết xong soát: chủ vị, thì, mạo từ, số nhiều.",
+        "examples": [
+          "Simple: Traffic is a serious problem.",
+          "Complex: Traffic, which costs cities millions, is a serious problem."
+        ]
+      },
+      {
+        "title": "Mệnh đề quan hệ",
+        "text": "which có dấu phẩy có thể thay cả mệnh đề trước. that không đứng sau dấu phẩy. whose chỉ sở hữu; where chỉ nơi.",
+        "examples": [
+          "Rents have doubled, which forces young people to move.",
+          "Countries whose economies rely on tourism are at risk.",
+          "Schools where sport is compulsory have healthier pupils."
+        ]
+      },
+      {
+        "title": "Rút gọn bằng phân từ",
+        "text": "V-ing khi chủ động, phân từ hai khi bị động. Chủ ngữ hai vế phải là một.",
+        "examples": [
+          "Living alone, many elderly people feel isolated.",
+          "Built in the 1960s, the houses need repair.",
+          "Wrong: Walking home, the rain started."
+        ]
+      },
+      {
+        "title": "Nhượng bộ",
+        "text": "although, while, even though + mệnh đề; despite, in spite of + danh từ hoặc V-ing. Không dùng although cùng but.",
+        "examples": [
+          "Although the plan is costly, it is necessary.",
+          "Despite being expensive, the plan is popular.",
+          "Despite the cost, most people support it."
+        ]
+      },
+      {
+        "title": "Điều kiện và giả định",
+        "text": "Loại 2 nói chuyện khó xảy ra, loại 3 nói quá khứ. unless, provided that, as long as làm câu đa dạng.",
+        "examples": [
+          "If public transport were free, fewer people would drive.",
+          "Unless action is taken, the problem will worsen.",
+          "The policy will work provided that it is well funded."
+        ]
+      },
+      {
+        "title": "Nhấn mạnh và đảo ngữ",
+        "text": "Dùng một lần trong bài là đủ. It is … that, What … is, Not only … but also, Only by … .",
+        "examples": [
+          "It is the cost that puts people off.",
+          "Not only does exercise help the body, but it also lifts the mood.",
+          "Only by working together can countries solve this."
+        ]
+      },
+      {
+        "title": "Danh từ hóa và bị động cho giọng trang trọng",
+        "text": "Đổi động từ thành danh từ và dùng bị động khi người làm không quan trọng. Đừng lạm dụng làm câu nặng.",
+        "examples": [
+          "People are consuming more energy, so… = The rise in energy consumption means…",
+          "More trees should be planted in cities."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "igc1",
+        "type": "choice",
+        "text": "Chọn câu đúng:",
+        "options": [
+          "Although it is expensive, but many people buy it.",
+          "Despite it is expensive, many people buy it.",
+          "In spite it is expensive, many people buy it.",
+          "Although it is expensive, many people buy it."
+        ],
+        "correct": 3,
+        "explain": "although không đi với but; despite không đi với mệnh đề."
+      },
+      {
+        "id": "igc2",
+        "type": "choice",
+        "text": "\"Prices rose quickly, ___ made life harder for families.\"",
+        "options": [
+          "which",
+          "it",
+          "what",
+          "that"
+        ],
+        "correct": 0,
+        "explain": "which sau dấu phẩy thay cả mệnh đề trước."
+      },
+      {
+        "id": "igc3",
+        "type": "choice",
+        "text": "\"Not only ___ money, but it also protects the environment.\"",
+        "options": [
+          "cycling saves",
+          "does cycling save",
+          "saves cycling",
+          "cycling does save"
+        ],
+        "correct": 1,
+        "explain": "Not only đứng đầu câu: đảo trợ động từ."
+      },
+      {
+        "id": "igc4",
+        "type": "choice",
+        "text": "Câu nào rút gọn đúng?",
+        "options": [
+          "Worried about costs, children are fewer.",
+          "Worrying about costs, the number of children falls.",
+          "Worried about costs, parents choose smaller families.",
+          "Being worry about costs, parents choose smaller families."
+        ],
+        "correct": 2,
+        "explain": "Người lo là parents: chủ ngữ hai vế trùng nhau."
+      },
+      {
+        "id": "igc5",
+        "type": "choice",
+        "text": "\"Companies ___ staff feel valued lose fewer workers.\"",
+        "options": [
+          "which",
+          "whose",
+          "where",
+          "who"
+        ],
+        "correct": 1,
+        "explain": "staff của companies: sở hữu."
+      },
+      {
+        "id": "igc6",
+        "type": "choice",
+        "text": "\"Only by investing in schools ___ poverty.\"",
+        "options": [
+          "can governments reduce",
+          "governments can reduce",
+          "governments reduce can",
+          "reduce governments"
+        ],
+        "correct": 0,
+        "explain": "Only by … đứng đầu: đảo ngữ ở vế sau."
+      },
+      {
+        "id": "igc7",
+        "type": "choice",
+        "text": "\"If cars ___ banned from the centre, the air would be cleaner.\"",
+        "options": [
+          "will be",
+          "are",
+          "were",
+          "have been"
+        ],
+        "correct": 2,
+        "explain": "Điều kiện loại 2: vế if dùng quá khứ, vế sau would."
+      },
+      {
+        "id": "igc8",
+        "type": "gap",
+        "text": "Điền một từ (trừ khi; 6 chữ cái): ___ governments act, sea levels will keep rising.",
+        "answers": [
+          "Unless"
+        ],
+        "explain": "unless = if … not."
+      },
+      {
+        "id": "igc9",
+        "type": "gap",
+        "text": "Điền một từ (mặc dù, đứng trước V-ing; bắt đầu bằng D): ___ being tired, she finished the test.",
+        "answers": [
+          "Despite"
+        ],
+        "explain": "despite + V-ing/danh từ."
+      },
+      {
+        "id": "igc10",
+        "type": "gap",
+        "text": "Đổi thành danh từ: People consume more sugar. = There is a rise in sugar ___. (consume)",
+        "answers": [
+          "consumption"
+        ],
+        "explain": "consume → consumption."
+      },
+      {
+        "id": "igc11",
+        "type": "gap",
+        "text": "Điền phân từ hai: ___ (build) in 1900, the bridge is now unsafe.",
+        "answers": [
+          "Built"
+        ],
+        "explain": "Chủ ngữ bridge bị tác động: phân từ hai."
+      },
+      {
+        "id": "igc12",
+        "type": "gap",
+        "text": "Điền một từ: It is the noise ___ bothers residents most. (câu chẻ, 4 chữ cái bắt đầu bằng t)",
+        "answers": [
+          "that"
+        ],
+        "explain": "It is … that … để nhấn mạnh."
+      }
+    ]
+  },
+  {
+    "id": "ielts-cohesion",
+    "title": "Từ nối và liên kết cho band 6.5+",
+    "level": "B2",
+    "group": "IELTS",
+    "summary": "Dùng từ nối đúng nghĩa, đúng dấu câu, và liên kết bằng đại từ, từ thay thế thay vì câu nào cũng mở bằng từ nối.",
+    "rules": [
+      {
+        "title": "Từ nối nhiều chưa chắc điểm cao",
+        "text": "Câu nào cũng bắt đầu bằng Moreover, Furthermore là dấu hiệu dùng máy móc và giữ điểm Coherence ở mức thấp. Chỉ dùng khi quan hệ giữa hai câu cần được nói ra.",
+        "examples": [
+          "Mechanical: Firstly, … Moreover, … Furthermore, … In addition, …",
+          "Natural: One benefit is cost. Another is safety."
+        ]
+      },
+      {
+        "title": "Nhóm theo nghĩa",
+        "text": "Thêm: in addition, also. Đối lập: however, by contrast. Kết quả: therefore, as a result. Ví dụ: for instance, such as. Làm rõ: in other words, that is.",
+        "examples": [
+          "The service is slow; in addition, it is expensive.",
+          "Rural areas, by contrast, have few buses.",
+          "Demand fell. As a result, two factories closed."
+        ]
+      },
+      {
+        "title": "Dấu câu với từ nối",
+        "text": "however, therefore, moreover không nối được hai câu chỉ bằng dấu phẩy. Dùng dấu chấm hoặc chấm phẩy trước, phẩy sau. because, although, while là liên từ nên nằm trong cùng câu.",
+        "examples": [
+          "Wrong: It is cheap, however it is slow.",
+          "Right: It is cheap. However, it is slow.",
+          "Right: It is cheap, but it is slow."
+        ]
+      },
+      {
+        "title": "Liên kết bằng this + danh từ",
+        "text": "this/these + danh từ tóm lại câu trước và nối mượt hơn từ nối. Hay dùng: this trend, this approach, such measures, this problem.",
+        "examples": [
+          "More people work from home. This trend has emptied city offices.",
+          "Some cities ban cars. Such measures are often unpopular at first."
+        ]
+      },
+      {
+        "title": "Thay thế để không lặp",
+        "text": "Dùng it, they, one/ones, that/those, do so, the former/the latter. Đại từ phải chỉ rõ một thứ.",
+        "examples": [
+          "Large companies can afford training, but small ones cannot.",
+          "Those who wish to do so may retire early.",
+          "Cars and bikes share the road; the latter need protection."
+        ]
+      },
+      {
+        "title": "Các cặp hay nhầm",
+        "text": "on the contrary bác lại ý vừa nêu, khác on the other hand (mặt khác). besides hơi thân mật. such as đi với danh từ, không đi với cả câu. As a result + mệnh đề, as a result of + danh từ.",
+        "examples": [
+          "It is not cheap. On the contrary, it costs a fortune.",
+          "As a result of the strike, trains were cancelled.",
+          "Cities such as Hue attract visitors."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ico1",
+        "type": "choice",
+        "text": "Câu nào đúng dấu câu?",
+        "options": [
+          "The plan is popular, however it is costly.",
+          "The plan is popular however, it is costly.",
+          "The plan is popular however it is costly.",
+          "The plan is popular. However, it is costly."
+        ],
+        "correct": 3,
+        "explain": "Trước however cần dấu chấm hoặc chấm phẩy, sau có phẩy."
+      },
+      {
+        "id": "ico2",
+        "type": "choice",
+        "text": "\"Many villages lost their schools. ___ has made families move away.\"",
+        "options": [
+          "What",
+          "These",
+          "This",
+          "Which"
+        ],
+        "correct": 2,
+        "explain": "This thay cho cả việc vừa nêu, động từ số ít has."
+      },
+      {
+        "id": "ico3",
+        "type": "choice",
+        "text": "\"___ the heavy rain, the match was cancelled.\"",
+        "options": [
+          "As a result of",
+          "Therefore",
+          "As a result",
+          "Because"
+        ],
+        "correct": 0,
+        "explain": "As a result of + danh từ; because cần mệnh đề."
+      },
+      {
+        "id": "ico4",
+        "type": "choice",
+        "text": "\"Tea and coffee are both popular; the ___ contains more caffeine.\" (ý nói coffee)",
+        "options": [
+          "first",
+          "former",
+          "one",
+          "latter"
+        ],
+        "correct": 3,
+        "explain": "the latter = cái nhắc sau."
+      },
+      {
+        "id": "ico5",
+        "type": "choice",
+        "text": "\"The exam is not easy. ___, it is one of the hardest in the country.\"",
+        "options": [
+          "As a result",
+          "On the contrary",
+          "On the other hand",
+          "For instance"
+        ],
+        "correct": 1,
+        "explain": "Bác ý \"dễ\" và khẳng định ngược lại."
+      },
+      {
+        "id": "ico6",
+        "type": "choice",
+        "text": "Đoạn nào liên kết tự nhiên nhất?",
+        "options": [
+          "Cycling is cheap. For example, it keeps people fit.",
+          "Cycling is cheap. It also keeps people fit.",
+          "Cycling is cheap. However, it keeps people fit.",
+          "Cycling is cheap. Moreover, furthermore, it keeps people fit."
+        ],
+        "correct": 1,
+        "explain": "also đúng nghĩa thêm ý, không nặng nề."
+      },
+      {
+        "id": "ico7",
+        "type": "choice",
+        "text": "\"Cities are noisy. Villages, ___, are usually quiet.\"",
+        "options": [
+          "by contrast",
+          "for instance",
+          "as a result",
+          "in addition"
+        ],
+        "correct": 0,
+        "explain": "Hai ý đối lập."
+      },
+      {
+        "id": "ico8",
+        "type": "gap",
+        "text": "Điền một từ: Old phones are cheap, but new ___ are not. (thay cho phones)",
+        "answers": [
+          "ones"
+        ],
+        "explain": "ones thay danh từ số nhiều."
+      },
+      {
+        "id": "ico9",
+        "type": "gap",
+        "text": "Điền một từ: Fruits ___ as mangoes grow well here.",
+        "answers": [
+          "such"
+        ],
+        "explain": "such as + danh từ để nêu ví dụ."
+      },
+      {
+        "id": "ico10",
+        "type": "gap",
+        "text": "Điền một từ: Some towns charge for plastic bags. Such ___ have cut waste. (biện pháp, số nhiều; bắt đầu bằng m)",
+        "answers": [
+          "measures"
+        ],
+        "explain": "Such measures tóm lại câu trước."
+      },
+      {
+        "id": "ico11",
+        "type": "gap",
+        "text": "Điền một từ: In other ___, the scheme failed. (nói cách khác)",
+        "answers": [
+          "words"
+        ],
+        "explain": "In other words để làm rõ."
+      },
+      {
+        "id": "ico12",
+        "type": "gap",
+        "text": "Điền một từ: The climate of Hue is wetter than ___ of Nha Trang. (thay cho the climate)",
+        "answers": [
+          "that"
+        ],
+        "explain": "that of thay danh từ số ít."
+      }
+    ]
   }
 ]

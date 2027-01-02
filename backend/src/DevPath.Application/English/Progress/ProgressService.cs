@@ -21,6 +21,7 @@ public sealed class ProgressService(IVocabRepository vocab, IEnglishLogRepositor
         ("vocab", "Từ vựng", LogKind.VocabQuiz), ("grammar", "Ngữ pháp", LogKind.Grammar), ("reading", "Đọc hiểu", LogKind.Passage),
         ("pronunciation", "Phát âm", LogKind.Read), ("listening", "Nghe chép", LogKind.Dictation), ("speaking", "Nói theo", LogKind.Shadowing),
         ("writing", "Viết", LogKind.Writing), ("toeic", "Đề TOEIC", LogKind.Toeic),
+        ("ielts", "Đề IELTS", LogKind.Ielts), ("ielts-writing", "Viết IELTS", LogKind.IeltsWriting), ("ielts-speaking", "Nói IELTS", LogKind.IeltsSpeaking),
     ];
 
     public async Task<EnglishSummaryResponse> GetSummaryAsync(DateOnly today, int offsetMinutes)

@@ -300,6 +300,231 @@
     ]
   },
   {
+    "id": "airport",
+    "title": "Ở sân bay",
+    "level": "B1",
+    "sentences": [
+      "The gate has changed, so please check the screen again.",
+      "Could I have a window seat near the front?",
+      "Your suitcase is two kilos over the limit.",
+      "Please take your laptop out of your bag.",
+      "Our flight has been delayed because of thick fog.",
+      "I left my passport in the pocket of my other jacket.",
+      "Passengers with small children may board first.",
+      "How long does it take to get downtown from here?"
+    ]
+  },
+  {
+    "id": "hotel",
+    "title": "Nhận phòng và trả phòng",
+    "level": "B1",
+    "sentences": [
+      "I have a reservation for two nights under the name of Brown.",
+      "Breakfast is served on the ground floor until ten.",
+      "The air conditioner in my room is making a strange noise.",
+      "Could we have two extra towels, please?",
+      "Is it possible to leave our bags here after we check out?",
+      "The lift is out of order, so please use the stairs.",
+      "I'd prefer a quiet room that doesn't face the street.",
+      "There seems to be a mistake on my bill."
+    ]
+  },
+  {
+    "id": "directions",
+    "title": "Hỏi và chỉ đường",
+    "level": "B1",
+    "sentences": [
+      "Go straight ahead until you reach the traffic lights.",
+      "The post office is opposite the bank, next to a bakery.",
+      "Take the second turning on the left after the bridge.",
+      "You can't miss it, it's the tallest building on the street.",
+      "Is it close enough to walk, or should I take a taxi?",
+      "I think we have gone past the entrance.",
+      "Get off at the next stop and cross the road.",
+      "Sorry, I'm not from around here either."
+    ]
+  },
+  {
+    "id": "cooking",
+    "title": "Nấu ăn theo công thức",
+    "level": "B1",
+    "sentences": [
+      "Chop the onions and fry them gently for five minutes.",
+      "Add a little salt, but don't stir the rice yet.",
+      "Let the soup cool before you put it in the fridge.",
+      "Beat three eggs with a spoonful of sugar.",
+      "The oven should be hot before the cake goes in.",
+      "If the sauce is too thick, add some warm water.",
+      "Keep the lid on so that the steam can't escape.",
+      "It tastes even better the following day."
+    ]
+  },
+  {
+    "id": "family",
+    "title": "Chuyện gia đình",
+    "level": "B1",
+    "sentences": [
+      "My younger brother is moving out at the end of the month.",
+      "We take turns cooking dinner during the week.",
+      "My grandmother still remembers every birthday in the family.",
+      "Our parents met while they were working in the same factory.",
+      "She looks like her father, but she laughs like her mother.",
+      "The twins argue all day and then refuse to sleep apart.",
+      "I used to share a bedroom with my older sister.",
+      "We try to eat together at least three times a week."
+    ]
+  },
+  {
+    "id": "gym-class",
+    "title": "Tập luyện và thể thao",
+    "level": "B1",
+    "sentences": [
+      "Keep your back straight and breathe out slowly.",
+      "I signed up for a swimming course last week.",
+      "We lost the match, but we played much better this time.",
+      "Drink some water before you start the next exercise.",
+      "My legs were so sore that I couldn't climb the stairs.",
+      "She runs five kilometres before breakfast every day.",
+      "It's better to train a little every day than a lot once a week.",
+      "He hurt his knee while he was playing football."
+    ]
+  },
+  {
+    "id": "study-plan",
+    "title": "Học tập và thi cử",
+    "level": "B1-B2",
+    "sentences": [
+      "I learn new words faster when I use them in a sentence.",
+      "The exam lasts two hours, and no dictionaries are allowed.",
+      "She stayed up late revising and then overslept.",
+      "Could you explain the last part again, more slowly?",
+      "I wish I had started preparing a few weeks earlier.",
+      "Reading the questions first will save you a lot of time.",
+      "Our teacher asked us to hand in the essay by Thursday.",
+      "Making mistakes is a normal part of learning a language."
+    ]
+  },
+  {
+    "id": "small-talk",
+    "title": "Bắt chuyện làm quen",
+    "level": "B1",
+    "sentences": [
+      "Is this seat taken, or may I sit here?",
+      "I don't think we've met, my name is Julia.",
+      "So how do you know the couple who are getting married?",
+      "It's been raining like this since Tuesday, hasn't it?",
+      "What do you usually do when you're not working?",
+      "I've heard a lot about you from my sister.",
+      "That's funny, I grew up in the same town.",
+      "It was lovely talking to you, and I hope we meet again."
+    ]
+  },
+  {
+    "id": "announcements",
+    "title": "Thông báo nơi công cộng",
+    "level": "B1-B2",
+    "sentences": [
+      "The next train to the city centre will leave from platform six.",
+      "Please keep your belongings with you at all times.",
+      "The museum will be closing in fifteen minutes.",
+      "Would the owner of a white van please return to the car park?",
+      "Due to repair work, the swimming pool is closed until Friday.",
+      "Customers are reminded that smoking is not permitted in this building.",
+      "Lost items can be collected from the information desk.",
+      "We apologise for the delay and thank you for your patience."
+    ]
+  },
+  {
+    "id": "email-work",
+    "title": "Email công việc đọc to",
+    "level": "B1-B2",
+    "sentences": [
+      "I am writing to confirm our appointment on the ninth of May.",
+      "Please find the signed contract attached to this email.",
+      "We have not yet received payment for the last invoice.",
+      "Would it be possible to move the call to the afternoon?",
+      "Thank you for getting back to me so quickly.",
+      "I have copied in my colleague, who will answer your question.",
+      "Let me know if any of the details need to be changed.",
+      "I will be out of the office from Wednesday until next Monday."
+    ]
+  },
+  {
+    "id": "sales-call",
+    "title": "Trao đổi với khách hàng doanh nghiệp",
+    "level": "B2",
+    "sentences": [
+      "We can offer a discount if you order more than two hundred units.",
+      "The price includes delivery, installation and a full day of training.",
+      "I'll need to check with my manager before I agree to that.",
+      "What would it take for you to switch from your current supplier?",
+      "The first shipment should reach your warehouse by the end of June.",
+      "We'd rather lose a little profit than lose you as a customer.",
+      "If you sign this week, we'll waive the setup fee.",
+      "I'll send you a written quote as soon as we hang up."
+    ]
+  },
+  {
+    "id": "city-life",
+    "title": "Cuộc sống đô thị",
+    "level": "B1-B2",
+    "sentences": [
+      "Rents have risen so quickly that many families have had to leave.",
+      "The new metro line has cut my journey in half.",
+      "There are more coffee shops than trees on this street.",
+      "Living in the centre is convenient, but it is never quiet.",
+      "The council is planning to turn the old factory into a library.",
+      "People who cycle to work are rarely stuck in traffic.",
+      "It took me months to get used to the noise at night.",
+      "A small park can change the character of a whole neighbourhood."
+    ]
+  },
+  {
+    "id": "science-facts",
+    "title": "Khoa học thường thức",
+    "level": "B2",
+    "sentences": [
+      "Water expands when it freezes, which is why pipes burst in winter.",
+      "Light from the sun takes about eight minutes to reach the Earth.",
+      "An octopus has three hearts and blue blood.",
+      "Sound travels faster through water than it does through air.",
+      "The human brain uses roughly a fifth of the body's energy.",
+      "Without the moon, the tides would be much weaker.",
+      "Bats find their way in the dark by listening to echoes.",
+      "Most of the oxygen in the air is produced by plants and tiny sea creatures."
+    ]
+  },
+  {
+    "id": "lecture",
+    "title": "Nghe giảng (kiểu IELTS)",
+    "level": "B2",
+    "sentences": [
+      "Today we'll be looking at how cities first developed along rivers.",
+      "There are three main theories, and I'll take each of them in turn.",
+      "What is surprising is how little the design has changed since then.",
+      "This brings me to my second point, which concerns the cost.",
+      "It should be noted that the sample was relatively small.",
+      "Researchers had expected the opposite result.",
+      "You'll find the full reading list at the back of the handout.",
+      "Next week we'll consider what happened when the trade routes moved."
+    ]
+  },
+  {
+    "id": "stories",
+    "title": "Kể chuyện đã qua",
+    "level": "B1-B2",
+    "sentences": [
+      "By the time we arrived, the last bus had already left.",
+      "I was about to fall asleep when somebody knocked on the door.",
+      "We had been walking for an hour before we noticed the sign.",
+      "She opened the letter, read it twice and began to laugh.",
+      "If he hadn't called me, I would have missed the whole thing.",
+      "It was the first time I had ever seen snow.",
+      "Nobody believed her until she showed them the photograph.",
+      "In the end, the key was in my pocket all along."
+    ]
+  },
+  {
     "id": "friends",
     "title": "Trò chuyện với bạn bè",
     "level": "B1",

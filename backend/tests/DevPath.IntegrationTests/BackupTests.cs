@@ -9,7 +9,7 @@ namespace DevPath.IntegrationTests;
 public class BackupTests(ApiFixture api)
 {
     private const string T = "/api/topics/demo";
-    private static readonly string[] Lists = ["progress", "attempts", "activity", "cards", "highlights", "vocab", "englishLog", "englishTests", "toeic", "reviewCards", "mockAttempts", "englishMistakes"];
+    private static readonly string[] Lists = ["progress", "attempts", "activity", "cards", "highlights", "vocab", "englishLog", "englishTests", "toeic", "reviewCards", "mockAttempts", "englishMistakes", "ielts"];
 
     /// <summary>Người học có dữ liệu ở mọi bảng.</summary>
     private async Task<Client> Busy()
@@ -32,6 +32,7 @@ public class BackupTests(ApiFixture api)
         var test = (await user.Ok(HttpMethod.Post, "/api/english/test/start"))!;
         await user.Ok(HttpMethod.Post, "/api/english/test/submit", new { seed = (int)test["seed"]!, seconds = 5 });
         await user.Ok(HttpMethod.Post, "/api/english/toeic/t1/submit", new { mode = "listening", token = "ma-lan-lam", answers = new Dictionary<string, int> { ["1"] = 1 }, seconds = 5 });
+        await user.Ok(HttpMethod.Post, "/api/english/ielts/i1/submit", new { mode = "reading", token = "ielts-sao-luu-1", answers = new Dictionary<string, string> { ["1"] = "TRUE" }, seconds = 30, today = Client.Today });
         await user.Ok(HttpMethod.Put, "/api/auth/email", new { email = $"{user.Username}@example.com", password = Client.Password });
         await AccountTests.Upload(user, AccountTests.Png);
         return user;
@@ -131,7 +132,7 @@ public class BackupTests(ApiFixture api)
         await user.Ok(HttpMethod.Delete, $"{T}/progress");
         var after = await user.Get("/api/backup");
         foreach (var l in new[] { "progress", "attempts", "activity", "highlights", "reviewCards", "mockAttempts" }) Assert.Empty(after[l]!.AsArray());
-        foreach (var l in new[] { "cards", "vocab", "englishLog", "englishTests", "toeic" }) Assert.NotEmpty(after[l]!.AsArray());
+        foreach (var l in new[] { "cards", "vocab", "englishLog", "englishTests", "toeic", "ielts" }) Assert.NotEmpty(after[l]!.AsArray());
     }
 
     /// <summary>Database của bản cũ: mã câu theo vị trí, chưa có cột wrong và last_correct.</summary>

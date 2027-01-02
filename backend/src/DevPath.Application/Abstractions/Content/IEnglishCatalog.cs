@@ -12,4 +12,6 @@ public interface IEnglishCatalog
     IReadOnlyList<WritingPrompt> Writing { get; }
     /// <summary>Các đề TOEIC (thư mục toeic/, mỗi đề một file), xếp theo tên file.</summary>
     IReadOnlyList<ToeicTest> Toeic { get; }
+    /// <summary>Các đề IELTS (thư mục ielts/, mỗi đề một file), xếp theo tên file.</summary>
+    IReadOnlyList<IeltsTest> Ielts { get; }
 }

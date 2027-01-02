@@ -181,6 +181,20 @@ public sealed class DatabaseInitializer(NpgsqlDataSource source)
                 created_at      timestamptz NOT NULL DEFAULT now(),
                 UNIQUE (user_id, seed)
             );
+            -- Các lần làm đề IELTS (Listening, Reading)
+            CREATE TABLE IF NOT EXISTS ielts_attempts (
+                id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                user_id    int         NOT NULL,
+                token      text        NOT NULL,
+                test_id    text        NOT NULL,
+                mode       text        NOT NULL,
+                score      int         NOT NULL,
+                total      int         NOT NULL,
+                answers    jsonb       NOT NULL DEFAULT '{}',
+                seconds    int         NOT NULL DEFAULT 0,
+                created_at timestamptz NOT NULL DEFAULT now(),
+                UNIQUE (user_id, token)
+            );
             -- Các lần làm đề TOEIC. token do trình duyệt sinh lúc bắt đầu để nộp lại không bị trùng
             CREATE TABLE IF NOT EXISTS toeic_attempts (
                 id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -240,6 +254,11 @@ public sealed class DatabaseInitializer(NpgsqlDataSource source)
                 content_type text  NOT NULL,
                 data         bytea NOT NULL
             );
+            -- Trạng thái trí nhớ FSRS "độ bền|độ khó|ngày ôn"; null = chưa có (xem Spaced)
+            ALTER TABLE review_cards ADD COLUMN IF NOT EXISTS memory text;
+            ALTER TABLE cards ADD COLUMN IF NOT EXISTS memory text;
+            ALTER TABLE vocab_words ADD COLUMN IF NOT EXISTS memory text;
+            ALTER TABLE english_mistakes ADD COLUMN IF NOT EXISTS memory text;
             ALTER TABLE users ADD COLUMN IF NOT EXISTS email text;
             ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at timestamptz;
             ALTER TABLE users ADD COLUMN IF NOT EXISTS bio text NOT NULL DEFAULT '';

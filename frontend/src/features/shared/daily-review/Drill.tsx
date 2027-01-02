@@ -202,9 +202,9 @@ function Flash({ item, outcome, record, next }: StepProps<FlashItem>) {
       </div>
       {shown && (
         <div className="submit-bar">
-          <button className="btn ghost" onClick={() => rate(false)}>Chưa nhớ (1)</button>
+          <button className="btn ghost" onClick={() => rate(false)}>Chưa nhớ<span className="key-hint"> (1)</span></button>
           <span>Tự đánh giá thật lòng nhé</span>
-          <button className="btn" onClick={() => rate(true)}>Đã nhớ (2)</button>
+          <button className="btn" onClick={() => rate(true)}>Đã nhớ<span className="key-hint"> (2)</span></button>
         </div>
       )}
     </>

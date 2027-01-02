@@ -15,6 +15,7 @@ public sealed class EnglishCatalog : IEnglishCatalog
     public IReadOnlyList<DictationSet> Dictation { get; }
     public IReadOnlyList<WritingPrompt> Writing { get; }
     public IReadOnlyList<ToeicTest> Toeic { get; }
+    public IReadOnlyList<IeltsTest> Ielts { get; }
 
     public EnglishCatalog(ContentFolder folder, ILogger<EnglishCatalog> log)
     {
@@ -24,20 +25,22 @@ public sealed class EnglishCatalog : IEnglishCatalog
         Grammar = Load<GrammarUnit>(Path.Combine(root, "grammar.json"), log);
         Dictation = Load<DictationSet>(Path.Combine(root, "dictation.json"), log);
         Writing = Load<WritingPrompt>(Path.Combine(root, "writing.json"), log);
-        Toeic = LoadToeic(Path.Combine(root, "toeic"), log);
+        Toeic = LoadTests<ToeicTest>(Path.Combine(root, "toeic"), t => t.Id, Problem, log);
+        Ielts = LoadTests<IeltsTest>(Path.Combine(root, "ielts"), t => t.Id, Problem, log);
     }
 
-    private static List<ToeicTest> LoadToeic(string dir, ILogger log)
+    /// <summary>Mỗi đề một file; đề sai thì bỏ qua và ghi lỗi, không chặn server.</summary>
+    private static List<T> LoadTests<T>(string dir, Func<T, string> id, Func<T, string?> check, ILogger log) where T : class
     {
         if (!Directory.Exists(dir)) return [];
-        var tests = new List<ToeicTest>();
+        var tests = new List<T>();
         foreach (var path in Directory.GetFiles(dir, "*.json").Order(StringComparer.Ordinal))
         {
             try
             {
-                var test = JsonSerializer.Deserialize<ToeicTest>(File.ReadAllText(path), Options);
-                var problem = test is null ? "file rỗng" : Problem(test);
-                if (problem is null && tests.All(t => t.Id != test!.Id)) tests.Add(test!);
+                var test = JsonSerializer.Deserialize<T>(File.ReadAllText(path), Options);
+                var problem = test is null ? "file rỗng" : check(test);
+                if (problem is null && tests.All(t => id(t) != id(test!))) tests.Add(test!);
                 else log.LogError("Bỏ qua đề {Path}: {Problem}", path, problem ?? "trùng id");
             }
             catch (JsonException e) { log.LogError(e, "File {Path} sai định dạng", path); }
@@ -57,6 +60,29 @@ public sealed class EnglishCatalog : IEnglishCatalog
             {
                 if (!nums.Add(q.Num)) return $"trùng câu {q.Num}";
                 if (q.Options is null || q.Options.Count < 3 || q.Answer < 0 || q.Answer >= q.Options.Count) return $"câu {q.Num} sai đáp án";
+            }
+        }
+        return null;
+    }
+
+    /// <summary>Kiểm tra đề IELTS: đủ phần, số câu không trùng trong mỗi bài thi, đáp án hợp lệ.</summary>
+    private static string? Problem(IeltsTest test)
+    {
+        if (string.IsNullOrWhiteSpace(test.Id) || test.Listening is not { Count: > 0 } || test.Reading is not { Count: > 0 }
+            || test.Writing is null || test.Speaking is not { Part1: not null, Part2: not null, Part3: not null }) return "thiếu id hoặc thiếu phần thi";
+        if (test.Listening.Any(p => p.Lines is not { Count: > 0 })) return "phần nghe thiếu lời thoại";
+        if (test.Reading.Any(p => p.Paragraphs is not { Count: > 0 })) return "bài đọc trống";
+        foreach (var paper in new[] { test.Listening.SelectMany(p => p.Groups ?? []), test.Reading.SelectMany(p => p.Groups ?? []) })
+        {
+            var nums = new HashSet<int>();
+            foreach (var g in paper)
+            {
+                if (g.Questions is not { Count: > 0 }) return $"nhóm \"{g.Instruction}\" không có câu";
+                foreach (var q in g.Questions)
+                {
+                    if (!nums.Add(q.Num)) return $"trùng câu {q.Num}";
+                    if (q.Accept is not { Count: > 0 } || ((q.Options ?? g.Options) is { } options && !options.Contains(q.Accept[0]))) return $"câu {q.Num} sai đáp án";
+                }
             }
         }
         return null;

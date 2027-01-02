@@ -7,7 +7,7 @@ namespace DevPath.Application.Leaderboard;
 /// </summary>
 public static class PointRules
 {
-    public const int Day = 20, Week = 100, Big = 300, Final = 500, Mock = 100, Quick = 100, ToeicFull = 500, ToeicHalf = 250, ToeicPart = 50;
+    public const int Day = 20, Week = 100, Big = 300, Final = 500, Mock = 100, Quick = 100, ToeicFull = 500, ToeicHalf = 250, ToeicPart = 50, IeltsPaper = 200, IeltsPart = 50;
     /// <summary>Thi thử ít câu hơn số này thì điểm tối đa giảm theo, để chia nhỏ đề không lợi hơn.</summary>
     public const int MockFullCount = 20;
     public const double Repeat = 0.7;
@@ -15,6 +15,8 @@ public static class PointRules
     public static int OfQuiz(string quizId) => quizId == "final" ? Final : quizId.StartsWith("big-") ? Big : quizId.StartsWith("day-") ? Day : Week;
 
     public static int OfToeic(string mode) => mode switch { "full" => ToeicFull, "listening" or "reading" => ToeicHalf, _ => ToeicPart };
+
+    public static int OfIelts(string mode) => mode is "listening" or "reading" ? IeltsPaper : IeltsPart;
 
     public static (int First, int Repeat) Points(double max, int score, int total)
     {

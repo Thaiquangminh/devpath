@@ -24,6 +24,19 @@ public class StreakTests
         var days = daysAgo.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(d => Today.AddDays(-int.Parse(d))).ToHashSet();
         Assert.Equal((current, longest), StatsService.Streaks(days, Today));
     }
+
+    [Theory]
+    [InlineData("0,1,2,3,4,5,6", 7, 1)]               // đủ 7 ngày: được một lượt
+    [InlineData("0,2,3,4,5,6,7,8", 8, 0)]             // lỡ hôm qua: dùng lượt, chuỗi còn nguyên
+    [InlineData("0,3,4,5,6,7,8,9", 1, 0)]             // lỡ hai ngày mà chỉ có một lượt: đứt
+    [InlineData("2,3,4,5,6,7,8", 7, 0)]               // lỡ hôm qua, hôm nay chưa học: vẫn còn chuỗi
+    [InlineData("0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20", 21, 2)]   // giữ tối đa hai lượt
+    public void Dong_bang_chuoi(string daysAgo, int current, int freezes)
+    {
+        var days = daysAgo.Split(',').Select(d => Today.AddDays(-int.Parse(d))).ToHashSet();
+        var state = StatsService.StreakState(days, Today);
+        Assert.Equal((current, freezes), (state.Current, state.Freezes));
+    }
 }
 
 public class EnglishTextTests

@@ -116,6 +116,34 @@ public class RealContentTests
     }
 
     [Fact]
+    public void De_ielts_du_40_cau_nghe_40_cau_doc_va_dap_an_dien_tu_co_trong_bai()
+    {
+        var files = Directory.GetFiles(Path.Combine(Root, "english", "ielts"), "*.json").Length;
+        Assert.Equal(files, English.Value.Ielts.Count);   // file hỏng bị bỏ qua khi nạp
+        Assert.All(English.Value.Ielts, test =>
+        {
+            Assert.Equal((4, 3), (test.Listening.Count, test.Reading.Count));
+            Assert.Equal([1, 2], test.Writing.Select(w => w.Task));
+            foreach (var paper in new[]
+            {
+                test.Listening.Select(p => (Text: string.Join(" ", p.Lines.Select(l => l.T)), p.Groups)),
+                test.Reading.Select(p => (Text: string.Join(" ", p.Paragraphs), p.Groups)),
+            })
+            {
+                var sections = paper.ToList();
+                Assert.Equal(Enumerable.Range(1, 40), sections.SelectMany(s => s.Groups).SelectMany(g => g.Questions).Select(q => q.Num));
+                foreach (var (text, groups) in sections)
+                    foreach (var g in groups)
+                        foreach (var q in g.Questions.Where(q => (q.Options ?? g.Options) is null))
+                        {
+                            Assert.Contains("______", q.Text);
+                            Assert.True(q.Accept.Any(a => text.Contains(a, StringComparison.OrdinalIgnoreCase)), $"{test.Id} câu {q.Num}: không thấy \"{q.Accept[0]}\" trong bài");
+                        }
+            }
+        });
+    }
+
+    [Fact]
     public void De_luyen_viet_du_truong_va_bai_mau_dung_so_tu()
     {
         Assert.NotEmpty(English.Value.Writing);

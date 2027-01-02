@@ -102,15 +102,15 @@ public sealed class World(Topic topic) : ITopicCatalog, ILearningDataRepository,
         return Task.FromResult(true);
     }
 
-    public Task SaveAsync(int user, string t, string question, int box, DateOnly due, bool correct)
+    public Task SaveAsync(int user, string t, string question, int box, DateOnly due, bool correct, string memory)
     {
-        Cards[question] = new ReviewCard(t, question, box, due, correct, Tick());
+        Cards[question] = new ReviewCard(t, question, box, due, correct, Tick(), memory);
         return Task.CompletedTask;
     }
 
     public async Task SaveWrongAsync(int user, string t, IReadOnlyCollection<string> questions, DateOnly today)
     {
-        foreach (var q in questions) await SaveAsync(user, t, q, 0, today, false);
+        foreach (var q in questions) { await SaveAsync(user, t, q, 0, today, false, ""); Cards[q] = Cards[q] with { Memory = null }; }
     }
 
     public Task<bool> AddAsync(int user, string t, int seed, int score, int total, int seconds, string byWeekJson) => Task.FromResult(mockSeeds.Add(seed));

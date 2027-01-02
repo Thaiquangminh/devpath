@@ -47,7 +47,7 @@ Flow: Controller → Service → interface in `Abstractions` ← Repository. `Ap
 | Blocking locked lessons (use for new features) | `Learning/LessonAccess.cs` (`RequireOpenAsync`) |
 | Test generation (deterministic by seed, not stored) | `Quizzes/QuizBuilder.cs` |
 | Daily quiz (id `day-N`, `<!-- quiz -->` part of `day-NNN.md`) | `Library/ContentLoader.cs` (`AddQuestions`, day questions also go into `Week.Quiz`), `QuizBuilder.Pool`, `DayService` (returns only count and score, not `Day.Quiz`, which has answers); web: `DayPage.tsx`, `QuizPage.tsx`, question rendering in `components/Question.tsx` |
-| Review: spaced schedule, memory box, "currently wrong" | `Quizzes/Spaced.cs`, `QuizService` (`ReviewPool`, `StillWrong`) |
+| Review: FSRS schedule (`memory` column), `box` streak, "currently wrong" | `Quizzes/Spaced.cs`, `QuizService` (`ReviewPool`, `StillWrong`) |
 | Question id (content hash), old → new ids | `Library/ContentLoader.cs`, `Quizzes/QuestionIdUpgrade.cs` |
 | Programming mock exam, wrong answers | `Mock/`, `QuizService.GetMistakesAsync`, route `GET /api/mistakes` in `Api/Controllers/MeController.cs` |
 | AI mock interview (nothing stored server-side) | `Interview/InterviewService.cs`, `Api/Controllers/InterviewController.cs` |
@@ -89,7 +89,7 @@ Conventions:
 main.tsx            entry: fonts, CSS, service worker, render
 app/                shell: App.tsx (shortcuts, layout), routes.tsx (all routes, lazy), subjects.ts (subjects: menu, tabs, home),
                     layout/ (Sidebar, BottomNav, MoreSheet, ModeMenu = "Miu | subject" switcher, ToTop)
-features/tech/      home, lessons (Roadmap, DayPage, components/, highlighting), quizzes (QuizPage, Review, Mistakes, Mock), flashcards, interview, notes, stats, library, sql-lab
+features/tech/      home, lessons (Roadmap, DayPage, components/, highlighting), quizzes (QuizPage, Review, Mistakes, Mock), flashcards, interview, notes, stats, journey (senior skill radar; new courses must be listed in `utils/skills.ts`), library, sql-lab
 features/english/   home, vocabulary, grammar, reading, dictation, speaking (Talk), writing, quick-test, toeic, progress
 features/shared/    both subjects: auth (login, email links), profile (profile, avatar crop), leaderboard, search, settings, focus-timer, daily-review (Today, TodayCard, items, plan = session split, Drill = Q&A frame, EnglishMistakes)
 api/                types + server calls, one file per area (`lessonsApi`, `cardsApi`…), English in api/english/, cached URLs in urls.ts
@@ -151,6 +151,11 @@ Capacitor wraps the deployed site: `frontend/capacitor.config.js` (variable `MIU
 - Scripts, images or fonts from elsewhere are blocked by CSP in the production build (not in the Vite dev server): test with the build.
 - Functions that await the network or speech before turning on the mic or playing audio: after each `await` check the page is still open (see `turn` in `Talk.tsx`).
 - Speech recognition (Web Speech API) is missing in Firefox and Capacitor's iOS WebView; always offer typing.
+
+## IELTS
+- Backend: `DevPath.Application/English/Ielts/` (IeltsService, IeltsBand estimated conversion, AI writing marking), `Infrastructure/Persistence/Repositories/IeltsRepository.cs`, table `ielts_attempts`.
+- Frontend: `features/english/ielts/` (home, exam, review, writing, speaking; draft `ielts:<id>:<mode>`). Track choice TOEIC/IELTS: `enTrack` in `lib/prefs.ts`.
+- Tests: `content/english/ielts/test-NN.json`. An option question accepts exactly one option string; a gap question lists accepted spellings. `RealContentTests` checks counts and that gap answers occur in the text. Wrong Reading answers are keyed `test:passage:number` in `english_mistakes`.
 
 ## TOEIC
 - Backend: `DevPath.Application/English/Toeic/` (ToeicService, ToeicScore estimated conversion), `Infrastructure/Persistence/Repositories/ToeicRepository.cs`, table `toeic_attempts` (token against double submission).

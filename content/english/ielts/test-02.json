@@ -1,0 +1,1534 @@
+{
+ "id": "ielts-02",
+ "title": "IELTS Đề 2",
+ "description": "Câu lạc bộ chèo kayak, nông trại cộng đồng, khảo sát một con suối, giờ chuẩn, lịch sử thủy tinh, tàu hàng chạy sức gió và lợi ích của việc quên.",
+ "listening": [
+  {
+   "id": "l1",
+   "title": "Part 1: Booking a kayaking course",
+   "intro": "Part 1. You will hear a man telephoning a paddle club to book a kayaking course for beginners. First you have some time to look at questions 1 to 10.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Good morning, Riverside Paddle Club, Hannah speaking. How can I help?"
+    },
+    {
+     "s": "M",
+     "t": "Oh, hello. I'm calling about the kayaking course for beginners. A friend of mine did it last year and she really enjoyed it. Is it running again this summer?"
+    },
+    {
+     "s": "W",
+     "t": "It certainly is. We've still got a few places. Shall I take some details and fill in the booking form while we talk?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, please."
+    },
+    {
+     "s": "W",
+     "t": "Lovely. Can I have your name?"
+    },
+    {
+     "s": "M",
+     "t": "It's Daniel Pereira."
+    },
+    {
+     "s": "W",
+     "t": "Could you spell your surname for me?"
+    },
+    {
+     "s": "M",
+     "t": "Sure. It's P, E, R, E, I, R, A."
+    },
+    {
+     "s": "W",
+     "t": "P, E, R, E, I, R, A. Got it. And where are you living at the moment?"
+    },
+    {
+     "s": "M",
+     "t": "At 27 Orchard Lane, in Millbrook."
+    },
+    {
+     "s": "W",
+     "t": "Orchard like the fruit trees?"
+    },
+    {
+     "s": "M",
+     "t": "That's right. Orchard Lane."
+    },
+    {
+     "s": "W",
+     "t": "Thank you. Now, we run the course twice. The first group starts in June and the second in July. Which would suit you?"
+    },
+    {
+     "s": "M",
+     "t": "June would have been nice, but I've got exams until the end of the month. So July, please."
+    },
+    {
+     "s": "W",
+     "t": "Fine. The July course begins on the 12th. It was going to be the 5th, but the instructor is away that week, so we moved it."
+    },
+    {
+     "s": "M",
+     "t": "The 12th of July is fine. What day of the week is it?"
+    },
+    {
+     "s": "W",
+     "t": "Lessons are on Saturdays, from nine until twelve. There used to be a Sunday class as well, but we couldn't get enough instructors this year."
+    },
+    {
+     "s": "M",
+     "t": "Saturdays are good for me. And how much does the course cost?"
+    },
+    {
+     "s": "W",
+     "t": "It's 145 pounds for six sessions. If you're a full-time student you get a discount, which brings it down to 120."
+    },
+    {
+     "s": "M",
+     "t": "I am a student, actually. At the technical college."
+    },
+    {
+     "s": "W",
+     "t": "Great, then it's 120 pounds for you. Just bring your student card to the first lesson."
+    },
+    {
+     "s": "M",
+     "t": "Will do. What about equipment? I haven't got a kayak or anything."
+    },
+    {
+     "s": "W",
+     "t": "You don't need one. The club provides the boat, the paddle and a life jacket. What you do need to bring is a pair of old shoes. People often turn up in sandals, but those come off in the water, so we insist on shoes that stay on your feet."
+    },
+    {
+     "s": "M",
+     "t": "Old shoes. Right. Anything else?"
+    },
+    {
+     "s": "W",
+     "t": "A towel and a complete change of clothes. Even if you don't fall in, you'll get wet. Oh, and we recommend gloves if you blister easily, though they're optional."
+    },
+    {
+     "s": "M",
+     "t": "Okay. Where exactly do the lessons take place? On the river?"
+    },
+    {
+     "s": "W",
+     "t": "The first two are in the harbour, where the water is very calm. From week three we move onto the river itself."
+    },
+    {
+     "s": "M",
+     "t": "And where do I go on the first morning?"
+    },
+    {
+     "s": "W",
+     "t": "Come to the boathouse, not the main office. The office is locked at weekends. The boathouse is the green building just past the bridge."
+    },
+    {
+     "s": "M",
+     "t": "The boathouse, past the bridge. Is there parking?"
+    },
+    {
+     "s": "W",
+     "t": "There's a small car park, but it fills up quickly. Lots of people take the number 8 bus, which stops right outside."
+    },
+    {
+     "s": "M",
+     "t": "I'll probably cycle, actually."
+    },
+    {
+     "s": "W",
+     "t": "In that case there are racks behind the boathouse. Now, there are a couple of health questions I have to ask. Can you swim?"
+    },
+    {
+     "s": "M",
+     "t": "Yes. I'm not fast, but I can swim."
+    },
+    {
+     "s": "W",
+     "t": "You need to be able to swim at least 50 metres. Could you manage that?"
+    },
+    {
+     "s": "M",
+     "t": "Easily."
+    },
+    {
+     "s": "W",
+     "t": "Good. And is there any medical condition we ought to know about?"
+    },
+    {
+     "s": "M",
+     "t": "I've got a mild allergy. To wasps."
+    },
+    {
+     "s": "W",
+     "t": "Wasps. I'll make a note of that. Do you carry medicine for it?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, I always have it in my bag."
+    },
+    {
+     "s": "W",
+     "t": "Perfect. Last thing: how did you find out about us? You mentioned a friend."
+    },
+    {
+     "s": "M",
+     "t": "Yes, she told me about it. I had a look at your website afterwards, but she was the one who recommended it."
+    },
+    {
+     "s": "W",
+     "t": "Then I'll put \"friend\". You'll get an email this afternoon with a link to pay. The place is held for three days, so please pay before then."
+    },
+    {
+     "s": "M",
+     "t": "I'll do it tonight. Thanks very much."
+    },
+    {
+     "s": "W",
+     "t": "You're welcome. See you in July."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER.",
+     "title": "Riverside Paddle Club: booking form",
+     "options": null,
+     "questions": [
+      {
+       "num": 1,
+       "text": "Surname: ______",
+       "options": null,
+       "accept": [
+        "Pereira"
+       ],
+       "explain": "Người gọi đánh vần họ: \"P, E, R, E, I, R, A\"."
+      },
+      {
+       "num": 2,
+       "text": "Address: 27 ______ Lane, Millbrook",
+       "options": null,
+       "accept": [
+        "Orchard"
+       ],
+       "explain": "\"At 27 Orchard Lane, in Millbrook.\""
+      },
+      {
+       "num": 3,
+       "text": "Course starts: ______ July",
+       "options": null,
+       "accept": [
+        "12",
+        "12th",
+        "twelfth"
+       ],
+       "explain": "\"The July course begins on the 12th.\" Ngày 5 là lịch cũ đã đổi."
+      },
+      {
+       "num": 4,
+       "text": "Fee for students: £______",
+       "options": null,
+       "accept": [
+        "120",
+        "a hundred and twenty",
+        "one hundred and twenty"
+       ],
+       "explain": "\"then it's 120 pounds for you\". 145 là giá thường."
+      },
+      {
+       "num": 5,
+       "text": "Bring: old ______, a towel and a change of clothes",
+       "options": null,
+       "accept": [
+        "shoes"
+       ],
+       "explain": "\"What you do need to bring is a pair of old shoes.\""
+      },
+      {
+       "num": 6,
+       "text": "First two lessons take place in the ______",
+       "options": null,
+       "accept": [
+        "harbour",
+        "harbor"
+       ],
+       "explain": "\"The first two are in the harbour\"; từ tuần 3 mới ra sông."
+      },
+      {
+       "num": 7,
+       "text": "Meet at the ______, past the bridge",
+       "options": null,
+       "accept": [
+        "boathouse",
+        "boat house"
+       ],
+       "explain": "\"Come to the boathouse, not the main office.\""
+      },
+      {
+       "num": 8,
+       "text": "Must be able to swim at least ______ metres",
+       "options": null,
+       "accept": [
+        "50",
+        "fifty"
+       ],
+       "explain": "\"You need to be able to swim at least 50 metres.\""
+      },
+      {
+       "num": 9,
+       "text": "Medical information: allergic to ______",
+       "options": null,
+       "accept": [
+        "wasps",
+        "wasp"
+       ],
+       "explain": "\"I've got a mild allergy. To wasps.\""
+      },
+      {
+       "num": 10,
+       "text": "Heard about the club from a ______",
+       "options": null,
+       "accept": [
+        "friend"
+       ],
+       "explain": "\"she was the one who recommended it ... I'll put 'friend'\". Trang web chỉ xem sau đó."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Part 2: Volunteering at a community farm",
+   "intro": "Part 2. You will hear a coordinator giving information to people who may want to volunteer at a community farm. First you have some time to look at questions 11 to 20.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Good evening, everyone, and thank you for coming to this information session about volunteering at the Harvest Fields Community Farm. My name is Ruth and I coordinate our volunteers. I'll give you a bit of background first, and then explain the different areas where you can help."
+    },
+    {
+     "s": "W",
+     "t": "Some of you may think we've always been a farm. In fact, this land was a plant nursery for many years, and when the business closed, the site stood empty. There was a plan to build houses on it, but the ground floods too easily for that. In the end, a group of local parents took on the lease because they wanted their children to see where food comes from. The vegetable boxes, the café and everything else came later."
+    },
+    {
+     "s": "W",
+     "t": "People often ask what makes us different from other community farms. We're not the biggest in the county, and we're certainly not the oldest. We're not organic in the official sense either, although we follow most of those principles. What is unusual is that every decision about what to plant is made at a monthly meeting that any volunteer can attend and vote at."
+    },
+    {
+     "s": "W",
+     "t": "Now, the commitment we ask for. We used to require people to come every week, and we lost a lot of good volunteers that way. These days we simply ask for a minimum of two mornings a month. You're welcome to do more, of course, and many people do, especially in summer."
+    },
+    {
+     "s": "W",
+     "t": "There's one thing I must stress for new people. Before your first shift you have to complete a short safety talk. You don't need to buy any special clothing, because we can lend you boots and gloves. You don't need a medical certificate either. But nobody goes onto the site without the talk, which takes about half an hour."
+    },
+    {
+     "s": "W",
+     "t": "As for what's in it for you: we can't pay travel costs, I'm afraid, and we no longer give free lunches, since the café has to cover its own expenses. What every volunteer does get, after their first month, is a share of whatever is harvested that week. In August that can be more than you can carry."
+    },
+    {
+     "s": "W",
+     "t": "Right, let me take you through the five areas where we need help, and what to expect in each."
+    },
+    {
+     "s": "W",
+     "t": "First, the vegetable beds. This is where most people start. The work isn't complicated, but be warned: there's a great deal of bending and kneeling, and digging in heavy clay. If you have a bad back, choose something else."
+    },
+    {
+     "s": "W",
+     "t": "Second, the hen house. Looking after the chickens is very popular, and the jobs are light. The catch is the timing. The birds have to be let out and fed at half past six, every single day, including Christmas. So this one is for early risers."
+    },
+    {
+     "s": "W",
+     "t": "Third, the orchard. We have around sixty apple and pear trees. Here you'll learn a real skill, because our retired tree surgeon, Alan, gives proper instruction in pruning. People who join the orchard team often go on to do it professionally."
+    },
+    {
+     "s": "W",
+     "t": "Fourth, the café. It's indoors and it's warm, which is a great attraction in February. You'll be dealing with visitors all the time, so it suits people who enjoy a chat. Some of our newer residents have told us it did wonders for their spoken English."
+    },
+    {
+     "s": "W",
+     "t": "And finally, the education team, who show school groups around. This is the only area where we have to carry out a background check, because you'll be working with children. It takes three or four weeks to come through, so apply early if this interests you."
+    },
+    {
+     "s": "W",
+     "t": "Before you go, please write your name on the sheet by the door and tick any areas that appeal to you. You can tick more than one, and you can change your mind later. Now, are there any questions?"
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 11,
+       "text": "Who first started the farm?",
+       "options": [
+        "the owners of a plant nursery",
+        "a group of local parents",
+        "a company that builds houses"
+       ],
+       "accept": [
+        "a group of local parents"
+       ],
+       "explain": "\"a group of local parents took on the lease\". Vườn ươm là việc kinh doanh trước đó."
+      },
+      {
+       "num": 12,
+       "text": "According to Ruth, what is unusual about the farm?",
+       "options": [
+        "It is officially organic.",
+        "It is the oldest in the county.",
+        "Volunteers can vote on what is grown."
+       ],
+       "accept": [
+        "Volunteers can vote on what is grown."
+       ],
+       "explain": "\"every decision about what to plant is made at a monthly meeting that any volunteer can attend and vote at\"."
+      },
+      {
+       "num": 13,
+       "text": "How often are volunteers now asked to come?",
+       "options": [
+        "at least two mornings a month",
+        "at least one morning every week",
+        "only during the summer"
+       ],
+       "accept": [
+        "at least two mornings a month"
+       ],
+       "explain": "\"we simply ask for a minimum of two mornings a month\". Hằng tuần là quy định cũ."
+      },
+      {
+       "num": 14,
+       "text": "What must new volunteers do before their first shift?",
+       "options": [
+        "buy boots and gloves",
+        "provide a medical certificate",
+        "attend a safety talk"
+       ],
+       "accept": [
+        "attend a safety talk"
+       ],
+       "explain": "\"nobody goes onto the site without the talk\". Ủng và găng được cho mượn."
+      },
+      {
+       "num": 15,
+       "text": "What do volunteers receive after their first month?",
+       "options": [
+        "their travel costs",
+        "some of the produce",
+        "a free lunch"
+       ],
+       "accept": [
+        "some of the produce"
+       ],
+       "explain": "\"a share of whatever is harvested that week\"."
+      }
+     ]
+    },
+    {
+     "instruction": "What does Ruth say about each area of work? Choose FIVE answers from the list.",
+     "title": "Areas of work",
+     "options": [
+      "It is only open in summer.",
+      "It requires an early start.",
+      "It can improve language ability.",
+      "It is physically demanding.",
+      "An official check is needed.",
+      "Training in a skill is given.",
+      "There is a waiting list."
+     ],
+     "questions": [
+      {
+       "num": 16,
+       "text": "Vegetable beds",
+       "options": null,
+       "accept": [
+        "It is physically demanding."
+       ],
+       "explain": "\"there's a great deal of bending and kneeling, and digging in heavy clay\"."
+      },
+      {
+       "num": 17,
+       "text": "Hen house",
+       "options": null,
+       "accept": [
+        "It requires an early start."
+       ],
+       "explain": "\"fed at half past six, every single day\"."
+      },
+      {
+       "num": 18,
+       "text": "Orchard",
+       "options": null,
+       "accept": [
+        "Training in a skill is given."
+       ],
+       "explain": "\"Alan, gives proper instruction in pruning\"."
+      },
+      {
+       "num": 19,
+       "text": "Café",
+       "options": null,
+       "accept": [
+        "It can improve language ability."
+       ],
+       "explain": "\"it did wonders for their spoken English\"."
+      },
+      {
+       "num": 20,
+       "text": "Education team",
+       "options": null,
+       "accept": [
+        "An official check is needed."
+       ],
+       "explain": "\"the only area where we have to carry out a background check\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Part 3: A stream survey",
+   "intro": "Part 3. You will hear two students, Hamid and his classmate, discussing their survey of a stream. First you have some time to look at questions 21 to 30.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "So, Hamid, we need to agree on the write-up for our stream survey before Dr Lindqvist gets here. Have you got your notes?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, right here. I'll admit I wasn't expecting to enjoy it. I signed up for this option because it was the only one that fitted my timetable."
+    },
+    {
+     "s": "W",
+     "t": "I chose it for the fieldwork. I'd spent a whole year in lecture theatres and I wanted to get my boots dirty."
+    },
+    {
+     "s": "M",
+     "t": "You certainly did that. Anyway, the introduction. We're saying we looked at small animals in the water to judge how clean the stream is."
+    },
+    {
+     "s": "W",
+     "t": "Yes, but we should explain why, because Dr Lindqvist will ask. Why not just test the water?"
+    },
+    {
+     "s": "M",
+     "t": "Testing the water is more precise."
+    },
+    {
+     "s": "W",
+     "t": "It is, but only for the moment you take the sample. If a farm releases something on Monday and you test on Friday, it's gone. The insects that couldn't survive it are still missing weeks later."
+    },
+    {
+     "s": "M",
+     "t": "Right, so the animals give a record over time. That goes in the first paragraph. Now, the method. The first week was a bit of a mess."
+    },
+    {
+     "s": "W",
+     "t": "Because we each collected in our own way. I was kicking the gravel for a minute and you were doing it for about three."
+    },
+    {
+     "s": "M",
+     "t": "I thought more was better. It meant the two sets of numbers couldn't be compared, so we threw them out and agreed on thirty seconds of kicking at each spot."
+    },
+    {
+     "s": "W",
+     "t": "And we went back and did all six sites again. We should say that openly."
+    },
+    {
+     "s": "M",
+     "t": "Dr Lindqvist told me the same. What worries me more is identification. Some of those larvae look identical."
+    },
+    {
+     "s": "W",
+     "t": "We only took them down to family level, and we checked the difficult ones under the microscope in the lab. I'd say that's enough for this kind of index."
+    },
+    {
+     "s": "M",
+     "t": "Agreed. Shall we go through the sites and decide what explains each result?"
+    },
+    {
+     "s": "W",
+     "t": "Yes. Site one, up by the spring."
+    },
+    {
+     "s": "M",
+     "t": "Lots of stonefly, which means very clean water. Nothing to explain really, except that there's no farming or housing above it. It's simply our point of comparison."
+    },
+    {
+     "s": "W",
+     "t": "So we call it the reference site. Site two, below the dairy farm."
+    },
+    {
+     "s": "M",
+     "t": "The number of families drops sharply there. I assumed it was fertiliser from the fields."
+    },
+    {
+     "s": "W",
+     "t": "So did I, but the nitrate readings there were normal. What we did see was mud. The cattle walk straight into the stream and the bank has collapsed, so fine soil covers the gravel where the insects live."
+    },
+    {
+     "s": "M",
+     "t": "All right, soil from the damaged bank. Site three is the one in the wood, and it surprised me. Clean water, but fewer animals than site one."
+    },
+    {
+     "s": "W",
+     "t": "I think that's shade. The trees are so thick that hardly any algae grow on the stones, so there's less to eat."
+    },
+    {
+     "s": "M",
+     "t": "That fits. Site four, by the road bridge."
+    },
+    {
+     "s": "W",
+     "t": "We visited the day after heavy rain, remember. I'm tempted to blame salt or oil from the road, but we didn't measure either."
+    },
+    {
+     "s": "M",
+     "t": "And the water was so high we could only sample at the edge. I think we have to say the result isn't reliable and leave it out of the comparison."
+    },
+    {
+     "s": "W",
+     "t": "Agreed. Site five, behind the houses."
+    },
+    {
+     "s": "M",
+     "t": "Lots of worms and midge larvae, very little else. There's that pipe."
+    },
+    {
+     "s": "W",
+     "t": "Yes, and the oxygen reading was the lowest of all. The smell too. It looks like household waste water going into the stream, probably a wrongly connected drain."
+    },
+    {
+     "s": "M",
+     "t": "We should report that to the council."
+    },
+    {
+     "s": "W",
+     "t": "Definitely. And site six, furthest downstream."
+    },
+    {
+     "s": "M",
+     "t": "It had recovered a lot. I'd expected it to be the worst."
+    },
+    {
+     "s": "W",
+     "t": "The stream runs through that reed bed just before it. Reeds trap sediment and take up some of the pollution."
+    },
+    {
+     "s": "M",
+     "t": "So the reed bed explains the recovery. Last thing: our recommendation. A fence to keep the cattle out?"
+    },
+    {
+     "s": "W",
+     "t": "That's the one I'd put first. It's cheap, and we have clear evidence for the damage."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 21,
+       "text": "Why did Hamid choose this course option?",
+       "options": [
+        "He wanted to do fieldwork.",
+        "It suited his timetable.",
+        "A tutor recommended it."
+       ],
+       "accept": [
+        "It suited his timetable."
+       ],
+       "explain": "\"it was the only one that fitted my timetable\". Đi thực địa là lý do của người kia."
+      },
+      {
+       "num": 22,
+       "text": "Why is studying small animals useful?",
+       "options": [
+        "It is more precise than testing the water.",
+        "It takes less time than laboratory tests.",
+        "It reveals pollution that happened earlier."
+       ],
+       "accept": [
+        "It reveals pollution that happened earlier."
+       ],
+       "explain": "\"The insects that couldn't survive it are still missing weeks later.\""
+      },
+      {
+       "num": 23,
+       "text": "Why did the students reject their first week's results?",
+       "options": [
+        "They had not sampled in the same way.",
+        "They had visited too few sites.",
+        "They had identified the animals wrongly."
+       ],
+       "accept": [
+        "They had not sampled in the same way."
+       ],
+       "explain": "\"we each collected in our own way ... couldn't be compared\"."
+      },
+      {
+       "num": 24,
+       "text": "How did they deal with animals that were hard to identify?",
+       "options": [
+        "They asked their tutor to name them.",
+        "They examined them in the laboratory.",
+        "They left them out of the count."
+       ],
+       "accept": [
+        "They examined them in the laboratory."
+       ],
+       "explain": "\"checked the difficult ones under the microscope in the lab\"."
+      }
+     ]
+    },
+    {
+     "instruction": "What do the students decide explains the result at each site? Choose FIVE answers from the list.",
+     "title": "Results",
+     "options": [
+      "soil from a damaged bank",
+      "fertiliser from fields",
+      "lack of light",
+      "salt from the road",
+      "unreliable sampling conditions",
+      "waste water from homes",
+      "cleaning by plants"
+     ],
+     "questions": [
+      {
+       "num": 25,
+       "text": "Site two (below the farm)",
+       "options": null,
+       "accept": [
+        "soil from a damaged bank"
+       ],
+       "explain": "\"the bank has collapsed, so fine soil covers the gravel\". Nitrat bình thường nên không phải phân bón."
+      },
+      {
+       "num": 26,
+       "text": "Site three (in the wood)",
+       "options": null,
+       "accept": [
+        "lack of light"
+       ],
+       "explain": "\"I think that's shade.\""
+      },
+      {
+       "num": 27,
+       "text": "Site four (road bridge)",
+       "options": null,
+       "accept": [
+        "unreliable sampling conditions"
+       ],
+       "explain": "\"we have to say the result isn't reliable\"."
+      },
+      {
+       "num": 28,
+       "text": "Site five (behind the houses)",
+       "options": null,
+       "accept": [
+        "waste water from homes"
+       ],
+       "explain": "\"household waste water going into the stream\"."
+      },
+      {
+       "num": 29,
+       "text": "Site six (downstream)",
+       "options": null,
+       "accept": [
+        "cleaning by plants"
+       ],
+       "explain": "\"Reeds trap sediment and take up some of the pollution.\""
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 30,
+       "text": "Which action will the students recommend first?",
+       "options": [
+        "reporting the pipe to the council",
+        "planting more reeds",
+        "putting up a fence"
+       ],
+       "accept": [
+        "putting up a fence"
+       ],
+       "explain": "\"A fence to keep the cattle out? — That's the one I'd put first.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Part 4: The invention of standard time",
+   "intro": "Part 4. You will hear part of a lecture about how standard time was introduced. First you have some time to look at questions 31 to 40.",
+   "lines": [
+    {
+     "s": "M",
+     "t": "Today's lecture is about something so familiar that it's hard to imagine it being invented: standard time. We assume that when it's noon in one town it's noon in the next. For most of history, that simply wasn't true."
+    },
+    {
+     "s": "M",
+     "t": "People took their time from the sun. Noon was the moment the sun stood highest, and you could read it from a sundial. Because the Earth turns, that moment arrives earlier in the east than in the west. The difference is four minutes for every degree of longitude. So two towns a hundred miles apart might disagree by several minutes, and nobody cared, because it took all day to travel between them."
+    },
+    {
+     "s": "M",
+     "t": "What changed this was the railway. Trains moved fast enough for the differences to matter, and a timetable is useless if every station keeps its own clock. Passengers missed connections, but there was also a more serious problem. On lines with a single track, two drivers working to different times could meet head on. Safety, then, was a powerful argument for reform. Railway managers were also tired of printing tables full of footnotes that explained which town's time applied where."
+    },
+    {
+     "s": "M",
+     "t": "In Britain, the Great Western Railway was the first company to act. In 1840 it ordered all its stations to use London time, by which it meant the time at Greenwich, where the Royal Observatory stood. Other companies followed during that decade. The signal that made it practical was the electric telegraph, which could send the correct time along the line almost instantly."
+    },
+    {
+     "s": "M",
+     "t": "Not everyone was pleased. Many towns regarded local time as their own, and some public clocks were given two minute hands, one showing local time and one showing railway time. You can still see such a clock in the city of Bristol. It wasn't until 1880 that Greenwich time became the legal standard across Great Britain. Before then, a law court could still insist that local time was the correct one."
+    },
+    {
+     "s": "M",
+     "t": "The problem was far larger in North America, where the distances are enormous. Railway companies there were running on dozens of different times. In November 1883 they agreed among themselves to divide the continent into zones, each one hour apart. Notice that this was a decision by private companies. The government did not make the zones law until 1918."
+    },
+    {
+     "s": "M",
+     "t": "The next step was international. In 1884 delegates from twenty-five countries met in Washington to choose a single starting line for measuring longitude. They chose Greenwich, largely for a practical reason: most of the world's shipping already used charts based on it. France abstained, and continued to use the Paris meridian for many years."
+    },
+    {
+     "s": "M",
+     "t": "It's worth saying that the conference did not actually create time zones. It's a common mistake. Countries adopted them one by one, over several decades, and they still draw the boundaries to suit themselves. China, which is wide enough to span five zones, uses only one. India chose an offset that includes half an hour. So the map you see today is shaped as much by politics as by the position of the sun. Some governments choose a zone to match an important trading partner, and others change it when they wish to make a point."
+    },
+    {
+     "s": "M",
+     "t": "This has consequences for health. Our bodies follow daylight, not the clock on the wall. Where the official time is far ahead of the sun, people tend to go to bed later but still have to get up for work, and some researchers have linked this to shorter sleep. The evidence is suggestive rather than conclusive."
+    },
+    {
+     "s": "M",
+     "t": "Finally, how do we keep time now? Until the nineteen sixties the second was defined by the movement of the Earth. The difficulty is that the Earth is not a very good clock: its rotation varies slightly and is gradually slowing. Today the second is defined using atoms of caesium, and the most precise clocks would lose less than a second in millions of years. Next week we'll consider what satellites do with that precision."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write ONE WORD ONLY.",
+     "title": "Standard time",
+     "options": null,
+     "questions": [
+      {
+       "num": 31,
+       "text": "Before the railways, noon could be read from a ______",
+       "options": null,
+       "accept": [
+        "sundial"
+       ],
+       "explain": "\"you could read it from a sundial\"."
+      },
+      {
+       "num": 32,
+       "text": "On single-track lines, different times threatened ______",
+       "options": null,
+       "accept": [
+        "safety"
+       ],
+       "explain": "\"Safety, then, was a powerful argument for reform.\""
+      },
+      {
+       "num": 33,
+       "text": "The correct time was sent along railway lines by ______",
+       "options": null,
+       "accept": [
+        "telegraph"
+       ],
+       "explain": "\"the electric telegraph, which could send the correct time along the line\"."
+      },
+      {
+       "num": 34,
+       "text": "Some public clocks had two ______ hands",
+       "options": null,
+       "accept": [
+        "minute"
+       ],
+       "explain": "\"some public clocks were given two minute hands\"."
+      },
+      {
+       "num": 35,
+       "text": "North American zones were first agreed by railway ______",
+       "options": null,
+       "accept": [
+        "companies"
+       ],
+       "explain": "\"this was a decision by private companies\"."
+      },
+      {
+       "num": 36,
+       "text": "Greenwich was chosen because most ______ already used charts based on it",
+       "options": null,
+       "accept": [
+        "shipping"
+       ],
+       "explain": "\"most of the world's shipping already used charts based on it\"."
+      },
+      {
+       "num": 37,
+       "text": "Time zone boundaries are shaped partly by ______",
+       "options": null,
+       "accept": [
+        "politics"
+       ],
+       "explain": "\"shaped as much by politics as by the position of the sun\"."
+      },
+      {
+       "num": 38,
+       "text": "A gap between clock time and the sun may lead to shorter ______",
+       "options": null,
+       "accept": [
+        "sleep"
+       ],
+       "explain": "\"linked this to shorter sleep\"."
+      },
+      {
+       "num": 39,
+       "text": "The Earth's ______ is gradually slowing",
+       "options": null,
+       "accept": [
+        "rotation"
+       ],
+       "explain": "\"its rotation varies slightly and is gradually slowing\"."
+      },
+      {
+       "num": 40,
+       "text": "The second is now defined using atoms of ______",
+       "options": null,
+       "accept": [
+        "caesium",
+        "cesium"
+       ],
+       "explain": "\"defined using atoms of caesium\"."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "r1",
+   "title": "A short history of glass",
+   "paragraphs": [
+    "A  Glass is so ordinary that we rarely notice it, yet few materials have changed daily life more. It is made mainly from sand, which is largely silica, heated until it melts. Pure silica needs a temperature of about 1,700 degrees Celsius, far beyond what early furnaces could reach. Ancient makers solved the problem by adding soda, obtained from plant ash or from natural mineral deposits, which lowers the melting point considerably. Soda alone, however, produces a glass that slowly dissolves in water, so a third ingredient, lime, is needed to make it stable. This recipe of sand, soda and lime remains the basis of most glass made today.",
+    "B  Nature produces glass without any help: obsidian, a dark glass formed when lava cools very quickly, was used for cutting tools long before anyone knew how to manufacture it. The first deliberately made glass appeared in western Asia and Egypt more than three and a half thousand years ago. The Roman writer Pliny told a story in which sailors, cooking on a beach, rested their pots on blocks of soda and saw a clear liquid flow from the fire. Historians treat this as a legend, not least because an open fire would not have been hot enough. The earliest glass objects were small and precious: beads, inlays and little bottles for perfume, built up slowly around a core of clay that was scraped out afterwards.",
+    "C  The great change came in the first century BC, on the eastern coast of the Mediterranean, when craftsmen discovered that a lump of molten glass on the end of a hollow tube could be inflated by blowing into it. A vessel that had once taken hours could now be shaped in minutes. Within a few generations, glass cups and jars had spread across the Roman Empire, and they became cheap enough for ordinary households. The Romans also made the first window panes, although these were thick, uneven and far from transparent. They let in light but gave no clear view of the world outside.",
+    "D  In the Middle Ages, Venice became the most celebrated centre of the craft. In 1291 the city's government ordered the glass furnaces to move to the nearby island of Murano. The official reason was the danger of fire in a crowded city, but the move also made it easier to keep an eye on the workers and to stop their techniques leaving the republic. Murano's masters produced a remarkably clear glass, which they named cristallo, and they enjoyed a high social position. Some nevertheless slipped away and set up workshops elsewhere in Europe, taking their knowledge with them.",
+    "E  Clear glass opened doors for science. Spectacles appeared in Italy in the late thirteenth century, allowing scholars and craftsmen to go on working as their eyes aged. Around 1600, lens makers in the Netherlands combined lenses to build the first telescopes, and the microscope was developed at about the same time. Glass also provided the flasks and tubes of the laboratory, which were valued because they did not react with most chemicals and allowed the experimenter to see what was happening inside. In the 1670s the English merchant George Ravenscroft introduced a glass containing lead oxide, which was soft enough to be cut easily and sparkled brilliantly.",
+    "F  Large, flat sheets remained difficult to make until surprisingly recently. Most windows were produced by blowing and then flattening the glass, which left ripples; good mirrors and shop windows had to be ground and polished by hand or machine at great expense. In the 1950s the British firm Pilkington developed the float process, in which a ribbon of molten glass is poured onto a bath of melted tin. Because the liquid metal is perfectly level, the glass floating on it becomes flat and smooth on both sides without any polishing. The method took years and a great deal of money to perfect, but it is now used for nearly all window glass in the world.",
+    "G  The story has not ended. In 1970 researchers at the American company Corning produced a glass fibre so pure that light could travel long distances through it without fading away, and today such fibres carry most of the world's internet traffic. Thin, chemically strengthened glass covers billions of telephone screens. Glass can also be melted and reused again and again without losing quality, and using recycled pieces saves energy, since they melt at a lower temperature than the raw materials. The difficulty lies in collection and sorting: window glass, bottles and heat-resistant cookware have different compositions, and mixing them can spoil a whole batch."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "TRUE",
+      "FALSE",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 1,
+       "text": "Adding soda to silica reduces the temperature needed to melt it.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn A: \"adding soda ... which lowers the melting point considerably\"."
+      },
+      {
+       "num": 2,
+       "text": "Glass made only from sand and soda is resistant to water.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn A: \"Soda alone ... produces a glass that slowly dissolves in water\"."
+      },
+      {
+       "num": 3,
+       "text": "Historians believe Pliny's account of how glass was discovered.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn B: \"Historians treat this as a legend\"."
+      },
+      {
+       "num": 4,
+       "text": "Obsidian tools were traded over long distances.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Đoạn B chỉ nói obsidian được dùng làm công cụ cắt, không nói gì về buôn bán."
+      },
+      {
+       "num": 5,
+       "text": "Blowing made it much quicker to produce a glass vessel.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn C: \"had once taken hours could now be shaped in minutes\"."
+      },
+      {
+       "num": 6,
+       "text": "Roman window glass allowed people to see clearly outside.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn C: \"gave no clear view of the world outside\"."
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": "Later developments",
+     "options": null,
+     "questions": [
+      {
+       "num": 7,
+       "text": "Venice moved its furnaces to Murano, officially because of the risk of ______",
+       "options": null,
+       "accept": [
+        "fire"
+       ],
+       "explain": "Đoạn D: \"The official reason was the danger of fire\"."
+      },
+      {
+       "num": 8,
+       "text": "Early ______ helped people with ageing eyes to keep working",
+       "options": null,
+       "accept": [
+        "spectacles"
+       ],
+       "explain": "Đoạn E: \"Spectacles appeared in Italy ... as their eyes aged\"."
+      },
+      {
+       "num": 9,
+       "text": "Ravenscroft's new glass contained ______ oxide",
+       "options": null,
+       "accept": [
+        "lead"
+       ],
+       "explain": "Đoạn E: \"a glass containing lead oxide\"."
+      },
+      {
+       "num": 10,
+       "text": "In the float process, molten glass is poured onto melted ______",
+       "options": null,
+       "accept": [
+        "tin"
+       ],
+       "explain": "Đoạn F: \"onto a bath of melted tin\"."
+      },
+      {
+       "num": 11,
+       "text": "The glass produced this way needs no ______",
+       "options": null,
+       "accept": [
+        "polishing"
+       ],
+       "explain": "Đoạn F: \"flat and smooth on both sides without any polishing\"."
+      },
+      {
+       "num": 12,
+       "text": "Very pure glass ______ now carry most internet traffic",
+       "options": null,
+       "accept": [
+        "fibres",
+        "fibers"
+       ],
+       "explain": "Đoạn G: \"such fibres carry most of the world's internet traffic\"."
+      },
+      {
+       "num": 13,
+       "text": "Using recycled glass saves ______",
+       "options": null,
+       "accept": [
+        "energy"
+       ],
+       "explain": "Đoạn G: \"using recycled pieces saves energy\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The return of wind to cargo shipping",
+   "paragraphs": [
+    "A  For most of history, goods that crossed the oceans did so under sail. Steam and then diesel engines ended that era because they offered something the wind could not: a ship that left and arrived when its owner wished. Today shipping moves the large majority of world trade by volume, and it does so more efficiently per tonne than lorries or aircraft. Its fuel, however, is usually heavy oil, and the industry is responsible for close to three per cent of global greenhouse gas emissions. Under pressure from regulators and from customers, some owners are looking again at the oldest source of power they know.",
+    "B  The new devices bear little resemblance to the canvas of the past. One common design is the rotor sail, a tall cylinder mounted upright on the deck and spun by a small electric motor. As wind passes the spinning surface, a difference in pressure pushes the ship forward, the same effect that makes a spinning ball curve through the air. The idea is a century old: the German engineer Anton Flettner crossed the Atlantic with a rotor ship in the 1920s. Other designs include rigid wings, similar to those of an aircraft stood on end, and large kites flown high above the bow, where the wind is stronger and steadier than at sea level.",
+    "C  None of these is intended to replace the engine on a large cargo vessel. Instead, the engine runs as before but works less hard whenever the wind helps. Savings therefore depend heavily on the route. A ship crossing the North Atlantic or the North Pacific, where strong winds blow across its path, may cut its fuel use noticeably; the same equipment on a route through calm tropical waters may save very little. Wind on the side of the ship is generally the most useful, while a wind blowing directly from ahead gives no benefit at all. Published figures for fuel savings usually range from a few per cent to around a fifth, and claims at the upper end tend to come from the most favourable conditions.",
+    "D  Fitting sails to a working fleet raises practical problems that rarely appear in promotional pictures. Cranes need clear space above the hatches to load and unload cargo, and tall masts get in the way. Many ports lie beyond bridges that limit a ship's height. Some manufacturers have responded with equipment that folds down or slides along the deck, but every moving part adds weight, cost and something else that can break. Crews must also be trained, although most modern systems adjust themselves automatically and require little attention from the officers on watch.",
+    "E  Money is the larger obstacle. In much of the shipping business, the company that owns a vessel is not the company that pays for its fuel. A charterer who hires the ship for a year pays the fuel bill and enjoys any savings, while the owner is asked to pay for the sails. Unless the owner can charge a higher daily rate, there is little reason to invest. Economists call this a split incentive, and it has slowed many other energy-saving measures at sea. Contracts that share the savings between the two parties are being tried, but they require both sides to agree on how much the wind actually contributed, which is not easy to measure when weather, cargo and speed change from day to day.",
+    "F  Speed is the quiet partner in this story. A ship's fuel consumption rises steeply as it goes faster, so sailing more slowly saves a great deal of fuel by itself. It also means that the force provided by the wind makes up a larger share of the total needed. Some enthusiasts argue that the most effective combination is a slower timetable together with wind assistance and software that chooses routes according to the forecast, even when the chosen path is longer. Customers, who have grown used to fast delivery, would have to accept a few extra days.",
+    "G  A handful of smaller companies have gone further and built vessels driven mainly by sail, carrying goods such as coffee, cocoa and wine. Their cargoes are tiny compared with those of a container ship, and their prices are higher. They succeed, to the extent that they do, because some buyers are willing to pay for a product with a low-carbon story. Few in the industry expect this model to carry the world's grain or iron ore. The more realistic prospect is a large fleet of conventional ships, each taking a modest share of its energy from the wind, alongside cleaner fuels that are still expensive and scarce."
+   ],
+   "groups": [
+    {
+     "instruction": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–G from the list of headings.",
+     "title": "List of headings",
+     "options": [
+      "The advantage of taking more time",
+      "A limited market for ships powered mostly by sail",
+      "Modern forms of an old technology",
+      "Government payments for new equipment",
+      "Physical difficulties on board and in port",
+      "Why location makes such a difference",
+      "Risks to the safety of sailors",
+      "When the investor does not get the reward",
+      "The end of the age of oil"
+     ],
+     "questions": [
+      {
+       "num": 14,
+       "text": "Paragraph B",
+       "options": null,
+       "accept": [
+        "Modern forms of an old technology"
+       ],
+       "explain": "Đoạn B mô tả rotor, cánh cứng, diều và nhắc ý tưởng đã trăm năm."
+      },
+      {
+       "num": 15,
+       "text": "Paragraph C",
+       "options": null,
+       "accept": [
+        "Why location makes such a difference"
+       ],
+       "explain": "Đoạn C: \"Savings therefore depend heavily on the route\"."
+      },
+      {
+       "num": 16,
+       "text": "Paragraph D",
+       "options": null,
+       "accept": [
+        "Physical difficulties on board and in port"
+       ],
+       "explain": "Đoạn D: cần cẩu, cầu giới hạn chiều cao, bộ phận chuyển động."
+      },
+      {
+       "num": 17,
+       "text": "Paragraph E",
+       "options": null,
+       "accept": [
+        "When the investor does not get the reward"
+       ],
+       "explain": "Đoạn E nói về \"split incentive\": chủ tàu trả tiền, người thuê hưởng tiết kiệm."
+      },
+      {
+       "num": 18,
+       "text": "Paragraph F",
+       "options": null,
+       "accept": [
+        "The advantage of taking more time"
+       ],
+       "explain": "Đoạn F: chạy chậm tiết kiệm nhiên liệu và tăng tỉ phần của gió."
+      },
+      {
+       "num": 19,
+       "text": "Paragraph G",
+       "options": null,
+       "accept": [
+        "A limited market for ships powered mostly by sail"
+       ],
+       "explain": "Đoạn G: hàng ít, giá cao, chỉ một số người mua chấp nhận."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 20,
+       "text": "According to paragraph A, engines replaced sails mainly because they",
+       "options": [
+        "were cheaper to install.",
+        "could carry heavier goods.",
+        "made journey times controllable.",
+        "produced less pollution."
+       ],
+       "accept": [
+        "made journey times controllable."
+       ],
+       "explain": "\"a ship that left and arrived when its owner wished\"."
+      },
+      {
+       "num": 21,
+       "text": "What is said about a rotor sail?",
+       "options": [
+        "It needs a motor to make it turn.",
+        "It was first used on aircraft.",
+        "It is flown above the front of the ship.",
+        "It was invented in the present century."
+       ],
+       "accept": [
+        "It needs a motor to make it turn."
+       ],
+       "explain": "Đoạn B: \"spun by a small electric motor\"."
+      },
+      {
+       "num": 22,
+       "text": "When is wind assistance of no use?",
+       "options": [
+        "when the ship is crossing the North Pacific",
+        "when the wind comes from the side",
+        "when the ship is heavily loaded",
+        "when the wind comes straight from the front"
+       ],
+       "accept": [
+        "when the wind comes straight from the front"
+       ],
+       "explain": "Đoạn C: \"a wind blowing directly from ahead gives no benefit at all\"."
+      },
+      {
+       "num": 23,
+       "text": "What does the writer suggest about sharing savings between owner and charterer?",
+       "options": [
+        "It has already become standard practice.",
+        "It is hard to calculate the wind's share.",
+        "Charterers have refused to consider it.",
+        "It is forbidden by shipping regulators."
+       ],
+       "accept": [
+        "It is hard to calculate the wind's share."
+       ],
+       "explain": "Đoạn E: \"not easy to measure when weather, cargo and speed change\"."
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 24,
+       "text": "Tall masts can interfere with the ______ used for loading cargo.",
+       "options": null,
+       "accept": [
+        "cranes"
+       ],
+       "explain": "Đoạn D: \"Cranes need clear space above the hatches\"."
+      },
+      {
+       "num": 25,
+       "text": "The height of a ship going to some ports is limited by ______.",
+       "options": null,
+       "accept": [
+        "bridges"
+       ],
+       "explain": "Đoạn D: \"beyond bridges that limit a ship's height\"."
+      },
+      {
+       "num": 26,
+       "text": "Route-planning software relies on the weather ______.",
+       "options": null,
+       "accept": [
+        "forecast"
+       ],
+       "explain": "Đoạn F: \"chooses routes according to the forecast\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "In praise of forgetting",
+   "paragraphs": [
+    "A  Most of us regard forgetting as a fault. We are annoyed when a name escapes us or when we cannot recall where we left our keys, and we admire people who seem to remember everything. Popular advice on memory is almost entirely about holding on to more. Yet a growing number of psychologists and neuroscientists argue that this gets things backwards. A memory system that kept every detail with equal strength would not be a better one. It would, they suggest, be close to useless.",
+    "B  Consider what it means to remember where you parked today. The information is valuable for a few hours, and afterwards it is worse than worthless, because yesterday's space competes with today's. To act sensibly, the brain needs the old record to fade. The American psychologist Robert Bjork has long argued that forgetting of this kind is not a failure of storage. On his account, much of what we have learned remains in the brain but becomes harder to reach when it is not used. This explains why a language studied in childhood, and apparently lost, can often be relearned far more quickly than a new one.",
+    "C  There is also evidence that forgetting is something the brain actively does. It was once assumed that memories simply decayed, like ink left in the sun. Research on animals, including fruit flies and mice, has since identified processes that remove or weaken the connections between nerve cells on which memories depend. When these processes are blocked, the animals retain information longer. That might sound like an improvement, but in some experiments they also became slower to adjust when the rules of a task changed. Having learned that food was to be found in one place, they kept returning to it after it had been moved.",
+    "D  A second benefit concerns generalisation. Suppose a child is bitten by a small brown dog. A memory that preserved every feature of that animal might teach the child to fear small brown dogs and nothing else, or might fail to connect the event with any other dog at all. Losing some of the detail allows the useful lesson to stand out. Engineers who build artificial learning systems meet a similar difficulty: a program that fits its training examples too precisely performs badly on new ones, and they deliberately introduce methods that prevent it from doing so. The comparison should not be pushed too far, since brains and computers work very differently, but the underlying problem is the same.",
+    "E  The best evidence for what life without forgetting might be like comes from a few unusual individuals. The Russian psychologist Alexander Luria spent many years studying a man who could repeat long lists of numbers decades after hearing them. The gift was a burden. He struggled to grasp abstract ideas, because every word called up a crowd of particular images, and he had difficulty recognising faces, which seemed to him to change with every expression. More recently, researchers have described people who can say what they did on almost any date of their adult lives. Interestingly, these people do not perform much better than others on ordinary laboratory tests of memory, such as learning lists of words.",
+    "F  None of this means that all forgetting is good. The memory loss caused by diseases such as Alzheimer's is devastating, and nothing in the research described here makes it less so. Nor does it mean that students can relax. Material that is needed for an examination must still be studied. What the work does suggest is a better way to study it. Reviewing information after a delay, when it has begun to slip away, strengthens it far more than reading it again immediately. The effort of retrieving something half forgotten appears to be precisely what makes it last. A learner who feels that everything is fresh and easy may be learning very little. The discomfort of struggling to remember, which most of us try to avoid, is often a sign that the work is doing some good.",
+    "G  There is a wider lesson, I think, for the way we now live. Telephones and online services keep photographs, messages and records of our movements indefinitely, and we are encouraged to believe that nothing should ever be lost. I am not convinced. An old quarrel preserved word for word can be reopened at any moment, in a way that a remembered quarrel, softened by time, cannot. Storing everything is cheap, but living with everything may not be. We might do well to give our machines some of the discretion that our brains exercise without being asked."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "YES",
+      "NO",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 27,
+       "text": "Most advice about memory concentrates on how to retain more.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn A: \"Popular advice on memory is almost entirely about holding on to more.\""
+      },
+      {
+       "num": 28,
+       "text": "Comparisons between brains and computers have no value.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn D: so sánh không nên đẩy quá xa, \"but the underlying problem is the same\"."
+      },
+      {
+       "num": 29,
+       "text": "Research on forgetting makes Alzheimer's disease seem less serious.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn F: \"nothing in the research described here makes it less so\"."
+      },
+      {
+       "num": 30,
+       "text": "Universities should teach students how memory works.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Bài nói cách ôn tốt hơn nhưng không đề xuất trường đại học phải dạy về trí nhớ."
+      },
+      {
+       "num": 31,
+       "text": "Feeling that material is easy is not a reliable sign of learning.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn F: \"may be learning very little\"."
+      },
+      {
+       "num": 32,
+       "text": "It is desirable for our devices to keep every record permanently.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn G: \"I am not convinced\" và đề nghị máy móc nên biết chọn lọc."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 33,
+       "text": "The example of parking a car is used to show that",
+       "options": [
+        "people rarely pay attention to routine actions.",
+        "short-term memory has a very small capacity.",
+        "old information can get in the way of new.",
+        "forgotten details can never be recovered."
+       ],
+       "accept": [
+        "old information can get in the way of new."
+       ],
+       "explain": "Đoạn B: \"yesterday's space competes with today's\"."
+      },
+      {
+       "num": 34,
+       "text": "What happened in some experiments when forgetting was blocked?",
+       "options": [
+        "Animals were slower to change their behaviour.",
+        "Animals could no longer find food.",
+        "Animals learned new tasks more quickly.",
+        "Animals lost their oldest memories."
+       ],
+       "accept": [
+        "Animals were slower to change their behaviour."
+       ],
+       "explain": "Đoạn C: \"slower to adjust when the rules of a task changed\"."
+      },
+      {
+       "num": 35,
+       "text": "The man studied by Luria",
+       "options": [
+        "forgot numbers soon after hearing them.",
+        "was unusually good at recognising people.",
+        "could describe every date of his adult life.",
+        "found it difficult to think in general terms."
+       ],
+       "accept": [
+        "found it difficult to think in general terms."
+       ],
+       "explain": "Đoạn E: \"He struggled to grasp abstract ideas\"."
+      },
+      {
+       "num": 36,
+       "text": "What is noted about people who can recall their lives date by date?",
+       "options": [
+        "They have the same problems as Luria's subject.",
+        "They are fairly ordinary at learning word lists.",
+        "They are usually very successful students.",
+        "They have trouble understanding stories."
+       ],
+       "accept": [
+        "They are fairly ordinary at learning word lists."
+       ],
+       "explain": "Đoạn E: \"do not perform much better than others on ordinary laboratory tests\"."
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": "Why forgetting can help",
+     "options": null,
+     "questions": [
+      {
+       "num": 37,
+       "text": "According to Bjork, unused knowledge is not erased but becomes harder to ______.",
+       "options": null,
+       "accept": [
+        "reach"
+       ],
+       "explain": "Đoạn B: \"becomes harder to reach when it is not used\"."
+      },
+      {
+       "num": 38,
+       "text": "Memories were once thought to have simply ______, like ink in sunlight.",
+       "options": null,
+       "accept": [
+        "decayed"
+       ],
+       "explain": "Đoạn C: \"It was once assumed that memories simply decayed, like ink left in the sun.\""
+      },
+      {
+       "num": 39,
+       "text": "Losing some ______ helps people to draw a general lesson from an event.",
+       "options": null,
+       "accept": [
+        "detail"
+       ],
+       "explain": "Đoạn D: \"Losing some of the detail allows the useful lesson to stand out.\""
+      },
+      {
+       "num": 40,
+       "text": "Study is more effective when review takes place after a ______.",
+       "options": null,
+       "accept": [
+        "delay"
+       ],
+       "explain": "Đoạn F: \"Reviewing information after a delay\"."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "task": 1,
+   "title": "Task 1: Commuting to a college",
+   "prompt": "The table below shows how students and staff at one college travelled there in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "table": {
+    "title": "Main way of travelling to Westfield College (% of each group)",
+    "columns": [
+     "Way of travelling",
+     "Students 2015",
+     "Students 2025",
+     "Staff 2015",
+     "Staff 2025"
+    ],
+    "rows": [
+     [
+      "Car",
+      "22",
+      "11",
+      "64",
+      "47"
+     ],
+     [
+      "Bus",
+      "41",
+      "38",
+      "18",
+      "21"
+     ],
+     [
+      "Bicycle",
+      "9",
+      "24",
+      "6",
+      "19"
+     ],
+     [
+      "On foot",
+      "23",
+      "22",
+      "8",
+      "9"
+     ],
+     [
+      "Other",
+      "5",
+      "5",
+      "4",
+      "4"
+     ]
+    ]
+   },
+   "minWords": 150,
+   "minutes": 20,
+   "sample": "The table shows how students and staff at Westfield College travelled there in 2015 and 2025.\n\nOverall, both groups became less dependent on the car and far more likely to cycle. However, staff were still much more likely than students to drive in both years, whereas the bus was the most common choice among students.\n\nIn 2015, almost two thirds of staff (64%) came by car, compared with 22% of students. Ten years later, the figure for staff had fallen to 47%, still the largest share in that group, while the student figure had halved to 11%.\n\nThe opposite trend can be seen in cycling. The percentage of students travelling by bicycle rose from 9% to 24%, making it their second most popular option, and the share among staff more than tripled, from 6% to 19%.\n\nChanges in the other categories were small. Bus use fell slightly among students, from 41% to 38%, but increased from 18% to 21% among staff. Just over a fifth of students walked in both years (23% and 22%), while fewer than one in ten members of staff did so. Other forms of transport remained unchanged at 5% and 4% respectively."
+  },
+  {
+   "task": 2,
+   "title": "Task 2: Practical skills at school",
+   "prompt": "Some people believe that schools should spend more time teaching practical skills such as cooking and managing money, even if this means less time for traditional academic subjects. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples from your own knowledge or experience.",
+   "table": null,
+   "minWords": 250,
+   "minutes": 40,
+   "sample": "Schools have traditionally concentrated on academic subjects, but some people argue that more lessons should be devoted to practical skills such as cooking and managing money, even at the cost of traditional study. I agree with this view to a large extent, provided that the core subjects are not seriously weakened.\n\nThe main reason for my opinion is that every adult needs these skills, whatever career they choose. Many young people leave home without knowing how to prepare a simple meal or compare the cost of two loans. The results can be serious: poor eating habits damage their health, and careless borrowing may leave them in debt for years. A few hours of teaching each month could prevent many of these problems. Although parents could provide this instruction, not all of them have the time or the knowledge, so school is the only place where every child can be reached.\n\nFurthermore, practical lessons can support academic learning rather than compete with it. Planning a budget requires percentages and careful calculation, while cooking involves measurement and basic chemistry. Pupils who find mathematics dull in a textbook may understand its purpose when they use it to plan a real purchase.\n\nNevertheless, there are limits. Languages, science and mathematics open the door to university and skilled employment, and they are difficult to learn later without a solid base. If schools removed a large number of these lessons, students from poorer families would suffer most, because they could not pay for private tuition. For this reason, I would suggest one or two practical lessons a week, taken from several subjects, rather than a complete change of timetable.\n\nIn conclusion, I believe that schools should give more time to skills for everyday life, since these benefit all students and can strengthen academic study. However, this should be a modest adjustment that leaves the essential subjects intact."
+  }
+ ],
+ "speaking": {
+  "part1": [
+   "Do you work or are you a student?",
+   "What do you usually do at weekends?",
+   "How often do you cook at home?",
+   "Do you like spending time near water? Why or why not?",
+   "Did you have any pets when you were a child?"
+  ],
+  "part2": {
+   "topic": "Describe a skill you learned from another person.",
+   "points": [
+    "what the skill was",
+    "who taught you",
+    "how they taught you",
+    "and explain why this skill is important to you"
+   ]
+  },
+  "part3": [
+   "Which skills do parents usually teach their children in your country?",
+   "Is it better to learn from a person or from online videos?",
+   "Why do some adults find it hard to learn new things?",
+   "Which skills do you think will matter most in twenty years?",
+   "Should employers pay for their staff to learn new skills?"
+  ]
+ }
+}

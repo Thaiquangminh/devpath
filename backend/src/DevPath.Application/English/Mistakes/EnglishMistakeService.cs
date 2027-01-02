@@ -32,8 +32,8 @@ public sealed class EnglishMistakeService(IEnglishMistakeRepository mistakes, IE
         var today = ClientDate.Check(request.Today);
         var key = new MistakeKey(request.Source ?? "", request.Ref ?? "");
         var m = await mistakes.FindAsync(user.Id, key) ?? throw new NotFoundException();
-        var (box, due) = Spaced.Next(m.Box, request.Correct, today);
-        await mistakes.SaveReviewAsync(user.Id, key, box, due, request.Correct);
+        var (box, due, memory) = Spaced.Next(m.Box, m.Memory, request.Correct, today);
+        await mistakes.SaveReviewAsync(user.Id, key, box, due, request.Correct, memory);
         await log.LogAsync(user.Id, LogKind.Mistake, $"{key.Source}:{key.Ref}", request.Correct ? 100 : 0);
         return new { box, due };
     }

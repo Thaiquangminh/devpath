@@ -142,4 +142,26 @@ public class AiFeatureTests(ApiFixture api)
         Assert.Equal((68, 2), ((int)item["best"]!, (int)item["attempts"]!));
         Assert.Contains((await user.Get($"/api/english/progress?today={Client.Today}&offset=0"))["skills"]!.AsArray(), s => (string)s!["id"]! == "writing" && (int)s["count"]! == 2);
     }
+
+    [DbFact]
+    public async Task Cham_writing_ielts_lam_tron_band_va_khong_bia_diem()
+    {
+        var user = await api.RegisterAsync();
+        const string url = "/api/english/ielts/i1/writing/1";
+        var essay = new { text = string.Join(' ', Enumerable.Repeat("word", 60)) };
+        api.Ai.Reply = """{"task":6,"coherence":"6.5","lexical":7,"grammar":6.5,"summary":"ok","fixes":[]}""";
+        var result = (await user.Ok(HttpMethod.Post, url, essay))!;
+        Assert.Equal((6.5, 60, 4), ((double)result["band"]!, (int)result["words"]!, result["criteria"]!.AsArray().Count));
+        Assert.Equal(HttpStatusCode.BadRequest, await user.Status(HttpMethod.Post, url, new { text = "too short" }));
+        Assert.Equal(HttpStatusCode.NotFound, await user.Status(HttpMethod.Post, "/api/english/ielts/i1/writing/2", essay));
+        api.Ai.Reply = """{"summary":"thiếu điểm"}""";
+        Assert.Equal(HttpStatusCode.BadGateway, await user.Status(HttpMethod.Post, url, essay));
+
+        const string speak = "/api/english/ielts/i1/speaking";
+        var answer = string.Join(' ', Enumerable.Repeat("word", 20));
+        api.Ai.Reply = """{"coherence":6,"lexical":7,"grammar":7,"summary":"ok","fixes":[]}""";
+        var spoken = (await user.Ok(HttpMethod.Post, speak, new { part = 1, index = 0, text = answer }))!;
+        Assert.Equal((6.5, 3), ((double)spoken["band"]!, spoken["criteria"]!.AsArray().Count));
+        Assert.Equal(HttpStatusCode.NotFound, await user.Status(HttpMethod.Post, speak, new { part = 1, index = 9, text = answer }));
+    }
 }

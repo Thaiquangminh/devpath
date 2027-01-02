@@ -12,6 +12,8 @@ mark{background:var(--hl-yellow);color:inherit;border-radius:3px;padding:0 1px}
 code{overflow-wrap:anywhere}
 details summary{cursor:pointer;font-weight:700}
 .muted{color:var(--muted)}.small{font-size:.9rem}p.small{margin:0}.grow{flex:1;min-width:0}.center{text-align:center}
+/* p.small không có lề: chừa khoảng khi đứng sát nút bấm */
+.actions+p.small,.btn+p.small,p.small+.actions{margin-top:12px}
 .good-text{color:var(--ok-text)}.bad-text{color:var(--bad-text)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:absolute;left:-999px;top:8px;z-index:90;background:var(--card);padding:8px 14px;border-radius:10px}.skip:focus{left:8px}
@@ -25,3 +27,6 @@ details summary{cursor:pointer;font-weight:700}
 @keyframes grow{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(display-mode:standalone){body{-webkit-user-select:none}.prose,.sheet,.word-sheet,.input,textarea{-webkit-user-select:text;user-select:text}}
+
+/* Gợi ý phím tắt trên nút: máy cảm ứng không có bàn phím */
+@media(hover:none){.key-hint{display:none}}

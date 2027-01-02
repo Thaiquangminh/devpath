@@ -7,7 +7,7 @@ export interface Recent { topicId: string; topicTitle: string; kind: 'theory' | 
 export interface TopicStats { id: string; title: string; done: number; total: number; lessonsDone: number; lessons: number; averageScore: number; next: Node | null; lastActive: string | null; perWeek: number; finish: string | null }
 
 export interface Stats {
-  streak: number; longestStreak: number; today: number; activeDays: number; days: Record<string, number>
+  streak: number; freezes: number; longestStreak: number; today: number; activeDays: number; days: Record<string, number>
   lessonsDone: number; lessons: number; quizzesTaken: number; quizzesPassed: number; averageScore: number
   topics: TopicStats[]; recent: Recent[]; badges: Badge[]
 }

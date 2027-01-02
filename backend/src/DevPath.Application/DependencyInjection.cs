@@ -11,6 +11,7 @@ using DevPath.Application.English.Mistakes;
 using DevPath.Application.English.Progress;
 using DevPath.Application.English.Reading;
 using DevPath.Application.English.Test;
+using DevPath.Application.English.Ielts;
 using DevPath.Application.English.Toeic;
 using DevPath.Application.English.Vocabulary;
 using DevPath.Application.English.Writing;
@@ -77,6 +78,7 @@ public static class DependencyInjection
         services.AddScoped<IListeningService, ListeningService>();
         services.AddScoped<IEnglishTestService, EnglishTestService>();
         services.AddScoped<IToeicService, ToeicService>();
+        services.AddScoped<IIeltsService, IeltsService>();
         services.AddScoped<IEnglishMistakeService, EnglishMistakeService>();
         services.AddScoped<IWritingService, WritingService>();
         services.AddScoped<IProgressService, ProgressService>();

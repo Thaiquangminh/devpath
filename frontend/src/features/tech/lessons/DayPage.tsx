@@ -1,11 +1,11 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { aiApi } from '@/api/ai'
 import { type HighlightMark, highlightsApi } from '@/api/highlights'
-import { type DayResponse, type Lab, lessonsApi } from '@/api/lessons'
+import { type DayResponse, lessonsApi } from '@/api/lessons'
 import { urls } from '@/api/urls'
 import { confetti, toast } from '@/components/effects'
-import { Html, Markdown, render, Sql } from '@/components/markdown'
+import { Html, Markdown, render } from '@/components/markdown'
 import { Failed, Icon, Loading, Page } from '@/components/ui'
 import { Comments } from '@/features/tech/lessons/components/Comments'
 import { Grader } from '@/features/tech/lessons/components/Grader'
@@ -13,14 +13,13 @@ import { SelectionTools } from '@/features/tech/lessons/components/SelectionTool
 import { useKeys } from '@/hooks/useKeys'
 import { useLoad } from '@/hooks/useLoad'
 import { useTitle } from '@/hooks/useTitle'
-import { readOwn, removeOwn, writeOwn } from '@/lib/own'
 import { setPrefs, usePrefs } from '@/lib/prefs'
 import { readableText, speechSupported, useSpeech } from '@/lib/speech'
-import { saveFile } from '@/utils/file'
 import { nodePath } from '@/utils/node'
-
-/** Tải khi cần: phần lớn bài không dùng SQL. */
-const SqlBox = lazy(() => import('@/features/tech/sql-lab/SqlBox'))
+import { Note } from './components/Note'
+import { SqlBox, LabCard } from './components/LabCard'
+import { Reveal } from './components/Reveal'
+import { useActiveHeading, useResume } from './useReading'
 
 const tabs = [['theory', 'Lý thuyết'], ['practice', 'Thực hành']] as const
 
@@ -191,117 +190,4 @@ function Lesson({ topic, data }: { topic: string; data: DayResponse }) {
       </div>
     </Page>
   )
-}
-
-// Tự lưu ghi chú: sau 1 giây ngừng gõ, và khi rời trang. Tách riêng để mỗi phím gõ chỉ vẽ lại ô này.
-function Note({ topic, day, title, initial }: { topic: string; day: number; title: string; initial: string }) {
-  const [note, setNote] = useState(initial)
-  const [message, setMessage] = useState('')
-  const latest = useRef(note)
-  const saved = useRef(initial)
-  latest.current = note
-  async function flush() {
-    const value = latest.current
-    if (value === saved.current) return
-    const previous = saved.current
-    saved.current = value
-    try { await lessonsApi.saveProgress(topic, day, { note: value }); setMessage('Đã lưu') }
-    catch (e) { saved.current = previous; setMessage((e as Error).message) }
-  }
-  useEffect(() => {
-    const timer = setTimeout(flush, 1000)
-    return () => clearTimeout(timer)
-  }, [note]) // eslint-disable-line
-  useEffect(() => {
-    const leave = () => { flush() }
-    window.addEventListener('pagehide', leave)
-    return () => { window.removeEventListener('pagehide', leave); leave() }
-  }, []) // eslint-disable-line
-  return (
-    <>
-      <label className="note">Ghi chú
-        <textarea value={note} maxLength={5000} onChange={e => setNote(e.target.value)} onBlur={flush} placeholder="Điều chưa rõ, lỗi đã gặp..." />
-      </label>
-      <div className="note-foot">
-        <p className="muted small grow" aria-live="polite">{message}</p>
-        {note.trim() && <button className="link small-link" onClick={() => saveFile(`ghi-chu-ngay-${day}.md`, `# Ngày ${day}. ${title}\n\n${note}\n`, 'text/markdown')}>Tải .md</button>}
-      </div>
-    </>
-  )
-}
-
-// Mục đang đọc trong mục lục
-function useActiveHeading(deps: unknown) {
-  const [active, setActive] = useState('')
-  useEffect(() => {
-    const seen = new IntersectionObserver(entries => {
-      const hit = entries.find(e => e.isIntersecting)
-      if (hit) setActive(hit.target.id)
-    }, { rootMargin: '-80px 0px -65% 0px' })
-    document.querySelectorAll('.prose [id^=muc-]').forEach(h => seen.observe(h))
-    return () => seen.disconnect()
-  }, [deps])
-  return active
-}
-
-function Reveal({ label, children }: { label: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div>
-      <button className="btn ghost" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Ẩn' : 'Xem'} {label}</button>
-      {open && <div className="answer fade">{children}</div>}
-    </div>
-  )
-}
-
-function LabCard({ lab, topic, day }: { lab: Lab; topic: string; day: number }) {
-  const [run, setRun] = useState(false)
-  const [view, setView] = useState<'' | 'task' | 'answer'>('')
-  const [copied, setCopied] = useState(false)
-  const code = view === 'answer' ? lab.answer : lab.task
-  const download = () => saveFile(`ngay-${day}-${lab.id}-${view === 'answer' ? 'dap-an' : 'de'}.sql`, code)
-  return (
-    <article className="lab">
-      <h2>{lab.title}</h2>
-      <div className="actions">
-        <button className="btn ghost" aria-pressed={view === 'task'} onClick={() => { setView(view === 'task' ? '' : 'task'); setCopied(false) }}>Đề bài</button>
-        <button className="btn ghost" aria-pressed={view === 'answer'} onClick={() => { setView(view === 'answer' ? '' : 'answer'); setCopied(false) }}>Đáp án</button>
-        <button className="btn ghost" aria-pressed={run} onClick={() => setRun(!run)}>{run ? 'Đóng khung SQL' : 'Làm tại đây'}</button>
-        {view && <><button className="btn ghost" onClick={() => navigator.clipboard.writeText(code).then(() => setCopied(true))}>{copied ? 'Đã chép ✓' : 'Chép'}</button><button className="btn ghost" onClick={download}>Tải .sql</button></>}
-      </div>
-      {run && <Suspense fallback={<p className="muted">Đang mở…</p>}><SqlBox storage={`sql:${topic}:${day}:${lab.id}`} start={lab.task} /></Suspense>}
-      {view && <Sql code={code} />}
-    </article>
-  )
-}
-
-/** Nhớ chỗ đang đọc: lần sau mở lại bài thì cuộn về đó (chỉ khi đã đọc xuống đủ xa). */
-function useResume(key: string, deps: unknown[]) {
-  const storage = `scroll:${key}`
-  const first = useRef(true)
-  useEffect(() => {
-    if (!first.current) { window.scrollTo(0, 0); return }   // đổi tab Lý thuyết/Thực hành thì về đầu
-    first.current = false
-    const saved = readOwn<number>(storage) ?? 0
-    if (saved > 600) {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: saved })
-        toast('Đã về chỗ bạn đang đọc', undefined, '📖')
-      })
-    }
-  }, deps) // eslint-disable-line
-  useEffect(() => {
-    let timer = 0
-    const onScroll = () => {
-      clearTimeout(timer)
-      timer = window.setTimeout(() => {
-        // Gần cuối trang thì coi như đã đọc xong, lần sau bắt đầu từ đầu
-        const atEnd = scrollY + innerHeight > document.documentElement.scrollHeight - 300
-        if (atEnd || scrollY < 600) removeOwn(storage)
-        else writeOwn(storage, Math.round(scrollY))
-      }, 400)
-    }
-    addEventListener('scroll', onScroll, { passive: true })
-    return () => { clearTimeout(timer); removeEventListener('scroll', onScroll) }
-  }, [storage])
 }

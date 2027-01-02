@@ -69,7 +69,7 @@ Try with curl:
 | GET | /api/live | WebSocket, see "Real time" below |
 | DELETE | /api/topics/{topic}/progress | delete the topic's progress, attempts and log (lessons stay) |
 | GET | /api/search?q= | search all lessons, accent-insensitive; locked lessons have `locked: true` |
-| GET | /api/stats?offset= | streak, calendar, test scores, badges, study pace and expected finish per topic; `offset` = `Date.getTimezoneOffset()` |
+| GET | /api/stats?offset= | streak, freezes left, calendar, test scores, badges, study pace and expected finish per topic; `offset` = `Date.getTimezoneOffset()` |
 | GET | /api/notes | lessons with notes or bookmarks |
 | GET | /api/cards?today= | my flashcards (with due count) |
 | GET | /api/cards/summary?today= | `{due, total}` |
@@ -89,7 +89,7 @@ Try with curl:
 | GET | /api/interview | mock interview topics and maximum questions: `{tracks:[{id,title,description}], questions}` |
 | POST | /api/interview/turn | `{track, level: junior\|middle\|senior, language: vi\|en, history:[{role:"ai"\|"user", text}]}` → `{reply, fixes, done}`. The browser keeps the history; the server stores nothing |
 | POST | /api/interview/report | same body, needs at least 2 answers → score 1–10, feedback, suggested answers |
-| POST | /api/ai/grade | `{topicId, day, answer}`: grade an essay against the model answer; returns `{score, verdict, good[], missing[], advice}` |
+| POST | /api/ai/grade | `{topicId, day, answer}`: grade an essay against the model answer; returns `{score, verdict, good[], missing[], advice, review[]}`; `review` (`{severity, where, problem, fix}`) is filled when the answer contains code |
 | POST | /api/ai/card | `{topicId, day, selection}`: draft a card; returns `{front, back}` (not saved) |
 | GET | /api/backup | download study data as JSON (no lessons, comments or accounts) |
 | POST | /api/backup | restore from that file (replaces the sections present in it); a bad file returns 400 and changes nothing |
@@ -108,7 +108,7 @@ Locking rules are in `DevPath.Application/Learning/`, paper generation in `DevPa
 
 Real time (`/api/live`): a send-only WebSocket, one JSON `{type, data}` per message: `message` `{message, name}`, `read` `{by, peer, upTo}`, `typing` `{id}`, `presence` `{id, online}`, `follow` `{id, name}`, and `ping` every 25 seconds (`Live:PingSeconds`). Writes still go through the normal API. A page whose `Origin` differs from `Host` is refused (403). Messages sent while you are away are not queued: after reconnecting, catch up with `messages?after=`. Messaging, following and typing share a limit of 120 per minute per user (429).
 
-Spaced repetition (`DevPath.Application/Quizzes/Spaced.cs`): correct moves up a box, next review after 1, 2, 4, 7, 15, 30, 60 days; wrong returns to the first box, due immediately. "Today" is sent by the browser (user's clock); the server accepts at most one day's difference from UTC.
+Spaced repetition (`DevPath.Application/Quizzes/Spaced.cs`): FSRS-5 with default parameters and two grades (correct = Good, wrong = Again), target retention 90%, interval 1–365 days; wrong is due immediately. `box` counts consecutive correct answers (max 6). "Today" is sent by the browser (user's clock); the server accepts at most one day's difference from UTC.
 
 Claude assistant (`DevPath.Application/Ai/`): the server calls Anthropic `POST /v1/messages` with the key from the `Anthropic` settings (`ApiKey`, `Model`, `BaseUrl`, `PerHour`, `PerDay`); with no Anthropic key but a Gemini key it calls Gemini. Only for unlocked lessons; selection up to 2500 characters, question 500, essay 6000. Lesson text and your work are wrapped in separate tags and the model is told to treat them as data and not follow instructions inside. No key: 503; over 60 requests per hour per user, or 500 per day for the server: 429; Anthropic error: 502.
 
@@ -125,9 +125,10 @@ Backup (`/api/backup`) contains `progress`, `attempts`, `activity`, `cards`, `hi
 | POST | /api/english/log | record a browser-graded vocabulary quiz `{kind:"vocab-quiz",score}` |
 | GET | /api/english/vocab?today= | my words |
 | POST | /api/english/vocab | add a word `{word,pos,meaning,example,source,today}`; a duplicate returns 204 |
-| POST | /api/english/vocab/{id}/review | `{correct,today}` schedule review (Leitner boxes like flashcards) |
+| POST | /api/english/vocab/{id}/review | `{correct,today}` schedule review (FSRS, like flashcards) |
 | DELETE | /api/english/vocab/{id} | delete a word |
 | GET | /api/english/decks, /decks/{id} | built-in word sets (`content/english/vocab.json`) |
+| GET | /api/english/decks/search?q= | Up to 30 words from all built-in sets matching the word or meaning (2–60 characters), with `added` |
 | POST | /api/english/decks/{id}/add | add a whole set, returns how many were new |
 | GET | /api/english/passages, /passages/{id} | reading passages (`content/english/reading.json`) |
 | POST | /api/english/passages/{id}/answers | grade comprehension questions `{answers:{id:index}}` |
@@ -165,3 +166,17 @@ Speech recognition and reading aloud use the browser's Web Speech API (`frontend
 | GET | `/api/english/toeic/attempts/{id}` | One attempt's result with answers and explanations |
 
 Tests are in `content/english/toeic/*.json` (one 200-question test per file). The `toeic_attempts` table is in the backup.
+
+## IELTS
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/english/ielts` | Tests with attempt count and best Listening and Reading band |
+| GET | `/api/english/ielts/{id}?mode=listening\|reading\|l1..l4\|r1..r3` | Paper for the mode, without answers; listening includes transcripts for the browser to read |
+| GET | `/api/english/ielts/{id}/papers` | Writing tasks and Speaking prompts |
+| POST | `/api/english/ielts/{id}/submit` | `{ mode, token, answers: {"question number": "text"}, seconds, today }`; resubmitting the same token returns the earlier result. Wrong Reading answers go into spaced review |
+| POST | `/api/english/ielts/{id}/writing/{task}` | `{ text }` (at least 50 words); AI marks the four criteria (bands are indicative) |
+| GET | `/api/english/ielts/history` | Last 50 attempts |
+| GET | `/api/english/ielts/attempts/{id}` | One attempt with answers, explanations, transcripts and passages |
+
+Tests are in `content/english/ielts/*.json` (original content: 40 Listening, 40 Reading, two Writing tasks, three Speaking parts). The `ielts_attempts` table is in the backup.

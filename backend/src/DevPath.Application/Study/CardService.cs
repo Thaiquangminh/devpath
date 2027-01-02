@@ -42,8 +42,8 @@ public sealed class CardService(ICardRepository repository, ITopicCatalog catalo
     {
         var today = ClientDate.Check(request.Today);
         var card = await repository.FindAsync(user.Id, id) ?? throw new NotFoundException();
-        var (box, due) = Spaced.Next(card.Box, request.Correct, today);
-        await repository.SaveReviewAsync(user.Id, id, box, due);
+        var (box, due, memory) = Spaced.Next(card.Box, card.Memory, request.Correct, today);
+        await repository.SaveReviewAsync(user.Id, id, box, due, memory);
         return new CardReviewResponse(box, due);
     }
 

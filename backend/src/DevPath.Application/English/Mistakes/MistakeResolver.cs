@@ -18,6 +18,7 @@ public static class MistakeResolver
             MistakeSource.Passage when parts.Length == 2 => Passage(catalog, m, parts[0], parts[1]),
             MistakeSource.Listening when parts.Length == 3 && int.TryParse(parts[1], out var s) && int.TryParse(parts[2], out var t) => Listening(catalog, m, parts[0], s, t),
             MistakeSource.Toeic when parts.Length == 2 && int.TryParse(parts[1], out var num) => Toeic(catalog, m, parts[0], num),
+            MistakeSource.Ielts when parts.Length == 3 && int.TryParse(parts[2], out var num) => Ielts(catalog, m, parts[0], parts[1], num),
             _ => null,
         };
     }
@@ -56,6 +57,23 @@ public static class MistakeResolver
         var q = group.Questions.First(x => x.Num == num);
         return Choice(m, $"{test!.Title}, câu {num} (Part {group.Part})", q.Text ?? "", q.Options, q.Answer, q.Explain)
             with { Toeic = ToeicService.ToResponse(group with { Questions = [q] }) };
+    }
+
+    private static EnglishMistakeResponse? Ielts(IEnglishCatalog catalog, EnglishMistake m, string testId, string passageId, int num)
+    {
+        var test = catalog.Ielts.FirstOrDefault(t => t.Id == testId);
+        var passage = test?.Reading.FirstOrDefault(p => p.Id == passageId);
+        foreach (var group in passage?.Groups ?? [])
+        {
+            if (group.Questions.FirstOrDefault(x => x.Num == num) is not { } q) continue;
+            var title = $"{test!.Title}, Reading: {passage!.Title}";
+            var text = $"{group.Instruction}\n{q.Text}";
+            var answer = (q.Options ?? group.Options) is { } options
+                ? Choice(m, title, text, options, options.IndexOf(q.Accept[0]), q.Explain)
+                : Gap(m, title, text, q.Accept, q.Explain);
+            return answer with { Passage = string.Join("\n\n", passage.Paragraphs) };
+        }
+        return null;
     }
 
     private static EnglishMistakeResponse Choice(EnglishMistake m, string title, string text, List<string> options, int correct, string explain) =>

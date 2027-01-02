@@ -51,10 +51,9 @@ function Topics() {
   const ready = last.current?.filter(t => t.status === 'ready') ?? []
   const { pathname } = useLocation()
   if (!ready.length) return null
-  const open = pathname.startsWith('/t/') ? pathname.split('/')[2] : ''
   const started = ready.filter(t => t.done > 0).slice(0, 5)
   const shown = started.length ? started : ready.slice(0, 3)
-  const viewing = ready.find(t => t.id === open)
+  const viewing = ready.find(t => pathname.split('/')[1] === 't' && pathname.split('/')[2] === t.id)
   const list = viewing && !shown.includes(viewing) ? [...shown, viewing] : shown
   return (
     <div className="side-section">

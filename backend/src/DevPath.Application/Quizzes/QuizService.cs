@@ -70,8 +70,9 @@ public sealed class QuizService(ITopicCatalog catalog, ILearningStateService lea
     {
         var today = ClientDate.Check(request.Today);
         var question = (await GetReviewAsync(topicId)).FirstOrDefault(q => q.Id == questionId) ?? throw new NotFoundException();
-        var (box, due) = Spaced.Next(question.Box, request.Correct, today);
-        await cards.SaveAsync(user.Id, topicId, questionId, box, due, request.Correct);
+        var state = (await cards.GetAsync(user.Id, topicId)).FirstOrDefault(c => c.QuestionId == questionId)?.Memory;
+        var (box, due, memory) = Spaced.Next(question.Box, state, request.Correct, today);
+        await cards.SaveAsync(user.Id, topicId, questionId, box, due, request.Correct, memory);
         return new ReviewAnswerResponse(box, due);
     }
 

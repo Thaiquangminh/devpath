@@ -5,7 +5,7 @@ namespace DevPath.Application.Stats.Response;
 /// <param name="Days">Ngày (yyyy-MM-dd, giờ địa phương) → số việc đã làm trong ngày.</param>
 public record StatsResponse(int Streak, int LongestStreak, int Today, int ActiveDays, Dictionary<string, int> Days,
     int LessonsDone, int Lessons, int QuizzesTaken, int QuizzesPassed, int AverageScore,
-    List<TopicStatsResponse> Topics, List<RecentResponse> Recent, List<BadgeResponse> Badges);
+    List<TopicStatsResponse> Topics, List<RecentResponse> Recent, List<BadgeResponse> Badges, int Freezes);
 
 /// <summary>Huy hiệu thành tích. Progress/Target để vẽ thanh tiến độ cho huy hiệu chưa có.</summary>
 public record BadgeResponse(string Id, string Icon, string Title, string Description, bool Earned, int Progress, int Target);

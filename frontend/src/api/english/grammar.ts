@@ -1,6 +1,9 @@
 import { get, json, localDate, send } from '@/lib/http'
 
-export interface GrammarUnitSummary { id: string; title: string; level: string; summary: string; exercises: number; best: number | null; attempts: number }
+export interface GrammarUnitSummary { id: string; title: string; level: string; summary: string; exercises: number; best: number | null; attempts: number
+  /** null: ngữ pháp chung; 'TOEIC' | 'IELTS': bài kiến thức thi. */
+  group: string | null
+}
 
 export interface GrammarExercise { id: string; type: 'choice' | 'gap'; text: string; options: string[] | null }
 

@@ -30,6 +30,9 @@ public class EnglishVocabController(IVocabService service) : ControllerBase
     [HttpGet("decks")]
     public Task<List<DeckSummaryResponse>> Decks() => service.GetDecksAsync();
 
+    [HttpGet("decks/search")]
+    public Task<List<DeckSearchResponse>> Search([FromQuery] string? q) => service.SearchDecksAsync(q);
+
     [HttpGet("decks/{id}")]
     public Task<DeckResponse> Deck(string id) => service.GetDeckAsync(id);
 

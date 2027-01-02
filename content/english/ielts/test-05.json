@@ -1,0 +1,1512 @@
+{
+ "id": "ielts-05",
+ "title": "IELTS Đề 5",
+ "description": "Đề Academic đầy đủ: thuê thuyền trên kênh, khai quật khảo cổ, xe điện cũ, niên đại vòng cây, xe đạp, bê tông La Mã và hải ly.",
+ "listening": [
+  {
+   "id": "l1",
+   "title": "Part 1: Hiring a canal boat",
+   "intro": "You will hear a man telephoning to hire a boat for a holiday. First, you have some time to look at questions 1 to 10.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Good morning, Willow Lock Boats, Sandra speaking. How can I help?"
+    },
+    {
+     "s": "M",
+     "t": "Oh, hello. I've been looking at your website, and I'd like to hire one of your canal boats for a holiday. I've never done it before, so I've got quite a few questions."
+    },
+    {
+     "s": "W",
+     "t": "That's perfectly all right. Most of our customers are beginners. When were you thinking of going?"
+    },
+    {
+     "s": "M",
+     "t": "In September. We wanted to set off on the twelfth, if possible."
+    },
+    {
+     "s": "W",
+     "t": "The twelfth is a Friday, which is one of our changeover days, so that works nicely. And how long for?"
+    },
+    {
+     "s": "M",
+     "t": "We'd thought of a week, but my wife can only get five days off, so let's say four nights."
+    },
+    {
+     "s": "W",
+     "t": "Four nights is what we call a short break. And how many people will there be?"
+    },
+    {
+     "s": "M",
+     "t": "Six. The two of us, our two children, and my wife's parents."
+    },
+    {
+     "s": "W",
+     "t": "For six I'd suggest the Kingfisher. There's a smaller boat called the Moorhen, but it only sleeps four. The Kingfisher has two cabins and a seating area that converts into a double bed."
+    },
+    {
+     "s": "M",
+     "t": "The Kingfisher sounds right. What would that cost?"
+    },
+    {
+     "s": "W",
+     "t": "Let me just check that it's free on that date. Yes, it is. It was repainted over the winter, so it's looking very smart."
+    },
+    {
+     "s": "W",
+     "t": "In September, four nights is six hundred and forty pounds. In August it would have been nearly eight hundred."
+    },
+    {
+     "s": "M",
+     "t": "Six hundred and forty. Is fuel included?"
+    },
+    {
+     "s": "W",
+     "t": "No, fuel is extra. We fill the tank before you leave and charge you for what you've used when you get back. It's usually about twelve pounds a day."
+    },
+    {
+     "s": "M",
+     "t": "Fine. Can we bring our dog?"
+    },
+    {
+     "s": "W",
+     "t": "You can. There's a charge of thirty pounds per dog, which covers the extra cleaning."
+    },
+    {
+     "s": "M",
+     "t": "Right. Now, where would you suggest we go?"
+    },
+    {
+     "s": "W",
+     "t": "With four nights, most people head south to Harbury. There's a lovely stretch through farmland, and at the end you can moor right below the castle."
+    },
+    {
+     "s": "M",
+     "t": "A castle would please the children. Are there many locks?"
+    },
+    {
+     "s": "W",
+     "t": "Eight in each direction. Don't let that worry you. Before you leave, one of our staff gives you a lesson. It lasts about an hour and covers steering and working the locks."
+    },
+    {
+     "s": "M",
+     "t": "That's reassuring. What time can we arrive?"
+    },
+    {
+     "s": "W",
+     "t": "The boat is ready from two o'clock. I'd aim to be here by then, because you mustn't travel after dark, and the first mooring is three hours away."
+    },
+    {
+     "s": "M",
+     "t": "And what should we bring?"
+    },
+    {
+     "s": "W",
+     "t": "Bedding is provided, but towels aren't, so pack those. And bring shoes with a good grip. The sides of the locks can be very slippery."
+    },
+    {
+     "s": "M",
+     "t": "Towels and good shoes. Do you supply life jackets?"
+    },
+    {
+     "s": "W",
+     "t": "Yes, in all sizes, and the children must wear them on deck."
+    },
+    {
+     "s": "M",
+     "t": "That seems sensible. The little one can't swim very well yet."
+    },
+    {
+     "s": "W",
+     "t": "Then do tell us when you arrive, and we'll make sure the jacket fits properly. There are also small shops at two places along your route, so you needn't carry all your food from home."
+    },
+    {
+     "s": "M",
+     "t": "Good. How do I book?"
+    },
+    {
+     "s": "W",
+     "t": "I'll take your name and send you a form. There's a deposit of a hundred and fifty pounds."
+    },
+    {
+     "s": "M",
+     "t": "It's Daniel Ashworth. A, S, H, W, O, R, T, H."
+    },
+    {
+     "s": "W",
+     "t": "Thank you, Mr Ashworth. One last thing. I'd strongly advise you to take out insurance against cancelling, in case somebody falls ill."
+    },
+    {
+     "s": "M",
+     "t": "I'll think about that. Thanks very much for your help."
+    },
+    {
+     "s": "W",
+     "t": "My pleasure. We'll look forward to seeing you in September."
+    },
+    {
+     "s": "M",
+     "t": "So will we. The children have been talking about it for weeks, and we hadn't even booked anything."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+     "title": "Canal boat hire",
+     "options": null,
+     "questions": [
+      {
+       "num": 1,
+       "text": "Start date: ______ September",
+       "options": null,
+       "accept": [
+        "12",
+        "12th",
+        "twelve",
+        "twelfth"
+       ],
+       "explain": "'We wanted to set off on the twelfth.'"
+      },
+      {
+       "num": 2,
+       "text": "Length of hire: ______ nights",
+       "options": null,
+       "accept": [
+        "4",
+        "four"
+       ],
+       "explain": "'let's say four nights.' Một tuần bị bỏ vì vợ chỉ nghỉ được 5 ngày."
+      },
+      {
+       "num": 3,
+       "text": "Name of boat: the ______",
+       "options": null,
+       "accept": [
+        "Kingfisher"
+       ],
+       "explain": "'For six I'd suggest the Kingfisher.'"
+      },
+      {
+       "num": 4,
+       "text": "Cost of hire: £______",
+       "options": null,
+       "accept": [
+        "640",
+        "six hundred and forty"
+       ],
+       "explain": "'four nights is six hundred and forty pounds.'"
+      },
+      {
+       "num": 5,
+       "text": "Not included in the price: ______",
+       "options": null,
+       "accept": [
+        "fuel"
+       ],
+       "explain": "'No, fuel is extra.'"
+      },
+      {
+       "num": 6,
+       "text": "Suggested destination: Harbury, where there is a ______",
+       "options": null,
+       "accept": [
+        "castle"
+       ],
+       "explain": "'you can moor right below the castle.'"
+      },
+      {
+       "num": 7,
+       "text": "Before leaving: a ______ of about an hour",
+       "options": null,
+       "accept": [
+        "lesson"
+       ],
+       "explain": "'one of our staff gives you a lesson.'"
+      },
+      {
+       "num": 8,
+       "text": "Boat available from ______ o'clock",
+       "options": null,
+       "accept": [
+        "2",
+        "two",
+        "14.00"
+       ],
+       "explain": "'The boat is ready from two o'clock.'"
+      },
+      {
+       "num": 9,
+       "text": "Need to bring: ______ and shoes with a good grip",
+       "options": null,
+       "accept": [
+        "towels"
+       ],
+       "explain": "'towels aren't, so pack those.'"
+      },
+      {
+       "num": 10,
+       "text": "Deposit: £______",
+       "options": null,
+       "accept": [
+        "150",
+        "a hundred and fifty",
+        "one hundred and fifty"
+       ],
+       "explain": "'a deposit of a hundred and fifty pounds.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Part 2: An excavation open day",
+   "intro": "You will hear a supervisor welcoming visitors to an archaeological excavation. First, you have some time to look at questions 11 to 20.",
+   "lines": [
+    {
+     "s": "M",
+     "t": "Good morning, everybody, and welcome to the open day at the Fenny Green excavation. I'm one of the supervisors, and it's my job to explain what we're doing here before you walk round."
+    },
+    {
+     "s": "M",
+     "t": "It won't take more than a few minutes, and there'll be plenty of chances to ask questions at each area, where one of the team will be waiting for you."
+    },
+    {
+     "s": "M",
+     "t": "People often ask how we found the site, since there is nothing at all to see from the road. There were no old maps showing it, and nobody dug here by accident. What happened was that a very dry summer four years ago left lines in the barley, where the crop was growing less well over buried walls, and a local pilot photographed them from above."
+    },
+    {
+     "s": "M",
+     "t": "He showed the pictures to a member of the county archaeology society, and within a few months we had permission from the landowner to put in a small test trench."
+    },
+    {
+     "s": "M",
+     "t": "We've been digging for three seasons now. Our original expectation was a Roman farm, and we have found Roman material. But the most important discovery has been a group of much older pits from the Iron Age, underneath. That has changed the whole direction of the project."
+    },
+    {
+     "s": "M",
+     "t": "We now think people were living on this spot for far longer than anyone had guessed, perhaps for the best part of a thousand years."
+    },
+    {
+     "s": "M",
+     "t": "You may wonder what happens to the things we find. Nothing is sold, and very little goes straight on display. Everything is washed and recorded here, and then sent to the county store, where researchers can study it. A small selection will be lent to the town library next spring."
+    },
+    {
+     "s": "M",
+     "t": "If you'd like to join us as a volunteer, you don't need any experience. You do need to be at least sixteen, and we ask you to commit to three days, not necessarily in a row, because it takes a day just to learn the routine."
+    },
+    {
+     "s": "M",
+     "t": "One more general point. Please don't pick anything up from the spoil heaps, even if it looks unimportant. The position of an object tells us as much as the object itself."
+    },
+    {
+     "s": "M",
+     "t": "And please stay on the marked paths. The edges of the trenches can give way under a person's weight, which is dangerous for you and destroys the layers we're trying to read."
+    },
+    {
+     "s": "M",
+     "t": "Now, as you go round, you'll see six areas, each marked with a flag of a different colour."
+    },
+    {
+     "s": "M",
+     "t": "At the red flag is Trench One, where you can see the floor of the Roman building. Look out for the small square tiles."
+    },
+    {
+     "s": "M",
+     "t": "The blue flag marks the Iron Age pits. These were probably used for storing grain, and later filled with rubbish, which for us is a treasure."
+    },
+    {
+     "s": "M",
+     "t": "At the yellow flag is the washing table. Children are very welcome to have a go at cleaning pieces of pottery with a toothbrush."
+    },
+    {
+     "s": "M",
+     "t": "The green flag is the drawing tent. Every important find is drawn by hand as well as photographed, because a drawing can show details a camera misses."
+    },
+    {
+     "s": "M",
+     "t": "The white flag is the sieving area. Soil from the trenches is shaken through a fine mesh, and that's how we recover seeds and tiny fish bones."
+    },
+    {
+     "s": "M",
+     "t": "And the black flag is the survey station, where you can try the equipment that detects walls without any digging at all."
+    },
+    {
+     "s": "M",
+     "t": "Refreshments are in the farm barn, and the guided walk leaves from there at two. Enjoy your visit."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 11,
+       "text": "How was the site first discovered?",
+       "options": [
+        "It appeared on an old map.",
+        "Marks in a crop were photographed from the air.",
+        "A farmer uncovered a wall while ploughing."
+       ],
+       "accept": [
+        "Marks in a crop were photographed from the air."
+       ],
+       "explain": "'left lines in the barley... a local pilot photographed them.'"
+      },
+      {
+       "num": 12,
+       "text": "What has been the most important discovery?",
+       "options": [
+        "a Roman farmhouse",
+        "a collection of coins",
+        "pits older than the Roman period"
+       ],
+       "accept": [
+        "pits older than the Roman period"
+       ],
+       "explain": "'a group of much older pits from the Iron Age.'"
+      },
+      {
+       "num": 13,
+       "text": "What happens to most of the finds?",
+       "options": [
+        "They are stored where they can be studied.",
+        "They are displayed in the town library.",
+        "They are sold to pay for the work."
+       ],
+       "accept": [
+        "They are stored where they can be studied."
+       ],
+       "explain": "'sent to the county store, where researchers can study it.'"
+      },
+      {
+       "num": 14,
+       "text": "What is required of volunteers?",
+       "options": [
+        "previous experience of digging",
+        "a promise of three days",
+        "three days in a row"
+       ],
+       "accept": [
+        "a promise of three days"
+       ],
+       "explain": "'we ask you to commit to three days, not necessarily in a row.'"
+      }
+     ]
+    },
+    {
+     "instruction": "What can visitors do in each area? Choose from the list.",
+     "title": null,
+     "options": [
+      "seeing part of a Roman floor",
+      "finding out how food was once stored",
+      "cleaning pottery",
+      "watching finds being drawn",
+      "recovering very small remains",
+      "trying equipment that needs no digging",
+      "buying copies of objects",
+      "handling gold coins"
+     ],
+     "questions": [
+      {
+       "num": 15,
+       "text": "red flag",
+       "options": null,
+       "accept": [
+        "seeing part of a Roman floor"
+       ],
+       "explain": "'you can see the floor of the Roman building.'"
+      },
+      {
+       "num": 16,
+       "text": "blue flag",
+       "options": null,
+       "accept": [
+        "finding out how food was once stored"
+       ],
+       "explain": "'used for storing grain.'"
+      },
+      {
+       "num": 17,
+       "text": "yellow flag",
+       "options": null,
+       "accept": [
+        "cleaning pottery"
+       ],
+       "explain": "'cleaning pieces of pottery with a toothbrush.'"
+      },
+      {
+       "num": 18,
+       "text": "green flag",
+       "options": null,
+       "accept": [
+        "watching finds being drawn"
+       ],
+       "explain": "'the drawing tent.'"
+      },
+      {
+       "num": 19,
+       "text": "white flag",
+       "options": null,
+       "accept": [
+        "recovering very small remains"
+       ],
+       "explain": "'recover seeds and tiny fish bones.'"
+      },
+      {
+       "num": 20,
+       "text": "black flag",
+       "options": null,
+       "accept": [
+        "trying equipment that needs no digging"
+       ],
+       "explain": "'equipment that detects walls without any digging.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Part 3: A project on old trams",
+   "intro": "You will hear two students, Tom and his classmate, discussing a history project. First, you have some time to look at questions 21 to 30.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "So, Tom, our transport history project. Are we still doing the old tram system?"
+    },
+    {
+     "s": "M",
+     "t": "I think we should. I know we talked about the railway, but three other groups have picked it, and the trams have hardly been written about."
+    },
+    {
+     "s": "M",
+     "t": "It also means we won't be competing for the same books in the library, which was a real problem last term."
+    },
+    {
+     "s": "W",
+     "t": "Don't remind me. I waited three weeks for one volume."
+    },
+    {
+     "s": "W",
+     "t": "Agreed. What got me interested is that the city pulled them all up and is now talking about putting some back."
+    },
+    {
+     "s": "M",
+     "t": "That could be our angle. Not just when they ran, but why they disappeared."
+    },
+    {
+     "s": "W",
+     "t": "The usual explanation is that buses were cheaper."
+    },
+    {
+     "s": "M",
+     "t": "That's what I assumed. But I read the council minutes, and the main worry at the time was that the track needed replacing and nobody wanted to pay for it all at once."
+    },
+    {
+     "s": "W",
+     "t": "So buses weren't really the reason at all?"
+    },
+    {
+     "s": "M",
+     "t": "They mattered, but more as the easy alternative once the decision about the rails had to be made."
+    },
+    {
+     "s": "W",
+     "t": "Interesting. So it was the repair bill. Where else did you look?"
+    },
+    {
+     "s": "M",
+     "t": "The newspaper archive. The letters page was surprising. I expected people to be upset, but most writers seemed glad to see the trams go. They called them noisy."
+    },
+    {
+     "s": "W",
+     "t": "We should be careful, though. Editors choose which letters to print."
+    },
+    {
+     "s": "W",
+     "t": "And people who are content don't usually write to a newspaper in the first place."
+    },
+    {
+     "s": "M",
+     "t": "True. We can say that in the report."
+    },
+    {
+     "s": "W",
+     "t": "I've been to the transport museum. The photographs are wonderful, but what I found most useful was a box of old tickets. The fares are printed on them, so we can work out how expensive a journey was compared with wages."
+    },
+    {
+     "s": "M",
+     "t": "That's a much better idea than just showing pictures. What about interviews? My grandfather rode the trams as a boy."
+    },
+    {
+     "s": "W",
+     "t": "Let's do it, but not rely on it. He'd have been very young, and memories change."
+    },
+    {
+     "s": "M",
+     "t": "We can use him for what it felt like, and documents for dates."
+    },
+    {
+     "s": "W",
+     "t": "Good. Now, what do we still need?"
+    },
+    {
+     "s": "M",
+     "t": "A map of the routes. The one online is wrong in places, so I'll draw a new one using a street directory from 1930."
+    },
+    {
+     "s": "W",
+     "t": "And I'll go through the company's accounts. The librarian says they're kept in the basement and have to be requested a week ahead."
+    },
+    {
+     "s": "M",
+     "t": "Then request them today. What about the presentation? Dr Lal said ten minutes."
+    },
+    {
+     "s": "W",
+     "t": "I'd like to start with a sound recording of a tram bell. There's one in the museum collection."
+    },
+    {
+     "s": "M",
+     "t": "I love that. Then the map, then the reasons for closure."
+    },
+    {
+     "s": "W",
+     "t": "And end with a question about whether the new scheme has learnt anything. I don't think we should give our own opinion."
+    },
+    {
+     "s": "M",
+     "t": "Really? Dr Lal always asks for a conclusion."
+    },
+    {
+     "s": "W",
+     "t": "All right, a conclusion, but a cautious one, based on the evidence about maintenance costs."
+    },
+    {
+     "s": "M",
+     "t": "And we can say what else we'd want to know before anyone could be sure, such as how much the new track is expected to cost."
+    },
+    {
+     "s": "W",
+     "t": "Yes. That sounds honest rather than weak."
+    },
+    {
+     "s": "M",
+     "t": "Fine. The written report is due on the twentieth."
+    },
+    {
+     "s": "W",
+     "t": "Let's finish a draft by the thirteenth, so there's a week to check it."
+    },
+    {
+     "s": "M",
+     "t": "Done. I'll send you the map on Monday."
+    },
+    {
+     "s": "W",
+     "t": "Great. And if the accounts turn up anything unexpected before then, I'll message you straight away so that we can change the plan."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 21,
+       "text": "Why do the students choose trams rather than the railway?",
+       "options": [
+        "Little has been written about trams, and others are doing the railway.",
+        "Their tutor asked them to study trams.",
+        "The railway records have been lost."
+       ],
+       "accept": [
+        "Little has been written about trams, and others are doing the railway."
+       ],
+       "explain": "'three other groups have picked it, and the trams have hardly been written about.'"
+      },
+      {
+       "num": 22,
+       "text": "According to the council minutes, what was the main concern?",
+       "options": [
+        "Buses carried more passengers.",
+        "The trams caused accidents.",
+        "The cost of renewing the track"
+       ],
+       "accept": [
+        "The cost of renewing the track"
+       ],
+       "explain": "'the track needed replacing and nobody wanted to pay for it all at once.'"
+      },
+      {
+       "num": 23,
+       "text": "What surprised Tom about the newspaper letters?",
+       "options": [
+        "Very few letters mentioned trams.",
+        "Most writers were pleased the trams were going.",
+        "The editor opposed the closure."
+       ],
+       "accept": [
+        "Most writers were pleased the trams were going."
+       ],
+       "explain": "'most writers seemed glad to see the trams go.'"
+      },
+      {
+       "num": 24,
+       "text": "What did the woman find most useful at the museum?",
+       "options": [
+        "photographs",
+        "old tickets",
+        "a model of a tram"
+       ],
+       "accept": [
+        "old tickets"
+       ],
+       "explain": "'what I found most useful was a box of old tickets.'"
+      },
+      {
+       "num": 25,
+       "text": "How will they use the grandfather's memories?",
+       "options": [
+        "to check the dates of the routes",
+        "as their main source",
+        "to describe what travel was like"
+       ],
+       "accept": [
+        "to describe what travel was like"
+       ],
+       "explain": "'use him for what it felt like, and documents for dates.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+     "title": "Tram project notes",
+     "options": null,
+     "questions": [
+      {
+       "num": 26,
+       "text": "Tom will draw a new ______ of the routes",
+       "options": null,
+       "accept": [
+        "map"
+       ],
+       "explain": "'I'll draw a new one.' (a map of the routes)"
+      },
+      {
+       "num": 27,
+       "text": "Company accounts are kept in the ______",
+       "options": null,
+       "accept": [
+        "basement"
+       ],
+       "explain": "'they're kept in the basement.'"
+      },
+      {
+       "num": 28,
+       "text": "Presentation opens with a recording of a tram ______",
+       "options": null,
+       "accept": [
+        "bell"
+       ],
+       "explain": "'a sound recording of a tram bell.'"
+      },
+      {
+       "num": 29,
+       "text": "Conclusion based on evidence about ______ costs",
+       "options": null,
+       "accept": [
+        "maintenance"
+       ],
+       "explain": "'based on the evidence about maintenance costs.'"
+      },
+      {
+       "num": 30,
+       "text": "Draft to be finished by the ______",
+       "options": null,
+       "accept": [
+        "13",
+        "13th",
+        "thirteenth"
+       ],
+       "explain": "'Let's finish a draft by the thirteenth.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Part 4: Dating with tree rings",
+   "intro": "You will hear part of a lecture about dating wood by its growth rings. First, you have some time to look at questions 31 to 40.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Today I want to talk about one of the most precise tools archaeologists have, and it comes from an unlikely source: the growth of trees. The method is called dendrochronology, which simply means dating by tree time."
+    },
+    {
+     "s": "W",
+     "t": "The idea was developed in the early twentieth century by an American astronomer, who was actually looking for traces of the sun's activity and found that he had something of great value to historians."
+    },
+    {
+     "s": "W",
+     "t": "Most of you know that a tree in a temperate climate adds one ring each year. In spring it produces large, pale cells, and later in the season smaller, darker ones. The boundary between the dark wood of one year and the pale wood of the next is what we see as a ring."
+    },
+    {
+     "s": "W",
+     "t": "You can see this clearly on a freshly cut stump, and even on an ordinary wooden table if you look closely at the end of a board."
+    },
+    {
+     "s": "W",
+     "t": "Counting rings tells you the age of a tree. But the really useful fact is that the rings are not all the same width. In a good year, with plenty of rain, the ring is wide. In a drought or a very cold summer it is narrow. Trees of the same species growing in the same region therefore record the same pattern of wide and narrow years, rather like a barcode."
+    },
+    {
+     "s": "W",
+     "t": "This allows us to do something remarkable. Suppose we have a living oak, and we know the year each ring was formed. We then find a beam in an old house whose outer rings show the same pattern as the inner rings of the living tree. The two overlap, and so we can date the beam. The beam's inner rings may then match an even older timber, perhaps from a church roof or a bridge. By linking samples in this way, researchers have built continuous records stretching back many thousands of years."
+    },
+    {
+     "s": "W",
+     "t": "Each region needs its own record, because the weather in one place may be quite different from the weather a long way off. A sequence built from oaks in one country won't necessarily help you with pine from another."
+    },
+    {
+     "s": "W",
+     "t": "To take a sample from a standing building we do not cut anything down. We use a hollow drill that removes a thin core, about the width of a pencil, and the hole is then filled."
+    },
+    {
+     "s": "W",
+     "t": "Timber found in wet ground, such as old posts in a river, is often even better, because the lack of air has stopped it from rotting."
+    },
+    {
+     "s": "W",
+     "t": "There are limits. We need a reasonable number of rings, usually at least fifty, or a pattern might match by chance in several places. Not all species are useful: some produce very faint rings, and in the tropics, where there is no clear winter, many trees produce none at all. Above all, what we date is the ring, not the building. If the outer layers were trimmed away by the carpenter, we only know that the tree was felled some time after the last ring we can see. And people often reused old timber, so a beam may be far older than the house that contains it."
+    },
+    {
+     "s": "W",
+     "t": "When bark survives, on the other hand, we know the very year the tree was cut, and sometimes even the season."
+    },
+    {
+     "s": "W",
+     "t": "That can settle arguments that written documents leave open, for instance about which of two neighbouring houses was built first."
+    },
+    {
+     "s": "W",
+     "t": "The method has uses beyond dating. Because ring width reflects the weather, long sequences give us information about past climate, well before anyone kept records with instruments. Historians have used them to study periods of famine. Art experts have examined the wooden panels on which old paintings were made, and in some cases shown that a picture could not have been painted by the artist it was credited to, because the tree was still growing after that artist's death. And scientists have used precisely dated rings to correct radiocarbon dating, which would otherwise be out by centuries in some periods."
+    },
+    {
+     "s": "W",
+     "t": "So the next time you see the end of a sawn log, remember that you are looking at a diary."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+     "title": "Dating with tree rings",
+     "options": null,
+     "questions": [
+      {
+       "num": 31,
+       "text": "In spring, trees produce large, ______ cells",
+       "options": null,
+       "accept": [
+        "pale"
+       ],
+       "explain": "'In spring it produces large, pale cells.'"
+      },
+      {
+       "num": 32,
+       "text": "A narrow ring may result from cold or ______",
+       "options": null,
+       "accept": [
+        "drought"
+       ],
+       "explain": "'In a drought or a very cold summer it is narrow.'"
+      },
+      {
+       "num": 33,
+       "text": "The pattern of rings is compared to a ______",
+       "options": null,
+       "accept": [
+        "barcode"
+       ],
+       "explain": "'rather like a barcode.'"
+      },
+      {
+       "num": 34,
+       "text": "A thin core is removed using a hollow ______",
+       "options": null,
+       "accept": [
+        "drill"
+       ],
+       "explain": "'We use a hollow drill.'"
+      },
+      {
+       "num": 35,
+       "text": "In the ______, many trees have no rings",
+       "options": null,
+       "accept": [
+        "tropics"
+       ],
+       "explain": "'in the tropics... many trees produce none at all.'"
+      },
+      {
+       "num": 36,
+       "text": "A beam may be older than the house because timber was often ______",
+       "options": null,
+       "accept": [
+        "reused"
+       ],
+       "explain": "'people often reused old timber.'"
+      },
+      {
+       "num": 37,
+       "text": "If ______ survives, the year of cutting is known",
+       "options": null,
+       "accept": [
+        "bark"
+       ],
+       "explain": "'When bark survives... we know the very year.'"
+      },
+      {
+       "num": 38,
+       "text": "Long sequences give information about past ______",
+       "options": null,
+       "accept": [
+        "climate"
+       ],
+       "explain": "'information about past climate.'"
+      },
+      {
+       "num": 39,
+       "text": "Experts have studied the wooden panels of old ______",
+       "options": null,
+       "accept": [
+        "paintings"
+       ],
+       "explain": "'the wooden panels on which old paintings were made.'"
+      },
+      {
+       "num": 40,
+       "text": "Dated rings are used to correct ______ dating",
+       "options": null,
+       "accept": [
+        "radiocarbon"
+       ],
+       "explain": "'to correct radiocarbon dating.'"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "r1",
+   "title": "The long road to the bicycle",
+   "paragraphs": [
+    "A  Few machines look as simple as a bicycle, and few took so long to arrive at their final form. The earliest ancestor usually named is a wooden device shown in Germany in 1817 by Baron Karl von Drais. It had two wheels in a line and a handlebar that turned the front one, but no pedals: the rider sat astride it and pushed against the ground with their feet. On a good road it could easily outpace someone walking. It enjoyed a brief fashion among wealthy young men, and then faded, partly because riders took to the pavements and several cities banned it. Poor road surfaces did not help, since the wheels were rigid and the rider felt every rut. For several decades afterwards, two-wheeled vehicles attracted little serious interest.",
+    "B  The next important step came in France in the 1860s, when makers attached cranks and pedals directly to the front wheel. The new machine had an iron frame and wooden wheels with iron tyres, and riding it over cobbled streets was so uncomfortable that the English nicknamed it the boneshaker. It had another drawback. One turn of the pedals produced exactly one turn of the wheel, so the only way to go further with each push was to make the wheel bigger. The front wheel also had to do two jobs at once, steering and driving, so that each push on the pedals tended to pull the handlebars to one side. Even so, riding schools opened in several cities and the machine found eager customers.",
+    "C  That logic led to the high-wheeler of the 1870s, with an enormous front wheel and a tiny one behind. It was fast and, thanks to solid rubber tyres and wire spokes, far smoother than its predecessor. It was also dangerous. The rider sat almost directly over the front axle, and a stone or a hole could stop the wheel and throw them headfirst over the handlebars. Riding it demanded agility and nerve, and it remained largely the possession of athletic men with money to spend. Clubs of riders in uniform toured the countryside at weekends, and many people who watched them pass concluded that cycling was not for them.",
+    "D  The solution was to separate the size of the wheel from the distance travelled. In the mid-1880s manufacturers began selling what they called safety bicycles, with two wheels of roughly equal size and a chain that drove the rear one. By choosing suitable sizes for the toothed wheels at each end of the chain, designers could make the back wheel turn several times for each turn of the pedals. The best known of these machines, made by John Kemp Starley in Coventry in 1885, already resembled a modern bicycle. Its rider sat lower and further back, could put a foot to the ground when stopping, and was much less likely to be thrown forward. Older enthusiasts mocked the new shape as timid, but within a few years the high-wheeler had almost vanished from the shops.",
+    "E  Comfort followed almost at once. In 1888 John Boyd Dunlop, a veterinary surgeon living in Belfast, patented a tyre filled with air, which he had first made for his son's tricycle. At first some people laughed at the fat tyres, but when riders using them began winning races, the laughter stopped. Early versions were glued to the rim and were slow to repair, a problem that was addressed within a few years by tyres that could be removed. The idea of a tyre filled with air had in fact been patented decades earlier, but at that time there had been no market ready to use it.",
+    "F  The result was a boom in the 1890s. Bicycles became cheaper as factories learnt to produce them in quantity, and a second-hand market put them within reach of workers. For the first time many people could travel several miles to a job, a dance or a sweetheart in another village without paying a fare. Campaigners for better roads found cyclists among their most energetic allies. For women the effect was particularly marked. The bicycle offered independent movement and encouraged more practical clothing, and it was praised and condemned for precisely those reasons. Manufacturers, meanwhile, developed methods of making standard parts that were later borrowed by the builders of motor cars.",
+    "G  In the twentieth century the car displaced the bicycle in many wealthy countries, where it came to be seen as a child's toy or a form of exercise. Elsewhere it never lost its importance as everyday transport and as a way of carrying goods. In recent decades crowded roads and concern about health and pollution have brought it back into city planning. The basic shape, a diamond frame, two equal wheels and a chain, is still recognisably the one that riders knew before 1900. Materials have changed, gears have multiplied and electric motors now help many riders up hills, yet the engineers of the 1880s would have little difficulty in recognising what they see."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the information given in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "TRUE",
+      "FALSE",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 1,
+       "text": "The machine shown by von Drais was moved by pedals.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn A: 'but no pedals.'"
+      },
+      {
+       "num": 2,
+       "text": "The von Drais machine could be faster than walking.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn A: 'could easily outpace someone walking.'"
+      },
+      {
+       "num": 3,
+       "text": "Von Drais made a large profit from his invention.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Bài không nói về lợi nhuận."
+      },
+      {
+       "num": 4,
+       "text": "The boneshaker's tyres were made of iron.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn B: 'wooden wheels with iron tyres.'"
+      },
+      {
+       "num": 5,
+       "text": "The high-wheeler was less comfortable than the boneshaker.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn C: 'far smoother than its predecessor.'"
+      },
+      {
+       "num": 6,
+       "text": "High-wheelers were cheaper to build than boneshakers.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Bài không so sánh chi phí sản xuất."
+      },
+      {
+       "num": 7,
+       "text": "Starley's machine of 1885 looked much like bicycles today.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn D: 'already resembled a modern bicycle.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 8,
+       "text": "On safety bicycles the rear wheel was driven by a ______.",
+       "options": null,
+       "accept": [
+        "chain"
+       ],
+       "explain": "Đoạn D: 'a chain that drove the rear one.'"
+      },
+      {
+       "num": 9,
+       "text": "Dunlop first made his air-filled tyre for his son's ______.",
+       "options": null,
+       "accept": [
+        "tricycle"
+       ],
+       "explain": "Đoạn E: 'for his son's tricycle.'"
+      },
+      {
+       "num": 10,
+       "text": "People began to accept air-filled tyres after riders using them won ______.",
+       "options": null,
+       "accept": [
+        "races"
+       ],
+       "explain": "Đoạn E: 'began winning races.'"
+      },
+      {
+       "num": 11,
+       "text": "Early air-filled tyres were ______ to the rim.",
+       "options": null,
+       "accept": [
+        "glued"
+       ],
+       "explain": "Đoạn E: 'were glued to the rim.'"
+      },
+      {
+       "num": 12,
+       "text": "Cyclists supported those campaigning for better ______.",
+       "options": null,
+       "accept": [
+        "roads"
+       ],
+       "explain": "Đoạn F: 'Campaigners for better roads.'"
+      },
+      {
+       "num": 13,
+       "text": "For women, the bicycle encouraged more practical ______.",
+       "options": null,
+       "accept": [
+        "clothing"
+       ],
+       "explain": "Đoạn F: 'encouraged more practical clothing.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "Why Roman concrete lasts",
+   "paragraphs": [
+    "A  Anyone who has watched a modern pavement crack after a few winters may wonder how Roman structures have managed to stand for two thousand years. The dome of the Pantheon in Rome, completed in the second century, is still the largest in the world built of concrete without steel reinforcement. Harbour walls put down by Roman engineers have been pounded by the sea ever since and are in places still solid. The material that held them together has attracted the attention of historians, and increasingly of chemists. Their question is a practical one as well as a historical one, because many structures built in the last hundred years are already in need of expensive repair.",
+    "B  Roman concrete was not poured as a liquid, as ours usually is. Builders prepared a stiff mortar of lime and volcanic ash and packed it by hand around fist-sized lumps of rock or broken brick, layer upon layer. The work was slow and needed many labourers. The facing of neat stone or brick that visitors see was often only a skin, holding the core in place while it hardened and protecting it afterwards. Because the material was placed by hand and contained so little water, it did not shrink much as it set, which reduced the number of cracks present from the start.",
+    "C  The ash was the secret ingredient, and the Romans knew it was special, though not why. The architect Vitruvius, writing in the first century BC, recommended a powder found around the Bay of Naples, which would set hard even under water. We now understand that it is rich in silica and alumina, which react with lime to form compounds that bind the mass together. Materials of this kind are still called pozzolans, after the town of Pozzuoli near which the ash was dug. Ships carried it across the Mediterranean, and it has been identified in harbour works hundreds of kilometres from its source.",
+    "D  Seawater, which damages modern concrete, seems to have helped the Roman harbour walls. Studies of drilled samples have found that water seeping through the material dissolved some of the volcanic glass, and that new interlocking crystals then grew in the spaces. Instead of being weakened by slow chemical change, the structure was in effect reinforced by it. Modern concrete protects its internal steel bars less well over time: once salt reaches them they rust, swell and break the concrete from inside. Roman builders used no such bars, so this particular weakness never arose in their walls.",
+    "E  Another line of research concerns small white lumps that appear throughout Roman mortar. These were long dismissed as the result of careless mixing. In 2023 a team of researchers proposed that they are a useful feature, formed when quicklime was mixed in hot. When a crack lets water in, it reaches a lump, dissolves some of the calcium and carries it into the gap, where it hardens again and seals it. Laboratory samples made on this principle closed their own cracks within a few weeks. How much this mattered in actual Roman buildings is still being examined. The researchers were careful to point out that a test carried out on freshly made blocks cannot by itself prove what happened inside an ancient wall over many centuries.",
+    "F  It is tempting to conclude that the ancients built better than we do. That needs several qualifications. Roman concrete gained strength slowly and could not bear the loads or stretching forces that a modern bridge or tower must resist. We see the buildings that survived, not the many that collapsed or were pulled down, and Roman writers themselves complained of shoddy blocks of flats falling in the capital. Many of the survivors have also been repaired repeatedly. The Pantheon, for instance, has been in almost continuous use, which has meant that someone has nearly always had a reason to look after it.",
+    "G  The interest today is partly environmental. Making cement, the binder in modern concrete, releases large quantities of carbon dioxide, both from the fuel used to heat the kilns and from the limestone itself. Recipes that include volcanic ash or similar industrial by-products need less of it, and structures that repair their own small cracks would need replacing less often. Nobody proposes to copy Roman methods exactly. The aim is to borrow the chemical principles and apply them to materials that can be poured quickly and reinforced as the modern world requires. Engineers are cautious people, and any new mixture has to be tested for years before it can be trusted with a bridge or a block of flats."
+   ],
+   "groups": [
+    {
+     "instruction": "The passage has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list.",
+     "title": null,
+     "options": [
+      "Structures that have outlasted expectations",
+      "A slow method of construction",
+      "The value of a particular volcanic powder",
+      "When the sea makes a wall stronger",
+      "Cracks that may mend themselves",
+      "Reasons not to overpraise the ancients",
+      "Lessons for a lower-carbon future",
+      "The decline of the Roman building trade",
+      "Why steel was invented",
+      "How the ash was transported"
+     ],
+     "questions": [
+      {
+       "num": 14,
+       "text": "Paragraph A",
+       "options": null,
+       "accept": [
+        "Structures that have outlasted expectations"
+       ],
+       "explain": "Đoạn A: công trình đứng vững hai nghìn năm."
+      },
+      {
+       "num": 15,
+       "text": "Paragraph B",
+       "options": null,
+       "accept": [
+        "A slow method of construction"
+       ],
+       "explain": "Đoạn B: đắp tay từng lớp, chậm và tốn người."
+      },
+      {
+       "num": 16,
+       "text": "Paragraph C",
+       "options": null,
+       "accept": [
+        "The value of a particular volcanic powder"
+       ],
+       "explain": "Đoạn C: tro núi lửa."
+      },
+      {
+       "num": 17,
+       "text": "Paragraph D",
+       "options": null,
+       "accept": [
+        "When the sea makes a wall stronger"
+       ],
+       "explain": "Đoạn D: nước biển làm tường chắc thêm."
+      },
+      {
+       "num": 18,
+       "text": "Paragraph E",
+       "options": null,
+       "accept": [
+        "Cracks that may mend themselves"
+       ],
+       "explain": "Đoạn E: cục vôi giúp tự hàn vết nứt."
+      },
+      {
+       "num": 19,
+       "text": "Paragraph F",
+       "options": null,
+       "accept": [
+        "Reasons not to overpraise the ancients"
+       ],
+       "explain": "Đoạn F: các điều cần dè dặt."
+      },
+      {
+       "num": 20,
+       "text": "Paragraph G",
+       "options": null,
+       "accept": [
+        "Lessons for a lower-carbon future"
+       ],
+       "explain": "Đoạn G: giảm phát thải carbon."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 21,
+       "text": "What does the writer say about the stone or brick facing of Roman walls?",
+       "options": [
+        "It carried most of the weight.",
+        "It was often only an outer skin.",
+        "It was added centuries later.",
+        "It was made of volcanic ash."
+       ],
+       "accept": [
+        "It was often only an outer skin."
+       ],
+       "explain": "Đoạn B: 'was often only a skin.'"
+      },
+      {
+       "num": 22,
+       "text": "What was Vitruvius's understanding of the ash?",
+       "options": [
+        "He explained its chemistry.",
+        "He thought it was useless in water.",
+        "He confused it with lime.",
+        "He knew it worked but not the reason."
+       ],
+       "accept": [
+        "He knew it worked but not the reason."
+       ],
+       "explain": "Đoạn C: 'knew it was special, though not why.'"
+      },
+      {
+       "num": 23,
+       "text": "The white lumps in Roman mortar were once thought to be",
+       "options": [
+        "a sign of poor mixing.",
+        "a form of decoration.",
+        "pieces of seashell.",
+        "later repairs."
+       ],
+       "accept": [
+        "a sign of poor mixing."
+       ],
+       "explain": "Đoạn E: 'dismissed as the result of careless mixing.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 24,
+       "text": "Steel bars inside modern concrete ______ when salt reaches them.",
+       "options": null,
+       "accept": [
+        "rust"
+       ],
+       "explain": "Đoạn D: 'once salt reaches them they rust.'"
+      },
+      {
+       "num": 25,
+       "text": "Some Roman writers complained about poorly built blocks of ______.",
+       "options": null,
+       "accept": [
+        "flats"
+       ],
+       "explain": "Đoạn F: 'shoddy blocks of flats.'"
+      },
+      {
+       "num": 26,
+       "text": "Carbon dioxide comes from fuel and from the ______ used to make cement.",
+       "options": null,
+       "accept": [
+        "limestone"
+       ],
+       "explain": "Đoạn G: 'from the limestone itself.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Room for the beaver",
+   "paragraphs": [
+    "A  Beavers disappeared from Britain several centuries ago, hunted for their fur and for an oil they produce. In the past two decades they have returned, some through official trials and some by escaping or being released without permission. Their numbers are now growing, and they are turning up on rivers where nobody living has ever seen one. Few animals divide opinion so sharply. To their admirers they are engineers who will restore our rivers at no charge. To some farmers they are a nuisance that floods fields and fells trees. I count myself among the admirers, but I have come to think that we do the beaver no favours by pretending the second group is simply wrong.",
+    "B  The case in favour is strong. A beaver dam slows a stream and spreads it sideways, creating pools, channels and soggy ground where there was once a single narrow ditch. Water held in this way reaches villages downstream more gradually after heavy rain and continues to trickle out during dry spells. Silt settles behind the dams. Frogs, insects, fish and birds move into the new habitat, often in numbers that surprise even those who expected improvement. Engineers could build some of these features, but they would then have to maintain them, which the beaver does every night without being asked. It is rare in environmental policy to find a measure that offers so much for so little public spending, and it is understandable that enthusiasts sometimes get carried away.",
+    "C  Yet the benefits and the costs do not fall in the same places. A town may enjoy a reduced risk of flooding while a grower some miles upstream finds a field of vegetables under water. Low, flat farmland crossed by drainage ditches is some of the most productive we have, and it is precisely where a modest dam can do the most harm. Telling the owner of that field that beavers are good for the country is true and entirely beside the point. The grower has wages and loans to pay this year, and the benefit to strangers downstream does not appear anywhere in the accounts of the farm.",
+    "D  Other countries that have lived with beavers for longer offer guidance. In parts of Germany trained advisers visit affected landowners. They may wrap valuable trees in wire, install a pipe through a dam to keep the water below a certain level, or, where nothing else works, arrange for animals to be removed. Some compensation is paid for damage. None of this is cheap or perfect, but it turns an argument about whether beavers should exist into a series of practical questions about this ditch and that orchard. The lesson is not that other countries have solved the problem, but that it can be managed when someone is given the job of managing it.",
+    "E  Some conservationists object to any removal at all. I understand the feeling: it seems absurd to restore a species and then take individuals away. But a policy that forbids control is likely to produce illegal control, carried out in secret and without care. A landowner who knows that help will come, and that there is a lawful last resort, has far less reason to act alone. Paradoxically, permitting some removal may be what allows the population as a whole to grow. Public support is not a fixed quantity, and it can be lost far more quickly than it is won.",
+    "F  Nor should we expect beavers to repair everything. A dam does not filter out every pollutant, and no number of rodents will compensate for sewage poured into a river or for houses built on a flood plain. I worry that a charming animal can become an excuse, allowing those responsible for rivers to appear active while spending little. The beaver is an ally in restoring a river, not a substitute for the people whose job that is. Clean water still depends on monitoring, on enforcing the law and on spending money on pipes and treatment works that nobody will ever photograph.",
+    "G  What, then, should be done? Releases should be planned, with neighbours consulted beforehand and not informed afterwards. There should be a permanent fund for advisers and for payments to those who lose crops, drawn from public money, since the public enjoys the gains. And we should leave strips of uncultivated land along watercourses wherever owners can be fairly rewarded for doing so, because a beaver with room to work causes little trouble. The question is no longer whether these animals are coming back. It is whether we will make reasonable room for them."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the claims of the writer? Choose YES, NO or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "YES",
+      "NO",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 27,
+       "text": "Farmers who complain about beavers are simply mistaken.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn A: không nên giả vờ nhóm thứ hai chỉ đơn giản là sai."
+      },
+      {
+       "num": 28,
+       "text": "Beaver dams can help to keep some water flowing in dry weather.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn B: 'continues to trickle out during dry spells.'"
+      },
+      {
+       "num": 29,
+       "text": "Beavers are more popular in Britain than any other wild animal.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Bài không so sánh độ được yêu thích."
+      },
+      {
+       "num": 30,
+       "text": "The same people who gain from beavers usually bear the costs.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn C: 'do not fall in the same places.'"
+      },
+      {
+       "num": 31,
+       "text": "German advisers are better trained than British ones.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Không so sánh với cố vấn ở Anh."
+      },
+      {
+       "num": 32,
+       "text": "Allowing limited removal may help beaver numbers overall.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn E: 'may be what allows the population as a whole to grow.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 33,
+       "text": "What does the writer say about building similar features by engineering?",
+       "options": [
+        "It would be impossible.",
+        "The results would need continuing upkeep.",
+        "It would attract more wildlife.",
+        "Engineers already do it at night."
+       ],
+       "accept": [
+        "The results would need continuing upkeep."
+       ],
+       "explain": "Đoạn B: 'they would then have to maintain them.'"
+      },
+      {
+       "num": 34,
+       "text": "Why does the writer mention a grower's flooded field?",
+       "options": [
+        "to show that gains and losses are unevenly shared",
+        "to argue that vegetables are more important than towns",
+        "to prove that dams increase flooding in towns",
+        "to criticise modern farming"
+       ],
+       "accept": [
+        "to show that gains and losses are unevenly shared"
+       ],
+       "explain": "Đoạn C."
+      },
+      {
+       "num": 35,
+       "text": "According to the writer, the German approach",
+       "options": [
+        "has ended all disagreement.",
+        "costs very little.",
+        "changes the debate into specific practical problems.",
+        "forbids removing animals."
+       ],
+       "accept": [
+        "changes the debate into specific practical problems."
+       ],
+       "explain": "Đoạn D: 'turns an argument... into a series of practical questions.'"
+      },
+      {
+       "num": 36,
+       "text": "What concern does the writer express in paragraph F?",
+       "options": [
+        "Beavers may spread disease.",
+        "Dams may pollute rivers.",
+        "Too many houses will be built for advisers.",
+        "Beavers may be used to excuse a lack of action."
+       ],
+       "accept": [
+        "Beavers may be used to excuse a lack of action."
+       ],
+       "explain": "Đoạn F: 'can become an excuse.'"
+      },
+      {
+       "num": 37,
+       "text": "What is the best title for the passage?",
+       "options": [
+        "Why beavers should be removed",
+        "Making room for the beaver",
+        "A history of the fur trade",
+        "How to build a dam"
+       ],
+       "accept": [
+        "Making room for the beaver"
+       ],
+       "explain": "Đoạn G: 'make reasonable room for them.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": "Summary of points in the passage",
+     "options": null,
+     "questions": [
+      {
+       "num": 38,
+       "text": "Beavers were once hunted for their ______ and for an oil.",
+       "options": null,
+       "accept": [
+        "fur"
+       ],
+       "explain": "Đoạn A: 'hunted for their fur.'"
+      },
+      {
+       "num": 39,
+       "text": "Advisers may protect valuable trees with ______.",
+       "options": null,
+       "accept": [
+        "wire"
+       ],
+       "explain": "Đoạn D: 'wrap valuable trees in wire.'"
+      },
+      {
+       "num": 40,
+       "text": "The writer wants payments for those who lose ______.",
+       "options": null,
+       "accept": [
+        "crops"
+       ],
+       "explain": "Đoạn G: 'payments to those who lose crops.'"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "task": 1,
+   "title": "Journeys in a city",
+   "prompt": "The table below shows the number of daily journeys made by different forms of transport in one city in three different years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "table": {
+    "title": "Daily journeys (thousands)",
+    "columns": [
+     "Transport",
+     "1995",
+     "2010",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Car",
+      "420",
+      "480",
+      "390"
+     ],
+     [
+      "Bus",
+      "260",
+      "210",
+      "175"
+     ],
+     [
+      "Tram",
+      "0",
+      "90",
+      "180"
+     ],
+     [
+      "Bicycle",
+      "30",
+      "35",
+      "110"
+     ],
+     [
+      "Walking",
+      "150",
+      "160",
+      "205"
+     ]
+    ]
+   },
+   "sample": "The table compares the number of daily journeys made in one city by five forms of transport in 1995, 2010 and 2025.\n\nOverall, travel by car fell after an initial rise, whereas journeys by tram, bicycle and on foot grew. Bus use declined steadily throughout the period.\n\nIn 1995 the car was by far the most common choice, with 420,000 journeys a day. This figure climbed to 480,000 in 2010 before dropping to 390,000 in 2025, although it remained the highest. Buses were second in 1995, with 260,000 journeys, but this number decreased to 210,000 and then to 175,000.\n\nBy contrast, there were no tram journeys in 1995. Trams carried 90,000 passengers a day in 2010, and this total doubled to 180,000 fifteen years later, overtaking buses. Cycling showed the sharpest proportional growth after 2010: having risen only slightly from 30,000 to 35,000, it reached 110,000 in the final year. Walking also increased, from 150,000 to 160,000 and then to 205,000, which made it the second most popular way of travelling in 2025.",
+   "minWords": 150,
+   "minutes": 20
+  },
+  {
+   "task": 2,
+   "title": "Historic buildings",
+   "prompt": "Some people believe that governments should not spend public money on preserving old buildings when there are more urgent needs. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples from your own knowledge or experience.",
+   "table": null,
+   "sample": "Historic buildings are expensive to maintain, and some people argue that public money would be better spent on housing or hospitals. I agree that these needs are urgent, but I believe governments should still pay to preserve the most significant old buildings.\n\nThe opposing view is understandable. A family waiting for a home is unlikely to be comforted by a restored tower. Repairs to stonework and timber require rare skills, and costs often rise far above the original estimate. Moreover, some old structures are protected simply because they are old, even though they have little value to anyone and stand empty for years.\n\nNevertheless, well chosen buildings give a community something that new construction cannot. They show how earlier generations lived and worked, and once demolished they cannot be recreated. They also bring practical benefits. Visitors attracted by an old market hall or castle spend money in nearby shops, and restoration provides skilled employment. In many towns, converting a disused factory into flats or offices has proved that preservation and housing need not be rivals.\n\nThe sensible course is therefore to be selective. Governments should fund buildings of real historical or architectural importance, especially those that can be put to everyday use, and should expect private owners to share the cost where they profit. A building that serves as a school or a library is far easier to justify than one that is merely locked behind a fence.\n\nIn conclusion, heritage should not come before basic needs, but neglecting it entirely would be a loss that no later budget could repair. Careful choice, rather than spending on everything or nothing, offers the best balance.",
+   "minWords": 250,
+   "minutes": 40
+  }
+ ],
+ "speaking": {
+  "part1": [
+   "How do you usually travel around your town?",
+   "Did you enjoy history lessons at school?",
+   "Do you like spending time near water?",
+   "How often do you ride a bicycle?",
+   "Is there an old place near your home that you like?"
+  ],
+  "part2": {
+   "topic": "Describe a journey that you remember well.",
+   "points": [
+    "where you went",
+    "how you travelled",
+    "who you went with",
+    "and explain why you remember this journey"
+   ]
+  },
+  "part3": [
+   "How has public transport changed in your country?",
+   "Should cities make it harder to drive in the centre?",
+   "Why are many people interested in the distant past?",
+   "Is it the responsibility of governments to protect wildlife?",
+   "How might travel be different in fifty years?"
+  ]
+ }
+}

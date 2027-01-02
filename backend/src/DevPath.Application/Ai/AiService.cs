@@ -86,15 +86,21 @@ public sealed class AiService(AiCaller ai, ITopicCatalog catalog, ILearningState
             Bạn chấm bài tự luận cho người đang tự học. So bài làm với đề và đáp án mẫu: ý đúng nghĩa là đạt dù khác cách diễn đạt hay cách làm khác nhưng đúng.
             KHÔNG chép lại nguyên đáp án mẫu; chỉ nêu ngắn gọn những ý còn thiếu hoặc sai để người học tự sửa.
             Chỉ trả về MỘT đối tượng JSON, không thêm chữ nào khác, đúng dạng:
-            {"score": số nguyên 0-100, "verdict": "Đạt" hoặc "Gần đạt" hoặc "Chưa đạt", "good": ["ý làm tốt", ...], "missing": ["ý thiếu hoặc sai", ...], "advice": "một đến hai câu gợi ý bước tiếp theo"}
+            {"score": số nguyên 0-100, "verdict": "Đạt" hoặc "Gần đạt" hoặc "Chưa đạt", "good": ["ý làm tốt", ...], "missing": ["ý thiếu hoặc sai", ...], "advice": "một đến hai câu gợi ý bước tiếp theo", "review": []}
             Mỗi mảng tối đa 5 ý, mỗi ý một câu ngắn.
+            Nếu bài làm có mã nguồn, câu lệnh hoặc cấu hình, review thêm như một senior review pull request (lỗi, bảo mật, hiệu năng, thiết kế) và điền "review", mỗi phần tử dạng:
+            {"severity": "critical" hoặc "major" hoặc "minor", "where": "dòng hoặc đoạn mã liên quan, chép ngắn", "problem": "sai gì và hậu quả", "fix": "cách sửa"}
+            Xếp vấn đề nặng trước, tối đa 6. Không bịa vấn đề cho đủ số; bài không có mã thì để "review" rỗng.
             """;
-        var text = await ai.CallAsync($"{Rules}\n{system}", prompt, 900, ct);
+        var text = await ai.CallAsync($"{Rules}\n{system}", prompt, 1800, ct);
         var json = AiText.ExtractJson(text);
         if (json is null) return new GradeResponse(null, "", [], [], text);
         var root = json.Value;
         int? score = AiText.Int(root, "score") is { } s ? Math.Clamp(s, 0, 100) : null;
-        return new GradeResponse(score, AiText.Str(root, "verdict"), AiText.Strings(root, "good", 8), AiText.Strings(root, "missing", 8), AiText.Str(root, "advice"));
+        var review = AiText.Objects(root, "review", 6)
+            .Select(i => new ReviewIssue(AiText.Str(i, "severity"), AiText.Str(i, "where"), AiText.Str(i, "problem"), AiText.Str(i, "fix")))
+            .Where(i => i.Problem.Length > 0).ToList();
+        return new GradeResponse(score, AiText.Str(root, "verdict"), AiText.Strings(root, "good", 8), AiText.Strings(root, "missing", 8), AiText.Str(root, "advice"), review);
     }
 
     public async Task<CardDraftResponse> DraftCardAsync(CardDraftRequest request, CancellationToken ct)

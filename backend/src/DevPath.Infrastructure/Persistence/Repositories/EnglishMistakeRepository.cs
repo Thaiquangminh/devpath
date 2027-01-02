@@ -6,7 +6,7 @@ namespace DevPath.Infrastructure.Persistence.Repositories;
 
 public sealed class EnglishMistakeRepository(NpgsqlDataSource source) : IEnglishMistakeRepository
 {
-    private const string Columns = "source, ref, box, due, last_correct, wrong_count, reviewed_at";
+    private const string Columns = "source, ref, box, due, last_correct, wrong_count, reviewed_at, memory";
 
     public async Task<List<EnglishMistake>> GetAllAsync(int user)
     {
@@ -36,7 +36,7 @@ public sealed class EnglishMistakeRepository(NpgsqlDataSource source) : IEnglish
             INSERT INTO english_mistakes (user_id, source, ref, box, due, last_correct, wrong_count)
             SELECT $1, s, r, 0, $4, false, 1 FROM unnest($2::text[], $3::text[]) AS x(s, r)
             ON CONFLICT (user_id, source, ref) DO UPDATE
-                SET box = 0, due = $4, last_correct = false, wrong_count = english_mistakes.wrong_count + 1, reviewed_at = now()
+                SET box = 0, due = $4, last_correct = false, memory = NULL, wrong_count = english_mistakes.wrong_count + 1, reviewed_at = now()
             """);
         cmd.Parameters.AddWithValue(user);
         cmd.Parameters.AddWithValue(distinct.Select(k => k.Source).ToArray());
@@ -45,10 +45,10 @@ public sealed class EnglishMistakeRepository(NpgsqlDataSource source) : IEnglish
         await cmd.ExecuteNonQueryAsync();
     }
 
-    public async Task SaveReviewAsync(int user, MistakeKey key, int box, DateOnly due, bool correct)
+    public async Task SaveReviewAsync(int user, MistakeKey key, int box, DateOnly due, bool correct, string memory)
     {
         await using var cmd = source.CreateCommand("""
-            UPDATE english_mistakes SET box = $4, due = $5, last_correct = $6, wrong_count = wrong_count + $7, reviewed_at = now()
+            UPDATE english_mistakes SET box = $4, due = $5, last_correct = $6, wrong_count = wrong_count + $7, reviewed_at = now(), memory = $8
             WHERE user_id = $1 AND source = $2 AND ref = $3
             """);
         cmd.Parameters.AddWithValue(user);
@@ -58,9 +58,10 @@ public sealed class EnglishMistakeRepository(NpgsqlDataSource source) : IEnglish
         cmd.Parameters.AddWithValue(due);
         cmd.Parameters.AddWithValue(correct);
         cmd.Parameters.AddWithValue(correct ? 0 : 1);
+        cmd.Parameters.AddWithValue(memory);
         await cmd.ExecuteNonQueryAsync();
     }
 
     private static EnglishMistake Read(NpgsqlDataReader r) =>
-        new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetFieldValue<DateOnly>(3), r.GetBoolean(4), r.GetInt32(5), r.GetDateTime(6));
+        new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetFieldValue<DateOnly>(3), r.GetBoolean(4), r.GetInt32(5), r.GetDateTime(6), r.IsDBNull(7) ? null : r.GetString(7));
 }

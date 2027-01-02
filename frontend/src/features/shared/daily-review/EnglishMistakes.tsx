@@ -24,10 +24,10 @@ export default function EnMistakes() {
     <Page>
       <p className="back"><Link to="/en">Tiếng Anh</Link></p>
       <h1>Câu từng sai</h1>
-      <p className="muted">Câu bạn trả lời sai ở ngữ pháp, bài đọc, kiểm tra nhanh và TOEIC được gom về đây và xếp lịch ôn như từ vựng. Câu bỏ trống thì không tính.</p>
+      <p className="muted">Câu bạn trả lời sai ở ngữ pháp, bài đọc, kiểm tra nhanh và các đề thi được gom về đây và xếp lịch ôn như từ vựng. Câu bỏ trống thì không tính.</p>
       {data.total === 0
         ? <Empty mood="happy" title="Chưa có câu sai nào"><p className="muted">Làm một bài ngữ pháp hoặc một Part TOEIC, câu nào sai sẽ hiện ở đây.</p>
-            <div className="actions"><Link className="btn" to="/en/grammar">Luyện ngữ pháp</Link><Link className="btn ghost" to="/en/toeic">Luyện TOEIC</Link></div></Empty>
+            <div className="actions"><Link className="btn" to="/en/grammar">Luyện ngữ pháp</Link><Link className="btn ghost" to="/en/toeic">Luyện đề thi</Link></div></Empty>
         : <>
           <div className="summary">
             <span><b>{data.due}</b> câu đến hạn hôm nay, <b>{data.total}</b> câu tất cả</span>

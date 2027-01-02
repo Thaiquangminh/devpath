@@ -42,7 +42,7 @@ Questions, essay grading and automatic flashcards call the Anthropic API from th
 Tap **Miu | subject name** in the top left to switch. Each subject has its own menu, home page and daily goal.
 
 English (level B1–B2):
-- **Vocabulary**: more than 90 built-in word sets (50 TOEIC sets by topic, the rest conversational), your own words (Claude looks up the meaning in context), spaced repetition, three quiz types (pick the meaning, listen and pick, listen and spell). One "word of the day".
+- **Vocabulary**: more than 90 built-in word sets (50 TOEIC sets by topic, the rest conversational), your own words (Claude looks up the meaning in context), spaced repetition, search across all sets, "learn 10 new words", a word–meaning matching game, three quiz types (pick the meaning, listen and pick, listen and spell). One "word of the day".
 - **Grammar**: 19 topics Vietnamese learners often get wrong (present perfect, future, conditionals, passive, relative clauses, reported speech, modals, V-ing/to V, articles…), short theory, playable examples, 8 exercises graded instantly with explanations.
 - **Read aloud**: read a passage into the microphone; mispronounced words are underlined red, skipped words orange; tap a word to hear and save it; comprehension questions.
 - **Dictation and shadowing**: listen to a sentence and type it exactly, or repeat it to have your pronunciation graded.
@@ -50,7 +50,8 @@ English (level B1–B2):
 - **Mock test**: 20 minutes, 23 questions, 4 parts (vocabulary, grammar, reading, listening), a new paper every time.
 - **TOEIC practice**: 200-question timed tests like the real exam (or one part at a time), browser speech for listening, estimated score on the 990 scale, review of transcripts and explanations.
 - **Writing**: 14 situations (email, message, paragraph); the AI points out mistakes, suggests more natural wording and rewrites; sample answers to compare with when no AI key is set.
-- **Past mistakes**: wrong answers in grammar, reading, quick tests and TOEIC go into the spaced review schedule.
+- **IELTS practice** (Academic format, original tests): choose the TOEIC or IELTS track on the English home page; Listening and Reading with estimated bands, Writing marked by AI, Speaking practice with AI feedback; after a test you can redo the wrong questions before seeing answers, see accuracy per question type, and look up words from the passages; set an exam date to get a daily task and a calendar reminder, drill one question type across tests, mark guesses, and replay sentences you missed.
+- **Past mistakes**: wrong answers in grammar, reading, quick tests, TOEIC and IELTS reading go into the spaced review schedule.
 - **Progress**: score per skill, test score chart, words learned, study calendar.
 
 Conversation, word lookup, summaries and writing feedback need an Anthropic or Gemini key; the rest works without one. Add word sets, reading passages, grammar topics and listening sets by editing the files in `content/english/` and restarting the server. Speech recognition uses the Web Speech API: Chrome, Edge, Safari.
@@ -75,13 +76,13 @@ The web app already works well on phones (bottom navigation) and can be installe
 - **Run SQL inside a lesson**: PostgreSQL runs in the browser with a small TPC-H dataset, nothing to install (about 6 MB on first load). It has fewer rows than the sf=1 set the lessons mention; exercises needing two concurrent sessions must still be done locally.
 - **AI mock interview**: 6 topics, 3 levels, Vietnamese or English, typed or spoken; a score and suggested answers at the end.
 - **Search** all lessons without typing diacritics (`Ctrl K` or `/`), also a command palette.
-- **Statistics**: study streak, 12-month calendar, daily goal, test scores, recent activity, 14 **badges**.
+- **Statistics**: study streak (every 7 study days earns a freeze, at most 2, used automatically when a day is missed), 12-month calendar, daily goal, test scores, recent activity, 14 **badges**.
 - **Leaderboard**: weekly, monthly and all time, from test scores in both subjects.
 - **Profile**: avatar, email verification, sign in by email, forgotten password, sign out other devices.
 - **Focus timer** (Pomodoro) in the sidebar: keeps running across pages and alerts when time is up.
 - **Notes and bookmarks**: notes save automatically per lesson, are gathered on one page, can be filtered and exported to .md; a star marks lessons to revisit.
 - **Practice**: redo questions you currently get wrong, ever got wrong, or all learned ones, with instant answers and no score.
-- **Spaced repetition**: each question has its own memory box; correct answers push it further out (1 to 60 days), wrong ones bring it straight back. The home page shows how many are due today.
+- **Spaced repetition**: each item keeps its own FSRS memory state; correct answers push it further out (up to a year), wrong ones bring it straight back. The home page shows how many are due today.
 - **Study aids** (select text in the theory to use them):
   - **Highlights** in 4 colours, per user, collected under Notes > Highlights.
   - **Ask Claude** about the selection: "explain more simply", "give another example" or your own question; the answer streams in and you can follow up (needs an API key, see above).

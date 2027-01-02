@@ -26,15 +26,15 @@ export interface Subject {
 export const subjects: Subject[] = [
   {
     id: 'tech', name: 'Lập trình', description: 'Lộ trình 6 tháng, bài học, thi thử', home: '/',
-    menu: [['/', 'Trang chủ', 'home'], ['/today', 'Học hôm nay', 'flame'], ['/cards', 'Thẻ ghi nhớ', 'cards'], ['/mistakes', 'Câu sai của tôi', 'target'], ['/interview', 'Phỏng vấn thử', 'chat'], ['/notes', 'Ghi chú', 'note'], ['/stats', 'Thống kê', 'chart'], ['/library', 'Bài học', 'book'], ['/leaderboard', 'Bảng xếp hạng', 'podium'], ['/people', 'Cộng đồng', 'users'], ['/chat', 'Tin nhắn', 'mail'], ['/settings', 'Cài đặt', 'gear']],
+    menu: [['/', 'Trang chủ', 'home'], ['/today', 'Học hôm nay', 'flame'], ['/journey', 'Hành trình Senior', 'trophy'], ['/cards', 'Thẻ ghi nhớ', 'cards'], ['/mistakes', 'Câu sai của tôi', 'target'], ['/interview', 'Phỏng vấn thử', 'chat'], ['/notes', 'Ghi chú', 'note'], ['/stats', 'Thống kê', 'chart'], ['/library', 'Bài học', 'book'], ['/leaderboard', 'Bảng xếp hạng', 'podium'], ['/people', 'Cộng đồng', 'users'], ['/chat', 'Tin nhắn', 'mail'], ['/settings', 'Cài đặt', 'gear']],
     tabs: [['/', 'Trang chủ', 'home'], ['/cards', 'Thẻ', 'cards'], ['/mistakes', 'Câu sai', 'target'], ['/notes', 'Ghi chú', 'note']],
-    more: [['/today', 'Học hôm nay', 'flame'], ['/interview', 'Phỏng vấn thử', 'chat'], ['/stats', 'Thống kê', 'chart'], ['/library', 'Bài học', 'book'], ['/leaderboard', 'Bảng xếp hạng', 'podium'], ['/people', 'Cộng đồng', 'users'], ['/chat', 'Tin nhắn', 'mail'], ['/settings', 'Cài đặt', 'gear']],
+    more: [['/today', 'Học hôm nay', 'flame'], ['/journey', 'Hành trình Senior', 'trophy'], ['/interview', 'Phỏng vấn thử', 'chat'], ['/stats', 'Thống kê', 'chart'], ['/library', 'Bài học', 'book'], ['/leaderboard', 'Bảng xếp hạng', 'podium'], ['/people', 'Cộng đồng', 'users'], ['/chat', 'Tin nhắn', 'mail'], ['/settings', 'Cài đặt', 'gear']],
   },
   {
-    id: 'english', name: 'Tiếng Anh', description: 'Từ vựng TOEIC, đề thi 200 câu, ngữ pháp, nói với AI', home: '/en',
-    menu: [['/en', 'Trang chủ', 'home'], ['/today', 'Học hôm nay', 'flame'], ['/en/vocab', 'Từ vựng', 'abc'], ['/en/toeic', 'Luyện thi TOEIC', 'trophy'], ['/en/grammar', 'Ngữ pháp', 'book'], ['/en/read', 'Đọc to', 'mic'], ['/en/dictation', 'Nghe chép', 'ear'], ['/en/talk', 'Nói chuyện AI', 'chat'], ['/en/write', 'Luyện viết', 'pen'], ['/en/test', 'Kiểm tra nhanh', 'exam'], ['/en/mistakes', 'Câu từng sai', 'target'], ['/en/progress', 'Tiến bộ', 'chart'], ['/leaderboard', 'Bảng xếp hạng', 'podium'], ['/people', 'Cộng đồng', 'users'], ['/chat', 'Tin nhắn', 'mail'], ['/settings', 'Cài đặt', 'gear']],
-    tabs: [['/en', 'Trang chủ', 'home'], ['/en/vocab', 'Từ vựng', 'abc'], ['/en/toeic', 'TOEIC', 'trophy'], ['/en/talk', 'Nói AI', 'chat']],
-    more: [['/today', 'Học hôm nay', 'flame'], ['/en/grammar', 'Ngữ pháp', 'book'], ['/en/read', 'Đọc to', 'mic'], ['/en/dictation', 'Nghe chép', 'ear'], ['/en/write', 'Luyện viết', 'pen'], ['/en/test', 'Kiểm tra nhanh', 'exam'], ['/en/mistakes', 'Câu từng sai', 'target'], ['/en/progress', 'Tiến bộ', 'chart'], ['/leaderboard', 'Bảng xếp hạng', 'podium'], ['/people', 'Cộng đồng', 'users'], ['/chat', 'Tin nhắn', 'mail'], ['/settings', 'Cài đặt', 'gear']],
+    id: 'english', name: 'Tiếng Anh', description: 'Từ vựng, đề TOEIC và IELTS, ngữ pháp, nói với AI', home: '/en',
+    menu: [['/en', 'Trang chủ', 'home'], ['/today', 'Học hôm nay', 'flame'], ['/en/vocab', 'Từ vựng', 'abc'], ['/en/toeic', 'Luyện thi', 'trophy'], ['/en/grammar', 'Bài học', 'book'], ['/en/read', 'Đọc to', 'mic'], ['/en/dictation', 'Nghe chép', 'ear'], ['/en/talk', 'Nói chuyện AI', 'chat'], ['/en/write', 'Luyện viết', 'pen'], ['/en/test', 'Kiểm tra nhanh', 'exam'], ['/en/mistakes', 'Câu từng sai', 'target'], ['/en/progress', 'Tiến bộ', 'chart'], ['/leaderboard', 'Bảng xếp hạng', 'podium'], ['/people', 'Cộng đồng', 'users'], ['/chat', 'Tin nhắn', 'mail'], ['/settings', 'Cài đặt', 'gear']],
+    tabs: [['/en', 'Trang chủ', 'home'], ['/en/vocab', 'Từ vựng', 'abc'], ['/en/toeic', 'Luyện thi', 'trophy'], ['/en/talk', 'Nói AI', 'chat']],
+    more: [['/today', 'Học hôm nay', 'flame'], ['/en/grammar', 'Bài học', 'book'], ['/en/read', 'Đọc to', 'mic'], ['/en/dictation', 'Nghe chép', 'ear'], ['/en/write', 'Luyện viết', 'pen'], ['/en/test', 'Kiểm tra nhanh', 'exam'], ['/en/mistakes', 'Câu từng sai', 'target'], ['/en/progress', 'Tiến bộ', 'chart'], ['/leaderboard', 'Bảng xếp hạng', 'podium'], ['/people', 'Cộng đồng', 'users'], ['/chat', 'Tin nhắn', 'mail'], ['/settings', 'Cài đặt', 'gear']],
   },
 ]
 
@@ -44,7 +44,11 @@ export const subjectOfPath = (pathname: string): Prefs['mode'] | undefined =>
 /** Môn đang học: suy ra từ đường dẫn; trang dùng chung (cài đặt, học hôm nay, hồ sơ, xếp hạng) giữ môn đã chọn. */
 export function useSubject(): Subject {
   const { pathname } = useLocation()
-  const { mode } = usePrefs()
+  const { mode, enTrack } = usePrefs()
   const id = subjectOfPath(pathname) ?? mode
-  return subjects.find(s => s.id === id) ?? subjects[0]
+  const subject = subjects.find(s => s.id === id) ?? subjects[0]
+  if (enTrack !== 'ielts') return subject
+  // Menu chỉ có một mục "Luyện thi", trỏ vào lộ trình đang theo
+  const track = (links: Link[]) => links.map(([to, name, icon]) => [to === '/en/toeic' ? '/en/ielts' : to, name, icon] as const)
+  return { ...subject, menu: track(subject.menu), tabs: track(subject.tabs), more: track(subject.more) }
 }

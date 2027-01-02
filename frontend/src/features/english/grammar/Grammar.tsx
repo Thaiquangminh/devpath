@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { grammarApi, type GrammarExercise, type GrammarResult, type GrammarUnit } from '@/api/english/grammar'
 import { Speak } from '@/components/Speak'
 import { Bar, Failed, Loading, Page, Result, toneOf } from '@/components/ui'
@@ -7,18 +7,36 @@ import { useLoad } from '@/hooks/useLoad'
 import { useTitle } from '@/hooks/useTitle'
 import { sfx } from '@/lib/sound'
 
+const GROUPS = [
+  { id: '', name: 'Ngữ pháp', hint: 'Các chủ điểm người Việt hay sai ở trình độ B1–B2.' },
+  { id: 'TOEIC', name: 'TOEIC', hint: 'Cách làm và bẫy của từng Part, ngữ pháp hay ra trong đề.' },
+  { id: 'IELTS', name: 'IELTS', hint: 'Cách làm từng dạng câu, cách viết và nói để lên band.' },
+]
+
 export function GrammarList() {
-  useTitle('Ngữ pháp')
+  useTitle('Bài học tiếng Anh')
   const { data, error } = useLoad(grammarApi.list, [])
+  const [params, setParams] = useSearchParams()
+  const tab = GROUPS.find(g => g.id === params.get('nhom')) ?? GROUPS[0]
+  const [q, setQ] = useState('')
   if (error) return <Failed error={error} back="/en" />
   if (!data) return <Loading />
   return (
     <Page>
       <p className="back"><Link to="/en">Tiếng Anh</Link></p>
-      <h1>Ngữ pháp</h1>
-      <p className="muted">Các chủ điểm người Việt hay sai ở trình độ B1–B2. Mỗi chủ điểm có lý thuyết ngắn, ví dụ nghe được và 8 câu luyện chấm ngay.</p>
+      <h1>Bài học</h1>
+      <div className="seg" role="tablist">
+        {GROUPS.map(g => <button key={g.id} role="tab" aria-selected={g === tab} onClick={() => setParams(g.id ? { nhom: g.id } : {}, { replace: true })}>{g.name}</button>)}
+      </div>
+      <p className="muted">{tab.hint} Mỗi bài có lý thuyết ngắn, ví dụ nghe được và câu luyện chấm ngay.</p>
+      {(() => {
+        const all = data.filter(u => (u.group ?? '') === tab.id)
+        const done = all.filter(u => u.best !== null).length
+        return <p className="progress wide"><Bar value={all.length ? done / all.length : 0} /><small>{done}/{all.length} bài đã làm</small></p>
+      })()}
+      <div className="toolbar"><input className="input grow" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm bài học…" aria-label="Tìm bài học" /></div>
       <ul className="cards compact">
-        {data.map(u => (
+        {data.filter(u => (u.group ?? '') === tab.id && `${u.title} ${u.summary}`.toLowerCase().includes(q.trim().toLowerCase())).map(u => (
           <li key={u.id}><Link to={`/en/grammar/${u.id}`}>
             <span className="grow"><b>{u.title}</b><small>{u.summary}</small></span>
             <span className="progress wide"><Bar value={(u.best ?? 0) / 100} /><small>{u.best === null ? 'Chưa làm' : `Tốt nhất ${u.best}%`}</small></span>

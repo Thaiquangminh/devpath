@@ -40,8 +40,8 @@ public sealed class VocabService(IVocabRepository repository, IEnglishLogReposit
     {
         var today = ClientDate.Check(request.Today);
         var word = await repository.FindAsync(user.Id, id) ?? throw new NotFoundException();
-        var (box, due) = Spaced.Next(word.Box, request.Correct, today);
-        await repository.SaveReviewAsync(user.Id, id, box, due);
+        var (box, due, memory) = Spaced.Next(word.Box, word.Memory, request.Correct, today);
+        await repository.SaveReviewAsync(user.Id, id, box, due, memory);
         await log.LogAsync(user.Id, LogKind.Review, word.Word, request.Correct ? 100 : 0);
         return new { box, due };
     }
@@ -53,6 +53,19 @@ public sealed class VocabService(IVocabRepository repository, IEnglishLogReposit
         var have = await HaveAsync();
         return catalog.Decks.Select(d => new DeckSummaryResponse(d.Id, d.Title, d.Level, d.Description, d.Group ?? "Khác", d.Words.Count,
             d.Words.Count(w => have.Contains(w.Word.ToLowerInvariant())))).ToList();
+    }
+
+    /// <summary>Tìm trong mọi bộ từ: từ bắt đầu bằng chuỗi gõ xếp trước, rồi tới từ hoặc nghĩa có chứa.</summary>
+    public async Task<List<DeckSearchResponse>> SearchDecksAsync(string? query)
+    {
+        var q = (query ?? "").Trim();
+        if (q.Length is < 2 or > 60) return [];
+        var hits = catalog.Decks.SelectMany(d => d.Words.Select(w => (Deck: d, Word: w)))
+            .Where(x => x.Word.Word.Contains(q, StringComparison.OrdinalIgnoreCase) || x.Word.Meaning.Contains(q, StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(x => x.Word.Word.StartsWith(q, StringComparison.OrdinalIgnoreCase)).ThenBy(x => x.Word.Word.Length)
+            .DistinctBy(x => x.Word.Word.ToLowerInvariant()).Take(30).ToList();
+        var have = (await repository.GetAllAsync(user.Id)).Select(w => w.Word.ToLowerInvariant()).ToHashSet();
+        return hits.Select(x => new DeckSearchResponse(x.Word.Word, x.Word.Pos, x.Word.Meaning, x.Word.Example, have.Contains(x.Word.Word.ToLowerInvariant()), x.Deck.Title)).ToList();
     }
 
     public async Task<DeckResponse> GetDeckAsync(string id)

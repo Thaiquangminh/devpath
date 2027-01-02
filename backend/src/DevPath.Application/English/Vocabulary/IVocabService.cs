@@ -12,5 +12,6 @@ public interface IVocabService
     Task DeleteWordAsync(long id);
     Task<List<DeckSummaryResponse>> GetDecksAsync();
     Task<DeckResponse> GetDeckAsync(string id);
+    Task<List<DeckSearchResponse>> SearchDecksAsync(string? query);
     Task<int> AddDeckAsync(string id, AddDeckRequest request);
 }

@@ -127,6 +127,42 @@ public class EnglishTests(ApiFixture api)
     }
 
     [DbFact]
+    public async Task Ielts_khong_lo_dap_an_cham_cau_chon_va_dien_tu_cau_doc_sai_vao_on()
+    {
+        var user = await api.RegisterAsync();
+        var exam = await user.Get($"{E}/ielts/i1?mode=reading");
+        Assert.DoesNotContain("explain", exam.ToJsonString());
+        Assert.DoesNotContain("accept", exam.ToJsonString());
+        Assert.Equal(HttpStatusCode.BadRequest, await user.Status(HttpMethod.Get, $"{E}/ielts/i1?mode=full"));
+
+        var submit = new { mode = "reading", token = "ma-lan-lam-i", answers = new Dictionary<string, string> { ["1"] = "FALSE", ["2"] = " Car Park. " }, seconds = 60, today = Client.Today };
+        var result = (await user.Ok(HttpMethod.Post, $"{E}/ielts/i1/submit", submit))!;
+        Assert.Equal((1, 2), ((int)result["score"]!, (int)result["total"]!));
+        Assert.Equal((long)result["id"]!, (long)(await user.Ok(HttpMethod.Post, $"{E}/ielts/i1/submit", submit))!["id"]!);
+
+        Assert.Single((await user.Get($"{E}/ielts/history")).AsArray());
+        Assert.Equal(1, (int)(await user.Get($"{E}/ielts"))[0]!["attempts"]!);
+        Assert.Contains("i1:r1:1", (await user.Get($"{E}/mistakes?today={Client.Today}")).ToJsonString());
+        // Luyện một dạng: chỉ có câu dạng đó, chấm như thường
+        var drill = (await user.Ok(HttpMethod.Post, $"{E}/ielts/i1/submit", new { mode = "r1-gap", token = "ma-luyen-dang", answers = new Dictionary<string, string> { ["2"] = "car park" }, seconds = 5, today = Client.Today }))!;
+        Assert.Equal((1, 1), ((int)drill["score"]!, (int)drill["total"]!));
+        Assert.Equal(HttpStatusCode.BadRequest, await user.Status(HttpMethod.Get, $"{E}/ielts/i1?mode=r1-choice"));
+        Assert.Equal(HttpStatusCode.NotFound, await (await api.RegisterAsync()).Status(HttpMethod.Get, $"{E}/ielts/attempts/{(long)result["id"]!}"));
+    }
+
+    [DbFact]
+    public async Task Tim_tu_trong_cac_bo_co_danh_dau_tu_da_them()
+    {
+        var user = await api.RegisterAsync();
+        var word = (await user.Get($"{E}/decks/d1"))["words"]![0]!;
+        var text = (string)word["word"]!;
+        Assert.Empty((await user.Get($"{E}/decks/search?q=a")).AsArray());
+        Assert.False((bool)(await user.Get($"{E}/decks/search?q={Uri.EscapeDataString(text)}"))[0]!["added"]!);
+        await user.Ok(HttpMethod.Post, $"{E}/decks/d1/add", new { today = Client.Today });
+        Assert.True((bool)(await user.Get($"{E}/decks/search?q={Uri.EscapeDataString(text)}"))[0]!["added"]!);
+    }
+
+    [DbFact]
     public async Task Tong_ket_tinh_ngay_theo_gio_nguoi_dung()
     {
         var user = await api.RegisterAsync();

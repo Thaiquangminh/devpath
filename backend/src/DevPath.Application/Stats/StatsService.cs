@@ -20,7 +20,7 @@ public sealed class StatsService(ITopicCatalog catalog, ILearningStateService le
 
         var days = activity.GroupBy(a => Local(a.CreatedAt)).ToDictionary(g => g.Key, g => g.Count());
         var today = Local(DateTime.UtcNow);
-        var (streak, longest) = Streaks(days.Keys.ToHashSet(), today);
+        var (streak, longest, freezes) = StreakState(days.Keys.ToHashSet(), today);
 
         var topics = new List<TopicStatsResponse>();
         var titles = new Dictionary<(string, string), string>();
@@ -60,7 +60,7 @@ public sealed class StatsService(ITopicCatalog catalog, ILearningStateService le
         return new StatsResponse(streak, longest, days.GetValueOrDefault(today), days.Count,
             days.ToDictionary(d => d.Key.ToString("yyyy-MM-dd"), d => d.Value),
             lessonsDone, topics.Sum(t => t.Lessons),
-            allAttempts.Count, allAttempts.Count(a => a.Passed), Average(allAttempts), topics, recent, badges);
+            allAttempts.Count, allAttempts.Count(a => a.Passed), Average(allAttempts), topics, recent, badges, freezes);
     }
 
     private static TimeSpan Offset(int minutes) => TimeSpan.FromMinutes(-Math.Clamp(minutes, -14 * 60, 14 * 60));
@@ -91,19 +91,38 @@ public sealed class StatsService(ITopicCatalog catalog, ILearningStateService le
         ];
     }
 
+    private const int DaysPerFreeze = 7, MaxFreezes = 2;
+
     /// <summary>Chuỗi hiện tại tính tới hôm nay; hôm nay chưa học thì chuỗi tới hôm qua vẫn còn giữ.</summary>
     public static (int Current, int Longest) Streaks(HashSet<DateOnly> active, DateOnly today)
     {
-        var longest = 0;
-        foreach (var d in active.Where(d => !active.Contains(d.AddDays(-1))))
-        {
-            var length = 1;
-            while (active.Contains(d.AddDays(length))) length++;
-            longest = Math.Max(longest, length);
-        }
-        var start = active.Contains(today) ? today : today.AddDays(-1);
-        var current = 0;
-        while (active.Contains(start.AddDays(-current))) current++;
+        var (current, longest, _) = StreakState(active, today);
         return (current, longest);
+    }
+
+    /// <summary>
+    /// Cứ <see cref="DaysPerFreeze"/> ngày học trong một chuỗi được thêm một lượt đóng băng (giữ tối đa <see cref="MaxFreezes"/>).
+    /// Lỡ một ngày thì tự dùng một lượt để chuỗi không đứt; ngày đó không được cộng vào độ dài chuỗi.
+    /// Tính lại từ lịch sử học nên không cần lưu gì thêm.
+    /// </summary>
+    public static (int Current, int Longest, int Freezes) StreakState(HashSet<DateOnly> active, DateOnly today)
+    {
+        if (active.Count == 0) return (0, 0, 0);
+        int run = 0, longest = 0, freezes = 0;
+        var last = active.Max() > today ? active.Max() : today;
+        for (var day = active.Min(); day <= last; day = day.AddDays(1))
+        {
+            if (active.Contains(day))
+            {
+                if (++run % DaysPerFreeze == 0 && freezes < MaxFreezes) freezes++;
+                longest = Math.Max(longest, run);
+            }
+            else if (day < today)   // hôm nay chưa hết nên chưa tính là lỡ
+            {
+                if (freezes > 0) freezes--;
+                else run = 0;
+            }
+        }
+        return (run, longest, freezes);
     }
 }

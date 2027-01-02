@@ -1,8 +1,10 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { allDrafts, modeName, PARTS } from './meta'
 import { toeicApi, type ToeicHistory, type ToeicSummary } from '@/api/english/toeic'
 import { DataTable, LineChart } from '@/components/charts/charts'
 import { Miu } from '@/components/miu'
+import { TrackSwitch } from '@/components/TrackSwitch'
 import { Empty, Failed, Loading, Page } from '@/components/ui'
 import { useLoad } from '@/hooks/useLoad'
 import { useTitle } from '@/hooks/useTitle'
@@ -18,13 +20,14 @@ export default function ToeicHome() {
   const { data: tests, error } = useLoad(toeicApi.list, [])
   const { data: history } = useLoad(toeicApi.history, [])
   const { toeicGoal } = usePrefs()
+  useEffect(() => { setPrefs({ enTrack: 'toeic' }) }, [])   // vào trang nào thì đó là lộ trình đang theo
   if (error) return <Failed error={error} back="/en" />
   if (!tests) return <Loading />
   const drafts = allDrafts().filter(d => tests.some(t => t.id === d.id))
   const full = (history ?? []).filter(h => h.totalScaled !== null).slice().reverse()
   return (
     <Page wide>
-      <p className="back"><Link to="/en">Tiếng Anh</Link></p>
+      <div className="row"><p className="back grow"><Link to="/en">Tiếng Anh</Link></p><TrackSwitch go /></div>
       <div className="hello">
         <Miu mood="cheer" size={96} gear="headphones" className="miu-enter" />
         <div className="bubble-say">
@@ -32,6 +35,8 @@ export default function ToeicHome() {
           <p>Mỗi đề 200 câu như thi thật: 100 câu nghe (Part 1–4, khoảng 45 phút) và 100 câu đọc (Part 5–7, 75 phút). Có bấm giờ, chấm điểm ngay và xem lại lời thoại, giải thích từng câu.</p>
         </div>
       </div>
+
+      <p><Link className="more" to="/en/grammar?nhom=TOEIC">Học kiến thức TOEIC: cách làm từng phần và bẫy hay gặp →</Link></p>
 
       {drafts.map(d => {
         const t = tests.find(x => x.id === d.id)!

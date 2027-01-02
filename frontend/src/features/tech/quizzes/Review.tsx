@@ -60,7 +60,7 @@ function Setup({ questions, onStart, topic }: { questions: ReviewQuestion[]; onS
       <h1>Ôn tập</h1>
       <p className="muted">Luyện lại câu hỏi test, xem đáp án ngay sau mỗi câu. Không tính điểm, không ảnh hưởng lộ trình.</p>
       <div className="callout srs">
-        <b>Ôn tập ngắt quãng.</b> Trả lời đúng thì lần sau gặp lại câu đó muộn hơn (1, 2, 4, 7, 15, 30, 60 ngày); sai thì gặp lại ngay. Nhờ vậy bạn ôn đúng lúc sắp quên.
+        <b>Ôn tập ngắt quãng.</b> Trả lời đúng thì lần sau gặp lại câu đó muộn hơn, sai thì gặp lại ngay. Miu tính riêng cho từng câu lúc bạn sắp quên (thuật toán FSRS) rồi hẹn ôn đúng lúc đó.
         {reviewed > 0 && <> Đã có <b>{reviewed}</b> câu trong lịch ôn.</>}
       </div>
       <section className="card">
@@ -131,7 +131,7 @@ export function Session({ cards, onRestart, onExit }: { cards: Card[]; onRestart
       <div className="step"><small>Câu {at + 1} / {cards.length} · đúng {right}</small><Bar value={at / cards.length} /></div>
       <fieldset key={at} className="question fade">
         <legend className="sr">Câu {at + 1}</legend>
-        <small className="muted">Tuần {card.q.week}{card.q.wrong > 0 && ` · đã sai ${card.q.wrong} lần`}{card.q.box === null ? ' · câu mới' : ` · hộp nhớ ${card.q.box + 1}/7`}</small>
+        <small className="muted">Tuần {card.q.week}{card.q.wrong > 0 && ` · đã sai ${card.q.wrong} lần`}{card.q.box === null ? ' · câu mới' : ` · đúng liên tiếp ${card.q.box + 1}/7`}</small>
         <QuestionText text={card.q.text} body={card.q.body} />
         {card.order.map((o, k) => {
           const state = chosen === undefined ? '' : o === card.q.correct ? 'right' : o === chosen ? 'wrong' : ''

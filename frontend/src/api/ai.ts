@@ -2,7 +2,7 @@ import { get, json, send, sendStream } from '@/lib/http'
 
 export interface AiStatus { enabled: boolean; model: string }
 
-export interface AiGrade { score: number | null; verdict: string; good: string[]; missing: string[]; advice: string }
+export interface AiGrade { score: number | null; verdict: string; good: string[]; missing: string[]; advice: string; review?: { severity: string; where: string; problem: string; fix: string }[] | null }
 
 export interface AskExchange { question: string; answer: string }
 

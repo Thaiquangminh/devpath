@@ -133,3 +133,48 @@ label.inline:has(select){white-space:nowrap}
 .chip small{opacity:.75;margin-left:4px;font-weight:800}
 
 @media(prefers-reduced-motion:reduce){.eq b{animation:none;height:10px}}
+
+/* ===== IELTS ===== */
+.ielts-read{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.ielts-read>.card{min-width:0;margin:0}
+@media(max-width:1023px){
+  .ielts-panes{position:sticky;top:130px;z-index:7;margin:0 0 10px;box-shadow:0 2px 8px rgb(0 0 0/.12)}
+  .ielts-read.show-text>.card:last-child,.ielts-read.show-questions>.card:first-child{display:none}
+}
+@media(min-width:1024px){
+  .ielts-panes{display:none}
+  .ielts-read{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .ielts-read>.card{max-height:calc(100vh - 190px);overflow-y:auto}
+}
+.ielts-passage p{line-height:1.75}
+.ielts-group{margin-top:22px}
+.ielts-instruction{padding:8px 12px;border-radius:12px;background:var(--accent-soft)}
+.ielts-instruction small{display:block;font-weight:850;color:var(--accent-dark)}
+.ielts-options{padding-left:26px;line-height:1.6}
+.ielts-q{padding:10px 0;border-top:2px dashed var(--line);scroll-margin-top:80px}
+.ielts-q>p{margin:0 0 8px}
+.ielts-num{display:inline-block;min-width:1.9em;color:var(--accent-dark);font-weight:850}
+.ielts-letter{margin-right:8px;color:var(--accent-dark)}
+.ielts-q input.input,.ielts-q select{width:100%;max-width:420px;font-size:16px;min-height:44px}
+.ielts-choices{display:flex;flex-direction:column;gap:6px}
+.ielts-choices label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.ielts-choices label.on{border-color:var(--accent);background:var(--accent-soft)}
+.ielts-q .ielts-mark{margin:8px 0 0}
+.ielts-q.wrong input.input,.ielts-q.wrong select,.ielts-q.wrong label.on{border-color:var(--bad-text)}
+.ielts-speak li{padding:10px 0;border-top:2px dashed var(--line)}.ielts-speak li:first-child{border:0}
+.ielts-speak li>p{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.ielts-answer textarea{min-height:0;margin:0 0 8px;font-size:16px}
+.ielts-answer .actions{margin:0}
+.en-track{margin:22px 0 0}.en-track+.toeic-promo{margin-top:10px}
+.passage-box,.mistake h3{white-space:pre-line}
+.ielts-goal select{width:auto;min-width:130px}
+.ielts-kind{gap:12px;padding:4px 0}.ielts-kind .progress.wide{flex:none;width:45%}
+.ielts-plan-set{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:10px}
+.ielts-plan-set label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:.86rem;flex:1 1 150px}
+.ielts-plan-set .input,.ielts-plan-set select{min-height:44px;font-size:16px;width:100%}
+.ielts-tasks li{border-top:2px dashed var(--line)}.ielts-tasks li:first-child{border:0}
+.ielts-tasks a{padding:10px 0;color:inherit;text-decoration:none;align-items:center;gap:12px;min-height:44px}
+.ielts-tasks small{display:block}
+.ielts-unsure{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;color:var(--muted)}
+.ielts-dictate{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px}
+.ielts-dictate textarea{min-height:0;font-size:16px}

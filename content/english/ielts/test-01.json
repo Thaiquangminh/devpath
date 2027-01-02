@@ -1,0 +1,1467 @@
+{
+ "id": "ielts-01",
+ "title": "IELTS Đề 1",
+ "description": "Đề Academic đầy đủ: vườn cộng đồng, lãng phí thức ăn, chim di cư, thùng container, mái xanh và sự buồn chán.",
+ "listening": [
+  {
+   "id": "l1",
+   "title": "Part 1: Renting a garden plot",
+   "intro": "You will hear a man telephoning to ask about renting a plot at a community garden. First, you have some time to look at questions 1 to 10.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Good morning, Hillside Community Gardens, Nadia speaking. How can I help you?"
+    },
+    {
+     "s": "M",
+     "t": "Oh, hello. My name's Daniel. I saw a notice in the library saying you might have some plots available, and I wanted to find out about renting one."
+    },
+    {
+     "s": "W",
+     "t": "Yes, we do. Two have just become free. Let me open a new enquiry form for you. Could I have your surname?"
+    },
+    {
+     "s": "M",
+     "t": "It's Okafor. That's O, K, A, F, O, R."
+    },
+    {
+     "s": "W",
+     "t": "Thank you. And your address?"
+    },
+    {
+     "s": "M",
+     "t": "I live at 47 Marlow Road. Marlow is M, A, R, L, O, W."
+    },
+    {
+     "s": "W",
+     "t": "Got it. That's very close to us, which is good, because people who live nearby tend to visit more often. And a phone number?"
+    },
+    {
+     "s": "M",
+     "t": "My mobile is the best one. It's 07946 318 205."
+    },
+    {
+     "s": "W",
+     "t": "07946 318 205. Lovely. Have you grown vegetables before?"
+    },
+    {
+     "s": "M",
+     "t": "Only a few things in pots on a balcony. Tomatoes and some herbs. I'd really describe myself as a beginner."
+    },
+    {
+     "s": "W",
+     "t": "That's absolutely fine. About half of our members were beginners when they joined. Now, the plots come in two sizes. The full plot is about two hundred square metres, and the half plot is a hundred. I'd honestly suggest that a newcomer starts small."
+    },
+    {
+     "s": "M",
+     "t": "Yes, I think a half plot would be sensible. How much is that?"
+    },
+    {
+     "s": "W",
+     "t": "The half plot is forty-five pounds a year. It used to be thirty-five, but the committee raised it in January when the water charges went up."
+    },
+    {
+     "s": "M",
+     "t": "Forty-five is still very reasonable. Is there anything else to pay at the start?"
+    },
+    {
+     "s": "W",
+     "t": "There's a deposit of twenty pounds for the gate key. You get that back if you give the key back when you leave."
+    },
+    {
+     "s": "M",
+     "t": "Fine. What about tools? I don't own a spade or anything like that."
+    },
+    {
+     "s": "W",
+     "t": "You needn't buy anything straight away. There's a shed by the car park where members can borrow tools. The one thing you must bring yourself is a pair of gloves, for hygiene reasons."
+    },
+    {
+     "s": "M",
+     "t": "Gloves, right. And are there any rules I ought to know about?"
+    },
+    {
+     "s": "W",
+     "t": "A few. You have to keep your plot cultivated, which means at least three quarters of it should be in use after the first year. Bonfires aren't allowed at any time. And if you'd like to put up a greenhouse, you need written permission first."
+    },
+    {
+     "s": "M",
+     "t": "I doubt I'll be doing that for a while. Are dogs allowed? I sometimes walk my neighbour's."
+    },
+    {
+     "s": "W",
+     "t": "They are, as long as they stay on a lead."
+    },
+    {
+     "s": "M",
+     "t": "Great. Could I come and have a look before I decide?"
+    },
+    {
+     "s": "W",
+     "t": "Of course. We have an open morning every week, on Saturday, from ten until one. There's always someone from the committee there. This week it'll be our secretary, Mrs Lindqvist."
+    },
+    {
+     "s": "M",
+     "t": "Lindqvist. Could you spell that?"
+    },
+    {
+     "s": "W",
+     "t": "L, I, N, D, Q, V, I, S, T."
+    },
+    {
+     "s": "M",
+     "t": "Thanks. And where do I find her?"
+    },
+    {
+     "s": "W",
+     "t": "Come in through the main gate on Foundry Lane, not the one on the road side, because that one is kept locked. She'll be near the pond, handing out tea."
+    },
+    {
+     "s": "M",
+     "t": "Main gate on Foundry Lane. Is there parking?"
+    },
+    {
+     "s": "W",
+     "t": "There is, but it's small, and it fills up quickly on Saturdays. If you're only on Marlow Road, I'd walk."
+    },
+    {
+     "s": "M",
+     "t": "I will. One last question. I work shifts, so I can't always come to meetings. Is that a problem?"
+    },
+    {
+     "s": "W",
+     "t": "Not at all. There's just one meeting everyone is asked to attend, the annual one, which is held in March. The rest are optional. We also send a newsletter by email each month, so you won't miss anything important."
+    },
+    {
+     "s": "M",
+     "t": "In that case, could I give you my email?"
+    },
+    {
+     "s": "W",
+     "t": "Please do."
+    },
+    {
+     "s": "M",
+     "t": "It's daniel dot okafor at postbox dot com."
+    },
+    {
+     "s": "W",
+     "t": "Perfect. I'll send you the application form this afternoon, and you can bring it with you on Saturday."
+    },
+    {
+     "s": "M",
+     "t": "Thank you very much for your help."
+    },
+    {
+     "s": "W",
+     "t": "You're welcome. See you then, perhaps."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+     "title": "New member enquiry: Hillside Community Gardens",
+     "options": null,
+     "questions": [
+      {
+       "num": 1,
+       "text": "Address: 47 ______ Road",
+       "options": null,
+       "accept": [
+        "Marlow"
+       ],
+       "explain": "Người gọi đánh vần: 'Marlow is M, A, R, L, O, W.'"
+      },
+      {
+       "num": 2,
+       "text": "Mobile number: ______",
+       "options": null,
+       "accept": [
+        "07946 318 205",
+        "07946318205"
+       ],
+       "explain": "'It's 07946 318 205.'"
+      },
+      {
+       "num": 3,
+       "text": "Size chosen: a ______ plot",
+       "options": null,
+       "accept": [
+        "half"
+       ],
+       "explain": "'I think a half plot would be sensible.'"
+      },
+      {
+       "num": 4,
+       "text": "Annual rent: £______",
+       "options": null,
+       "accept": [
+        "45",
+        "forty-five",
+        "forty five"
+       ],
+       "explain": "'The half plot is forty-five pounds a year.' Mức 35 là giá cũ."
+      },
+      {
+       "num": 5,
+       "text": "Deposit for the gate ______: £20",
+       "options": null,
+       "accept": [
+        "key"
+       ],
+       "explain": "'There's a deposit of twenty pounds for the gate key.'"
+      },
+      {
+       "num": 6,
+       "text": "Must bring own ______",
+       "options": null,
+       "accept": [
+        "gloves"
+       ],
+       "explain": "'The one thing you must bring yourself is a pair of gloves.'"
+      },
+      {
+       "num": 7,
+       "text": "Not permitted at any time: ______",
+       "options": null,
+       "accept": [
+        "bonfires",
+        "bonfire"
+       ],
+       "explain": "'Bonfires aren't allowed at any time.'"
+      },
+      {
+       "num": 8,
+       "text": "Open morning: every ______, 10 am to 1 pm",
+       "options": null,
+       "accept": [
+        "Saturday"
+       ],
+       "explain": "'We have an open morning every week, on Saturday.'"
+      },
+      {
+       "num": 9,
+       "text": "Ask for the secretary, Mrs ______",
+       "options": null,
+       "accept": [
+        "Lindqvist"
+       ],
+       "explain": "'our secretary, Mrs Lindqvist' — được đánh vần."
+      },
+      {
+       "num": 10,
+       "text": "Annual meeting is held in ______",
+       "options": null,
+       "accept": [
+        "March"
+       ],
+       "explain": "'the annual one, which is held in March.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Part 2: The Corn Exchange reopens",
+   "intro": "You will hear a project manager talking to local residents about a restored building. First, you have some time to look at questions 11 to 20.",
+   "lines": [
+    {
+     "s": "M",
+     "t": "Good evening, everyone, and thank you for coming. I'm the project manager for the Corn Exchange, and I've been asked to tell you what will happen when the building reopens next month."
+    },
+    {
+     "s": "M",
+     "t": "Some of you will remember that the Exchange closed four years ago. There has been a lot of speculation about the reason, so let me be clear. It wasn't that visitor numbers had fallen, and it wasn't a shortage of money for day-to-day running. An inspection found that the timber supporting the roof had been badly damaged by damp, and the building simply could not be used safely until it was replaced."
+    },
+    {
+     "s": "M",
+     "t": "The repairs gave us a chance to think again about what the place is for. We consulted widely. Many people asked for a cinema, and a few wanted offices to bring in rent. In the end, what came out most strongly was that residents wanted somewhere they could spend time without being obliged to buy anything. That idea shaped everything else."
+    },
+    {
+     "s": "M",
+     "t": "People often ask how it was paid for. The council did contribute, and we had donations from local businesses, but the largest single share came from a national heritage fund. Without that grant the work could not have gone ahead."
+    },
+    {
+     "s": "M",
+     "t": "As for opening, there will be a ceremony on the twelfth, but that is by invitation only, because of limits on numbers while the fire officers observe how the space is used. The first day when anyone can walk in is the following Saturday. I'd avoid the morning if you don't like queues."
+    },
+    {
+     "s": "M",
+     "t": "Now let me take you round the building, so to speak. The ground floor is a single large hall. On weekdays it will be open seating, and at the weekend it becomes a market for food producers from within thirty miles. We've resisted the temptation to put a café in the middle of it."
+    },
+    {
+     "s": "M",
+     "t": "The café is upstairs, on what we call the gallery, the balcony that runs round the hall. It has the best view of the restored clock, and it's run by a social enterprise that trains young people in catering."
+    },
+    {
+     "s": "M",
+     "t": "If you go down rather than up, you'll find the cellars. These were used for storing grain samples and later just for rubbish. Because they're cool and have very thick walls, they have been turned into rehearsal rooms. Bands and choirs can book them by the hour."
+    },
+    {
+     "s": "M",
+     "t": "The old weighing office, the small room by the north door, will be a repair workshop. Volunteers will help you fix a lamp or a chair there. Please note that you learn to do it with them; it isn't a drop-off service."
+    },
+    {
+     "s": "M",
+     "t": "The clerk's room, which has the fine wood panelling, becomes a local history archive. It will hold photographs and trade records, and it will be staffed two afternoons a week."
+    },
+    {
+     "s": "M",
+     "t": "Then there's the yard at the back. We had hoped to cover it, but the cost was too high, so for now it will be a garden with raised beds, looked after by pupils from the primary school next door."
+    },
+    {
+     "s": "M",
+     "t": "Finally, the attic. I know some of you have heard it will be a studio for artists. That was in an early plan. The new roof needs to be ventilated, so the attic now contains nothing but the equipment that does that, and the public won't go up there at all."
+    },
+    {
+     "s": "M",
+     "t": "One request before I take questions. We still need volunteers, particularly people who are free on weekday mornings, which is when we have the fewest. If you are interested, don't ring the council; fill in one of the blue cards on the table by the door as you leave. Training is given, and you can offer as little as two hours a month."
+    },
+    {
+     "s": "M",
+     "t": "Right. Who would like to start?"
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 11,
+       "text": "Why did the Corn Exchange close?",
+       "options": [
+        "Too few people were using it.",
+        "Part of its structure had become unsafe.",
+        "The council could not afford to run it."
+       ],
+       "accept": [
+        "Part of its structure had become unsafe."
+       ],
+       "explain": "'the timber supporting the roof had been badly damaged by damp, and the building simply could not be used safely.'"
+      },
+      {
+       "num": 12,
+       "text": "What did residents most want from the reopened building?",
+       "options": [
+        "a place to spend time without having to pay",
+        "a cinema for the town",
+        "office space that would earn money"
+       ],
+       "accept": [
+        "a place to spend time without having to pay"
+       ],
+       "explain": "'residents wanted somewhere they could spend time without being obliged to buy anything.'"
+      },
+      {
+       "num": 13,
+       "text": "The largest part of the funding came from",
+       "options": [
+        "the local council.",
+        "local businesses.",
+        "a national heritage fund."
+       ],
+       "accept": [
+        "a national heritage fund."
+       ],
+       "explain": "'the largest single share came from a national heritage fund.'"
+      },
+      {
+       "num": 14,
+       "text": "When can the general public first visit?",
+       "options": [
+        "on the twelfth",
+        "on the Saturday after the ceremony",
+        "on a weekday morning"
+       ],
+       "accept": [
+        "on the Saturday after the ceremony"
+       ],
+       "explain": "'The first day when anyone can walk in is the following Saturday.'"
+      }
+     ]
+    },
+    {
+     "instruction": "What will each part of the building be used for? Choose from the list.",
+     "title": null,
+     "options": [
+      "a market at weekends",
+      "a café",
+      "rehearsal rooms",
+      "a repair workshop",
+      "an archive",
+      "a garden",
+      "artists' studios",
+      "a cinema"
+     ],
+     "questions": [
+      {
+       "num": 15,
+       "text": "the ground floor (at weekends)",
+       "options": null,
+       "accept": [
+        "a market at weekends"
+       ],
+       "explain": "'at the weekend it becomes a market for food producers.'"
+      },
+      {
+       "num": 16,
+       "text": "the gallery",
+       "options": null,
+       "accept": [
+        "a café"
+       ],
+       "explain": "'The café is upstairs, on what we call the gallery.'"
+      },
+      {
+       "num": 17,
+       "text": "the cellars",
+       "options": null,
+       "accept": [
+        "rehearsal rooms"
+       ],
+       "explain": "'they have been turned into rehearsal rooms.'"
+      },
+      {
+       "num": 18,
+       "text": "the weighing office",
+       "options": null,
+       "accept": [
+        "a repair workshop"
+       ],
+       "explain": "'will be a repair workshop.'"
+      },
+      {
+       "num": 19,
+       "text": "the clerk's room",
+       "options": null,
+       "accept": [
+        "an archive"
+       ],
+       "explain": "'becomes a local history archive.'"
+      },
+      {
+       "num": 20,
+       "text": "the yard",
+       "options": null,
+       "accept": [
+        "a garden"
+       ],
+       "explain": "'for now it will be a garden with raised beds.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Part 3: A study of food waste",
+   "intro": "You will hear two students, Tom and his classmate, discussing their research on food waste. First, you have some time to look at questions 21 to 30.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "So, Tom, we've got two weeks left to finish the food waste study. Shall we go through where we are?"
+    },
+    {
+     "s": "M",
+     "t": "Yes. I've been looking at the results from the student kitchens, and honestly I was surprised. I assumed the biggest problem would be people cooking too much."
+    },
+    {
+     "s": "W",
+     "t": "That's what Dr Hale predicted too."
+    },
+    {
+     "s": "M",
+     "t": "But it wasn't. The largest share by weight was food that had never been cooked at all: salad, bread, fruit. People bought it, forgot it and threw it away."
+    },
+    {
+     "s": "W",
+     "t": "Which changes what we should recommend. Cooking classes on portion sizes wouldn't do much."
+    },
+    {
+     "s": "M",
+     "t": "No. What did you make of the diaries? The ones where volunteers wrote down what they threw out."
+    },
+    {
+     "s": "W",
+     "t": "I'm a bit worried about them. Almost everyone completed the first week, so it isn't that people dropped out. The trouble is that when we compare the diaries with the weighed bins, people wrote down far less than they actually threw away."
+    },
+    {
+     "s": "M",
+     "t": "Do you think they were being dishonest?"
+    },
+    {
+     "s": "W",
+     "t": "I doubt it. I think small things just didn't seem worth noting. Half a sandwich, the end of a carton of milk."
+    },
+    {
+     "s": "M",
+     "t": "Then we should say the weighed figures are the ones we rely on, and use the diaries only to understand the reasons."
+    },
+    {
+     "s": "W",
+     "t": "Agreed. Now, the interviews. I thought the most useful comment was from the first-year who said she didn't know what 'best before' meant."
+    },
+    {
+     "s": "M",
+     "t": "That was interesting, but only two people mentioned labels. What came up again and again was shared fridges. People said they couldn't tell what belonged to whom, so nothing ever got cleared out until it was obviously bad."
+    },
+    {
+     "s": "W",
+     "t": "You're right. It was in nearly every interview. That should be the centre of the discussion section."
+    },
+    {
+     "s": "M",
+     "t": "And for the recommendation? I was going to suggest the university gives each flat a second fridge."
+    },
+    {
+     "s": "W",
+     "t": "The accommodation office would never pay for that, and it might just mean more forgotten food. What about a labelled shelf for each person, and one shelf marked for things to share?"
+    },
+    {
+     "s": "M",
+     "t": "That's cheap and we could actually test it. I like it. Have you read that article Dr Hale sent, the one about households in the city?"
+    },
+    {
+     "s": "W",
+     "t": "I have. It's very thorough, and the method is clear. My only reservation is that it studied families, so we can't assume students behave the same way. I'd cite it for the method rather than for its conclusions."
+    },
+    {
+     "s": "M",
+     "t": "Fine. Let's divide up the writing. I'll do the introduction if you like."
+    },
+    {
+     "s": "W",
+     "t": "Actually, I've already drafted the introduction. Could you write the method section? You organised the weighing, so you know the details better than I do."
+    },
+    {
+     "s": "M",
+     "t": "All right. What do I need to include?"
+    },
+    {
+     "s": "W",
+     "t": "The number of flats first. We started with fourteen, but two withdrew, so the results are from twelve."
+    },
+    {
+     "s": "M",
+     "t": "And the bins were weighed every evening."
+    },
+    {
+     "s": "W",
+     "t": "Every morning, before the cleaners came. Please get that right, because Dr Hale will ask."
+    },
+    {
+     "s": "M",
+     "t": "Morning, yes. We used the kitchen scales from the food lab."
+    },
+    {
+     "s": "W",
+     "t": "And mention that we separated what was avoidable from what wasn't. Banana skins and eggshells are in the unavoidable group."
+    },
+    {
+     "s": "M",
+     "t": "What about the charts?"
+    },
+    {
+     "s": "W",
+     "t": "A bar chart comparing the food types would be clearest. I tried a pie chart, but the small slices were unreadable."
+    },
+    {
+     "s": "M",
+     "t": "And when's our next meeting?"
+    },
+    {
+     "s": "W",
+     "t": "Let's say Thursday, in the library. We can practise the presentation after that. We've only got ten minutes for it, so we'll need to be strict."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 21,
+       "text": "What surprised Tom about the results?",
+       "options": [
+        "how much food was cooked and not eaten",
+        "that most waste had never been cooked",
+        "how little bread was thrown away"
+       ],
+       "accept": [
+        "that most waste had never been cooked"
+       ],
+       "explain": "'The largest share by weight was food that had never been cooked at all.'"
+      },
+      {
+       "num": 22,
+       "text": "What is the problem with the diaries?",
+       "options": [
+        "Many volunteers stopped writing them.",
+        "Some volunteers deliberately gave false answers.",
+        "They recorded much less waste than was really thrown away."
+       ],
+       "accept": [
+        "They recorded much less waste than was really thrown away."
+       ],
+       "explain": "'people wrote down far less than they actually threw away.' Cô ấy cho rằng không phải do không trung thực."
+      },
+      {
+       "num": 23,
+       "text": "Which issue do they decide to focus on in the discussion?",
+       "options": [
+        "the difficulty of using shared fridges",
+        "confusion about date labels",
+        "the price of fresh food"
+       ],
+       "accept": [
+        "the difficulty of using shared fridges"
+       ],
+       "explain": "'What came up again and again was shared fridges... That should be the centre of the discussion section.'"
+      },
+      {
+       "num": 24,
+       "text": "What will they recommend?",
+       "options": [
+        "an extra fridge for each flat",
+        "separate shelves, including one for sharing",
+        "lessons on portion size"
+       ],
+       "accept": [
+        "separate shelves, including one for sharing"
+       ],
+       "explain": "'a labelled shelf for each person, and one shelf marked for things to share.'"
+      },
+      {
+       "num": 25,
+       "text": "What does the woman think about the article?",
+       "options": [
+        "Its method is unclear.",
+        "Its findings can be applied directly to students.",
+        "It is more useful for its method than its conclusions."
+       ],
+       "accept": [
+        "It is more useful for its method than its conclusions."
+       ],
+       "explain": "'I'd cite it for the method rather than for its conclusions.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+     "title": "Notes on writing up the study",
+     "options": null,
+     "questions": [
+      {
+       "num": 26,
+       "text": "Tom will write the ______ section.",
+       "options": null,
+       "accept": [
+        "method"
+       ],
+       "explain": "'Could you write the method section?'"
+      },
+      {
+       "num": 27,
+       "text": "Number of flats providing results: ______",
+       "options": null,
+       "accept": [
+        "12",
+        "twelve"
+       ],
+       "explain": "'We started with fourteen, but two withdrew, so the results are from twelve.'"
+      },
+      {
+       "num": 28,
+       "text": "Bins were weighed every ______.",
+       "options": null,
+       "accept": [
+        "morning"
+       ],
+       "explain": "'Every morning, before the cleaners came.' (không phải evening)"
+      },
+      {
+       "num": 29,
+       "text": "Results will be shown in a ______ chart.",
+       "options": null,
+       "accept": [
+        "bar"
+       ],
+       "explain": "'A bar chart comparing the food types would be clearest.'"
+      },
+      {
+       "num": 30,
+       "text": "Next meeting: Thursday, in the ______",
+       "options": null,
+       "accept": [
+        "library"
+       ],
+       "explain": "'Let's say Thursday, in the library.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Part 4: How birds navigate",
+   "intro": "You will hear part of a lecture about how migrating birds find their way. First, you have some time to look at questions 31 to 40.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Today I want to look at a question that sounds simple and turns out not to be: how does a migrating bird know which way to go?"
+    },
+    {
+     "s": "W",
+     "t": "Consider the scale of the problem first. Many small songbirds fly thousands of kilometres between their breeding grounds and the places where they spend the winter. In a number of species the young make this journey for the first time without their parents, and often they travel at night. Whatever they are using, some of it must be inherited."
+    },
+    {
+     "s": "W",
+     "t": "We usually separate two abilities. The first is a compass sense, which means being able to hold a direction, say south-west. The second is sometimes called a map sense, meaning that the bird can work out where it is in relation to where it wants to be. A compass alone is not much use if a storm has blown you hundreds of kilometres off course."
+    },
+    {
+     "s": "W",
+     "t": "Let's take compasses first, because we understand them better. The sun is one. Of course the sun moves across the sky, so to use it you need to know what time it is. Birds have an internal clock that provides this. We know because researchers kept birds under artificial lights that were switched on and off at unusual hours, shifting their clocks. When released, those birds set off in the wrong direction, and the size of the error matched the size of the shift."
+    },
+    {
+     "s": "W",
+     "t": "Night migrants can use the stars. In a well-known series of experiments, young birds called indigo buntings were raised where they could see an artificial sky inside a planetarium. What they learned was not a particular constellation. Instead, they learned which part of the sky stayed still while everything else turned around it. That point marks north. When the experimenters made the artificial sky rotate around a different star, the birds treated that star as the centre and oriented accordingly."
+    },
+    {
+     "s": "W",
+     "t": "The third compass is magnetic. Birds can detect the Earth's magnetic field, but not in the way a ship's compass does. Their compass does not distinguish north from south as such. It appears to respond to the angle between the field lines and the ground, so that the bird can tell whether it is heading towards the pole or towards the equator. Curiously, in several species this sense seems to depend on light, which has led scientists to suspect that it involves a chemical reaction in the eye."
+    },
+    {
+     "s": "W",
+     "t": "Now, why have more than one system? Because each can fail. Cloud hides the sun and stars, and magnetic readings are disturbed near certain rocks. There is evidence that birds check one against another, and many researchers think that the light patterns in the sky around sunset help them to reset their other compasses."
+    },
+    {
+     "s": "W",
+     "t": "The map sense is much harder to study, and I should warn you that there is real disagreement here. One proposal is that birds read changes in the strength of the magnetic field, which varies from place to place. Another involves smell. This surprised many people, because birds were long assumed to have a poor sense of smell. Yet homing pigeons that cannot smell have great difficulty finding their way back from unfamiliar places, and some seabirds, such as shearwaters, seem to rely on odours carried on the wind to cross open ocean."
+    },
+    {
+     "s": "W",
+     "t": "Closer to home, the method changes again. Over familiar ground, birds use landmarks. Tracking devices have shown that some pigeons follow roads and rivers, even when this makes their route slightly longer."
+    },
+    {
+     "s": "W",
+     "t": "Finally, why does any of this matter for conservation? One issue is artificial light. Brightly lit buildings can draw night-flying birds off course, and collisions with glass kill very large numbers. Some cities now ask owners of tall buildings to switch off lights during the migration season, a measure that costs almost nothing. A second issue is the practice of moving threatened birds to safer sites. It often fails, because the adults simply set off for home. Moving the young before they have learned their surroundings tends to work better."
+    },
+    {
+     "s": "W",
+     "t": "So, to summarise: there is no single secret. Birds carry several tools, learn how to use them when young, and switch between them as conditions require. Next week we will look at how these journeys are changing as the climate warms."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+     "title": "How migrating birds find their way",
+     "options": null,
+     "questions": [
+      {
+       "num": 31,
+       "text": "Some young birds migrate without their ______.",
+       "options": null,
+       "accept": [
+        "parents"
+       ],
+       "explain": "'the young make this journey for the first time without their parents.'"
+      },
+      {
+       "num": 32,
+       "text": "Sun compass: needs an internal ______",
+       "options": null,
+       "accept": [
+        "clock"
+       ],
+       "explain": "'Birds have an internal clock that provides this.'"
+      },
+      {
+       "num": 33,
+       "text": "Star compass: buntings were tested inside a ______",
+       "options": null,
+       "accept": [
+        "planetarium"
+       ],
+       "explain": "'an artificial sky inside a planetarium.'"
+      },
+      {
+       "num": 34,
+       "text": "Buntings find north as the part of the sky that stays ______",
+       "options": null,
+       "accept": [
+        "still"
+       ],
+       "explain": "'which part of the sky stayed still.'"
+      },
+      {
+       "num": 35,
+       "text": "Magnetic sense may involve a chemical reaction in the ______",
+       "options": null,
+       "accept": [
+        "eye",
+        "eyes"
+       ],
+       "explain": "'it involves a chemical reaction in the eye.'"
+      },
+      {
+       "num": 36,
+       "text": "Light patterns around ______ may reset other compasses",
+       "options": null,
+       "accept": [
+        "sunset"
+       ],
+       "explain": "'the light patterns in the sky around sunset.'"
+      },
+      {
+       "num": 37,
+       "text": "Pigeons without a sense of ______ struggle to get home",
+       "options": null,
+       "accept": [
+        "smell"
+       ],
+       "explain": "'homing pigeons that cannot smell have great difficulty.'"
+      },
+      {
+       "num": 38,
+       "text": "On familiar ground, some pigeons follow ______ and rivers",
+       "options": null,
+       "accept": [
+        "roads"
+       ],
+       "explain": "'some pigeons follow roads and rivers.'"
+      },
+      {
+       "num": 39,
+       "text": "Danger: birds collide with ______",
+       "options": null,
+       "accept": [
+        "glass"
+       ],
+       "explain": "'collisions with glass kill very large numbers.'"
+      },
+      {
+       "num": 40,
+       "text": "Relocation works better with ______ birds",
+       "options": null,
+       "accept": [
+        "young"
+       ],
+       "explain": "'Moving the young before they have learned their surroundings tends to work better.'"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "r1",
+   "title": "The box that changed trade",
+   "paragraphs": [
+    "A  Before the middle of the twentieth century, loading a cargo ship was slow, dangerous and expensive. Goods arrived at the dock in sacks, barrels, crates and bales of every shape, and each item had to be carried, hoisted and stowed by gangs of dockworkers. A single vessel might hold many thousands of separate pieces, and it could spend as long in port as it did at sea. Damage and theft were so common that merchants treated them as a normal cost of trade. For many products, the expense of moving them across an ocean was high enough to make selling them abroad pointless. A manufacturer therefore had good reason to stay close to its customers, and to a port only if it had no alternative.",
+    "B  The idea of putting goods into large boxes was not new. Railway companies and hauliers had experimented with containers of various kinds in the early part of the century. What these schemes lacked was a system. A box designed for one company's wagons did not fit another's, and at the port it was often emptied and its contents handled piece by piece, as before. The person usually credited with changing this was Malcom McLean, an American who had built up a large trucking business and knew little about ships. McLean's thought was that the box itself, not the things inside it, should be what travelled from lorry to vessel and back again. Nothing would need to be unpacked until it reached the place where it was wanted.",
+    "C  In April 1956 a converted oil tanker called the Ideal X left Newark, New Jersey, for Houston, Texas, carrying fifty-eight containers on its deck. The voyage attracted modest attention. The important result was the bill. Loading loose cargo at that time cost several dollars for every ton, while McLean's company calculated that loading the Ideal X had cost a small fraction of that. The saving did not come from a faster ship, for the tanker was old and unremarkable. It came almost entirely from the reduction in labour and in the time the vessel sat at the quay. A ship earns money only while it is carrying goods somewhere, so every day saved in harbour was also a day that could be sold to another customer.",
+    "D  Adoption was nevertheless slow at first. Containers required new cranes, ships with compartments built to hold them and wide areas of flat land beside the water where boxes could be stacked. Many old city ports had none of these and no room to create them. Dockworkers' unions, which saw clearly that the new method needed far fewer hands, resisted it, in some places for years. Shipping firms that did invest often chose box sizes of their own, so that a crane built for one line could not lift another's containers. For a time it seemed possible that the industry would divide into several systems that could not work together.",
+    "E  Two developments broke the deadlock. The first was agreement on standards. During the 1960s international bodies settled on common dimensions and, just as important, a common design for the corner fittings by which containers are lifted and locked together. The second was war. The American military, struggling to supply its forces in Vietnam through congested ports, turned to McLean's company. The contract proved that containers could work on a very large scale, and ships returning across the Pacific began calling at Japan to collect manufactured goods rather than sailing home with empty boxes.",
+    "F  The consequences reached far beyond the docks. As the cost of transport fell, it became practical to make the parts of a product in several countries and assemble them in another. Factories no longer needed to be close either to their suppliers or to their customers. Some ports that adapted quickly, and some that had barely existed before, grew enormously. Others, including famous waterfronts in London and New York, lost most of their traffic, and the neighbourhoods that had depended on dock work went into steep decline. Many families who had worked on the waterfront for generations found that their skills were suddenly of little value.",
+    "G  It would be a mistake to see the container as the only cause of the growth in world trade, which also owed much to lower tariffs and better communications. The box has also brought problems. Enormous ships require ever deeper harbours, a blockage in one narrow channel can delay goods on several continents, and empty containers pile up where imports exceed exports. Yet the basic design has changed remarkably little. The steel box that moves through ports today would be instantly recognisable to the engineers who agreed its measurements half a century ago, and its very dullness may be the secret of its success."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the information given in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "TRUE",
+      "FALSE",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 1,
+       "text": "A cargo ship might once have spent as much time in port as at sea.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn A: 'it could spend as long in port as it did at sea.'"
+      },
+      {
+       "num": 2,
+       "text": "Containers had never been used before McLean's idea.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn B: 'The idea of putting goods into large boxes was not new.'"
+      },
+      {
+       "num": 3,
+       "text": "McLean had spent his early career working on ships.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn B: ông làm vận tải đường bộ và 'knew little about ships.'"
+      },
+      {
+       "num": 4,
+       "text": "The Ideal X was chosen because it was faster than other tankers.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn C: 'the tanker was old and unremarkable.'"
+      },
+      {
+       "num": 5,
+       "text": "Newspapers in Houston reported the arrival of the Ideal X on their front pages.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Đoạn C chỉ nói chuyến đi được chú ý 'modest', không nhắc tới báo ở Houston."
+      },
+      {
+       "num": 6,
+       "text": "Some unions opposed containers because fewer workers would be needed.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn D: 'Dockworkers' unions, which saw clearly that the new method needed far fewer hands, resisted it.'"
+      },
+      {
+       "num": 7,
+       "text": "The standards agreed in the 1960s covered the fittings used for lifting containers.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn E: 'a common design for the corner fittings by which containers are lifted.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 8,
+       "text": "Before containers, merchants accepted damage and ______ as part of the cost of trading.",
+       "options": null,
+       "accept": [
+        "theft"
+       ],
+       "explain": "Đoạn A: 'Damage and theft were so common.'"
+      },
+      {
+       "num": 9,
+       "text": "On its first voyage the Ideal X carried its containers on its ______.",
+       "options": null,
+       "accept": [
+        "deck"
+       ],
+       "explain": "Đoạn C: 'fifty-eight containers on its deck.'"
+      },
+      {
+       "num": 10,
+       "text": "Many old city ports did not have wide areas of ______ beside the water for stacking boxes.",
+       "options": null,
+       "accept": [
+        "flat land"
+       ],
+       "explain": "Đoạn D: 'wide areas of flat land beside the water.'"
+      },
+      {
+       "num": 11,
+       "text": "A contract with the American ______ showed that containers worked on a large scale.",
+       "options": null,
+       "accept": [
+        "military"
+       ],
+       "explain": "Đoạn E: 'The American military... The contract proved...'"
+      },
+      {
+       "num": 12,
+       "text": "Returning ships stopped in ______ to load manufactured goods.",
+       "options": null,
+       "accept": [
+        "Japan"
+       ],
+       "explain": "Đoạn E: 'calling at Japan to collect manufactured goods.'"
+      },
+      {
+       "num": 13,
+       "text": "Growth in trade was also helped by better communications and lower ______.",
+       "options": null,
+       "accept": [
+        "tariffs"
+       ],
+       "explain": "Đoạn G: 'lower tariffs and better communications.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "Gardens overhead",
+   "paragraphs": [
+    "A  Seen from above, most city centres are a patchwork of grey and black. Roofs make up a substantial share of that surface, and for most of their lives they do nothing but keep out the rain. A growing number of architects and planners argue that this is a waste. A green roof, in which plants grow in a layer of material laid over a waterproof membrane, turns an idle surface into something that behaves a little like a piece of ground. The idea is far from new, since houses with turf roofs stood in Scandinavia for centuries, but the modern version is an engineered system rather than a slab of earth cut from a field. Each layer has a job: one keeps roots away from the membrane, another stores or drains water, and the top one feeds the plants.",
+    "B  Designers commonly distinguish between two types. An extensive roof has a thin layer of growing material, often only a few centimetres deep, planted with hardy species such as sedums that survive drought and need little attention. It is light enough to be added to many existing buildings. An intensive roof has a much deeper layer and can support shrubs, vegetables or even small trees. It is effectively a garden in the sky, with the weight, the irrigation and the maintenance bills that a garden implies. Between the two lies a range of mixed designs. The choice usually depends less on taste than on how much load the structure below can safely carry.",
+    "C  The benefit most often measured concerns rainwater. On a conventional roof, rain runs off almost immediately and joins water pouring from streets and car parks into drains that were frequently built for a smaller city. A green roof holds part of the rain in its soil and plants, releases some back into the air and lets the rest drain away slowly. The effect is greatest in light and moderate showers. In a prolonged storm the growing layer becomes saturated, after which additional rain passes through much as it would elsewhere. For this reason engineers treat green roofs as one part of a drainage strategy, not a substitute for it. Even so, delaying part of the flow by an hour or two can matter, because drains overflow when everything arrives at once.",
+    "D  Temperature is the second argument. Dark roofing absorbs sunlight and can become far hotter than the surrounding air, warming the rooms beneath and the neighbourhood around. Plants shade the surface and cool it as water evaporates from their leaves. The building gains a layer of insulation, which matters most on low buildings, where the roof is a large part of the outer shell. In a tall tower the top floor may notice a difference while the twentieth floor below notices none. Cooling across an entire district requires planting on a scale that few cities have yet achieved.",
+    "E  Claims for wildlife deserve some care. Green roofs do attract insects and birds, and a few have been designed with particular species in mind, using local soils, patches of bare gravel and dead wood. Yet a uniform carpet of a single plant offers much less than a meadow at ground level, and a roof many storeys up is hard for some creatures to reach. Studies suggest that variety in depth and planting does more for biodiversity than size alone. A roof designed for wildlife may also look untidy for part of the year, which not every owner is willing to accept.",
+    "F  The obstacle is usually money, or more precisely the question of who pays and who benefits. The owner bears the cost of installation and upkeep, while much of the gain, such as reduced pressure on sewers, is shared by everyone. Over the long term there can be private returns: the covering protects the waterproof membrane from sunlight and sharp changes of temperature, so it may last considerably longer. A developer who plans to sell a building within a few years, however, has little reason to care about a saving that will arrive in thirty. Tenants, who might enjoy cooler rooms, are seldom in a position to order the work themselves.",
+    "G  Cities have therefore begun to act where markets do not. Some offer grants or reduce drainage charges for owners who plant their roofs. Others go further and require green roofs on new buildings above a certain size; Toronto introduced such a rule in 2009. Critics warn that a requirement can produce the cheapest possible roof, installed to satisfy an inspector and then neglected until the plants die. Supporters reply that the remedy is to specify depth and maintenance in the rules. The experience so far suggests that a green roof is less like a fitting that can be installed and forgotten than like a small landscape, which needs someone to look after it."
+   ],
+   "groups": [
+    {
+     "instruction": "The passage has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list.",
+     "title": null,
+     "options": [
+      "Limits on what planting can do during heavy rain",
+      "Two kinds of design",
+      "An old idea in a new form",
+      "Who gains and who pays",
+      "Reducing heat, mainly near the top",
+      "Conditions that affect the value to animals",
+      "The role of public policy",
+      "Plants suited to cold climates",
+      "How to repair a leaking membrane",
+      "The history of city drains"
+     ],
+     "questions": [
+      {
+       "num": 14,
+       "text": "Paragraph A",
+       "options": null,
+       "accept": [
+        "An old idea in a new form"
+       ],
+       "explain": "Đoạn A: mái cỏ đã có từ hàng thế kỷ, bản hiện đại là hệ thống kỹ thuật."
+      },
+      {
+       "num": 15,
+       "text": "Paragraph B",
+       "options": null,
+       "accept": [
+        "Two kinds of design"
+       ],
+       "explain": "Đoạn B phân biệt extensive và intensive."
+      },
+      {
+       "num": 16,
+       "text": "Paragraph C",
+       "options": null,
+       "accept": [
+        "Limits on what planting can do during heavy rain"
+       ],
+       "explain": "Đoạn C: khi mưa kéo dài lớp đất bão hòa."
+      },
+      {
+       "num": 17,
+       "text": "Paragraph D",
+       "options": null,
+       "accept": [
+        "Reducing heat, mainly near the top"
+       ],
+       "explain": "Đoạn D: làm mát chủ yếu cho nhà thấp và tầng trên cùng."
+      },
+      {
+       "num": 18,
+       "text": "Paragraph E",
+       "options": null,
+       "accept": [
+        "Conditions that affect the value to animals"
+       ],
+       "explain": "Đoạn E: độ đa dạng và vị trí quyết định giá trị cho sinh vật."
+      },
+      {
+       "num": 19,
+       "text": "Paragraph F",
+       "options": null,
+       "accept": [
+        "Who gains and who pays"
+       ],
+       "explain": "Đoạn F: 'who pays and who benefits.'"
+      },
+      {
+       "num": 20,
+       "text": "Paragraph G",
+       "options": null,
+       "accept": [
+        "The role of public policy"
+       ],
+       "explain": "Đoạn G: trợ cấp và quy định của thành phố."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 21,
+       "text": "What does the writer say about extensive roofs?",
+       "options": [
+        "They are suitable for growing vegetables.",
+        "They require regular watering.",
+        "They can often be fitted to buildings that already exist.",
+        "They are deeper than mixed designs."
+       ],
+       "accept": [
+        "They can often be fitted to buildings that already exist."
+       ],
+       "explain": "Đoạn B: 'light enough to be added to many existing buildings.'"
+      },
+      {
+       "num": 22,
+       "text": "The writer mentions the twentieth floor of a tower to show that",
+       "options": [
+        "insulation from the roof has a limited reach.",
+        "tall buildings are hotter than low ones.",
+        "plants cannot survive at great heights.",
+        "district cooling is already common."
+       ],
+       "accept": [
+        "insulation from the roof has a limited reach."
+       ],
+       "explain": "Đoạn D: tầng dưới không cảm nhận được khác biệt."
+      },
+      {
+       "num": 23,
+       "text": "Why might a green roof bring a private financial return?",
+       "options": [
+        "It attracts higher rents immediately.",
+        "It may lengthen the life of the waterproof layer.",
+        "It removes all drainage charges.",
+        "It is cheap to maintain."
+       ],
+       "accept": [
+        "It may lengthen the life of the waterproof layer."
+       ],
+       "explain": "Đoạn F: 'protects the waterproof membrane... may last considerably longer.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 24,
+       "text": "Extensive roofs are often planted with ______, which can cope with dry conditions.",
+       "options": null,
+       "accept": [
+        "sedums"
+       ],
+       "explain": "Đoạn B: 'hardy species such as sedums that survive drought.'"
+      },
+      {
+       "num": 25,
+       "text": "Plants cool a roof partly because water ______ from their leaves.",
+       "options": null,
+       "accept": [
+        "evaporates"
+       ],
+       "explain": "Đoạn D: 'cool it as water evaporates from their leaves.'"
+      },
+      {
+       "num": 26,
+       "text": "Critics fear a compulsory roof may be planted only to satisfy an ______.",
+       "options": null,
+       "accept": [
+        "inspector"
+       ],
+       "explain": "Đoạn G: 'installed to satisfy an inspector.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "In defence of paying attention to boredom",
+   "paragraphs": [
+    "A  Few experiences are as universally disliked as boredom. We fill queues with screens, apologise to guests if conversation flags and worry that a child with nothing to do is a child being neglected. The assumption behind these habits is that boredom is simply an absence, a gap in the day that ought to be plugged as efficiently as possible. I want to argue that this is a mistake, although not for the reason that has recently become fashionable.",
+    "B  The fashionable reason is that boredom makes us creative. Popular articles report that people who have just performed a dull task go on to produce more ideas than those who have not, and conclude that we should all stare out of the window more often. The experiments exist, but they are generally small, the effects vary from one study to another, and a burst of ideas in a laboratory a few minutes after copying out numbers is a long way from writing a symphony. Anyone who sells boredom as a technique for having brilliant thoughts is promising more than the evidence can deliver. There is also something odd about the sales pitch itself, which asks us to be bored in order to be more productive.",
+    "C  A better starting point is to ask what boredom is for. Psychologists who study it increasingly describe it as a signal, comparable in a limited way to pain. It tells us that what we are doing is not holding our attention or does not seem worth holding it, and it nudges us to change something. Described like this, boredom is neither good nor bad in itself. What matters is the response. One person who is bored at work asks for a harder assignment; another opens a betting application. Research linking a tendency to boredom with risky behaviour does not show that the feeling is dangerous, only that some ways of escaping it are.",
+    "D  This is where the modern telephone enters the argument. I do not believe that technology has abolished boredom. Many people report being bored while scrolling, which suggests that the device offers relief without satisfaction. What it has done is shorten the interval between the signal and the response to almost nothing. A discomfort that lasts two seconds before being soothed cannot prompt anyone to ask why they feel it. It is as if a smoke alarm came fitted with a button that silenced it automatically: the noise would never trouble us, and we would learn nothing about the fire.",
+    "E  Nowhere does this matter more than in childhood. A young child who complains of having nothing to do is usually asking an adult to supply the next activity. Parents who oblige every time, with a class, a screen or an organised game, act from affection. But deciding what is worth doing is a skill, and like other skills it is learned by practising, which includes practising badly. The child who spends half an hour irritably kicking a stone and then invents a game about it has done something that no timetable could have done for her. I would not go so far as to say that adults should ignore a bored child. A child who is bored because she is lonely or anxious needs company, not a lesson in self-reliance.",
+    "F  The same distinction applies to adults, and enthusiasts for boredom too often overlook it. There is a difference between an empty Sunday afternoon that one is free to fill and the boredom of a night shift watching a screen, a long spell without work or a prison cell. The first can be an invitation. The second is closer to a punishment, and it is well documented that severe monotony damages people. Recommending boredom to those who cannot escape it is rather like recommending fasting to the hungry. Those who have written most warmly about the joys of having nothing to do have generally had a great deal of choice about when to stop.",
+    "G  What follows, practically? Not a programme of scheduled tedium, which would merely be one more task. My proposal is smaller. When the familiar restlessness arrives and escape is optional, wait a little before reaching for it, long enough to notice what is being asked. The answer may be dull: I am tired, or I am avoiding a letter I ought to write. Occasionally it may be more interesting. Either way the information belongs to the person who feels it, and it is lost when the feeling is smothered at birth. Boredom does not deserve our affection. It deserves, for a moment, our attention."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the claims of the writer? Choose YES, NO or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "YES",
+      "NO",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 27,
+       "text": "The evidence that boredom leads to creativity has been overstated.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn B: 'promising more than the evidence can deliver.'"
+      },
+      {
+       "num": 28,
+       "text": "The feeling of boredom is harmful in itself.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn C: 'neither good nor bad in itself.'"
+      },
+      {
+       "num": 29,
+       "text": "Smartphones have put an end to boredom.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn D: 'I do not believe that technology has abolished boredom.'"
+      },
+      {
+       "num": 30,
+       "text": "Children today are bored more often than children in the past.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Tác giả không so sánh trẻ em ngày nay với ngày xưa."
+      },
+      {
+       "num": 31,
+       "text": "Adults should sometimes respond when a child says she is bored.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn E: trẻ cô đơn hay lo lắng cần có người bên cạnh."
+      },
+      {
+       "num": 32,
+       "text": "Schools should include periods of boredom in their timetables.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Không có đoạn nào bàn về thời khóa biểu ở trường; đoạn G nói chung là không nên lên lịch sự tẻ nhạt, không nói tới trường học."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 33,
+       "text": "What does the writer find strange about the popular argument in paragraph B?",
+       "options": [
+        "It recommends boredom as a way of getting more done.",
+        "It relies on people writing music.",
+        "It ignores all laboratory research.",
+        "It was first made by advertisers."
+       ],
+       "accept": [
+        "It recommends boredom as a way of getting more done."
+       ],
+       "explain": "Đoạn B: 'asks us to be bored in order to be more productive.'"
+      },
+      {
+       "num": 34,
+       "text": "The writer compares boredom with pain in order to suggest that it",
+       "options": [
+        "should be treated by a doctor.",
+        "cannot be avoided.",
+        "carries information that may lead us to act.",
+        "is equally unpleasant."
+       ],
+       "accept": [
+        "carries information that may lead us to act."
+       ],
+       "explain": "Đoạn C: 'a signal... nudges us to change something.'"
+      },
+      {
+       "num": 35,
+       "text": "The smoke alarm comparison illustrates the idea that",
+       "options": [
+        "instant relief prevents us from examining the cause.",
+        "phones can be a danger in the home.",
+        "warnings are usually ignored.",
+        "silence helps people to think."
+       ],
+       "accept": [
+        "instant relief prevents us from examining the cause."
+       ],
+       "explain": "Đoạn D: 'we would learn nothing about the fire.'"
+      },
+      {
+       "num": 36,
+       "text": "What point is made in paragraph F?",
+       "options": [
+        "Prisoners should be given more free time.",
+        "Night work is more tiring than day work.",
+        "Writers rarely experience boredom.",
+        "Boredom is very different when a person cannot escape it."
+       ],
+       "accept": [
+        "Boredom is very different when a person cannot escape it."
+       ],
+       "explain": "Đoạn F phân biệt sự rảnh rỗi tự chọn với sự đơn điệu bị áp đặt."
+      },
+      {
+       "num": 37,
+       "text": "What does the writer propose?",
+       "options": [
+        "setting aside fixed times to be bored",
+        "giving up telephones",
+        "learning to enjoy dull tasks",
+        "pausing briefly before trying to escape the feeling"
+       ],
+       "accept": [
+        "pausing briefly before trying to escape the feeling"
+       ],
+       "explain": "Đoạn G: 'wait a little before reaching for it.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": "Summary of the writer's view",
+     "options": null,
+     "questions": [
+      {
+       "num": 38,
+       "text": "The writer says that choosing what is worth doing is a ______ that children must practise.",
+       "options": null,
+       "accept": [
+        "skill"
+       ],
+       "explain": "Đoạn E: 'deciding what is worth doing is a skill.'"
+      },
+      {
+       "num": 39,
+       "text": "For people who cannot escape it, extreme ______ can be damaging.",
+       "options": null,
+       "accept": [
+        "monotony"
+       ],
+       "explain": "Đoạn F: 'severe monotony damages people.'"
+      },
+      {
+       "num": 40,
+       "text": "The writer concludes that boredom should receive our ______, though only briefly.",
+       "options": null,
+       "accept": [
+        "attention"
+       ],
+       "explain": "Đoạn G: 'It deserves, for a moment, our attention.'"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "task": 1,
+   "title": "Journeys to work",
+   "prompt": "The table below shows how employees in one town travelled to work in three different years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "table": {
+    "title": "Main method of travel to work (% of employees)",
+    "columns": [
+     "Method",
+     "2005",
+     "2015",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Car",
+      "58",
+      "52",
+      "41"
+     ],
+     [
+      "Bus",
+      "17",
+      "16",
+      "18"
+     ],
+     [
+      "Bicycle",
+      "6",
+      "11",
+      "19"
+     ],
+     [
+      "Walking",
+      "14",
+      "13",
+      "12"
+     ],
+     [
+      "Train",
+      "5",
+      "8",
+      "10"
+     ]
+    ]
+   },
+   "minWords": 150,
+   "minutes": 20,
+   "sample": "The table compares the main ways in which employees in one town travelled to work in 2005, 2015 and 2025.\n\nOverall, the car remained the most common form of transport throughout the period, although its share fell considerably. Cycling, by contrast, saw the largest increase, while the figures for buses and walking changed very little.\n\nIn 2005, well over half of all employees (58%) drove to work. This proportion dropped to 52% in 2015 and then more sharply to 41% in 2025, a total fall of 17 percentage points. Over the same twenty years, the share of people who cycled more than tripled, from just 6% to 19%. As a result, the bicycle overtook both walking and the bus to become the second most popular choice by the end of the period.\n\nTrain use also grew steadily, doubling from 5% to 10%, yet it was still the least common method in 2025. The proportion of bus users stood at 17% in 2005, dipped slightly to 16% and then recovered to 18%. Walking was the only method other than the car to lose ground, slipping gradually from 14% to 12%."
+  },
+  {
+   "task": 2,
+   "title": "Free time for children",
+   "prompt": "Some people believe that children's free time should be filled with organised activities such as classes and sports clubs. Others think children need time when nothing is planned for them. Discuss both views and give your own opinion.",
+   "table": null,
+   "minWords": 250,
+   "minutes": 40,
+   "sample": "Parents today often disagree about how much of a child's week should be organised. While some believe that classes and clubs make the best use of free time, others feel that children need hours with no plan at all. In my view, both are valuable, but unplanned time deserves more protection than it usually receives.\n\nThose who favour organised activities make several strong points. Sports clubs keep children active and teach them to co-operate, while music or language lessons develop skills that are difficult to learn alone. These activities also provide adult supervision, which matters to parents who work until the evening. A child who attends swimming lessons twice a week, for example, is safer and healthier than one who spends the same hours in front of a screen.\n\nOn the other hand, children who are always told what to do have few chances to make decisions for themselves. When nothing is planned, they have to invent their own games, settle arguments with friends and deal with boredom, and these experiences build imagination and independence. Free time also allows them to rest. A pupil who goes straight from school to tutoring and then to football practice may become exhausted and begin to dislike activities that were meant to be enjoyable.\n\nI believe the best solution is a balance in which one or two activities, preferably chosen by the child, are combined with several free afternoons. Structured lessons can teach specific skills, but they cannot replace the freedom to explore. The problem in many families is not a lack of classes but a timetable with no empty space.\n\nIn conclusion, organised activities bring clear physical and social benefits, yet children also need time that belongs only to them. Parents should therefore treat unplanned hours as an essential part of growing up rather than as time wasted."
+  }
+ ],
+ "speaking": {
+  "part1": [
+   "Do you work or are you a student?",
+   "What do you usually do when you have some free time?",
+   "Is there a park or garden near your home?",
+   "Do you prefer cooking at home or eating out? Why?",
+   "How do you usually travel around your town?"
+  ],
+  "part2": {
+   "topic": "Describe a place in your town or city that has changed.",
+   "points": [
+    "where the place is",
+    "what it was like before",
+    "how it has changed",
+    "and explain how you feel about the change"
+   ]
+  },
+  "part3": [
+   "Why do some old buildings get restored while others are demolished?",
+   "Who should decide how public spaces are used?",
+   "How have people's ways of spending free time changed in your country?",
+   "Should governments encourage people to grow their own food?",
+   "Do you think cities will become greener in the future?"
+  ]
+ }
+}

@@ -6,6 +6,7 @@ import { Speak } from '@/components/Speak'
 import { Bar, Failed, Loading, Page, Result, toneOf } from '@/components/ui'
 import { useLoad } from '@/hooks/useLoad'
 import { useTitle } from '@/hooks/useTitle'
+import { countWords } from '@/utils/englishText'
 import { readOwn, removeOwn, writeOwn } from '@/lib/own'
 
 const kinds: Record<WritingSummary['kind'], string> = { email: 'Email', message: 'Tin nhắn', paragraph: 'Đoạn văn' }
@@ -13,7 +14,6 @@ const kinds: Record<WritingSummary['kind'], string> = { email: 'Email', message:
 /** Khớp với WritingService.LeastWords ở server. */
 const LEAST = 15
 
-const countWords = (s: string) => s.trim() ? s.trim().split(/\s+/).length : 0
 
 export function WritingList() {
   useTitle('Luyện viết')

@@ -1,0 +1,1498 @@
+{
+ "id": "ielts-03",
+ "title": "IELTS Đề 3",
+ "description": "Đề Academic đầy đủ: đặt hội trường, đường mòn đầm lầy, triển lãm bảo tàng, động vật qua mùa đông, tem thư, đất trồng và việc sửa đồ.",
+ "listening": [
+  {
+   "id": "l1",
+   "title": "Part 1: Booking a village hall",
+   "intro": "You will hear a man telephoning to book a hall for a family party. First, you have some time to look at questions 1 to 10.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Good afternoon, Bramley Village Hall, this is Joanne."
+    },
+    {
+     "s": "M",
+     "t": "Hi there. My name's Marek, and I'm hoping to book the hall for a party. It's for my grandmother. She's turning eighty."
+    },
+    {
+     "s": "W",
+     "t": "How lovely. Let me open the bookings diary. What date did you have in mind?"
+    },
+    {
+     "s": "M",
+     "t": "Her birthday is on the fourth of June, but that's a weekday, so we thought the Saturday after, which is the eighth."
+    },
+    {
+     "s": "W",
+     "t": "Let me see. The eighth is taken all day, I'm afraid, by a wedding. I can offer you Sunday the ninth."
+    },
+    {
+     "s": "M",
+     "t": "Sunday the ninth. I think that would actually suit my uncle better, so yes, let's say the ninth."
+    },
+    {
+     "s": "W",
+     "t": "I've pencilled it in. Have you used the hall before, by any chance?"
+    },
+    {
+     "s": "M",
+     "t": "I came to a quiz night there some years ago, but I've never organised anything."
+    },
+    {
+     "s": "W",
+     "t": "That's fine, I'll take you through it step by step."
+    },
+    {
+     "s": "W",
+     "t": "Good. There are two rooms. The Main Hall holds a hundred and twenty people, and the Garden Room holds forty. How many are you expecting?"
+    },
+    {
+     "s": "M",
+     "t": "We sent out about seventy invitations, but some people live abroad. I'd guess fifty-five will come."
+    },
+    {
+     "s": "W",
+     "t": "Then you'll need the Main Hall. The Garden Room would be far too tight."
+    },
+    {
+     "s": "M",
+     "t": "What does it cost?"
+    },
+    {
+     "s": "W",
+     "t": "On weekends the Main Hall is twenty-eight pounds an hour. There's a discount for people who live in the village. Do you?"
+    },
+    {
+     "s": "M",
+     "t": "My grandmother does. I don't."
+    },
+    {
+     "s": "W",
+     "t": "If the booking is in her name, it counts. That brings it down to twenty-two pounds."
+    },
+    {
+     "s": "M",
+     "t": "Twenty-two. I'll put it in her name, then. She's Mrs Halina Wrobel. That's W, R, O, B, E, L."
+    },
+    {
+     "s": "W",
+     "t": "Thank you. And what time would you like?"
+    },
+    {
+     "s": "M",
+     "t": "The meal is at one o'clock, and we'd want to finish by six. But we'll need time to set up."
+    },
+    {
+     "s": "W",
+     "t": "Most people book an extra hour beforehand. Shall I put you down from eleven?"
+    },
+    {
+     "s": "M",
+     "t": "Could we start at half past ten? My cousin's bringing a lot of decorations."
+    },
+    {
+     "s": "W",
+     "t": "Half past ten is fine. Now, about food. We have a kitchen with a large oven and a dishwasher. You can use it, but we don't allow deep frying."
+    },
+    {
+     "s": "M",
+     "t": "No problem. We're ordering from a caterer. Do you supply plates and glasses?"
+    },
+    {
+     "s": "W",
+     "t": "We have plates and cutlery for a hundred. Glasses we don't keep any more, because so many were broken, so you'd have to bring those."
+    },
+    {
+     "s": "M",
+     "t": "Glasses, right. And is there somewhere to play music?"
+    },
+    {
+     "s": "W",
+     "t": "There's a sound system with a microphone. You may like that for speeches. The only thing is that the neighbours are close, so please keep the windows shut while music is playing."
+    },
+    {
+     "s": "M",
+     "t": "Of course. What about parking?"
+    },
+    {
+     "s": "W",
+     "t": "The car park behind the hall takes about twenty cars. If it's full, people can use the school across the road at weekends."
+    },
+    {
+     "s": "M",
+     "t": "That's helpful, as some of our relatives can't walk far. Is there a step at the entrance?"
+    },
+    {
+     "s": "W",
+     "t": "There's a ramp at the side door, and the toilets are all on the ground floor."
+    },
+    {
+     "s": "M",
+     "t": "Excellent. How do I confirm the booking?"
+    },
+    {
+     "s": "W",
+     "t": "I'll need a deposit of sixty pounds within a week. The rest is due two weeks before the date. You can pay by bank transfer or by cheque. We can't take cards, I'm sorry."
+    },
+    {
+     "s": "M",
+     "t": "A transfer is easiest."
+    },
+    {
+     "s": "W",
+     "t": "Use your grandmother's surname as the reference, please. And on the day, collect the key from the chemist's next to the hall. Just ask at the counter."
+    },
+    {
+     "s": "M",
+     "t": "The chemist's. Wonderful. Thank you, Joanne."
+    },
+    {
+     "s": "W",
+     "t": "You're very welcome. I hope she has a marvellous day."
+    },
+    {
+     "s": "M",
+     "t": "I'm sure she will, as long as we manage to keep it a surprise."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+     "title": "Village hall booking",
+     "options": null,
+     "questions": [
+      {
+       "num": 1,
+       "text": "Date of booking: Sunday ______ June",
+       "options": null,
+       "accept": [
+        "9",
+        "9th",
+        "ninth"
+       ],
+       "explain": "'Sunday the ninth.' Ngày 8 đã có đám cưới."
+      },
+      {
+       "num": 2,
+       "text": "Room: the ______",
+       "options": null,
+       "accept": [
+        "Main Hall"
+       ],
+       "explain": "'Then you'll need the Main Hall.'"
+      },
+      {
+       "num": 3,
+       "text": "Hourly rate for village residents: £______",
+       "options": null,
+       "accept": [
+        "22",
+        "twenty-two",
+        "twenty two"
+       ],
+       "explain": "'That brings it down to twenty-two pounds.' Giá thường là 28."
+      },
+      {
+       "num": 4,
+       "text": "Booking name: Mrs Halina ______",
+       "options": null,
+       "accept": [
+        "Wrobel"
+       ],
+       "explain": "Được đánh vần: W, R, O, B, E, L."
+      },
+      {
+       "num": 5,
+       "text": "Hire begins at ______",
+       "options": null,
+       "accept": [
+        "10.30",
+        "10:30",
+        "half past ten"
+       ],
+       "explain": "'Could we start at half past ten?'"
+      },
+      {
+       "num": 6,
+       "text": "Not allowed in the kitchen: deep ______",
+       "options": null,
+       "accept": [
+        "frying"
+       ],
+       "explain": "'we don't allow deep frying.'"
+      },
+      {
+       "num": 7,
+       "text": "Guests must bring their own ______",
+       "options": null,
+       "accept": [
+        "glasses"
+       ],
+       "explain": "'Glasses we don't keep any more... so you'd have to bring those.'"
+      },
+      {
+       "num": 8,
+       "text": "Extra parking at the ______ across the road",
+       "options": null,
+       "accept": [
+        "school"
+       ],
+       "explain": "'people can use the school across the road at weekends.'"
+      },
+      {
+       "num": 9,
+       "text": "Deposit: £______",
+       "options": null,
+       "accept": [
+        "60",
+        "sixty"
+       ],
+       "explain": "'I'll need a deposit of sixty pounds.'"
+      },
+      {
+       "num": 10,
+       "text": "Collect the key from the ______",
+       "options": null,
+       "accept": [
+        "chemist's",
+        "chemist",
+        "chemists"
+       ],
+       "explain": "'collect the key from the chemist's next to the hall.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Part 2: The Saltmarsh Trail",
+   "intro": "You will hear a ranger talking to visitors about a new walking trail. First, you have some time to look at questions 11 to 20.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Hello, everyone. I'm one of the rangers here, and before you set off I'd like to tell you about the new Saltmarsh Trail, which opened in April."
+    },
+    {
+     "s": "W",
+     "t": "It took nearly two years to complete, and much of the work was done by local people in their spare time."
+    },
+    {
+     "s": "W",
+     "t": "First, why we built it. There has been a footpath here for generations, along the top of the sea wall. The wall itself is sound, and walkers can still use it. The difficulty was that people were leaving it to get closer to the water, and in doing so they trampled the places where birds nest on the ground. The trail gives them a way to get close without doing that harm."
+    },
+    {
+     "s": "W",
+     "t": "The route is a loop of about five kilometres. Most people take around two hours. I should say that it isn't difficult walking, since it's almost completely flat, but there is no shelter anywhere, so the weather is the thing to think about."
+    },
+    {
+     "s": "W",
+     "t": "You may go at any time of year, although one section, the shingle spit, is closed from April to July. At other times it's open. And whenever you come, please check the tide table by the gate. At very high tides the lowest boardwalk goes under water for an hour or so."
+    },
+    {
+     "s": "W",
+     "t": "Dogs are a question we're often asked about. They're welcome on the sea wall, on a lead, but not on the trail itself, not even on a lead. The one exception is assistance dogs."
+    },
+    {
+     "s": "W",
+     "t": "Now let me describe the stopping points in the order you'll reach them. Each has a number on a wooden post."
+    },
+    {
+     "s": "W",
+     "t": "The first is the old lime kiln. Nothing is left of the industry except this round brick structure, and it's now the best place on the trail to see bats, which roost inside in summer."
+    },
+    {
+     "s": "W",
+     "t": "Second, the viewing screen. This is a fence with slots cut in it at different heights, so that children can use it too. It overlooks the lagoon, and this is where you're most likely to see wading birds."
+    },
+    {
+     "s": "W",
+     "t": "Third is the sluice gate, which controls how much salt water comes in. There's a panel there explaining how the marsh protects the village from flooding by slowing the waves."
+    },
+    {
+     "s": "W",
+     "t": "Fourth, a small wooden platform over the creek. Lie on your front and look down, and you'll often see young fish. The marsh is a nursery for several species."
+    },
+    {
+     "s": "W",
+     "t": "Fifth is the meadow. It's grazed by a few cattle from a local farm. They're there to keep the grass short for plants that would otherwise be crowded out, so please shut both gates."
+    },
+    {
+     "s": "W",
+     "t": "Sixth, and last, is the boathouse. We haven't got a café, but here you'll find a tap for refilling bottles and some benches. It's the only drinking water on the route."
+    },
+    {
+     "s": "W",
+     "t": "Finally, a word about how you can help. We run a survey of plants each summer, and we're short of people to record what they find. You don't need to be an expert, because we provide picture cards, but you do need to be able to spare one morning a month from June to August. If that appeals, write your name in the book at the visitor hut before you leave today."
+    },
+    {
+     "s": "W",
+     "t": "That's all from me. I'll be near the gate for the next ten minutes if you have any questions, and after that you'll find me somewhere out on the trail. Enjoy your walk."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 11,
+       "text": "Why was the Saltmarsh Trail created?",
+       "options": [
+        "The old sea wall had become dangerous.",
+        "Walkers were damaging nesting areas.",
+        "There had never been a path in the area."
+       ],
+       "accept": [
+        "Walkers were damaging nesting areas."
+       ],
+       "explain": "'they trampled the places where birds nest on the ground.'"
+      },
+      {
+       "num": 12,
+       "text": "What does the speaker say visitors should think about?",
+       "options": [
+        "the weather",
+        "the steep slopes",
+        "the length of the route"
+       ],
+       "accept": [
+        "the weather"
+       ],
+       "explain": "'there is no shelter anywhere, so the weather is the thing to think about.'"
+      },
+      {
+       "num": 13,
+       "text": "When is the shingle spit closed?",
+       "options": [
+        "at very high tides",
+        "throughout the winter",
+        "from April to July"
+       ],
+       "accept": [
+        "from April to July"
+       ],
+       "explain": "'the shingle spit, is closed from April to July.'"
+      },
+      {
+       "num": 14,
+       "text": "Which dogs are allowed on the trail?",
+       "options": [
+        "any dog on a lead",
+        "only assistance dogs",
+        "no dogs of any kind"
+       ],
+       "accept": [
+        "only assistance dogs"
+       ],
+       "explain": "'The one exception is assistance dogs.'"
+      }
+     ]
+    },
+    {
+     "instruction": "What is each stopping point particularly good for? Choose from the list.",
+     "title": null,
+     "options": [
+      "seeing bats",
+      "watching wading birds",
+      "learning about flood protection",
+      "looking at young fish",
+      "keeping gates closed for the animals",
+      "getting drinking water",
+      "buying refreshments",
+      "hiring binoculars"
+     ],
+     "questions": [
+      {
+       "num": 15,
+       "text": "the lime kiln",
+       "options": null,
+       "accept": [
+        "seeing bats"
+       ],
+       "explain": "'the best place on the trail to see bats.'"
+      },
+      {
+       "num": 16,
+       "text": "the viewing screen",
+       "options": null,
+       "accept": [
+        "watching wading birds"
+       ],
+       "explain": "'where you're most likely to see wading birds.'"
+      },
+      {
+       "num": 17,
+       "text": "the sluice gate",
+       "options": null,
+       "accept": [
+        "learning about flood protection"
+       ],
+       "explain": "'a panel there explaining how the marsh protects the village from flooding.'"
+      },
+      {
+       "num": 18,
+       "text": "the creek platform",
+       "options": null,
+       "accept": [
+        "looking at young fish"
+       ],
+       "explain": "'you'll often see young fish.'"
+      },
+      {
+       "num": 19,
+       "text": "the meadow",
+       "options": null,
+       "accept": [
+        "keeping gates closed for the animals"
+       ],
+       "explain": "'please shut both gates.'"
+      },
+      {
+       "num": 20,
+       "text": "the boathouse",
+       "options": null,
+       "accept": [
+        "getting drinking water"
+       ],
+       "explain": "'a tap for refilling bottles... the only drinking water.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Part 3: Planning a museum exhibition",
+   "intro": "You will hear two students, Priya and her classmate, planning an exhibition. First, you have some time to look at questions 21 to 30.",
+   "lines": [
+    {
+     "s": "M",
+     "t": "Right, Priya, the museum project. We have to plan a small exhibition and present it to Mr Osei at the end of the month. Have you had any ideas since Monday?"
+    },
+    {
+     "s": "W",
+     "t": "A few. We'd more or less agreed on toys through the ages, but when I visited the museum stores I changed my mind. They have hardly any toys in good condition. What they do have is a huge collection of kitchen equipment that has never been shown."
+    },
+    {
+     "s": "M",
+     "t": "Never? Why not, if there's so much of it?"
+    },
+    {
+     "s": "W",
+     "t": "The assistant told me that people kept donating things after clearing out relatives' houses, and nobody had time to sort through the boxes. Some still have the family's name written on the lid."
+    },
+    {
+     "s": "M",
+     "t": "Kitchens. I wasn't expecting that. Is it interesting enough?"
+    },
+    {
+     "s": "W",
+     "t": "I think so, if we organise it around a question and not by date. Something like: which of these saved people time, and which only seemed to?"
+    },
+    {
+     "s": "M",
+     "t": "I like that. A timeline is what everyone does. Who do we say it's aimed at?"
+    },
+    {
+     "s": "W",
+     "t": "I'd suggest families. Mr Osei said the museum gets plenty of older visitors already and wants more parents with children."
+    },
+    {
+     "s": "M",
+     "t": "Then we need things to touch. Could visitors handle the objects?"
+    },
+    {
+     "s": "W",
+     "t": "Not the originals. The curator was very firm. But she said we could borrow from the handling collection, which is used for school visits. There's a hand whisk and a butter churn."
+    },
+    {
+     "s": "M",
+     "t": "Good. What about labels? On our last placement I wrote long ones and nobody read them."
+    },
+    {
+     "s": "W",
+     "t": "I remember. Yours were very thorough, though."
+    },
+    {
+     "s": "M",
+     "t": "That's a kind way of saying they were like essays."
+    },
+    {
+     "s": "W",
+     "t": "So let's limit each one to forty words, and start each label with a question."
+    },
+    {
+     "s": "M",
+     "t": "I'm happy with forty words. I'm less sure about a question every time. It gets annoying by the tenth one."
+    },
+    {
+     "s": "W",
+     "t": "Fair point. Questions on a few of them, then."
+    },
+    {
+     "s": "M",
+     "t": "Now, budget. We've been told two hundred pounds. I was going to spend most of it on printing large photographs."
+    },
+    {
+     "s": "W",
+     "t": "The museum has its own printer, so printing costs nothing. The money will have to go on lighting, because the room we've been given has only one window."
+    },
+    {
+     "s": "M",
+     "t": "Which room is it? The one upstairs?"
+    },
+    {
+     "s": "W",
+     "t": "No, upstairs is being repainted. We're in the old library on the ground floor."
+    },
+    {
+     "s": "M",
+     "t": "That's better for pushchairs. What are the risks? He always asks."
+    },
+    {
+     "s": "W",
+     "t": "Damp, I should think. The curator mentioned that iron objects mustn't go near the outside wall."
+    },
+    {
+     "s": "M",
+     "t": "So the ironware goes in the central case. Shall we record some memories as well? My neighbour is ninety and remembers washing day in detail."
+    },
+    {
+     "s": "W",
+     "t": "That would be wonderful. We'd need her written consent before using her voice."
+    },
+    {
+     "s": "M",
+     "t": "I'll take a form round. How would people listen?"
+    },
+    {
+     "s": "W",
+     "t": "Headphones would need cleaning all the time. There's a speaker shaped like a dome that you stand under, and only the person underneath hears it clearly."
+    },
+    {
+     "s": "M",
+     "t": "Perfect. Let's split the work. I'll do the interview and the floor plan."
+    },
+    {
+     "s": "W",
+     "t": "And I'll write the labels and talk to the curator about the loan. We should test the labels on someone before printing."
+    },
+    {
+     "s": "M",
+     "t": "My little sister is eight. If she understands them, anyone will."
+    },
+    {
+     "s": "W",
+     "t": "Great. And the presentation itself, how long is it?"
+    },
+    {
+     "s": "M",
+     "t": "Fifteen minutes, and then questions."
+    },
+    {
+     "s": "W",
+     "t": "Then we should rehearse it at least once. Last term we ran over time and had to skip the ending."
+    },
+    {
+     "s": "M",
+     "t": "Agreed. Let's meet again on Friday and have a first draft of everything by then."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 21,
+       "text": "Why did Priya give up the idea of a toy exhibition?",
+       "options": [
+        "Another group had chosen it.",
+        "The museum had few toys in good condition.",
+        "Mr Osei thought it was dull."
+       ],
+       "accept": [
+        "The museum had few toys in good condition."
+       ],
+       "explain": "'They have hardly any toys in good condition.'"
+      },
+      {
+       "num": 22,
+       "text": "How do they decide to organise the exhibition?",
+       "options": [
+        "around a question about saving time",
+        "by date, as a timeline",
+        "according to who used the objects"
+       ],
+       "accept": [
+        "around a question about saving time"
+       ],
+       "explain": "'organise it around a question and not by date... which of these saved people time.'"
+      },
+      {
+       "num": 23,
+       "text": "Who is the exhibition mainly for?",
+       "options": [
+        "older visitors",
+        "school groups",
+        "families"
+       ],
+       "accept": [
+        "families"
+       ],
+       "explain": "'I'd suggest families.'"
+      },
+      {
+       "num": 24,
+       "text": "What do they agree about the labels?",
+       "options": [
+        "Every label should begin with a question.",
+        "Labels should be short, with questions on only some.",
+        "Long labels are necessary for adults."
+       ],
+       "accept": [
+        "Labels should be short, with questions on only some."
+       ],
+       "explain": "'Questions on a few of them, then.' và giới hạn 40 từ."
+      },
+      {
+       "num": 25,
+       "text": "What will most of the budget be spent on?",
+       "options": [
+        "photographs",
+        "headphones",
+        "lighting"
+       ],
+       "accept": [
+        "lighting"
+       ],
+       "explain": "'The money will have to go on lighting.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+     "title": "Exhibition planning notes",
+     "options": null,
+     "questions": [
+      {
+       "num": 26,
+       "text": "Room: the old ______ on the ground floor",
+       "options": null,
+       "accept": [
+        "library"
+       ],
+       "explain": "'We're in the old library on the ground floor.'"
+      },
+      {
+       "num": 27,
+       "text": "Iron objects must be kept away from the outside ______",
+       "options": null,
+       "accept": [
+        "wall"
+       ],
+       "explain": "'iron objects mustn't go near the outside wall.'"
+      },
+      {
+       "num": 28,
+       "text": "Needed from the neighbour: written ______",
+       "options": null,
+       "accept": [
+        "consent"
+       ],
+       "explain": "'We'd need her written consent.'"
+      },
+      {
+       "num": 29,
+       "text": "The man will do the interview and the ______",
+       "options": null,
+       "accept": [
+        "floor plan"
+       ],
+       "explain": "'I'll do the interview and the floor plan.'"
+      },
+      {
+       "num": 30,
+       "text": "Length of presentation: ______ minutes",
+       "options": null,
+       "accept": [
+        "15",
+        "fifteen"
+       ],
+       "explain": "'Fifteen minutes, and then questions.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Part 4: How animals survive winter",
+   "intro": "You will hear part of a lecture about how animals survive cold winters. First, you have some time to look at questions 31 to 40.",
+   "lines": [
+    {
+     "s": "M",
+     "t": "This afternoon's topic is how animals get through winter in very cold places. The difficulty is twofold. Food becomes scarce just when keeping warm costs the most energy. And if the water inside living cells turns to ice, the crystals can tear those cells apart."
+    },
+    {
+     "s": "M",
+     "t": "We humans solve both problems with clothes, heated buildings and stored food. Animals have to manage with their bodies and their behaviour, and the variety of solutions is remarkable."
+    },
+    {
+     "s": "M",
+     "t": "Animals answer these problems in a few broad ways. Some leave. Many stay and stay active, relying on insulation. The musk ox, for instance, has a long outer coat over a very fine layer of underwool, and that inner layer traps air close to the skin. Air is a poor conductor of heat, which is the whole point."
+    },
+    {
+     "s": "M",
+     "t": "Birds do something similar when they fluff out their feathers on a cold morning. The bird looks twice as fat, but what it has really done is thicken the layer of still air around itself."
+    },
+    {
+     "s": "M",
+     "t": "Size and shape matter too. A large, compact body has relatively little surface for its volume, so it loses heat slowly. Small mammals cannot rely on this, and many of them, such as voles and lemmings, live beneath the snow. It sounds like the last place you would choose, but a deep layer of snow is an excellent blanket. At ground level the temperature stays close to freezing even when the air above is far colder."
+    },
+    {
+     "s": "M",
+     "t": "Legs and feet present a special problem, because they are thin and touch the ice. Reindeer and many other animals use what is called countercurrent exchange. Warm blood going down the leg passes close to cold blood coming back, and hands over its heat. The feet stay cool, so little is lost to the ground."
+    },
+    {
+     "s": "M",
+     "t": "Ducks standing on a frozen pond are relying on exactly this arrangement."
+    },
+    {
+     "s": "M",
+     "t": "The second strategy is to switch down. This is hibernation. It is often described as a long sleep, but that is misleading. In true hibernators the heart slows to a few beats a minute and body temperature falls dramatically. The Arctic ground squirrel is the extreme case: parts of its body drop slightly below zero. Even so, every few weeks it warms itself up again, which uses a large share of the fat it has stored. Why it does this is still debated. One suggestion is that the brain needs real sleep, which is impossible when it is that cold."
+    },
+    {
+     "s": "M",
+     "t": "Bears are different. Their temperature falls by only a few degrees, and they can be roused fairly easily. What is remarkable is that they may go for months without eating or drinking, and yet lose very little muscle. Researchers interested in long hospital stays, and even in space travel, would love to know how."
+    },
+    {
+     "s": "M",
+     "t": "If a person lay almost still for that length of time, they would become very weak indeed. Female bears even give birth and feed their young during this period, all on the reserves built up in autumn."
+    },
+    {
+     "s": "M",
+     "t": "The third strategy is the strangest: to freeze, or nearly. Certain fish in polar seas carry proteins in their blood that attach to tiny ice crystals and stop them growing. These are often called antifreeze proteins. The wood frog of North America goes further and actually allows itself to freeze. Ice forms in the spaces around its organs, its heart stops, and it stops breathing. What protects the cells is sugar. The liver releases large amounts of glucose, which keeps water inside the cells from freezing. In spring the frog thaws and hops away."
+    },
+    {
+     "s": "M",
+     "t": "To finish, a note on what is changing. Warmer winters are not necessarily easier. When rain falls on snow and then freezes, it leaves a hard layer of ice that reindeer cannot break to reach their food. And animals that turn white for winter, such as the snowshoe hare, change colour according to the length of the day, not the weather. If the snow arrives late, a white hare on brown ground is very easy to see. So adaptations that served well for thousands of years can become traps when the timing of the seasons shifts."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+     "title": "Surviving winter",
+     "options": null,
+     "questions": [
+      {
+       "num": 31,
+       "text": "Ice crystals can damage living ______",
+       "options": null,
+       "accept": [
+        "cells"
+       ],
+       "explain": "'the crystals can tear those cells apart.'"
+      },
+      {
+       "num": 32,
+       "text": "Musk ox: fine underwool traps ______ near the skin",
+       "options": null,
+       "accept": [
+        "air"
+       ],
+       "explain": "'that inner layer traps air close to the skin.'"
+      },
+      {
+       "num": 33,
+       "text": "Voles and lemmings live beneath the ______",
+       "options": null,
+       "accept": [
+        "snow"
+       ],
+       "explain": "'live beneath the snow.'"
+      },
+      {
+       "num": 34,
+       "text": "Reindeer legs: warm blood passes its ______ to returning blood",
+       "options": null,
+       "accept": [
+        "heat"
+       ],
+       "explain": "'hands over its heat.'"
+      },
+      {
+       "num": 35,
+       "text": "Ground squirrels rewarm, possibly because the brain needs ______",
+       "options": null,
+       "accept": [
+        "sleep"
+       ],
+       "explain": "'the brain needs real sleep.'"
+      },
+      {
+       "num": 36,
+       "text": "Bears lose very little ______ during winter",
+       "options": null,
+       "accept": [
+        "muscle"
+       ],
+       "explain": "'yet lose very little muscle.'"
+      },
+      {
+       "num": 37,
+       "text": "Polar fish: ______ in the blood stop ice crystals growing",
+       "options": null,
+       "accept": [
+        "proteins"
+       ],
+       "explain": "'carry proteins in their blood.'"
+      },
+      {
+       "num": 38,
+       "text": "Wood frog: cells are protected by ______",
+       "options": null,
+       "accept": [
+        "sugar",
+        "glucose"
+       ],
+       "explain": "'What protects the cells is sugar.'"
+      },
+      {
+       "num": 39,
+       "text": "Reindeer cannot reach food under a hard layer of ______",
+       "options": null,
+       "accept": [
+        "ice"
+       ],
+       "explain": "'a hard layer of ice that reindeer cannot break.'"
+      },
+      {
+       "num": 40,
+       "text": "Snowshoe hare changes colour according to the length of the ______",
+       "options": null,
+       "accept": [
+        "day"
+       ],
+       "explain": "'according to the length of the day, not the weather.'"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "r1",
+   "title": "A penny for a letter",
+   "paragraphs": [
+    "A  It is easy to forget that the postage stamp had to be invented. Before 1840, sending a letter within Britain was a complicated and costly business. The charge depended on how far the letter travelled and on how many sheets of paper it contained, so a clerk might hold an envelope up to a candle to see what was inside. Usually it was not the sender who paid but the person receiving it, who could refuse the letter and pay nothing. For a working family, a message from a relative in a distant town might cost a large part of a day's wage. Many people simply did without news for months or years at a time, and the poorest families could lose touch altogether when a son or daughter moved away in search of work.",
+    "B  The system invited cheating. Because the recipient could look at the outside of a letter before deciding whether to accept it, correspondents agreed on secret marks. A small cross or an oddly written address could say that all was well, after which the letter was politely handed back. Members of Parliament and certain officials, meanwhile, were allowed to send mail free of charge, and their signatures were borrowed, sometimes forged, to carry the letters of friends. Those least able to pay were often those with no such friends. The result was that a service meant to connect the country was both expensive and widely distrusted, while the honest customer bore much of the cost of those who avoided paying.",
+    "C  In 1837 a schoolmaster and reformer named Rowland Hill published a pamphlet proposing a radical change. He had studied the costs of the Post Office and concluded that carrying a letter from one city to another added very little to its expenses. Most of the cost lay in handling: working out the charge, recording it and collecting the money at the door. If every letter under a certain weight were charged the same low price, paid in advance, much of that work would disappear. Lower prices, he argued, would bring so many more letters that revenue would eventually recover. He compared the existing arrangements to a shop that spends more effort working out each bill than supplying the goods.",
+    "D  Officials at the Post Office were unimpressed, and one of them called the scheme extraordinary and wild. Merchants and the public took a different view, and petitions in its favour poured into Parliament. In January 1840 a uniform charge of one penny was introduced. A few months later came the means of showing that it had been paid: a small adhesive label bearing the profile of the young Queen Victoria, now known as the Penny Black. It carried no country name, and British stamps still do not. Envelopes with the postage already printed on them were issued at the same time, but their elaborate decoration was widely mocked, and it was the little label that caught the public imagination.",
+    "E  The first design had a weakness. Used stamps were cancelled with red ink, which could be hard to see against black and which some people managed to remove so that the stamp could be used again. In 1841 the colours were exchanged: the stamp was printed in a reddish brown and the cancelling ink became black. There was also an inconvenience that took longer to solve. Stamps were printed in sheets without any holes between them, and clerks and customers had to cut them apart with scissors. Perforation did not become standard until the 1850s. Collectors, who appeared surprisingly early, still value examples according to how generous the margins are around the picture.",
+    "F  Hill's prediction was only partly right. The number of letters more than doubled in the first year and went on rising, but the Post Office took many years to earn as much profit as before. The social effects were clearer. Families separated by work or emigration could keep in touch, businesses sent circulars and price lists, and there was a new reason for ordinary people to learn to read and write. Critics worried about the opposite side of cheap communication, including a flood of unwanted advertising. Some religious groups also objected to the handling of mail on Sundays, which led to lively public argument.",
+    "G  Other countries soon copied the idea, but sending mail across borders remained awkward, since each stretch of a journey might be charged separately under its own agreement. In 1874 representatives of a number of states met in Switzerland and founded what became the Universal Postal Union. Its members agreed, in effect, to treat their territories as a single area for the exchange of letters. The principle Hill had applied to one kingdom, that the sender pays once and the system does the rest, was extended across much of the world."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the information given in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "TRUE",
+      "FALSE",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 1,
+       "text": "Before 1840, the price of a letter was affected by the number of sheets in it.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn A: 'on how many sheets of paper it contained.'"
+      },
+      {
+       "num": 2,
+       "text": "The sender of a letter usually paid for it before 1840.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn A: 'Usually it was not the sender who paid.'"
+      },
+      {
+       "num": 3,
+       "text": "Some people passed on news without paying by using marks on the outside.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn B: 'correspondents agreed on secret marks.'"
+      },
+      {
+       "num": 4,
+       "text": "Rowland Hill had once worked for the Post Office.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Đoạn C chỉ nói ông là nhà giáo, nhà cải cách và đã nghiên cứu chi phí."
+      },
+      {
+       "num": 5,
+       "text": "Hill believed that distance was the main cost of delivering a letter.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn C: khoảng cách thêm rất ít chi phí, phần lớn là xử lý."
+      },
+      {
+       "num": 6,
+       "text": "The public supported Hill's proposal more than Post Office officials did.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn D: officials unimpressed; merchants and public took a different view."
+      },
+      {
+       "num": 7,
+       "text": "The Penny Black was designed by a well-known artist.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Bài không nhắc người thiết kế."
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 8,
+       "text": "The first stamps showed the profile of Queen ______.",
+       "options": null,
+       "accept": [
+        "Victoria"
+       ],
+       "explain": "Đoạn D: 'the profile of the young Queen Victoria.'"
+      },
+      {
+       "num": 9,
+       "text": "The first cancelling ink was ______ in colour.",
+       "options": null,
+       "accept": [
+        "red"
+       ],
+       "explain": "Đoạn E: 'cancelled with red ink.'"
+      },
+      {
+       "num": 10,
+       "text": "Early stamps had to be separated using ______.",
+       "options": null,
+       "accept": [
+        "scissors"
+       ],
+       "explain": "Đoạn E: 'cut them apart with scissors.'"
+      },
+      {
+       "num": 11,
+       "text": "In the first year, the number of letters more than ______.",
+       "options": null,
+       "accept": [
+        "doubled"
+       ],
+       "explain": "Đoạn F: 'more than doubled.'"
+      },
+      {
+       "num": 12,
+       "text": "Some critics feared an increase in unwanted ______.",
+       "options": null,
+       "accept": [
+        "advertising"
+       ],
+       "explain": "Đoạn F: 'a flood of unwanted advertising.'"
+      },
+      {
+       "num": 13,
+       "text": "The organisation founded in 1874 was created at a meeting in ______.",
+       "options": null,
+       "accept": [
+        "Switzerland"
+       ],
+       "explain": "Đoạn G: 'met in Switzerland.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The crowd beneath our feet",
+   "paragraphs": [
+    "A  A handful of good soil looks like very little: brown, crumbly, faintly sweet-smelling. It is in fact one of the most crowded places on the planet. It may contain more individual bacteria than there are people on Earth, along with threads of fungi, single-celled hunters, tiny worms and mites. Most of these organisms have never been grown in a laboratory, and many have no name. For a long time agriculture treated soil chiefly as something that held roots upright and stored fertiliser. That view is now widely regarded as far too narrow. Soil is better understood as a living system, whose members feed on one another, compete, cooperate and constantly alter the place in which they live.",
+    "B  The central activity of this hidden community is breaking things down. When a leaf falls, larger animals such as woodlice and earthworms shred it and drag it below ground. Fungi and bacteria then go to work on the fragments, releasing nitrogen, phosphorus and other elements in forms that plants can take up again. Without this recycling, the nutrients would stay locked in dead material, and growth would eventually slow to a halt. The forest floor, which receives no fertiliser at all, shows how well the process can work when it is left alone. The speed of the work depends heavily on temperature and moisture. In warm, damp conditions a leaf may vanish within weeks, while in cold or very dry places dead material can pile up for years, its contents unavailable to anything growing above.",
+    "C  Some of the most intimate relationships involve fungi known as mycorrhizae. Their fine threads grow into or around the roots of most land plants and then spread far beyond them. The fungus collects water and minerals, especially phosphorus, from spaces too small for a root to enter. In exchange the plant supplies sugars made by photosynthesis. Popular writing sometimes describes these threads as a network through which trees look after one another. Connections between plants certainly exist, but how much passes along them, and whether it matters, is still argued over. Some experiments that seemed to show large transfers have proved hard to repeat in natural woodland.",
+    "D  Soil life also builds the structure on which everything else depends. Earthworms dig channels that let air and rain move downwards. Bacteria and fungi produce sticky substances that bind particles into small lumps. Soil made of such lumps soaks up a downpour like a sponge, whereas compacted soil sheds it, and the water runs off carrying the surface with it. Charles Darwin was so struck by the work of earthworms that he devoted his last book to them, calculating how much earth they brought to the surface over the years. The figures surprised many readers, who had thought of the creatures mainly as a nuisance on the lawn.",
+    "E  Farming can damage this system. Ploughing breaks up fungal threads and exposes organic matter to the air, where it decays faster. Leaving fields bare in winter removes the living roots that feed microbes and hold the ground together. Heavy machinery presses out the air spaces. None of this produces an immediate disaster, which is part of the problem: a farmer may compensate for declining soil with more fertiliser for many seasons before yields begin to suffer, and soil that has washed into a river is not coming back within any human lifetime. Forming a few centimetres of new soil from rock can take centuries.",
+    "F  Several remedies are being tried. Some growers have stopped ploughing and drill seed directly into the remains of the previous crop. Others sow cover crops, such as clover, to keep the ground green between harvests, or rotate a wider range of plants. The results are encouraging but uneven. A method that succeeds on a light soil in a dry region may fail on heavy clay in a wet one, and fields that are no longer ploughed can suffer more from weeds, which may then be controlled with chemicals. There is also a period of adjustment, sometimes lasting several years, during which harvests may fall before they recover. Few farmers with loans to repay can afford to wait without some support.",
+    "G  There is also great interest in soil as a store of carbon. Plants take carbon dioxide from the air, and some of that carbon ends up underground in roots and organic matter. Because soils already hold more carbon than the atmosphere does, even a modest percentage increase sounds significant. The difficulty lies in measuring it. Carbon content varies from one corner of a field to another, gains are slow, they level off after some years, and they can be lost if management changes. Healthier soil is a worthy aim for many reasons; as an answer to climate change it is only a partial one. Nor should it be used as a reason to delay reducing emissions at their source."
+   ],
+   "groups": [
+    {
+     "instruction": "The passage has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list.",
+     "title": null,
+     "options": [
+      "A community larger than it appears",
+      "Returning nutrients to use",
+      "A trade between plants and fungi",
+      "How living things shape the ground",
+      "Slow harm that is easy to overlook",
+      "Promising methods with mixed results",
+      "The limits of storing carbon",
+      "The cost of artificial fertiliser",
+      "Growing plants without any soil",
+      "Animals that destroy crops"
+     ],
+     "questions": [
+      {
+       "num": 14,
+       "text": "Paragraph A",
+       "options": null,
+       "accept": [
+        "A community larger than it appears"
+       ],
+       "explain": "Đoạn A: đất đông đúc sinh vật hơn vẻ ngoài."
+      },
+      {
+       "num": 15,
+       "text": "Paragraph B",
+       "options": null,
+       "accept": [
+        "Returning nutrients to use"
+       ],
+       "explain": "Đoạn B: phân hủy và trả dinh dưỡng cho cây."
+      },
+      {
+       "num": 16,
+       "text": "Paragraph C",
+       "options": null,
+       "accept": [
+        "A trade between plants and fungi"
+       ],
+       "explain": "Đoạn C: nấm đổi nước, khoáng lấy đường."
+      },
+      {
+       "num": 17,
+       "text": "Paragraph D",
+       "options": null,
+       "accept": [
+        "How living things shape the ground"
+       ],
+       "explain": "Đoạn D: giun và vi sinh tạo cấu trúc đất."
+      },
+      {
+       "num": 18,
+       "text": "Paragraph E",
+       "options": null,
+       "accept": [
+        "Slow harm that is easy to overlook"
+       ],
+       "explain": "Đoạn E: tổn hại chậm, khó thấy."
+      },
+      {
+       "num": 19,
+       "text": "Paragraph F",
+       "options": null,
+       "accept": [
+        "Promising methods with mixed results"
+       ],
+       "explain": "Đoạn F: 'encouraging but uneven.'"
+      },
+      {
+       "num": 20,
+       "text": "Paragraph G",
+       "options": null,
+       "accept": [
+        "The limits of storing carbon"
+       ],
+       "explain": "Đoạn G: lưu trữ carbon chỉ giải quyết được một phần."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 21,
+       "text": "What does the writer say about the forest floor?",
+       "options": [
+        "It needs occasional fertiliser.",
+        "It shows that recycling of nutrients can work without help.",
+        "It contains few earthworms.",
+        "Leaves break down there very slowly."
+       ],
+       "accept": [
+        "It shows that recycling of nutrients can work without help."
+       ],
+       "explain": "Đoạn B: 'receives no fertiliser at all, shows how well the process can work.'"
+      },
+      {
+       "num": 22,
+       "text": "What is the writer's view of the idea that trees care for one another through fungi?",
+       "options": [
+        "It has been proved.",
+        "It is certainly false.",
+        "It is the most important fact about soil.",
+        "It is still open to debate."
+       ],
+       "accept": [
+        "It is still open to debate."
+       ],
+       "explain": "Đoạn C: 'is still argued over.'"
+      },
+      {
+       "num": 23,
+       "text": "Why can damage to soil go unnoticed?",
+       "options": [
+        "Extra fertiliser can hide the effects for a long time.",
+        "Farmers rarely look at their fields.",
+        "It happens only in winter.",
+        "Rivers replace the lost soil."
+       ],
+       "accept": [
+        "Extra fertiliser can hide the effects for a long time."
+       ],
+       "explain": "Đoạn E: 'a farmer may compensate... with more fertiliser for many seasons.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 24,
+       "text": "In return for minerals, plants give fungi ______.",
+       "options": null,
+       "accept": [
+        "sugars",
+        "sugar"
+       ],
+       "explain": "Đoạn C: 'the plant supplies sugars.'"
+      },
+      {
+       "num": 25,
+       "text": "Darwin's final book was about ______.",
+       "options": null,
+       "accept": [
+        "earthworms",
+        "worms"
+       ],
+       "explain": "Đoạn D: 'devoted his last book to them.'"
+      },
+      {
+       "num": 26,
+       "text": "Fields that are not ploughed may have more trouble with ______.",
+       "options": null,
+       "accept": [
+        "weeds"
+       ],
+       "explain": "Đoạn F: 'can suffer more from weeds.'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "The right to mend",
+   "paragraphs": [
+    "A  When my kettle stopped working last winter, I took it to pieces on the kitchen table, or tried to. The base was held together by screws with heads that no screwdriver I owned would fit, and behind them the parts had been sealed with glue. I bought a new kettle. The price was less than an hour of a repairer's time would have been, which is the usual end of such stories, and the usual conclusion is that repair has simply become uneconomic. I think that conclusion accepts too much. It treats the price I was offered as though it settled the matter, and it treats the design of the kettle as though nobody had decided on it.",
+    "B  It is true that manufacturing has made many goods astonishingly cheap, and I see no virtue in pretending otherwise. A household that can replace a broken fan for a small sum is better off than one that cannot afford a fan at all. Those who speak wistfully of the days when everything was mended should remember that much mending was done because there was no alternative, often late at night by women who had already done a full day's work. Repair is not good merely because it is old. Nor is it free for the person doing it. Time spent darning a cheap sock is time not spent on something that may matter more, and people are entitled to make that calculation for themselves.",
+    "C  But the price on the shelf is not the whole price. It leaves out most of the cost of extracting the materials, and nearly all of the cost of disposing of what we throw away. Electrical waste contains valuable metals and also harmful substances, and much of it is never properly recycled. When someone else pays for these things, later or far away, a replacement looks cheaper than it is. Calling repair uneconomic often means only that the sum has been done with half the figures missing. The missing figures are not imaginary. Somebody breathes the smoke where old circuit boards are burned to recover what is in them, and that person was not consulted when the product was priced.",
+    "D  Nor is the difficulty of repair a law of nature. Some of it follows from real advances: a telephone that survives being dropped in water is harder to open, and few of us would give that up. Much of it, however, is a matter of choice. A battery can be glued in or held by clips. Spare parts can be sold to anyone or only to approved dealers. Manuals can be published or kept private. I do not suppose that designers sit in a room plotting to frustrate us. They are simply asked to make things that are cheap to assemble, and nobody asks them to make things easy to take apart. What a company is not asked to do, and is not rewarded for doing, it will rarely do by accident.",
+    "E  That is why I support laws requiring manufacturers to supply parts and information for a reasonable number of years, as some governments have begun to do. The objections deserve an answer. Makers argue that unskilled repairs can be dangerous, and with high-voltage equipment they are right. The sensible response is to restrict the dangerous operations, not to forbid the owner from changing a door seal. They also warn that such rules will raise prices. Perhaps they will, slightly. A product that lasts twice as long can cost somewhat more and still be the better bargain. What matters to a household is not only what leaves the purse on one afternoon but what leaves it over ten years.",
+    "F  Law will not be enough on its own. In many towns volunteers now run repair cafés, where people bring a torn coat or a silent radio and sit beside someone who knows how to fix it. The number of objects saved is tiny in comparison with the number discarded, and it would be silly to claim that these gatherings will solve the waste problem. Their value lies elsewhere. Someone who has watched a lamp being rewired no longer sees it as a sealed and mysterious thing, and is likely to ask different questions when buying the next one. Can this be opened? Is there a part to be had? Manufacturers notice when enough customers begin to ask.",
+    "G  What I am defending, then, is not thrift for its own sake, nor a duty to spend Saturdays with a soldering iron. Most of us will go on paying others to do most things, and rightly. It is the possibility of repair that matters: that when something breaks, mending it should be a real option, to be accepted or rejected according to sense. A person who decides to replace a broken thing after weighing the alternatives has exercised a freedom. A person who replaces it because nothing else can be done has not. At present the choice is frequently made for us before we leave the shop."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the claims of the writer? Choose YES, NO or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "YES",
+      "NO",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 27,
+       "text": "Cheap manufactured goods have brought some real benefits.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn B: 'better off than one that cannot afford a fan at all.'"
+      },
+      {
+       "num": 28,
+       "text": "Mending was better in the past simply because it was traditional.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn B: 'Repair is not good merely because it is old.'"
+      },
+      {
+       "num": 29,
+       "text": "The shop price of a product includes most of the cost of getting rid of it.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn C: 'nearly all of the cost of disposing' bị bỏ ra ngoài."
+      },
+      {
+       "num": 30,
+       "text": "Young people are less able to repair things than their parents were.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Tác giả không so sánh giữa các thế hệ."
+      },
+      {
+       "num": 31,
+       "text": "Designers deliberately set out to annoy owners who want to repair things.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn D: 'I do not suppose that designers sit in a room plotting.'"
+      },
+      {
+       "num": 32,
+       "text": "Repair cafés should receive money from local governments.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Đoạn F không nói gì về tài trợ."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 33,
+       "text": "What is the writer's purpose in describing the broken kettle?",
+       "options": [
+        "to advise readers which kettle to buy",
+        "to introduce a conclusion that the writer wants to question",
+        "to show that the writer is skilled at repairs",
+        "to complain about the price of new goods"
+       ],
+       "accept": [
+        "to introduce a conclusion that the writer wants to question"
+       ],
+       "explain": "Đoạn A: 'I think that conclusion accepts too much.'"
+      },
+      {
+       "num": 34,
+       "text": "In paragraph D, the example of a waterproof telephone shows that",
+       "options": [
+        "some barriers to repair come with genuine improvements.",
+        "telephones should be easier to open.",
+        "water damage is the most common fault.",
+        "designers ignore safety."
+       ],
+       "accept": [
+        "some barriers to repair come with genuine improvements."
+       ],
+       "explain": "Đoạn D: 'follows from real advances.'"
+      },
+      {
+       "num": 35,
+       "text": "How does the writer respond to the argument about safety?",
+       "options": [
+        "Repairs are never really dangerous.",
+        "Only manufacturers should repair anything.",
+        "Only the risky operations should be limited.",
+        "Owners should be trained by law."
+       ],
+       "accept": [
+        "Only the risky operations should be limited."
+       ],
+       "explain": "Đoạn E: 'restrict the dangerous operations.'"
+      },
+      {
+       "num": 36,
+       "text": "According to paragraph F, the main value of repair cafés is that they",
+       "options": [
+        "greatly reduce the amount of waste.",
+        "provide work for volunteers.",
+        "sell spare parts cheaply.",
+        "change how people think about objects."
+       ],
+       "accept": [
+        "change how people think about objects."
+       ],
+       "explain": "Đoạn F: người ta không còn xem đồ vật là hộp kín bí ẩn."
+      },
+      {
+       "num": 37,
+       "text": "What is the writer mainly arguing for?",
+       "options": [
+        "Everyone should learn to solder.",
+        "Repair should be a genuine choice.",
+        "People should buy fewer electrical goods.",
+        "Saving money is a duty."
+       ],
+       "accept": [
+        "Repair should be a genuine choice."
+       ],
+       "explain": "Đoạn G: 'mending it should be a real option.'"
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": "Summary of points in the passage",
+     "options": null,
+     "questions": [
+      {
+       "num": 38,
+       "text": "The base of the writer's kettle had parts sealed with ______.",
+       "options": null,
+       "accept": [
+        "glue"
+       ],
+       "explain": "Đoạn A: 'sealed with glue.'"
+      },
+      {
+       "num": 39,
+       "text": "Electrical waste contains useful ______ as well as harmful substances.",
+       "options": null,
+       "accept": [
+        "metals"
+       ],
+       "explain": "Đoạn C: 'valuable metals.'"
+      },
+      {
+       "num": 40,
+       "text": "Manufacturers say new rules would increase ______.",
+       "options": null,
+       "accept": [
+        "prices"
+       ],
+       "explain": "Đoạn E: 'such rules will raise prices.'"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "task": 1,
+   "title": "Library loans",
+   "prompt": "The table below shows the number of items borrowed from a public library in three different years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "table": {
+    "title": "Library loans (thousands)",
+    "columns": [
+     "Category",
+     "2010",
+     "2017",
+     "2024"
+    ],
+    "rows": [
+     [
+      "Printed fiction",
+      "120",
+      "104",
+      "98"
+     ],
+     [
+      "Printed non-fiction",
+      "85",
+      "62",
+      "47"
+     ],
+     [
+      "E-books",
+      "3",
+      "29",
+      "55"
+     ],
+     [
+      "Audiobooks",
+      "8",
+      "15",
+      "34"
+     ],
+     [
+      "DVDs",
+      "40",
+      "18",
+      "5"
+     ]
+    ]
+   },
+   "sample": "The table shows how many items were borrowed from one public library, in thousands, across five categories in 2010, 2017 and 2024.\n\nOverall, borrowing of printed books and DVDs declined, while electronic books and audiobooks grew considerably. Despite these changes, printed fiction remained the most popular category in all three years.\n\nIn 2010, 120,000 fiction books and 85,000 non-fiction books were borrowed. Fiction then fell to 104,000 in 2017 and to 98,000 in 2024. The drop in non-fiction was steeper, to 62,000 and finally 47,000. DVDs saw the most dramatic decline of all: loans fell from 40,000 to 18,000 in 2017, and by 2024 only 5,000 were borrowed.\n\nThe digital categories moved in the opposite direction. E-books rose from just 3,000 in 2010 to 29,000 seven years later and reached 55,000 in 2024, overtaking non-fiction. Audiobooks followed a similar pattern, increasing from 8,000 to 15,000 and then more than doubling to 34,000. Taken together, these two formats accounted for 89,000 loans in the final year, compared with only 11,000 at the start of the period.",
+   "minWords": 150,
+   "minutes": 20
+  },
+  {
+   "task": 2,
+   "title": "Working from home",
+   "prompt": "Many people now do some or all of their paid work from home. Do the advantages of this development outweigh the disadvantages? Give reasons for your answer and include relevant examples from your own knowledge or experience.",
+   "table": null,
+   "sample": "Working from home has become ordinary for many office employees. Although it brings clear benefits, I believe that for most people a mixture of home and office is better than either extreme.\n\nThe case for working at home is strong. Commuting can take two hours a day, and removing it gives people more time to sleep, exercise or see their children. It also saves money on transport and meals. Many find that they concentrate better without interruptions, especially for tasks such as writing reports or analysing figures. Employers can gain too, since they need less space and can recruit staff who live far away.\n\nHowever, these advantages are not shared equally. A person with a quiet spare room is in a very different position from someone working at a kitchen table in a crowded flat. Newcomers are particularly affected, because much of what they need to know is learned by overhearing colleagues and asking quick questions. In addition, when the office is also the living room, it can be hard to stop working, and some people feel lonely after several days without company.\n\nFor these reasons, I do not think companies should force all staff back full time, nor should they abandon offices completely. A sensible arrangement would bring teams together on two or three agreed days for training, discussion and planning, while leaving quiet individual work for home. Crucially, the agreed days should be the same for each team; otherwise employees may travel in only to spend the day on video calls.\n\nIn conclusion, home working improves many lives, but it works best when it is combined with regular time together and when employers recognise that not everyone has a suitable place to do it.",
+   "minWords": 250,
+   "minutes": 40
+  }
+ ],
+ "speaking": {
+  "part1": [
+   "Where are you living at the moment?",
+   "Do you enjoy visiting museums? Why or why not?",
+   "What kind of weather do you like best?",
+   "Do you often send letters or cards?",
+   "Have you ever repaired something yourself?"
+  ],
+  "part2": {
+   "topic": "Describe a celebration you remember well.",
+   "points": [
+    "what was being celebrated",
+    "where it took place",
+    "who was there",
+    "and explain why you remember it so well"
+   ]
+  },
+  "part3": [
+   "Why do families think it important to mark certain birthdays?",
+   "Have the ways people celebrate changed in your country?",
+   "Do large public festivals benefit a community?",
+   "Is too much money spent on celebrations nowadays?",
+   "Will traditional celebrations survive in the future?"
+  ]
+ }
+}

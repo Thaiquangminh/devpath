@@ -1,0 +1,1533 @@
+{
+ "id": "ielts-04",
+ "title": "IELTS Đề 4",
+ "description": "Vật lý trị liệu, trung tâm sức khỏe, điện thoại và giấc ngủ, hiệu ứng giả dược, ống nghe, máy đọc cảm xúc và thói quen.",
+ "listening": [
+  {
+   "id": "l1",
+   "title": "Part 1: Registering with a physiotherapist",
+   "intro": "Part 1. You will hear a man telephoning a physiotherapy clinic to make his first appointment. First you have some time to look at questions 1 to 10.",
+   "lines": [
+    {
+     "s": "W",
+     "t": "Good afternoon, Parkside Physiotherapy. This is Megan. How can I help you?"
+    },
+    {
+     "s": "M",
+     "t": "Hi. I've hurt my knee and a colleague suggested I get someone to look at it. I was wondering whether I could make an appointment."
+    },
+    {
+     "s": "W",
+     "t": "Of course. Have you been to us before?"
+    },
+    {
+     "s": "M",
+     "t": "No, never."
+    },
+    {
+     "s": "W",
+     "t": "Then I'll need to register you first. It only takes a few minutes. What's your full name?"
+    },
+    {
+     "s": "M",
+     "t": "It's Owen Gallagher."
+    },
+    {
+     "s": "W",
+     "t": "How do you spell your family name?"
+    },
+    {
+     "s": "M",
+     "t": "G, A, double L, A, G, H, E, R."
+    },
+    {
+     "s": "W",
+     "t": "Gallagher. Thank you. And your date of birth?"
+    },
+    {
+     "s": "M",
+     "t": "The third of May, 1994."
+    },
+    {
+     "s": "W",
+     "t": "Lovely. What's your occupation? It sometimes helps the physiotherapist to know what your body does all day."
+    },
+    {
+     "s": "M",
+     "t": "I'm a chef. So I'm on my feet for about ten hours at a time."
+    },
+    {
+     "s": "W",
+     "t": "A chef. Yes, that's useful. Now, tell me about the knee. Which one is it?"
+    },
+    {
+     "s": "M",
+     "t": "The left one."
+    },
+    {
+     "s": "W",
+     "t": "And how did it happen? At work?"
+    },
+    {
+     "s": "M",
+     "t": "No, everyone assumes that. I was actually playing badminton. I turned quickly to reach a shot and felt something go."
+    },
+    {
+     "s": "W",
+     "t": "Badminton. When was that?"
+    },
+    {
+     "s": "M",
+     "t": "About three weeks ago. I thought it would get better on its own."
+    },
+    {
+     "s": "W",
+     "t": "And is it painful all the time?"
+    },
+    {
+     "s": "M",
+     "t": "Not all the time. Walking is mostly all right. It's worst when I go down stairs. Going up isn't too bad, strangely."
+    },
+    {
+     "s": "W",
+     "t": "Going down stairs. I'll note that. Has there been any swelling?"
+    },
+    {
+     "s": "M",
+     "t": "There was for the first few days, but I put ice on it and it went down."
+    },
+    {
+     "s": "W",
+     "t": "Good. Are you taking anything for it?"
+    },
+    {
+     "s": "M",
+     "t": "Just ibuprofen, when it gets bad. I tried a support bandage but it slipped all the time."
+    },
+    {
+     "s": "W",
+     "t": "That's fine. Now, let's find you a time. Our physiotherapist who specialises in knees is Dr Novak."
+    },
+    {
+     "s": "M",
+     "t": "Could you spell that?"
+    },
+    {
+     "s": "W",
+     "t": "N, O, V, A, K. She's here Mondays and Thursdays."
+    },
+    {
+     "s": "M",
+     "t": "Thursday would be better. Monday is when we take deliveries."
+    },
+    {
+     "s": "W",
+     "t": "This Thursday is full, I'm afraid. I can offer you Thursday the 18th."
+    },
+    {
+     "s": "M",
+     "t": "The 18th is fine. Is there anything in the afternoon?"
+    },
+    {
+     "s": "W",
+     "t": "Not late afternoon. The choice is quarter past nine or two forty."
+    },
+    {
+     "s": "M",
+     "t": "I start work at three, so it had better be quarter past nine."
+    },
+    {
+     "s": "W",
+     "t": "Quarter past nine on the 18th. The first appointment lasts forty-five minutes and costs 62 pounds. After that, each session is half an hour and costs less."
+    },
+    {
+     "s": "M",
+     "t": "Can I claim that on my insurance?"
+    },
+    {
+     "s": "W",
+     "t": "Many people can. You'd need to ask your insurer for an authorisation number before you come, and bring it with you."
+    },
+    {
+     "s": "M",
+     "t": "Authorisation number. Right. And what should I wear?"
+    },
+    {
+     "s": "W",
+     "t": "Please bring a pair of shorts, so that she can see the whole leg. We have changing rooms."
+    },
+    {
+     "s": "M",
+     "t": "That's good, because I'll probably be coming straight from home in jeans."
+    },
+    {
+     "s": "W",
+     "t": "Most people do. And one more thing. If you need to cancel, please let us know at least a day in advance, otherwise we have to charge half the fee."
+    },
+    {
+     "s": "M",
+     "t": "Shorts. Anything else?"
+    },
+    {
+     "s": "W",
+     "t": "If you've had any scans or X-rays, bring those."
+    },
+    {
+     "s": "M",
+     "t": "I haven't had any."
+    },
+    {
+     "s": "W",
+     "t": "No problem. Now, how to find us. We've moved recently. We used to be above the chemist, but we're now on the ground floor of the sports centre, on Mill Road."
+    },
+    {
+     "s": "M",
+     "t": "The sports centre. Is there parking?"
+    },
+    {
+     "s": "W",
+     "t": "Yes, and it's free for two hours if you give your car registration at our desk."
+    },
+    {
+     "s": "M",
+     "t": "Great. Thanks for your help."
+    },
+    {
+     "s": "W",
+     "t": "You're welcome, Mr Gallagher. We'll send you a text the day before as a reminder."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER.",
+     "title": "Parkside Physiotherapy: new patient",
+     "options": null,
+     "questions": [
+      {
+       "num": 1,
+       "text": "Family name: ______",
+       "options": null,
+       "accept": [
+        "Gallagher"
+       ],
+       "explain": "Người gọi đánh vần: \"G, A, double L, A, G, H, E, R\"."
+      },
+      {
+       "num": 2,
+       "text": "Occupation: ______",
+       "options": null,
+       "accept": [
+        "chef"
+       ],
+       "explain": "\"I'm a chef.\""
+      },
+      {
+       "num": 3,
+       "text": "Injured while playing ______",
+       "options": null,
+       "accept": [
+        "badminton"
+       ],
+       "explain": "\"I was actually playing badminton.\" Không phải bị ở chỗ làm."
+      },
+      {
+       "num": 4,
+       "text": "Pain is worst when going down ______",
+       "options": null,
+       "accept": [
+        "stairs",
+        "the stairs"
+       ],
+       "explain": "\"It's worst when I go down stairs.\""
+      },
+      {
+       "num": 5,
+       "text": "Physiotherapist: Dr ______",
+       "options": null,
+       "accept": [
+        "Novak"
+       ],
+       "explain": "\"N, O, V, A, K.\""
+      },
+      {
+       "num": 6,
+       "text": "Appointment: Thursday the ______",
+       "options": null,
+       "accept": [
+        "18th",
+        "18",
+        "eighteenth"
+       ],
+       "explain": "\"I can offer you Thursday the 18th.\""
+      },
+      {
+       "num": 7,
+       "text": "Cost of first appointment: £______",
+       "options": null,
+       "accept": [
+        "62",
+        "sixty-two"
+       ],
+       "explain": "\"costs 62 pounds\"."
+      },
+      {
+       "num": 8,
+       "text": "Ask the insurer for an ______ number",
+       "options": null,
+       "accept": [
+        "authorisation"
+       ],
+       "explain": "\"ask your insurer for an authorisation number\"."
+      },
+      {
+       "num": 9,
+       "text": "Bring a pair of ______",
+       "options": null,
+       "accept": [
+        "shorts"
+       ],
+       "explain": "\"Please bring a pair of shorts\"."
+      },
+      {
+       "num": 10,
+       "text": "The clinic is now inside the ______ on Mill Road",
+       "options": null,
+       "accept": [
+        "sports centre",
+        "sport centre",
+        "sports center"
+       ],
+       "explain": "\"we're now on the ground floor of the sports centre\". Trước đây ở trên hiệu thuốc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Part 2: A new health hub",
+   "intro": "Part 2. You will hear the manager of a new health hub talking to local residents. First you have some time to look at questions 11 to 20.",
+   "lines": [
+    {
+     "s": "M",
+     "t": "Good morning, everybody. I'm Simon, the manager of the new Northgate Health Hub, and I've been asked by your residents' association to tell you what we'll be offering when we open next month."
+    },
+    {
+     "s": "M",
+     "t": "Let me start with why the Hub exists. Some people have assumed that it replaces the doctors' surgery on Church Street. It doesn't; the surgery is staying exactly where it is. Nor is it a private clinic. The idea came from a survey which showed that many residents were visiting their doctor about problems such as poor sleep, loneliness or lack of exercise, where what they really needed was ongoing support and company rather than a prescription."
+    },
+    {
+     "s": "M",
+     "t": "The building itself will be familiar to some of you. It was a bank until about five years ago. We considered knocking it down, but in the end it was cheaper to keep the walls and change the inside. The old vault is now, of all things, a very quiet consulting room."
+    },
+    {
+     "s": "M",
+     "t": "How do you join? You don't need a letter from your doctor, although doctors can refer you. There's no membership fee. You simply come in and have what we call a welcome conversation, which lasts about twenty minutes, and then you can book any activity. Most activities are free as well. A few, where we have to buy materials, ask for a small contribution, but nobody will be turned away because they can't pay it."
+    },
+    {
+     "s": "M",
+     "t": "Opening hours. We had planned to close at six, but so many people told us they couldn't get here before then that we'll stay open until nine on two evenings a week. We won't be open on Sundays, at least for the first year."
+    },
+    {
+     "s": "M",
+     "t": "One thing we're particularly proud of is the loan scheme. You'll be able to borrow equipment to use at home. At first that will mean blood pressure monitors. We'd like to add exercise bikes one day, but we haven't the storage space."
+    },
+    {
+     "s": "M",
+     "t": "Now let me walk you through the rooms, so you know what happens where."
+    },
+    {
+     "s": "M",
+     "t": "The Blue Room, by the front door, is for our drop-in technology help. If you've been told to use an app to order your medicine and you don't know where to begin, that's the place. Volunteers will sit with you and go through it on your own phone."
+    },
+    {
+     "s": "M",
+     "t": "The Green Room has a kitchen. We'll be running cooking classes there, aimed at people who've recently been told to change their diet, for instance after a diagnosis of diabetes. You eat what you make."
+    },
+    {
+     "s": "M",
+     "t": "The Garden Room, which looks out onto the courtyard, is where the walking groups meet. The walks start and finish there, and afterwards there's tea. It's as much about getting to know people as about exercise. The walks are graded, so if you can only manage ten minutes on the flat, there's a group for you."
+    },
+    {
+     "s": "M",
+     "t": "Upstairs, the Studio will have gentle strength and balance classes. These are designed for older adults who want to reduce their risk of falling. Do tell your relatives, because falls are one of the main reasons people lose their independence."
+    },
+    {
+     "s": "M",
+     "t": "Finally, the Library Corner. Don't expect many books. It's a small private space with a computer where you can have a video appointment with a hospital specialist. That saves a ninety-minute round trip to the city for something that may only take ten minutes."
+    },
+    {
+     "s": "M",
+     "t": "We're looking for volunteers, particularly for the technology help, and there are forms at the back. You don't need to be an expert. Patience matters far more. Now, what would you like to ask?"
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 11,
+       "text": "Why was the Health Hub set up?",
+       "options": [
+        "to replace the doctors' surgery",
+        "to offer private medical treatment",
+        "to give ongoing support that a prescription cannot provide"
+       ],
+       "accept": [
+        "to give ongoing support that a prescription cannot provide"
+       ],
+       "explain": "\"what they really needed was ongoing support and company rather than a prescription\"."
+      },
+      {
+       "num": 12,
+       "text": "The building used to be",
+       "options": [
+        "a bank.",
+        "a library.",
+        "a surgery."
+       ],
+       "accept": [
+        "a bank."
+       ],
+       "explain": "\"It was a bank until about five years ago.\""
+      },
+      {
+       "num": 13,
+       "text": "To start using the Hub, people must",
+       "options": [
+        "get a letter from a doctor.",
+        "have a short welcome conversation.",
+        "pay a membership fee."
+       ],
+       "accept": [
+        "have a short welcome conversation."
+       ],
+       "explain": "\"You simply come in and have what we call a welcome conversation\"."
+      },
+      {
+       "num": 14,
+       "text": "What has changed about the opening hours?",
+       "options": [
+        "The Hub will open on Sundays.",
+        "The Hub will close at six every day.",
+        "The Hub will open late on two evenings."
+       ],
+       "accept": [
+        "The Hub will open late on two evenings."
+       ],
+       "explain": "\"we'll stay open until nine on two evenings a week\"."
+      },
+      {
+       "num": 15,
+       "text": "What will people be able to borrow at first?",
+       "options": [
+        "exercise bikes",
+        "blood pressure monitors",
+        "mobile phones"
+       ],
+       "accept": [
+        "blood pressure monitors"
+       ],
+       "explain": "\"At first that will mean blood pressure monitors.\""
+      }
+     ]
+    },
+    {
+     "instruction": "What will happen in each place? Choose FIVE answers from the list.",
+     "title": "Places",
+     "options": [
+      "help with using health apps",
+      "borrowing health books",
+      "remote consultations with specialists",
+      "exercises to prevent falls",
+      "learning to prepare food",
+      "meeting before and after walks",
+      "tests of blood and hearing"
+     ],
+     "questions": [
+      {
+       "num": 16,
+       "text": "Blue Room",
+       "options": null,
+       "accept": [
+        "help with using health apps"
+       ],
+       "explain": "\"drop-in technology help ... an app to order your medicine\"."
+      },
+      {
+       "num": 17,
+       "text": "Green Room",
+       "options": null,
+       "accept": [
+        "learning to prepare food"
+       ],
+       "explain": "\"We'll be running cooking classes there\"."
+      },
+      {
+       "num": 18,
+       "text": "Garden Room",
+       "options": null,
+       "accept": [
+        "meeting before and after walks"
+       ],
+       "explain": "\"The walks start and finish there\"."
+      },
+      {
+       "num": 19,
+       "text": "Studio",
+       "options": null,
+       "accept": [
+        "exercises to prevent falls"
+       ],
+       "explain": "\"gentle strength and balance classes ... reduce their risk of falling\"."
+      },
+      {
+       "num": 20,
+       "text": "Library Corner",
+       "options": null,
+       "accept": [
+        "remote consultations with specialists"
+       ],
+       "explain": "\"a video appointment with a hospital specialist\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Part 3: Screen use and sleep",
+   "intro": "Part 3. You will hear two students, Lena and Marcus, discussing their presentation about screens and sleep with their tutor. First you have some time to look at questions 21 to 30.",
+   "lines": [
+    {
+     "s": "W2",
+     "t": "Come in, both of you. So, you're presenting on screen use and sleep next week. How's it going? Lena?"
+    },
+    {
+     "s": "W",
+     "t": "Quite well, I think. We've collected the data, and now we're arguing about what it means."
+    },
+    {
+     "s": "W2",
+     "t": "That's the best stage. Marcus, what made you choose the topic in the first place?"
+    },
+    {
+     "s": "M",
+     "t": "Honestly, it wasn't because of anything we'd read. My younger sister was falling asleep at breakfast, and my parents blamed her phone. I wanted to know whether they were right."
+    },
+    {
+     "s": "W2",
+     "t": "And who did you study?"
+    },
+    {
+     "s": "W",
+     "t": "We'd hoped to include school pupils, but getting permission would have taken months. So it's first-year students here, sixty-two of them."
+    },
+    {
+     "s": "W2",
+     "t": "How did you measure sleep?"
+    },
+    {
+     "s": "M",
+     "t": "We started with diaries. People wrote down when they went to bed and when they woke."
+    },
+    {
+     "s": "W2",
+     "t": "And?"
+    },
+    {
+     "s": "M",
+     "t": "And we discovered that half of them filled in the whole week on the last day. So we switched to wrist bands that record movement. We lost a week, but the figures are far more trustworthy."
+    },
+    {
+     "s": "W2",
+     "t": "Good decision. And screen time?"
+    },
+    {
+     "s": "W",
+     "t": "We asked people to send us the weekly report their phones produce. That way we weren't relying on anyone's memory."
+    },
+    {
+     "s": "W2",
+     "t": "So what did you find? Did heavy users sleep less?"
+    },
+    {
+     "s": "W",
+     "t": "A bit less, about twenty minutes on average. But what really surprised us was the timing. The total number of hours on the phone mattered much less than whether people used it after they'd got into bed."
+    },
+    {
+     "s": "M",
+     "t": "Although we need to be careful. It could be that people who can't sleep pick up the phone, rather than the phone keeping them awake."
+    },
+    {
+     "s": "W2",
+     "t": "Exactly the point I was going to raise. Can your design tell those apart?"
+    },
+    {
+     "s": "M",
+     "t": "No. We only observed people. We didn't change anything."
+    },
+    {
+     "s": "W2",
+     "t": "Then say so plainly. Don't apologise for it, just say what would be needed, which is an experiment where some people are asked to change their habits."
+    },
+    {
+     "s": "W",
+     "t": "Can I ask about the slides? We've got fourteen, for ten minutes."
+    },
+    {
+     "s": "W2",
+     "t": "That's too many. Cut the background to one. Your audience has all heard that screens are supposed to be bad for sleep."
+    },
+    {
+     "s": "M",
+     "t": "Now, there's also the question of which explanations to discuss. We've listed several."
+    },
+    {
+     "s": "W2",
+     "t": "Go through them. Blue light from the screen?"
+    },
+    {
+     "s": "W",
+     "t": "It gets a lot of attention, but when we read the studies, the effect at normal phone brightness seemed very small. We'll mention it and say it's probably been exaggerated."
+    },
+    {
+     "s": "W2",
+     "t": "Exciting or upsetting content?"
+    },
+    {
+     "s": "M",
+     "t": "That's the one I find most convincing. Several of our interviewees said they'd read one message and then lain awake thinking about it. We want to make it the centre of the discussion."
+    },
+    {
+     "s": "W2",
+     "t": "Notifications waking people during the night?"
+    },
+    {
+     "s": "W",
+     "t": "We can't say anything about that. The bands showed people waking, but we didn't record whether the phone had made a sound."
+    },
+    {
+     "s": "W2",
+     "t": "So leave it for future research. What about screens simply taking up time that would have been spent asleep?"
+    },
+    {
+     "s": "M",
+     "t": "Our figures support that. People who used phones in bed turned the light off later, but got up at the same time. It's the simplest explanation."
+    },
+    {
+     "s": "W2",
+     "t": "Caffeine?"
+    },
+    {
+     "s": "W",
+     "t": "Somebody asked about it, but we never collected any information on it. I'd rather not open that up."
+    },
+    {
+     "s": "W2",
+     "t": "You should still mention it in one sentence, as something that might affect the results. And the last one, exercise?"
+    },
+    {
+     "s": "M",
+     "t": "We did ask about it, and there was no difference at all between the groups. So we can rule it out for our sample."
+    },
+    {
+     "s": "W2",
+     "t": "Good. Send me the revised slides by Wednesday."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 21,
+       "text": "Why did Marcus want to study this topic?",
+       "options": [
+        "He had read an interesting article.",
+        "He was curious about a family disagreement.",
+        "He had trouble sleeping himself."
+       ],
+       "accept": [
+        "He was curious about a family disagreement."
+       ],
+       "explain": "\"my parents blamed her phone. I wanted to know whether they were right.\""
+      },
+      {
+       "num": 22,
+       "text": "Why did they stop using sleep diaries?",
+       "options": [
+        "Many participants did not complete them properly.",
+        "The diaries took too long to analyse.",
+        "Permission to use them was refused."
+       ],
+       "accept": [
+        "Many participants did not complete them properly."
+       ],
+       "explain": "\"half of them filled in the whole week on the last day\"."
+      },
+      {
+       "num": 23,
+       "text": "What surprised Lena about the results?",
+       "options": [
+        "Heavy users slept more than others.",
+        "There was no difference in sleeping time.",
+        "When the phone was used mattered more than how long."
+       ],
+       "accept": [
+        "When the phone was used mattered more than how long."
+       ],
+       "explain": "\"The total number of hours ... mattered much less than whether people used it after they'd got into bed.\""
+      },
+      {
+       "num": 24,
+       "text": "What does the tutor advise about the limits of the study?",
+       "options": [
+        "Apologise for them at the start.",
+        "State them clearly and say what further work is needed.",
+        "Avoid mentioning them unless asked."
+       ],
+       "accept": [
+        "State them clearly and say what further work is needed."
+       ],
+       "explain": "\"say so plainly. Don't apologise for it, just say what would be needed\"."
+      }
+     ]
+    },
+    {
+     "instruction": "What do the students and tutor decide about each explanation? Choose SIX answers from the list.",
+     "title": "Explanations",
+     "options": [
+      "It will be the main focus.",
+      "Their data support it.",
+      "It can be ruled out for this group.",
+      "Its importance has probably been overstated.",
+      "It needs a second round of interviews.",
+      "It should be left for later studies.",
+      "It will be mentioned briefly as a possible influence.",
+      "The tutor wants it removed completely."
+     ],
+     "questions": [
+      {
+       "num": 25,
+       "text": "Blue light",
+       "options": null,
+       "accept": [
+        "Its importance has probably been overstated."
+       ],
+       "explain": "\"it's probably been exaggerated\"."
+      },
+      {
+       "num": 26,
+       "text": "Disturbing content",
+       "options": null,
+       "accept": [
+        "It will be the main focus."
+       ],
+       "explain": "\"We want to make it the centre of the discussion.\""
+      },
+      {
+       "num": 27,
+       "text": "Night-time notifications",
+       "options": null,
+       "accept": [
+        "It should be left for later studies."
+       ],
+       "explain": "\"leave it for future research\"."
+      },
+      {
+       "num": 28,
+       "text": "Screens replacing sleep time",
+       "options": null,
+       "accept": [
+        "Their data support it."
+       ],
+       "explain": "\"Our figures support that.\""
+      },
+      {
+       "num": 29,
+       "text": "Caffeine",
+       "options": null,
+       "accept": [
+        "It will be mentioned briefly as a possible influence."
+       ],
+       "explain": "\"mention it in one sentence, as something that might affect the results\"."
+      },
+      {
+       "num": 30,
+       "text": "Exercise",
+       "options": null,
+       "accept": [
+        "It can be ruled out for this group."
+       ],
+       "explain": "\"we can rule it out for our sample\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Part 4: The placebo effect",
+   "intro": "Part 4. You will hear part of a lecture about the placebo effect. First you have some time to look at questions 31 to 40.",
+   "lines": [
+    {
+     "s": "M",
+     "t": "This afternoon's lecture is about one of the strangest things in medicine: the placebo effect. The word comes from Latin and means \"I shall please\". For a long time it was used for remedies that doctors gave mainly to keep patients happy, knowing that they contained nothing active. Nobody studied them very seriously. They were regarded as a harmless trick, useful for difficult patients and not much else."
+    },
+    {
+     "s": "M",
+     "t": "That changed in the twentieth century, when researchers began testing new drugs against dummy versions. If a new painkiller is to be worth anything, it has to do better than a pill made of, say, sugar that looks exactly the same. To make the comparison fair, neither the patient nor the doctor should know who is receiving which. We call this a double-blind trial."
+    },
+    {
+     "s": "M",
+     "t": "You might ask why the doctor has to be kept in the dark too. The reason is that people give away what they know. A doctor who believes a patient is getting the new drug may sound more hopeful, or may record an improvement more generously, without meaning to."
+    },
+    {
+     "s": "M",
+     "t": "What the trials revealed is that people in the dummy group often improve as well. Now, we must be careful here. Some of that improvement has nothing to do with the pill. Many illnesses get better by themselves. And people usually seek help when their symptoms are at their worst, so a few days later they're likely to feel better whatever is done. To find a true placebo effect, you need a third group that receives no treatment at all."
+    },
+    {
+     "s": "M",
+     "t": "When that's done, real effects do appear, but mainly in particular areas. They're strongest for things that patients report themselves, such as pain, tiredness and nausea. There's little evidence that a dummy pill can shrink a tumour or mend a broken bone. That's an important limit, and popular accounts often forget it. Someone with a serious disease who relies on a placebo instead of proper treatment is taking a real risk."
+    },
+    {
+     "s": "M",
+     "t": "What produces the effect? One factor is expectation. If you believe relief is coming, your brain behaves differently. In the late nineteen seventies, researchers found that the pain relief produced by a placebo after dental surgery could be partly blocked by a drug that stops the body's natural painkillers from working. In other words, the expectation was releasing real chemicals."
+    },
+    {
+     "s": "M",
+     "t": "A second factor is learning. Suppose a patient takes an effective medicine several times and is then given an identical-looking pill with nothing in it. The body may respond as it did before. This is a form of conditioning."
+    },
+    {
+     "s": "M",
+     "t": "The details of the treatment matter too, sometimes in surprising ways. Studies suggest that colour influences what people expect: red pills tend to be associated with stimulation and blue ones with calm. Injections generally produce a larger response than tablets. And price plays a part. In one experiment, volunteers who were told that a dummy painkiller was expensive reported more relief than those told it had been bought at a discount."
+    },
+    {
+     "s": "M",
+     "t": "Perhaps most important is the relationship with the person giving the treatment. A practitioner who listens, shows warmth and explains things confidently tends to get better results than one who is hurried, even when what they hand over is identical. This may help to explain why some people feel better after a long consultation with a therapist whose methods have no scientific support. The method may do nothing, while the hour of attention does quite a lot."
+    },
+    {
+     "s": "M",
+     "t": "There's also an unpleasant mirror image, known as the nocebo effect. People who are warned that a treatment may cause headaches are more likely to report headaches, even if they've been given nothing. This raises a real dilemma, because doctors have a duty to tell patients about side effects."
+    },
+    {
+     "s": "M",
+     "t": "Finally, can a placebo work if people know it's a placebo? Several small studies, including some on people with long-term stomach complaints, have reported that it can. These results are interesting, but the studies were short and the patients could not be kept unaware of which group they were in, so I'd treat them with caution."
+    },
+    {
+     "s": "M",
+     "t": "So the practical lesson is not that doctors should hand out sugar pills, which would involve deceiving people. It's that the way care is delivered is itself part of the treatment. Next week, we'll look at how trials are designed in more detail."
+    }
+   ],
+   "groups": [
+    {
+     "instruction": "Complete the notes below. Write ONE WORD ONLY.",
+     "title": "The placebo effect",
+     "options": null,
+     "questions": [
+      {
+       "num": 31,
+       "text": "In a double-blind trial, neither patient nor ______ knows who gets the real drug",
+       "options": null,
+       "accept": [
+        "doctor"
+       ],
+       "explain": "\"neither the patient nor the doctor should know\"."
+      },
+      {
+       "num": 32,
+       "text": "To measure a true effect, one group must receive no ______",
+       "options": null,
+       "accept": [
+        "treatment"
+       ],
+       "explain": "\"a third group that receives no treatment at all\"."
+      },
+      {
+       "num": 33,
+       "text": "Effects are strong for self-reported problems such as ______, tiredness and nausea",
+       "options": null,
+       "accept": [
+        "pain"
+       ],
+       "explain": "\"such as pain, tiredness and nausea\"."
+      },
+      {
+       "num": 34,
+       "text": "Relief after ______ surgery was partly blocked by a drug",
+       "options": null,
+       "accept": [
+        "dental"
+       ],
+       "explain": "\"after dental surgery could be partly blocked\"."
+      },
+      {
+       "num": 35,
+       "text": "Responses learned from earlier medicine are a form of ______",
+       "options": null,
+       "accept": [
+        "conditioning"
+       ],
+       "explain": "\"This is a form of conditioning.\""
+      },
+      {
+       "num": 36,
+       "text": "Blue pills are associated with ______",
+       "options": null,
+       "accept": [
+        "calm"
+       ],
+       "explain": "\"red pills ... stimulation and blue ones with calm\"."
+      },
+      {
+       "num": 37,
+       "text": "People reported more relief when told a dummy drug was ______",
+       "options": null,
+       "accept": [
+        "expensive"
+       ],
+       "explain": "\"told that a dummy painkiller was expensive reported more relief\"."
+      },
+      {
+       "num": 38,
+       "text": "A practitioner who shows ______ tends to get better results",
+       "options": null,
+       "accept": [
+        "warmth"
+       ],
+       "explain": "\"listens, shows warmth and explains things confidently\"."
+      },
+      {
+       "num": 39,
+       "text": "The harmful version is called the ______ effect",
+       "options": null,
+       "accept": [
+        "nocebo"
+       ],
+       "explain": "\"known as the nocebo effect\"."
+      },
+      {
+       "num": 40,
+       "text": "Giving sugar pills secretly would mean ______ patients",
+       "options": null,
+       "accept": [
+        "deceiving"
+       ],
+       "explain": "\"which would involve deceiving people\"."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "r1",
+   "title": "Listening to the body",
+   "paragraphs": [
+    "A  Few objects are as closely linked with medicine as the stethoscope. Hung around the neck, it identifies its wearer as a doctor or nurse more surely than a name badge. Yet it is only about two hundred years old, and before it appeared, physicians had surprisingly little direct access to what was happening inside a living patient. Diagnosis depended largely on the patient's own account, supported by an inspection of the skin, the tongue and the urine, and by taking the pulse. Many learned doctors regarded touching the body more than this as unnecessary, or even as work for surgeons, who then held a lower social position. Theories of illness encouraged this distance. If disease was understood as a disturbance in the balance of the body's fluids, there was little reason to search for the particular organ that had gone wrong.",
+    "B  Some had begun to look for other methods. In 1761 an Austrian physician, Leopold Auenbrugger, described how tapping on the chest produced different sounds according to what lay beneath. He is said to have got the idea from watching his father, an innkeeper, tap wine barrels to find out how full they were. His short book attracted little attention for several decades, until French doctors took up the technique and taught it in the hospitals of Paris. Those hospitals offered something unusual: very large numbers of patients gathered in one place, and doctors who were free to examine them and to study the body after death. It was an environment in which new methods could be tried and compared.",
+    "C  It was in Paris, in 1816, that a young physician named René Laennec faced an awkward problem. He needed to examine the heart of a woman, and the usual method of listening, which was to place an ear directly against the chest, struck him as improper. He remembered that a scratch at one end of a wooden beam can be heard clearly at the other. Rolling some sheets of paper into a tight tube, he put one end on the patient's chest and the other to his ear, and was astonished at how distinct the sounds of the heart became.",
+    "D  Laennec was a skilled craftsman and went on to make hollow wooden cylinders on a lathe. More important than the instrument, however, was what he did with it. Over the next three years he listened to hundreds of patients and, when some of them died, compared what he had heard with what he found on examining their bodies. In this way he was able to connect particular noises with particular diseases of the lungs. His book, published in 1819, gave names to these sounds, several of which are still in use. Laennec himself died of tuberculosis, one of the diseases he had studied most closely, at the age of forty-five.",
+    "E  Acceptance was not immediate. Some doctors complained that the sounds were too difficult to learn; others thought that using an instrument reduced them to the level of tradesmen. The device nevertheless spread, and its shape changed. In the 1850s an American physician, George Cammann, produced a successful design with two earpieces, which made the sounds louder and left the user's posture more comfortable. Flexible tubing replaced rigid wood, and in the twentieth century improvements in materials by makers such as David Littmann produced the lightweight instrument familiar today. Through all these changes the basic principle stayed the same: sound is collected from the surface of the body and carried, through an enclosed column of air, to the listener's ears.",
+    "F  The stethoscope also altered the relationship between doctor and patient. For the first time, a physician could claim to know something about a patient's body that the patient did not know and could not check. The patient's story, once the centre of diagnosis, gradually became one source of evidence among others. This shift continued with the discovery of X-rays in 1895 and with the laboratory tests of the following century, each of which moved the decisive information a little further from what the sick person could feel and describe. The gains in accuracy were enormous, and few patients would wish to go back. Still, some historians argue that something was lost when a doctor could reach a conclusion while barely speaking to the person concerned.",
+    "G  Today the stethoscope faces a rival. Ultrasound scanners, which once filled a trolley, can now be held in one hand and connected to a telephone. They show the heart moving rather than leaving the doctor to interpret its noises, and several studies have found that students using them detect some heart conditions more reliably than experienced doctors using a stethoscope. Defenders of the older tool point out that it is cheap, needs no battery and can be used anywhere. They also argue that the act of listening closely, with a hand on the patient, has a value of its own. For the moment, most hospitals expect their staff to carry the traditional instrument, even if they reach for the newer one when in doubt."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "TRUE",
+      "FALSE",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 1,
+       "text": "Before the nineteenth century, many doctors saw little need to touch patients much.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn A: \"regarded touching the body more than this as unnecessary\"."
+      },
+      {
+       "num": 2,
+       "text": "Auenbrugger's book quickly made him famous.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn B: \"attracted little attention for several decades\"."
+      },
+      {
+       "num": 3,
+       "text": "Laennec first used a tube made of paper.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn C: \"Rolling some sheets of paper into a tight tube\"."
+      },
+      {
+       "num": 4,
+       "text": "Laennec sold his wooden instruments to other doctors.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Đoạn D nói ông tự tiện các ống gỗ, không nói gì về việc bán."
+      },
+      {
+       "num": 5,
+       "text": "Laennec compared the sounds he had heard with findings after death.",
+       "options": null,
+       "accept": [
+        "TRUE"
+       ],
+       "explain": "Đoạn D: \"compared what he had heard with what he found on examining their bodies\"."
+      },
+      {
+       "num": 6,
+       "text": "All doctors welcomed the stethoscope as soon as it appeared.",
+       "options": null,
+       "accept": [
+        "FALSE"
+       ],
+       "explain": "Đoạn E: \"Acceptance was not immediate.\""
+      },
+      {
+       "num": 7,
+       "text": "Cammann's design was more expensive than earlier ones.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Đoạn E nói âm to hơn và tư thế thoải mái hơn, không nói giá."
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": "The stethoscope and after",
+     "options": null,
+     "questions": [
+      {
+       "num": 8,
+       "text": "Auenbrugger's father tapped ______ to judge how much was in them",
+       "options": null,
+       "accept": [
+        "barrels"
+       ],
+       "explain": "Đoạn B: \"tap wine barrels\"."
+      },
+      {
+       "num": 9,
+       "text": "Laennec's book linked sounds to diseases of the ______",
+       "options": null,
+       "accept": [
+        "lungs"
+       ],
+       "explain": "Đoạn D: \"particular diseases of the lungs\"."
+      },
+      {
+       "num": 10,
+       "text": "Cammann's model had two ______",
+       "options": null,
+       "accept": [
+        "earpieces"
+       ],
+       "explain": "Đoạn E: \"a successful design with two earpieces\"."
+      },
+      {
+       "num": 11,
+       "text": "With the new tool, the patient's ______ became only one kind of evidence",
+       "options": null,
+       "accept": [
+        "story"
+       ],
+       "explain": "Đoạn F: \"The patient's story ... became one source of evidence among others.\""
+      },
+      {
+       "num": 12,
+       "text": "Handheld ______ scanners now compete with the stethoscope",
+       "options": null,
+       "accept": [
+        "ultrasound"
+       ],
+       "explain": "Đoạn G: \"Ultrasound scanners ... can now be held in one hand\"."
+      },
+      {
+       "num": 13,
+       "text": "Supporters note that a stethoscope works without a ______",
+       "options": null,
+       "accept": [
+        "battery"
+       ],
+       "explain": "Đoạn G: \"needs no battery\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "Can a computer tell how you feel?",
+   "paragraphs": [
+    "A  A job applicant answers questions in front of a camera, and a program scores her enthusiasm. A car watches its driver's face for signs of anger or drowsiness. A shop records whether customers smile at a new display. Systems that claim to recognise human emotions have moved quickly from research laboratories into commercial products, and the companies that sell them make a simple promise: that feelings leave visible traces, and that a computer which has studied enough faces can read them more consistently than any person. For a business, the attraction is obvious. Interviews are slow, surveys are often ignored, and people do not always say what they think. A camera never tires and can watch thousands of faces at once.",
+    "B  The promise rests on a theory with a long history. In the second half of the twentieth century, the psychologist Paul Ekman and his colleagues reported that people in very different cultures could match photographs of posed faces to a small set of emotions, including happiness, anger, fear and disgust. The conclusion drawn by many was that each of these emotions has its own facial expression, shared by all human beings. If that is true, the task for a computer is straightforward. It needs only to measure the position of the eyebrows, eyes and mouth and compare them with the pattern for each emotion. Several well-known technology firms built services on this assumption, and some offered them to any developer who was willing to pay. The photographs used to test such services often showed the same exaggerated expressions that had been used in the original research, and on those pictures the programs performed impressively.",
+    "C  In 2019 a group of five researchers, led by the neuroscientist Lisa Feldman Barrett, published a review of more than a thousand studies. They did not dispute that faces move when people feel things, or that some movements are more common in some situations than others. What they questioned was reliability. People scowl when they are angry, but they also scowl when concentrating or when the light is in their eyes, and angry people very often do not scowl at all. A particular arrangement of the face, they concluded, cannot be treated as a dependable signal of a particular inner state. The problem, in their view, would not be solved simply by building better cameras or collecting more photographs, because the information needed is not all in the face.",
+    "D  Much depends on context, which people use without noticing. A photograph of a tennis player with a wide-open mouth may look like agony until one sees that she has just won a final. Human observers combine the face with the scene, the voice, the posture and what they know about the person. Most commercial systems use far less. Many were trained on pictures of actors asked to look surprised or sad, or on images that paid workers had labelled by guessing. Such a system learns to recognise what a performance of sadness looks like, or what strangers think sadness looks like, which is not the same as knowing whether anyone is sad.",
+    "E  Errors of this kind would matter little if the stakes were low. A music service that misjudges a listener's mood causes no great harm. The difficulty arises when the output is used to make decisions about people who cannot see how it was reached. An applicant may be rejected for appearing indifferent when he was merely nervous. There is also evidence that some systems rate faces differently according to skin colour, a fault that has been found in other kinds of face analysis. Because the score arrives as a precise number, those who receive it may trust it far more than it deserves. It is also hard to challenge. A candidate can dispute what an interviewer says he did, but it is difficult to argue with a program about what he felt.",
+    "F  Lawmakers have begun to respond. The European Union's law on artificial intelligence, adopted in 2024, prohibits the use of emotion recognition in workplaces and schools, with exceptions for medical and safety reasons. A system that warns a tired lorry driver would therefore remain possible, while one that monitors whether pupils look interested would not. Critics on one side say that the exceptions are too wide; critics on the other say that useful research will be held back. Most countries have not yet addressed the question at all.",
+    "G  None of this means that computers can learn nothing from faces and voices. A change in someone's usual behaviour, tracked over weeks and with their agreement, might help a doctor to notice that a patient is becoming depressed. The more modest the claim, the more plausible it is. Detecting that this person is speaking more slowly than last month is a measurement. Announcing that a stranger is forty per cent angry is something else, and it is worth asking, before such a figure is acted upon, what exactly has been measured."
+   ],
+   "groups": [
+    {
+     "instruction": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–G from the list of headings.",
+     "title": "List of headings",
+     "options": [
+      "Legal limits on where it may be used",
+      "The idea on which the technology is built",
+      "A narrower use that may be reasonable",
+      "The rising cost of development",
+      "A major challenge to the assumption",
+      "How to train staff to use the systems",
+      "What is lost without the surrounding situation",
+      "When mistakes have serious consequences",
+      "Why customers reject the products"
+     ],
+     "questions": [
+      {
+       "num": 14,
+       "text": "Paragraph B",
+       "options": null,
+       "accept": [
+        "The idea on which the technology is built"
+       ],
+       "explain": "Đoạn B: lý thuyết của Ekman là nền tảng của lời hứa."
+      },
+      {
+       "num": 15,
+       "text": "Paragraph C",
+       "options": null,
+       "accept": [
+        "A major challenge to the assumption"
+       ],
+       "explain": "Đoạn C: tổng quan của nhóm Barrett nghi ngờ độ tin cậy."
+      },
+      {
+       "num": 16,
+       "text": "Paragraph D",
+       "options": null,
+       "accept": [
+        "What is lost without the surrounding situation"
+       ],
+       "explain": "Đoạn D: \"Much depends on context\"."
+      },
+      {
+       "num": 17,
+       "text": "Paragraph E",
+       "options": null,
+       "accept": [
+        "When mistakes have serious consequences"
+       ],
+       "explain": "Đoạn E: dùng kết quả để quyết định về con người."
+      },
+      {
+       "num": 18,
+       "text": "Paragraph F",
+       "options": null,
+       "accept": [
+        "Legal limits on where it may be used"
+       ],
+       "explain": "Đoạn F: luật AI của EU cấm ở nơi làm việc và trường học."
+      },
+      {
+       "num": 19,
+       "text": "Paragraph G",
+       "options": null,
+       "accept": [
+        "A narrower use that may be reasonable"
+       ],
+       "explain": "Đoạn G: theo dõi thay đổi của một người, có đồng ý."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 20,
+       "text": "What did Ekman's studies ask people to do?",
+       "options": [
+        "act out emotions in front of a camera",
+        "describe their own feelings",
+        "connect posed faces with named emotions",
+        "measure the movement of eyebrows"
+       ],
+       "accept": [
+        "connect posed faces with named emotions"
+       ],
+       "explain": "Đoạn B: \"match photographs of posed faces to a small set of emotions\"."
+      },
+      {
+       "num": 21,
+       "text": "What did Barrett's group conclude?",
+       "options": [
+        "The same expression can go with different states.",
+        "Faces do not move when people have feelings.",
+        "Anger is the easiest emotion to detect.",
+        "Earlier studies were too few to judge."
+       ],
+       "accept": [
+        "The same expression can go with different states."
+       ],
+       "explain": "Đoạn C: cau mày khi giận, khi tập trung, khi chói mắt."
+      },
+      {
+       "num": 22,
+       "text": "The tennis player is mentioned to show that",
+       "options": [
+        "athletes hide their emotions.",
+        "cameras often produce unclear pictures.",
+        "winning causes mixed feelings.",
+        "a face can be misread without knowing the circumstances."
+       ],
+       "accept": [
+        "a face can be misread without knowing the circumstances."
+       ],
+       "explain": "Đoạn D: trông như đau đớn cho đến khi biết cô vừa thắng."
+      },
+      {
+       "num": 23,
+       "text": "Under the EU law, which of these would still be allowed?",
+       "options": [
+        "a program that checks whether pupils are attentive",
+        "a device that alerts a sleepy driver",
+        "software that rates employees' moods",
+        "a tool that scores enthusiasm at job interviews in the office"
+       ],
+       "accept": [
+        "a device that alerts a sleepy driver"
+       ],
+       "explain": "Đoạn F: \"A system that warns a tired lorry driver would therefore remain possible\"."
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 24,
+       "text": "Many systems were trained using pictures of ______ showing requested emotions.",
+       "options": null,
+       "accept": [
+        "actors"
+       ],
+       "explain": "Đoạn D: \"pictures of actors asked to look surprised or sad\"."
+      },
+      {
+       "num": 25,
+       "text": "People may over-trust a result because it is given as a precise ______.",
+       "options": null,
+       "accept": [
+        "number"
+       ],
+       "explain": "Đoạn E: \"the score arrives as a precise number\"."
+      },
+      {
+       "num": 26,
+       "text": "Tracking changes over weeks might help a doctor notice that a patient is becoming ______.",
+       "options": null,
+       "accept": [
+        "depressed"
+       ],
+       "explain": "Đoạn G: \"a patient is becoming depressed\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Willpower is not the answer",
+   "paragraphs": [
+    "A  Every January, millions of people resolve to exercise more, eat better or spend less time on their phones, and by February many have given up. The usual explanation is a lack of willpower. I believe this explanation is not only unkind but largely mistaken, and that it directs our effort to the wrong place. The people who succeed in changing their behaviour are seldom those who fight temptation most heroically. More often they are those who arrange matters so that there is little to fight. If this is right, much common advice, which urges people to try harder and want it more, is aimed at the part of the process that is least likely to help.",
+    "B  A habit, in the psychologist's sense, is an action that has become linked to a situation, so that the situation calls up the action without much thought. We reach for the seat belt on sitting down in a car, and we pick up the phone on waking. Diary studies led by the American researcher Wendy Wood suggest that something over two-fifths of what people do each day is performed in this way, in the same places and often while thinking about something else. This is not a weakness. A mind that had to decide afresh how to make tea every morning would have little room for anything more interesting. The difficulty is only that the same machinery preserves the actions we would like to lose as faithfully as those we would like to keep, and it pays no attention to what we have recently decided.",
+    "C  How long does it take to form a habit? Popular books frequently answer twenty-one days, a figure for which there is no good evidence. In a study published in 2010, Phillippa Lally and her colleagues asked ninety-six volunteers to repeat a chosen behaviour once a day in the same setting and to report how automatic it felt. The average time needed for the feeling to level off was sixty-six days, but the range was enormous, from eighteen days to more than eight months. Drinking a glass of water became automatic far sooner than doing exercises before breakfast. The study also found something encouraging: missing a single day made no lasting difference. A person who expects three weeks and finds, after two months, that the new behaviour still requires an effort is likely to conclude that something is wrong with him, when nothing is.",
+    "D  If habits are cued by situations, then changing the situation is a powerful tool. When students move to a new university, their old routines for reading the news or taking exercise are easily broken, for better or worse, because the familiar cues have disappeared. The same logic works on a small scale. Fruit left in a bowl on the table is eaten; fruit hidden in a drawer rots. A telephone charged in the kitchen cannot be the first thing its owner touches in bed. None of these changes requires any strength of character once it has been made.",
+    "E  A second useful method is to decide in advance exactly when and where one will act. The psychologist Peter Gollwitzer calls such plans implementation intentions. They take the form: if it is a particular moment, then I will do a particular thing. Saying that one will walk more is a wish. Saying that one will walk to the second bus stop after work on weekdays is a plan, and research across many areas shows that plans of this sort are considerably more likely to be carried out. Their advantage, I suspect, is that the decision is made once, calmly, instead of every evening when one is tired. Such plans work best when the moment named is one that reliably happens and is hard to miss. Finishing lunch is a better signal than a vague time in the afternoon.",
+    "F  Enthusiasts sometimes write as if habit could solve everything. It cannot. Some valuable actions, such as writing an essay or having a difficult conversation, will never become automatic, and they require attention every time. Habit can at most deliver a person to the desk at the usual hour. Nor should we forget that circumstances limit choice. It is easy to advise cooking at home to someone who has a large kitchen and regular working hours, and much less useful to someone who has neither.",
+    "G  Still, the shift of view seems to me worth making. When a resolution fails, the question to ask is not what is wrong with the person but what is wrong with the arrangement. Was the cue unclear? Was the new behaviour too large to repeat every day? Was the old temptation left in plain sight? These questions have answers, and the answers can be tested the following week. A verdict that one simply has a weak character suggests no experiment at all, which is perhaps why it so often ends the attempt."
+   ],
+   "groups": [
+    {
+     "instruction": "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN.",
+     "title": null,
+     "options": [
+      "YES",
+      "NO",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "num": 27,
+       "text": "Blaming failure on weak willpower is largely wrong.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn A: \"not only unkind but largely mistaken\"."
+      },
+      {
+       "num": 28,
+       "text": "Relying on habit is a fault that people should try to overcome.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn B: \"This is not a weakness.\""
+      },
+      {
+       "num": 29,
+       "text": "The claim that habits form in twenty-one days is well supported.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn C: \"there is no good evidence\"."
+      },
+      {
+       "num": 30,
+       "text": "Habits formed in childhood are the hardest to change.",
+       "options": null,
+       "accept": [
+        "NOT GIVEN"
+       ],
+       "explain": "Bài không nói gì về thói quen thời thơ ấu."
+      },
+      {
+       "num": 31,
+       "text": "Some worthwhile activities will always need conscious effort.",
+       "options": null,
+       "accept": [
+        "YES"
+       ],
+       "explain": "Đoạn F: \"will never become automatic, and they require attention every time\"."
+      },
+      {
+       "num": 32,
+       "text": "Advice about habits is equally useful to everyone, whatever their circumstances.",
+       "options": null,
+       "accept": [
+        "NO"
+       ],
+       "explain": "Đoạn F: hoàn cảnh giới hạn lựa chọn."
+      }
+     ]
+    },
+    {
+     "instruction": "Choose the correct answer.",
+     "title": null,
+     "options": null,
+     "questions": [
+      {
+       "num": 33,
+       "text": "According to the writer, successful people tend to",
+       "options": [
+        "have unusually strong self-control.",
+        "make their resolutions in January.",
+        "organise their surroundings so that temptation is reduced.",
+        "tell others about their aims."
+       ],
+       "accept": [
+        "organise their surroundings so that temptation is reduced."
+       ],
+       "explain": "Đoạn A: \"arrange matters so that there is little to fight\"."
+      },
+      {
+       "num": 34,
+       "text": "What did Lally's study show about missing one day?",
+       "options": [
+        "It doubled the time needed.",
+        "It had no long-term effect.",
+        "It mattered only for exercise.",
+        "It caused most volunteers to stop."
+       ],
+       "accept": [
+        "It had no long-term effect."
+       ],
+       "explain": "Đoạn C: \"made no lasting difference\"."
+      },
+      {
+       "num": 35,
+       "text": "Students who move to a new university are mentioned to show that",
+       "options": [
+        "young people change habits more easily than adults.",
+        "university life is unhealthy.",
+        "reading the news is a difficult habit to keep.",
+        "routines weaken when familiar cues are gone."
+       ],
+       "accept": [
+        "routines weaken when familiar cues are gone."
+       ],
+       "explain": "Đoạn D: \"because the familiar cues have disappeared\"."
+      },
+      {
+       "num": 36,
+       "text": "Why, in the writer's opinion, do if-then plans work?",
+       "options": [
+        "The choice does not have to be made again and again.",
+        "They are written down and signed.",
+        "They are more ambitious than wishes.",
+        "They are checked by other people."
+       ],
+       "accept": [
+        "The choice does not have to be made again and again."
+       ],
+       "explain": "Đoạn E: \"the decision is made once, calmly\"."
+      }
+     ]
+    },
+    {
+     "instruction": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": "A different question",
+     "options": null,
+     "questions": [
+      {
+       "num": 37,
+       "text": "Keeping fruit in a ______ on the table makes it more likely to be eaten.",
+       "options": null,
+       "accept": [
+        "bowl"
+       ],
+       "explain": "Đoạn D: \"Fruit left in a bowl on the table is eaten\"."
+      },
+      {
+       "num": 38,
+       "text": "A vague intention is only a ______, unlike a specific plan.",
+       "options": null,
+       "accept": [
+        "wish"
+       ],
+       "explain": "Đoạn E: \"Saying that one will walk more is a wish.\""
+      },
+      {
+       "num": 39,
+       "text": "When a resolution fails, we should examine the ______ rather than the person.",
+       "options": null,
+       "accept": [
+        "arrangement"
+       ],
+       "explain": "Đoạn G: \"what is wrong with the arrangement\"."
+      },
+      {
+       "num": 40,
+       "text": "The answers to such questions can be ______ the following week.",
+       "options": null,
+       "accept": [
+        "tested"
+       ],
+       "explain": "Đoạn G: \"the answers can be tested the following week\"."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "task": 1,
+   "title": "Task 1: Booking appointments",
+   "prompt": "The table below shows how patients in two age groups booked appointments at one health centre in 2018 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "table": {
+    "title": "Method used to book an appointment (% of bookings in each age group)",
+    "columns": [
+     "Method",
+     "Under 60, 2018",
+     "Under 60, 2024",
+     "60 and over, 2018",
+     "60 and over, 2024"
+    ],
+    "rows": [
+     [
+      "Telephone",
+      "58",
+      "21",
+      "71",
+      "60"
+     ],
+     [
+      "In person",
+      "15",
+      "8",
+      "22",
+      "14"
+     ],
+     [
+      "Website",
+      "18",
+      "24",
+      "6",
+      "14"
+     ],
+     [
+      "App",
+      "9",
+      "47",
+      "1",
+      "12"
+     ]
+    ]
+   },
+   "minWords": 150,
+   "minutes": 20,
+   "sample": "The table compares how patients booked appointments at one health centre in 2018 and 2024, divided into two age groups.\n\nOverall, there was a clear move away from the telephone towards digital booking in both groups. The change was far greater among patients under 60, although older patients still relied mainly on the phone at the end of the period.\n\nIn 2018, 58% of younger patients booked by telephone, but by 2024 this figure had fallen to just 21%. Over the same period, the use of the app rose dramatically from 9% to 47%, making it the most popular method for this group. Website bookings also increased slightly, from 18% to 24%, whereas visits to the reception desk dropped from 15% to 8%.\n\nAmong patients aged 60 and over, the telephone declined much more modestly, from 71% to 60%. The proportion booking in person fell from 22% to 14%. By contrast, app bookings grew from only 1% to 12%, and the website rose from 6% to 14%, so that digital methods together accounted for roughly a quarter of all bookings in 2024."
+  },
+  {
+   "task": 2,
+   "title": "Task 2: Tracking our health",
+   "prompt": "More and more people use devices and apps to monitor their sleep, exercise and heart rate. Some think this leads to better health, while others believe it causes unnecessary worry. Discuss both views and give your own opinion.",
+   "table": null,
+   "minWords": 250,
+   "minutes": 40,
+   "sample": "Many people now use watches and phone applications to count their steps, record their sleep or monitor their heart. Some argue that this makes people healthier, while others believe it mainly creates anxiety. I think these tools are useful for many users, provided that they treat the figures as a guide rather than a verdict.\n\nThe strongest argument in favour is that tracking makes invisible behaviour visible. Someone who believes that he is reasonably active may discover that he walks only two thousand steps on a working day, and that discovery can be enough to make him get off the bus one stop earlier. Records over several months can also be helpful to a doctor, who otherwise has to depend on a patient's uncertain memory of how well he has been sleeping.\n\nOn the other hand, constant measurement can do harm. Consumer devices are not medical instruments, and an unexpected reading may frighten a perfectly healthy person. Others become so concerned about reaching a daily target that exercise turns into an obligation. I have known a friend who felt that a long walk in the hills did not count because her watch had run out of power. For people with a tendency towards anxiety or eating disorders, this kind of monitoring may be particularly unwise.\n\nIn my view, the benefits outweigh the drawbacks for most adults, but only if the devices are used with some judgement. It makes sense to look at trends over weeks instead of worrying about a single night, and to stop tracking if it begins to spoil the activity itself. Manufacturers could also help by explaining more honestly how accurate their measurements are.\n\nIn conclusion, health technology is neither a cure nor a threat. It is a source of information, and its value depends on what people do with it."
+  }
+ ],
+ "speaking": {
+  "part1": [
+   "What do you do to stay healthy?",
+   "How many hours do you usually sleep?",
+   "Which app on your phone do you use most?",
+   "Do you prefer to exercise alone or with other people?",
+   "Is there a habit you would like to change?"
+  ],
+  "part2": {
+   "topic": "Describe a piece of technology that has changed your daily routine.",
+   "points": [
+    "what it is",
+    "when you started using it",
+    "what you use it for",
+    "and explain how it has changed your routine"
+   ]
+  },
+  "part3": [
+   "How has technology changed the way people look after their health?",
+   "Should older people be expected to use digital services?",
+   "Why do many people find it hard to keep healthy habits?",
+   "Who should be responsible for a person's health: the individual or the government?",
+   "Do you think machines will ever replace doctors?"
+  ]
+ }
+}

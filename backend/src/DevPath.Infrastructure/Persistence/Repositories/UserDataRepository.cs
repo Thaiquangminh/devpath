@@ -24,9 +24,9 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
         batch.BatchCommands.Add(Command("SELECT topic_id, day, theory_done, practice_done, note, bookmarked, updated_at FROM progress WHERE user_id = $1 ORDER BY topic_id, day", user));
         batch.BatchCommands.Add(Command("SELECT topic_id, quiz_id, attempt_no, score, total, passed, answers::text, created_at, ARRAY(SELECT jsonb_array_elements_text(wrong)), wrong IS NULL FROM quiz_attempts WHERE user_id = $1 ORDER BY id", user));
         batch.BatchCommands.Add(Command("SELECT topic_id, kind, ref, created_at FROM activity WHERE user_id = $1 ORDER BY id", user));
-        batch.BatchCommands.Add(Command("SELECT topic_id, day, front, back, box, due, created_at FROM cards WHERE user_id = $1 ORDER BY id", user));
+        batch.BatchCommands.Add(Command("SELECT topic_id, day, front, back, box, due, created_at, memory FROM cards WHERE user_id = $1 ORDER BY id", user));
         batch.BatchCommands.Add(Command("SELECT topic_id, day, quote, occurrence, color, created_at FROM highlights WHERE user_id = $1 ORDER BY id", user));
-        batch.BatchCommands.Add(Command("SELECT word, pos, meaning, example, source, box, due, created_at FROM vocab_words WHERE user_id = $1 ORDER BY id", user));
+        batch.BatchCommands.Add(Command("SELECT word, pos, meaning, example, source, box, due, created_at, memory FROM vocab_words WHERE user_id = $1 ORDER BY id", user));
         batch.BatchCommands.Add(Command("SELECT kind, ref, score, created_at FROM english_log WHERE user_id = $1 ORDER BY id", user));
         batch.BatchCommands.Add(Command("""
             SELECT seed, score, total, vocab_score, vocab_total, grammar_score, grammar_total, reading_score, reading_total, listening_score, listening_total, seconds, created_at
@@ -36,9 +36,10 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
             SELECT token, test_id, mode, score, total, listening, reading, parts::text, answers::text, seconds, created_at
             FROM toeic_attempts WHERE user_id = $1 ORDER BY id
             """, user));
-        batch.BatchCommands.Add(Command("SELECT topic_id, question_id, box, due, last_correct, reviewed_at FROM review_cards WHERE user_id = $1 ORDER BY topic_id, question_id", user));
+        batch.BatchCommands.Add(Command("SELECT topic_id, question_id, box, due, last_correct, reviewed_at, memory FROM review_cards WHERE user_id = $1 ORDER BY topic_id, question_id", user));
         batch.BatchCommands.Add(Command("SELECT topic_id, seed, score, total, seconds, by_week::text, created_at FROM mock_attempts WHERE user_id = $1 ORDER BY id", user));
-        batch.BatchCommands.Add(Command("SELECT source, ref, box, due, last_correct, wrong_count, reviewed_at FROM english_mistakes WHERE user_id = $1 ORDER BY source, ref", user));
+        batch.BatchCommands.Add(Command("SELECT source, ref, box, due, last_correct, wrong_count, reviewed_at, memory FROM english_mistakes WHERE user_id = $1 ORDER BY source, ref", user));
+        batch.BatchCommands.Add(Command("SELECT token, test_id, mode, score, total, answers::text, seconds, created_at FROM ielts_attempts WHERE user_id = $1 ORDER BY id", user));
         await using var r = await batch.ExecuteReaderAsync();
 
         var progress = new List<BackupProgress>();
@@ -57,7 +58,7 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
         var cards = new List<BackupCard>();
         while (await r.ReadAsync())
             cards.Add(new(r.GetString(0), r.GetInt32(1), r.GetString(2), r.GetString(3), r.IsDBNull(4) ? null : r.GetInt32(4),
-                DateOnly.FromDateTime(r.GetDateTime(5)), r.GetDateTime(6)));
+                DateOnly.FromDateTime(r.GetDateTime(5)), r.GetDateTime(6), r.IsDBNull(7) ? null : r.GetString(7)));
         await r.NextResultAsync();
         var highlights = new List<BackupHighlight>();
         while (await r.ReadAsync())
@@ -66,7 +67,7 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
         var vocab = new List<BackupVocab>();
         while (await r.ReadAsync())
             vocab.Add(new(r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetString(4), r.IsDBNull(5) ? null : r.GetInt32(5),
-                r.GetFieldValue<DateOnly>(6), r.GetDateTime(7)));
+                r.GetFieldValue<DateOnly>(6), r.GetDateTime(7), r.IsDBNull(8) ? null : r.GetString(8)));
         await r.NextResultAsync();
         var englishLog = new List<BackupEnglishLog>();
         while (await r.ReadAsync()) englishLog.Add(new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetDateTime(3)));
@@ -84,7 +85,7 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
         await r.NextResultAsync();
         var reviewCards = new List<BackupReviewCard>();
         while (await r.ReadAsync())
-            reviewCards.Add(new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetFieldValue<DateOnly>(3), r.IsDBNull(4) ? null : r.GetBoolean(4), r.GetDateTime(5)));
+            reviewCards.Add(new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetFieldValue<DateOnly>(3), r.IsDBNull(4) ? null : r.GetBoolean(4), r.GetDateTime(5), r.IsDBNull(6) ? null : r.GetString(6)));
         await r.NextResultAsync();
         var mocks = new List<BackupMockAttempt>();
         while (await r.ReadAsync())
@@ -93,9 +94,14 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
         await r.NextResultAsync();
         var mistakes = new List<BackupEnglishMistake>();
         while (await r.ReadAsync())
-            mistakes.Add(new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetFieldValue<DateOnly>(3), r.GetBoolean(4), r.GetInt32(5), r.GetDateTime(6)));
+            mistakes.Add(new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetFieldValue<DateOnly>(3), r.GetBoolean(4), r.GetInt32(5), r.GetDateTime(6), r.IsDBNull(7) ? null : r.GetString(7)));
+        await r.NextResultAsync();
+        var ielts = new List<BackupIeltsAttempt>();
+        while (await r.ReadAsync())
+            ielts.Add(new(r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt32(3), r.GetInt32(4),
+                JsonSerializer.Deserialize<Dictionary<string, string>>(r.GetString(5)) ?? new(), r.GetInt32(6), r.GetDateTime(7)));
         return new BackupData("devpath", 1, DateTime.UtcNow, progress, attempts, activity, cards, highlights, vocab, englishLog, englishTests, toeic,
-            reviewCards, mocks, mistakes);
+            reviewCards, mocks, mistakes, ielts);
     }
 
     public async Task ImportAsync(int user, BackupData data)
@@ -132,13 +138,13 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
         {
             batch.BatchCommands.Add(Command("DELETE FROM cards WHERE user_id = $1", user));
             batch.BatchCommands.Add(Command("""
-                INSERT INTO cards (user_id, topic_id, day, front, back, box, due, created_at)
-                SELECT $8, t, d, f, b, x, u, c FROM unnest($1::text[], $2::int[], $3::text[], $4::text[], $5::int[], $6::date[], $7::timestamptz[])
-                    AS y(t, d, f, b, x, u, c)
+                INSERT INTO cards (user_id, topic_id, day, front, back, box, due, created_at, memory)
+                SELECT $8, t, d, f, b, x, u, c, k FROM unnest($1::text[], $2::int[], $3::text[], $4::text[], $5::int[], $6::date[], $7::timestamptz[], $9::text[])
+                    AS y(t, d, f, b, x, u, c, k)
                 """, data.Cards.Select(c => c.TopicId).ToArray(), data.Cards.Select(c => c.Day).ToArray(),
                 data.Cards.Select(c => c.Front).ToArray(), data.Cards.Select(c => c.Back).ToArray(),
                 data.Cards.Select(c => c.Box).ToArray(), data.Cards.Select(c => c.Due).ToArray(),
-                data.Cards.Select(c => Utc(c.CreatedAt)).ToArray(), user));
+                data.Cards.Select(c => Utc(c.CreatedAt)).ToArray(), user, data.Cards.Select(c => c.Memory).ToArray()));
         }
         if (data.Highlights is not null)
         {
@@ -156,13 +162,13 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
         {
             batch.BatchCommands.Add(Command("DELETE FROM vocab_words WHERE user_id = $1", user));
             batch.BatchCommands.Add(Command("""
-                INSERT INTO vocab_words (user_id, word, pos, meaning, example, source, box, due, created_at)
-                SELECT $9, w, p, m, e, s, b, d, c FROM unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::int[], $7::date[], $8::timestamptz[])
-                    AS x(w, p, m, e, s, b, d, c)
+                INSERT INTO vocab_words (user_id, word, pos, meaning, example, source, box, due, created_at, memory)
+                SELECT $9, w, p, m, e, s, b, d, c, k FROM unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::int[], $7::date[], $8::timestamptz[], $10::text[])
+                    AS x(w, p, m, e, s, b, d, c, k)
                 ON CONFLICT (user_id, word_key) DO NOTHING
                 """, data.Vocab.Select(v => v.Word).ToArray(), data.Vocab.Select(v => v.Pos).ToArray(), data.Vocab.Select(v => v.Meaning).ToArray(),
                 data.Vocab.Select(v => v.Example).ToArray(), data.Vocab.Select(v => v.Source).ToArray(), data.Vocab.Select(v => v.Box).ToArray(),
-                data.Vocab.Select(v => v.Due).ToArray(), data.Vocab.Select(v => Utc(v.CreatedAt)).ToArray(), user));
+                data.Vocab.Select(v => v.Due).ToArray(), data.Vocab.Select(v => Utc(v.CreatedAt)).ToArray(), user, data.Vocab.Select(v => v.Memory).ToArray()));
         }
         if (data.EnglishLog is not null)
         {
@@ -201,16 +207,30 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
                 t.Select(x => JsonSerializer.Serialize(x.Parts, Web)).ToArray(), t.Select(x => JsonSerializer.Serialize(x.Answers)).ToArray(),
                 t.Select(x => x.Seconds).ToArray(), t.Select(x => Utc(x.CreatedAt)).ToArray(), user));
         }
+        if (data.Ielts is not null)
+        {
+            var t = data.Ielts;
+            batch.BatchCommands.Add(Command("DELETE FROM ielts_attempts WHERE user_id = $1", user));
+            batch.BatchCommands.Add(Command("""
+                INSERT INTO ielts_attempts (user_id, token, test_id, mode, score, total, answers, seconds, created_at)
+                SELECT $9, k, i, m, s, c, a::jsonb, x, d
+                FROM unnest($1::text[], $2::text[], $3::text[], $4::int[], $5::int[], $6::text[], $7::int[], $8::timestamptz[])
+                    AS y(k, i, m, s, c, a, x, d)
+                ON CONFLICT (user_id, token) DO NOTHING
+                """, t.Select(x => x.Token).ToArray(), t.Select(x => x.TestId).ToArray(), t.Select(x => x.Mode).ToArray(),
+                t.Select(x => x.Score).ToArray(), t.Select(x => x.Total).ToArray(), t.Select(x => JsonSerializer.Serialize(x.Answers)).ToArray(),
+                t.Select(x => x.Seconds).ToArray(), t.Select(x => Utc(x.CreatedAt)).ToArray(), user));
+        }
         if (data.ReviewCards is not null)
         {
             var c = data.ReviewCards;
             batch.BatchCommands.Add(Command("DELETE FROM review_cards WHERE user_id = $1", user));
             batch.BatchCommands.Add(Command("""
-                INSERT INTO review_cards (user_id, topic_id, question_id, box, due, last_correct, reviewed_at)
-                SELECT $7, * FROM unnest($1::text[], $2::text[], $3::int[], $4::date[], $5::bool[], $6::timestamptz[])
+                INSERT INTO review_cards (user_id, topic_id, question_id, box, due, last_correct, reviewed_at, memory)
+                SELECT $7, * FROM unnest($1::text[], $2::text[], $3::int[], $4::date[], $5::bool[], $6::timestamptz[], $8::text[])
                 ON CONFLICT DO NOTHING
                 """, c.Select(x => x.TopicId).ToArray(), c.Select(x => x.QuestionId).ToArray(), c.Select(x => x.Box).ToArray(),
-                c.Select(x => x.Due).ToArray(), c.Select(x => x.LastCorrect).ToArray(), c.Select(x => Utc(x.ReviewedAt)).ToArray(), user));
+                c.Select(x => x.Due).ToArray(), c.Select(x => x.LastCorrect).ToArray(), c.Select(x => Utc(x.ReviewedAt)).ToArray(), user, c.Select(x => x.Memory).ToArray()));
         }
         if (data.MockAttempts is not null)
         {
@@ -229,11 +249,11 @@ public sealed class UserDataRepository(NpgsqlDataSource source) : IUserDataRepos
             var m = data.EnglishMistakes;
             batch.BatchCommands.Add(Command("DELETE FROM english_mistakes WHERE user_id = $1", user));
             batch.BatchCommands.Add(Command("""
-                INSERT INTO english_mistakes (user_id, source, ref, box, due, last_correct, wrong_count, reviewed_at)
-                SELECT $8, * FROM unnest($1::text[], $2::text[], $3::int[], $4::date[], $5::bool[], $6::int[], $7::timestamptz[])
+                INSERT INTO english_mistakes (user_id, source, ref, box, due, last_correct, wrong_count, reviewed_at, memory)
+                SELECT $8, * FROM unnest($1::text[], $2::text[], $3::int[], $4::date[], $5::bool[], $6::int[], $7::timestamptz[], $9::text[])
                 ON CONFLICT DO NOTHING
                 """, m.Select(x => x.Source).ToArray(), m.Select(x => x.Ref).ToArray(), m.Select(x => x.Box).ToArray(), m.Select(x => x.Due).ToArray(),
-                m.Select(x => x.LastCorrect).ToArray(), m.Select(x => x.WrongCount).ToArray(), m.Select(x => Utc(x.ReviewedAt)).ToArray(), user));
+                m.Select(x => x.LastCorrect).ToArray(), m.Select(x => x.WrongCount).ToArray(), m.Select(x => Utc(x.ReviewedAt)).ToArray(), user, m.Select(x => x.Memory).ToArray()));
         }
         await batch.ExecuteNonQueryAsync();
         await transaction.CommitAsync();

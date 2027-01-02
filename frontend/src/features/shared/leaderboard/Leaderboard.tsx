@@ -13,7 +13,8 @@ const filters: [BoardSubject, string][] = [['all', 'Tất cả'], ['tech', 'Lậ
 // Khớp với PointRules.cs ở server
 const rules = [
   ['Test cuối khóa, TOEIC đủ 200 câu', 500], ['Test lớn', 300], ['TOEIC phần nghe hoặc phần đọc', 250],
-  ['Test tuần, thi thử lập trình, kiểm tra nhanh tiếng Anh', 100], ['Một part TOEIC', 50], ['Trắc nghiệm ngày', 20],
+  ['IELTS Listening hoặc Reading đủ 40 câu', 200],
+  ['Test tuần, thi thử lập trình, kiểm tra nhanh tiếng Anh', 100], ['Một part TOEIC, một phần IELTS', 50], ['Trắc nghiệm ngày', 20],
 ] as const
 
 export default function LeaderboardPage() {

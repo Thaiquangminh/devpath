@@ -6,7 +6,7 @@ namespace DevPath.Infrastructure.Persistence.Repositories;
 
 public sealed class VocabRepository(NpgsqlDataSource source) : IVocabRepository
 {
-    private const string Columns = "id, word, pos, meaning, example, source, box, due, created_at";
+    private const string Columns = "id, word, pos, meaning, example, source, box, due, created_at, memory";
 
     public async Task<List<VocabWord>> GetAllAsync(int user)
     {
@@ -50,7 +50,7 @@ public sealed class VocabRepository(NpgsqlDataSource source) : IVocabRepository
         if (words.Count == 0) return;
         var w = words.DistinctBy(x => x.Word.ToLowerInvariant()).ToList();
         await using var batch = source.CreateBatch();   // một lô chạy trong một giao dịch ngầm
-        var update = new NpgsqlBatchCommand("UPDATE vocab_words SET box = 0, due = $3 WHERE user_id = $1 AND word_key IN (SELECT lower(x) FROM unnest($2::text[]) AS x)");
+        var update = new NpgsqlBatchCommand("UPDATE vocab_words SET box = 0, due = $3, memory = NULL WHERE user_id = $1 AND word_key IN (SELECT lower(x) FROM unnest($2::text[]) AS x)");
         update.Parameters.AddWithValue(user);
         update.Parameters.AddWithValue(w.Select(x => x.Word).ToArray());
         update.Parameters.AddWithValue(today);
@@ -100,13 +100,14 @@ public sealed class VocabRepository(NpgsqlDataSource source) : IVocabRepository
         return await r.ReadAsync() ? Read(r) : null;
     }
 
-    public async Task SaveReviewAsync(int user, long id, int box, DateOnly due)
+    public async Task SaveReviewAsync(int user, long id, int box, DateOnly due, string memory)
     {
-        await using var cmd = source.CreateCommand("UPDATE vocab_words SET box = $3, due = $4 WHERE user_id = $1 AND id = $2");
+        await using var cmd = source.CreateCommand("UPDATE vocab_words SET box = $3, due = $4, memory = $5 WHERE user_id = $1 AND id = $2");
         cmd.Parameters.AddWithValue(user);
         cmd.Parameters.AddWithValue(id);
         cmd.Parameters.AddWithValue(box);
         cmd.Parameters.AddWithValue(due);
+        cmd.Parameters.AddWithValue(memory);
         await cmd.ExecuteNonQueryAsync();
     }
 
@@ -120,5 +121,5 @@ public sealed class VocabRepository(NpgsqlDataSource source) : IVocabRepository
 
     private static VocabWord Read(NpgsqlDataReader r) =>
         new(r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetString(4), r.GetString(5),
-            r.IsDBNull(6) ? null : r.GetInt32(6), r.GetFieldValue<DateOnly>(7), r.GetDateTime(8));
+            r.IsDBNull(6) ? null : r.GetInt32(6), r.GetFieldValue<DateOnly>(7), r.GetDateTime(8), r.IsDBNull(9) ? null : r.GetString(9));
 }

@@ -11,10 +11,11 @@ public static class MistakeSource
     public const string Listening = "listening";
     /// <summary>Ref = "đề:số câu".</summary>
     public const string Toeic = "toeic";
+    public const string Ielts = "ielts";
 }
 
 /// <summary>Chỉ tới một câu trong nội dung có sẵn. Không lưu chữ của câu: sửa nội dung thì lần ôn sau thấy bản mới.</summary>
 public record MistakeKey(string Source, string Ref);
 
 /// <summary>Câu tiếng Anh từng làm sai và lịch ôn của nó (bảng english_mistakes).</summary>
-public record EnglishMistake(string Source, string Ref, int Box, DateOnly Due, bool LastCorrect, int WrongCount, DateTime ReviewedAt);
+public record EnglishMistake(string Source, string Ref, int Box, DateOnly Due, bool LastCorrect, int WrongCount, DateTime ReviewedAt, string? Memory = null);

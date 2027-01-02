@@ -16,7 +16,7 @@ public sealed class GrammarService(IEnglishLogRepository log, IEnglishMistakeRep
     {
         var best = await log.GetBestAsync(user.Id, LogKind.Grammar);
         return catalog.Grammar.Select(u => new GrammarUnitSummaryResponse(u.Id, u.Title, u.Level, u.Summary, u.Exercises.Count,
-            best.Score(LogKind.Grammar, u.Id), best.Count(LogKind.Grammar, u.Id))).ToList();
+            best.Score(LogKind.Grammar, u.Id), best.Count(LogKind.Grammar, u.Id), u.Group)).ToList();
     }
 
     public GrammarUnitResponse GetUnit(string id)

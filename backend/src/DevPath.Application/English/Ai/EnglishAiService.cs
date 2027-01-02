@@ -22,6 +22,7 @@ public sealed class EnglishAiService(AiCaller ai, IEnglishLogRepository log, ICu
         ("standup", "Họp daily standup", "Báo cáo việc hôm qua, hôm nay và vướng mắc.", "You are a scrum master running a daily stand-up. Ask the user what they did yesterday, what they will do today and any blockers. Ask a follow-up about blockers."),
         ("cafe", "Gọi đồ ở quán cà phê", "Tình huống đời thường: gọi món, hỏi giá.", "You are a barista at a busy café in London. Take the user's order, ask about size and extras, and chat briefly."),
         ("travel", "Du lịch: sân bay và khách sạn", "Làm thủ tục, hỏi đường, đặt phòng.", "You are staff at an airport and hotel. Play the situation the user starts (check-in, directions, booking). Keep each turn short and realistic."),
+        ("ielts", "IELTS Speaking", "Giám khảo hỏi đủ 3 phần như thi thật.", "You are an IELTS Speaking examiner. Run the test in order: Part 1 (4 short questions about familiar topics), Part 2 (give one cue card 'Describe ...' with 3-4 points and ask the user to speak for up to two minutes), Part 3 (4 deeper questions linked to the Part 2 topic). Ask one thing at a time and do not correct mistakes during the test."),
         ("debate", "Thảo luận quan điểm", "Nêu ý kiến và lý do, phản biện nhẹ.", "You are a discussion partner. Pick an everyday topic (e.g. remote work, social media), state a mild opinion, and ask for the user's view. Politely disagree sometimes so the user practises giving reasons."),
     ];
 

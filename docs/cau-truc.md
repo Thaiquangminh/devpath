@@ -28,7 +28,7 @@ The "to change X, open which file" table is in [CLAUDE.md](../CLAUDE.md). This f
       styles/                     CSS (colours in tokens.css)
     frontend/tests/               tests run with node --test
     content/<topic>/              source programming lessons (format: noi-dung.md)
-    content/english/              vocabulary, reading, grammar, dictation, TOEIC tests
+    content/english/              vocabulary, reading, grammar, dictation, TOEIC and IELTS tests
 
 ## Dependency rules
 
@@ -74,7 +74,7 @@ A paper is rebuilt from a seed: `(topic, test id, attempt)` for normal tests, `s
 
 ## Spaced repetition
 
-Shared by questions, flashcards, vocabulary and English mistakes (`Spaced.Next`): correct means review again after 1, 2, 4, 7, 15, 30, 60 days; wrong goes back to the start, due today. `review_cards.last_correct` keeps the last review result, so a question answered correctly leaves the "currently wrong" list.
+Shared by questions, flashcards, vocabulary and English mistakes (`Spaced.Next`, FSRS-5): each item stores `memory` = stability, difficulty and last review date; correct answers schedule the next review when recall is expected to drop to 90%, wrong ones are due today. Items without `memory` (older data, or just failed in a test) are seeded from `box`. `review_cards.last_correct` keeps the last review result, so a question answered correctly leaves the "currently wrong" list.
 
 English mistakes are stored in `english_mistakes` as `(source, ref)`, not as question text: at review time `MistakeResolver` rebuilds the question from current content, and questions removed from the content are not shown. The "study today" page (`features/shared/daily-review/plan.ts`) only merges existing due lists and has no table of its own.
 
@@ -97,7 +97,7 @@ English mistakes are stored in `english_mistakes` as `(source, ref)`, not as que
 | localStorage key | Contents | Per account |
 |---|---|---|
 | `devpath:prefs`, `devpath:timer` | display options, timer | no, per device |
-| `devpath:u<id>:quiz:…`, `mock:…`, `en-test`, `toeic:…`, `essay:…`, `writing:…`, `sql:…`, `interview`, `today`, `scroll:…` | work in progress, last interview, session size, reading position | yes (`lib/own.ts`) |
+| `devpath:u<id>:quiz:…`, `mock:…`, `en-test`, `toeic:…`, `ielts:…`, `ielts-writing:…`, `essay:…`, `writing:…`, `sql:…`, `interview`, `today`, `scroll:…` | work in progress, last interview, session size, reading position | yes (`lib/own.ts`) |
 | `devpath:badges:<id>` | badges already announced | yes |
 
 Drafts stay on that device and are not in the backup. The mock exam clock runs on real time: close the page and return and time has passed; if it ran out, the paper submits itself on reopening.
@@ -119,7 +119,7 @@ Created in `DevPath.Infrastructure/Persistence/DatabaseInitializer.cs`. No migra
 | `cards`, `highlights` | flashcards; highlights | yes |
 | `comments` | lesson discussion | no |
 | `follows`, `blocks`, `messages` | follows, blocks, private messages | no |
-| `vocab_words`, `english_mistakes`, `english_log`, `english_tests`, `toeic_attempts` | English section | yes |
+| `vocab_words`, `english_mistakes`, `english_log`, `english_tests`, `toeic_attempts`, `ielts_attempts` | English section | yes |
 
 ## Adding a feature
 

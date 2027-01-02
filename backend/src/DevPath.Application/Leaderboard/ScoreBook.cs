@@ -18,6 +18,8 @@ public sealed class ScoreBook(IScoreRepository scores, ICurrentUser user, TimePr
 
     public Task ToeicAsync(string test, string mode, int score, int total) => Add(English, $"toeic:{test}:{mode}", PointRules.OfToeic(mode), score, total);
 
+    public Task IeltsAsync(string test, string mode, int score, int total) => Add(English, $"ielts:{test}:{mode}", PointRules.OfIelts(mode), score, total);
+
     private string Today => clock.GetUtcNow().ToString("yyyy-MM-dd");
 
     private async Task Add(string subject, string reference, double max, int score, int total)

@@ -22,7 +22,7 @@ public record GrammarRule(string Title, string Text, List<string> Examples);
 public record GrammarExercise(string Id, string Type, string Text, List<string>? Options, int Correct, List<string>? Answers, string Explain);
 
 /// <summary>Chủ điểm ngữ pháp (grammar.json).</summary>
-public record GrammarUnit(string Id, string Title, string Level, string Summary, List<GrammarRule> Rules, List<GrammarExercise> Exercises);
+public record GrammarUnit(string Id, string Title, string Level, string Summary, List<GrammarRule> Rules, List<GrammarExercise> Exercises, string? Group = null);
 
 /// <summary>Bộ câu nghe chép và nói theo (dictation.json).</summary>
 public record DictationSet(string Id, string Title, string Level, List<string> Sentences);
@@ -33,7 +33,7 @@ public record WritingPrompt(string Id, string Title, string Level, string Kind, 
 // ===== Dữ liệu của người dùng =====
 
 /// <summary>Từ trong danh sách học của người dùng, có lịch ôn ngắt quãng.</summary>
-public record VocabWord(long Id, string Word, string Pos, string Meaning, string Example, string Source, int? Box, DateOnly Due, DateTime CreatedAt);
+public record VocabWord(long Id, string Word, string Pos, string Meaning, string Example, string Source, int? Box, DateOnly Due, DateTime CreatedAt, string? Memory = null);
 
 /// <summary>Nhật ký học tiếng Anh (bảng english_log) đã gộp sẵn. Điểm 0–100.</summary>
 /// <param name="Days">Số việc của từng ngày, theo giờ người dùng.</param>
@@ -57,5 +57,6 @@ public record EnglishTestAttempt(long Id, int Seed, int Score, int Total, PartSc
 public static class LogKind
 {
     public const string Review = "review", VocabQuiz = "vocab-quiz", Read = "read", Passage = "passage", Talk = "talk",
-        Grammar = "grammar", Dictation = "dictation", Shadowing = "shadowing", Test = "test", Toeic = "toeic", Mistake = "mistake", Writing = "writing";
+        Grammar = "grammar", Dictation = "dictation", Shadowing = "shadowing", Test = "test", Toeic = "toeic", Mistake = "mistake", Writing = "writing",
+        Ielts = "ielts", IeltsWriting = "ielts-writing", IeltsSpeaking = "ielts-speaking";
 }

@@ -9,4 +9,4 @@ public record AttemptResult(string TopicId, string QuizId, List<string> Answered
 
 /// <summary>Lịch ôn của một câu hỏi.</summary>
 /// <param name="LastCorrect">Lần ôn cuối trả lời đúng không; null với dữ liệu ghi trước khi có cột này.</param>
-public record ReviewCard(string TopicId, string QuestionId, int Box, DateOnly Due, bool? LastCorrect, DateTime ReviewedAt);
+public record ReviewCard(string TopicId, string QuestionId, int Box, DateOnly Due, bool? LastCorrect, DateTime ReviewedAt, string? Memory = null);

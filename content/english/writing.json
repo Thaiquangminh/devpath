@@ -372,6 +372,207 @@
     "sample": "Dear Ms Pham,\n\nThank you for organising last week's course on testing. I found the practical exercises particularly useful, especially the one where we had to find bugs in real code.\n\nThe second day, however, felt rushed, and several of us could not finish the final task. It might help if the slides were sent out a few days in advance, so that we could read the theory beforehand and spend more time practising.\n\nOverall, I would recommend the course to other teams.\n\nBest regards,\nTuan"
   },
   {
+    "id": "lost-item",
+    "title": "Hỏi đồ bỏ quên",
+    "level": "B1",
+    "kind": "email",
+    "situation": "Bạn để quên ba lô trên tàu chiều qua. Viết email cho phòng đồ thất lạc của hãng tàu.",
+    "task": "Write to the lost property office. Say which train you were on, describe the bag and what was in it, and explain how they can contact you.",
+    "minWords": 60,
+    "maxWords": 110,
+    "hints": [
+      "I am writing to ask about…",
+      "I was sitting in…",
+      "It contains…",
+      "You can reach me on…"
+    ],
+    "sample": "Dear Sir or Madam,\n\nI am writing to ask about a backpack that I left on a train yesterday. I was on the 5.15 p.m. service from Hanoi to Ninh Binh and was sitting in coach four, near the door.\n\nThe backpack is dark green and has a small yellow ribbon on the zip. It contains a grey sweater, a notebook and a pair of glasses. The glasses are especially important to me.\n\nIf you have found it, you can reach me by email or on 555 0187 at any time. I can come to the station on any weekday after five.\n\nYours faithfully,\nLan Pham"
+  },
+  {
+    "id": "neighbour-noise",
+    "title": "Nhắc hàng xóm về tiếng ồn",
+    "level": "B1",
+    "kind": "message",
+    "situation": "Hàng xóm tầng trên hay mở nhạc to lúc khuya. Viết tin nhắn nhắc nhẹ nhàng, vẫn giữ hòa khí.",
+    "task": "Write a message to your neighbour. Describe the problem politely, explain why it is difficult for you, and suggest a solution.",
+    "minWords": 50,
+    "maxWords": 90,
+    "hints": [
+      "I hope you don't mind me writing…",
+      "I have to get up at…",
+      "Would you be able to…"
+    ],
+    "sample": "Hi Alex, it's Mai from flat 3B. I hope you don't mind me writing. You may not realise it, but the music from your living room is quite loud in my bedroom, especially after eleven. I have to get up at half past five for work, so I have been very tired this week. Would you be able to turn it down after ten on weekdays? At weekends it doesn't bother me at all. Thanks a lot, and come down for coffee some time!"
+  },
+  {
+    "id": "birthday-plan",
+    "title": "Rủ bạn tổ chức sinh nhật bất ngờ",
+    "level": "B1",
+    "kind": "message",
+    "situation": "Bạn muốn tổ chức sinh nhật bất ngờ cho một người bạn chung. Nhắn cho nhóm.",
+    "task": "Write a message to a group of friends. Explain the plan, say when and where to meet, and ask each person to do something.",
+    "minWords": 50,
+    "maxWords": 90,
+    "hints": [
+      "Please keep this secret…",
+      "We are going to meet at…",
+      "Could you bring…"
+    ],
+    "sample": "Hi everyone! It's Huy's birthday next Saturday, and I'd like to surprise him. Please keep this secret! We are going to meet at my place at half past six, and Linh will bring him at seven. She'll tell him they are just dropping off a book. Tom, could you order the cake? Anna, could you bring your speaker? I'll take care of food and drinks. Park around the corner so that he doesn't see your bikes. Let me know by Wednesday if you can come."
+  },
+  {
+    "id": "recommend-film",
+    "title": "Giới thiệu một cuốn sách hoặc bộ phim",
+    "level": "B1",
+    "kind": "paragraph",
+    "situation": "Kể về một cuốn sách hoặc bộ phim bạn thích và nói ai nên xem.",
+    "task": "Write a paragraph about a book or film you enjoyed. Say what it is about, why you liked it and who you would recommend it to.",
+    "minWords": 70,
+    "maxWords": 120,
+    "hints": [
+      "It tells the story of…",
+      "What I liked most was…",
+      "I would recommend it to…"
+    ],
+    "sample": "One film that I often recommend is about an old man who decides to cross the country on a small tractor. It tells the story of two brothers who have not spoken for ten years. When one of them falls ill, the other sets off to see him, although he is too old to drive a car. Very little happens, but I was never bored. What I liked most was the quiet way the people he meets talk about their own families. I would recommend it to anyone who has argued with someone they love. Do not watch it if you are looking for action."
+  },
+  {
+    "id": "landlord-repair",
+    "title": "Nhờ chủ nhà sửa chữa",
+    "level": "B1",
+    "kind": "email",
+    "situation": "Máy nước nóng trong căn hộ bạn thuê bị hỏng ba ngày nay. Viết email cho chủ nhà.",
+    "task": "Write to your landlord. Describe the problem, say what you have already tried, and ask for a repair by a certain day.",
+    "minWords": 70,
+    "maxWords": 120,
+    "hints": [
+      "There is a problem with…",
+      "I have already tried…",
+      "I would be grateful if…",
+      "I will be at home…"
+    ],
+    "sample": "Dear Mrs Tran,\n\nThere is a problem with the water heater in flat 12. Since Monday evening it has only produced cold water, and a red light on the front keeps flashing. I have already tried switching it off for an hour and checking the fuse, but nothing has changed.\n\nAs the weather is getting colder and we have a small child, I would be grateful if someone could look at it before Friday. I will be at home every day after four, and my neighbour has a key if the technician prefers to come in the morning.\n\nI have attached a photo of the heater and its model number.\n\nKind regards,\nDuc Le"
+  },
+  {
+    "id": "resignation",
+    "title": "Thư xin nghỉ việc",
+    "level": "B2",
+    "kind": "email",
+    "situation": "Bạn nhận được việc mới và cần báo nghỉ. Viết thư cho quản lý, giữ quan hệ tốt.",
+    "task": "Write a resignation email. State your last working day, thank your manager for something specific, and offer to help with the handover.",
+    "minWords": 80,
+    "maxWords": 130,
+    "hints": [
+      "I am writing to inform you that…",
+      "My last working day will be…",
+      "I am grateful for…",
+      "To make the handover easier…"
+    ],
+    "sample": "Dear Martin,\n\nI am writing to inform you that I have decided to leave my position as a support engineer. In line with my contract, I am giving thirty days' notice, so my last working day will be Friday 30 May.\n\nThis was not an easy choice. I am especially grateful for the trust you showed me when you asked me to lead the migration last year. I learned more in those four months than in any course.\n\nTo make the handover easier, I will finish the two open tickets this week and write a guide to our weekly reports. I am also happy to train the person who takes over from me.\n\nThank you again for your support.\n\nBest regards,\nQuan Vu"
+  },
+  {
+    "id": "ask-raise",
+    "title": "Đề nghị tăng lương",
+    "level": "B2",
+    "kind": "email",
+    "situation": "Bạn đã làm thêm nhiều việc trong năm qua. Viết email xin một buổi nói chuyện về lương.",
+    "task": "Write to your manager. Ask for a meeting about your salary, and support your request with two or three concrete results.",
+    "minWords": 80,
+    "maxWords": 130,
+    "hints": [
+      "I would like to arrange a meeting to discuss…",
+      "Over the past year, I have…",
+      "This has led to…",
+      "I would welcome the chance to…"
+    ],
+    "sample": "Hi Karen,\n\nI would like to arrange a meeting to discuss my salary before the budget for next year is decided.\n\nOver the past year, I have taken on several tasks that were not part of my original role. I now manage the schedule for the whole support team and have trained three new colleagues. I also rewrote our help pages, which has led to about a fifth fewer calls from customers since March.\n\nI enjoy this work and would like to continue, but I feel that my pay no longer reflects my responsibilities. I would welcome the chance to go through the details with you. Would half an hour next Tuesday or Wednesday be convenient?\n\nBest wishes,\nThao"
+  },
+  {
+    "id": "reply-review",
+    "title": "Trả lời đánh giá xấu của khách",
+    "level": "B2",
+    "kind": "message",
+    "situation": "Một khách viết trên mạng rằng phải chờ món 50 phút và nhân viên không xin lỗi. Bạn là quản lý nhà hàng.",
+    "task": "Write a public reply to the customer. Apologise, explain without making excuses, and say what you have changed.",
+    "minWords": 60,
+    "maxWords": 110,
+    "hints": [
+      "Thank you for taking the time to…",
+      "You are right that…",
+      "Since then, we have…",
+      "I hope you will…"
+    ],
+    "sample": "Thank you for taking the time to tell us about your visit, Daniel. You are right that fifty minutes is far too long to wait for a main course, and someone should have come to your table to explain. I am sorry that nobody did. Two of our cooks were ill that evening, but we should have warned guests at the door. Since then, we have started telling people the real waiting time before they sit down, and we offer a free drink if we are late. I hope you will give us a second chance. Please ask for me when you book. Minh Anh, manager"
+  },
+  {
+    "id": "propose-training",
+    "title": "Đề xuất khóa đào tạo cho nhóm",
+    "level": "B2",
+    "kind": "email",
+    "situation": "Bạn muốn công ty trả tiền cho một khóa học hai ngày cho cả nhóm. Viết email thuyết phục trưởng phòng.",
+    "task": "Write a short proposal. Explain the problem the course would solve, give the cost and the benefits, and suggest a next step.",
+    "minWords": 80,
+    "maxWords": 130,
+    "hints": [
+      "I would like to propose…",
+      "At the moment, we…",
+      "The course costs…",
+      "If you agree, I could…"
+    ],
+    "sample": "Dear Ms Novak,\n\nI would like to propose a two-day course on data analysis for our team.\n\nAt the moment, we wait up to a week for the finance department to prepare simple charts, and last month this delayed two reports for clients. After the course, we would be able to produce most of them ourselves.\n\nThe course costs $300 per person, or $2,400 for all eight of us. It takes place in our own building, so there would be no travel expenses. To keep the phones covered, we could attend in two groups.\n\nIf you agree, I could ask the trainer for available dates in October and send you a full plan by Friday.\n\nKind regards,\nSon Dang"
+  },
+  {
+    "id": "opinion-online-shopping",
+    "title": "Ý kiến: mua sắm trực tuyến",
+    "level": "B2",
+    "kind": "paragraph",
+    "situation": "Nhiều cửa hàng nhỏ đóng cửa vì mọi người mua hàng trên mạng. Nêu quan điểm của bạn.",
+    "task": "Some people say that online shopping does more harm than good. Write a paragraph giving your opinion, with reasons and an example.",
+    "minWords": 90,
+    "maxWords": 150,
+    "hints": [
+      "It is true that…",
+      "However,…",
+      "For example,…",
+      "For these reasons,…"
+    ],
+    "sample": "It is true that online shopping has closed many small shops, and a street full of empty windows is a sad sight. However, I do not believe that it does more harm than good. For people who live far from a city, or who cannot leave home easily, it offers a choice they never had before. It can also help small businesses. For example, my aunt makes soap in a village of three hundred people, and nearly all of her customers find her through the internet. The real problem is the amount of packaging and the number of returns, since both create waste. These could be reduced if sellers charged a small fee for sending things back. For these reasons, I think we should improve online shopping rather than blame it."
+  },
+  {
+    "id": "two-sides-tourism",
+    "title": "Hai mặt của du lịch đại trà",
+    "level": "B2",
+    "kind": "paragraph",
+    "situation": "Luyện kiểu bài IELTS Task 2: nêu cả hai phía rồi kết luận.",
+    "task": "Tourism brings money to beautiful places, but it can also damage them. Discuss both sides in one paragraph and give your own view.",
+    "minWords": 100,
+    "maxWords": 160,
+    "hints": [
+      "On the one hand,…",
+      "On the other hand,…",
+      "A possible solution is…",
+      "In my view,…"
+    ],
+    "sample": "Tourism can change a place for better and for worse. On the one hand, it creates jobs for guides, drivers, cooks and hotel staff, often in regions where there is little other work. The money may also pay for the repair of old temples or the protection of a national park. On the other hand, too many visitors can destroy the very thing they have come to see. Beaches fill with rubbish, prices rise, and local people can no longer afford to live in their own town. A possible solution is to limit the number of visitors per day, as some islands and mountain trails already do, and to charge a fee that goes directly to the community. In my view, tourism is worth having, but only if the people who live there have a real say in how it grows."
+  },
+  {
+    "id": "describe-trend",
+    "title": "Mô tả xu hướng qua thời gian",
+    "level": "B2",
+    "kind": "paragraph",
+    "situation": "Số liệu giả định về cách nhân viên một công ty đi làm. Ô tô: 2015 là 60%, 2020 là 52%, 2025 là 38%. Xe buýt: 25%, 27%, 30%. Xe đạp: 5%, 11%, 24%. Còn lại đi bộ.",
+    "task": "Write a paragraph describing the figures. Start with the overall trend, then compare the most important changes. Do not give your opinion.",
+    "minWords": 90,
+    "maxWords": 150,
+    "hints": [
+      "Overall,…",
+      "The proportion of staff who…",
+      "By contrast,…",
+      "… rose from … to …"
+    ],
+    "sample": "The figures show how employees of one company travelled to work between 2015 and 2025. Overall, driving became less common, while cycling grew rapidly. In 2015, 60 per cent of staff came by car, which was far more than all the other groups together. This proportion fell slightly to 52 per cent in 2020 and then dropped to 38 per cent in 2025, although the car was still the most popular choice. By contrast, the share of cyclists rose from only 5 per cent to 24 per cent over the same period, with most of the growth after 2020. Bus travel changed much less, increasing from 25 to 30 per cent. The remaining employees walked, and they made up about a tenth of the total until 2020 but only 8 per cent in 2025."
+  },
+  {
     "id": "describe-routine",
     "title": "Thói quen buổi sáng",
     "level": "B1",

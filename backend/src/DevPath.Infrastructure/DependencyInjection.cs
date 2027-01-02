@@ -44,6 +44,7 @@ public static class DependencyInjection
         services.AddScoped<IEnglishLogRepository, EnglishLogRepository>();
         services.AddScoped<IEnglishTestRepository, EnglishTestRepository>();
         services.AddScoped<IToeicRepository, ToeicRepository>();
+        services.AddScoped<IIeltsRepository, IeltsRepository>();
         services.AddScoped<IEnglishMistakeRepository, EnglishMistakeRepository>();
         services.AddSingleton<IEnglishCatalog, EnglishCatalog>();
 

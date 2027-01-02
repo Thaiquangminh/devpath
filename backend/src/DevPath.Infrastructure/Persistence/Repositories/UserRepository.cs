@@ -109,6 +109,7 @@ public sealed class UserRepository(NpgsqlDataSource source) : IUserRepository
                      "DELETE FROM english_log WHERE user_id = $1",
                      "DELETE FROM english_tests WHERE user_id = $1",
                      "DELETE FROM toeic_attempts WHERE user_id = $1",
+                     "DELETE FROM ielts_attempts WHERE user_id = $1",
                      "DELETE FROM english_mistakes WHERE user_id = $1",
                      "DELETE FROM mock_attempts WHERE user_id = $1",
                      "DELETE FROM test_points WHERE user_id = $1",

@@ -14,9 +14,15 @@ export interface Prefs {
   miuBest: number       // chuỗi ngày học dài nhất đã thấy (mở khóa phụ kiện)
   toeicGoal: number     // điểm TOEIC mục tiêu (thang 990), 0 = chưa đặt
   toeicRate: number     // tốc độ đọc phần nghe TOEIC (1 = như đề thật)
+  enTrack: 'toeic' | 'ielts'   // lộ trình ôn thi tiếng Anh đang chọn
+  ieltsGoal: number     // band IELTS mục tiêu, 0 = chưa đặt
+  ieltsExam: string     // ngày thi IELTS (yyyy-mm-dd), '' = chưa đặt
+  ieltsRate: number     // tốc độ đọc khi luyện nghe IELTS
+  studyTime: string     // giờ nhắc học (HH:MM)
+  studyCue: string      // việc làm ngay trước giờ học ("ăn tối xong")
 }
 
-const defaults: Prefs = { theme: 'system', fontSize: 16, dailyGoal: 2, wide: false, mode: 'tech', enGoal: 20, sound: true, cheer: true, miuWear: '', miuBest: 0, toeicGoal: 0, toeicRate: 1 }
+const defaults: Prefs = { theme: 'system', fontSize: 16, dailyGoal: 2, wide: false, mode: 'tech', enGoal: 20, sound: true, cheer: true, miuWear: '', miuBest: 0, toeicGoal: 0, toeicRate: 1, enTrack: 'toeic', ieltsGoal: 0, ieltsExam: '', ieltsRate: 1, studyTime: '20:00', studyCue: '' }
 
 const key = 'devpath:prefs'
 

@@ -18,6 +18,7 @@ const Cards = lazy(() => import('@/features/tech/flashcards/Cards'))
 const Mistakes = lazy(() => import('@/features/tech/quizzes/Mistakes'))
 const Interview = lazy(() => import('@/features/tech/interview/Interview'))
 const Mock = lazy(() => import('@/features/tech/quizzes/Mock'))
+const Journey = lazy(() => import('@/features/tech/journey/Journey'))
 
 // Dùng chung
 const Today = lazy(() => import('@/features/shared/daily-review/Today'))
@@ -42,6 +43,11 @@ const WritingList = lazy(() => import('@/features/english/writing/Writing').then
 const Writing = lazy(() => import('@/features/english/writing/Writing'))
 const EnMistakes = lazy(() => import('@/features/shared/daily-review/EnglishMistakes'))
 const Progress = lazy(() => import('@/features/english/progress/Progress'))
+const IeltsHome = lazy(() => import('@/features/english/ielts/IeltsHome'))
+const IeltsExam = lazy(() => import('@/features/english/ielts/IeltsExam'))
+const IeltsReview = lazy(() => import('@/features/english/ielts/IeltsReview'))
+const IeltsWriting = lazy(() => import('@/features/english/ielts/IeltsWriting'))
+const IeltsSpeaking = lazy(() => import('@/features/english/ielts/IeltsSpeaking'))
 const ToeicHome = lazy(() => import('@/features/english/toeic/ToeicHome'))
 const ToeicExam = lazy(() => import('@/features/english/toeic/ToeicExam'))
 const ToeicAttempt = lazy(() => import('@/features/english/toeic/ToeicReview'))
@@ -55,6 +61,7 @@ export function AppRoutes({ path }: { path: string }) {
       <Route path="/t/:topic/quiz/:quiz" element={<QuizPage />} />
       <Route path="/t/:topic/review" element={<Review />} />
       <Route path="/t/:topic/mock" element={<Mock />} />
+      <Route path="/journey" element={<Journey />} />
       <Route path="/cards" element={<Cards />} />
       <Route path="/mistakes" element={<Mistakes />} />
       <Route path="/interview" element={<Interview />} />
@@ -77,6 +84,11 @@ export function AppRoutes({ path }: { path: string }) {
       <Route path="/en/grammar/:id" element={<Grammar />} />
       <Route path="/en/dictation" element={<DictationList />} />
       <Route path="/en/dictation/:id" element={<Dictation />} />
+      <Route path="/en/ielts" element={<IeltsHome />} />
+      <Route path="/en/ielts/attempt/:attemptId" element={<IeltsReview />} />
+      <Route path="/en/ielts/:id/writing" element={<IeltsWriting />} />
+      <Route path="/en/ielts/:id/speaking" element={<IeltsSpeaking />} />
+      <Route path="/en/ielts/:id/:mode" element={<IeltsExam />} />
       <Route path="/en/toeic" element={<ToeicHome />} />
       <Route path="/en/toeic/attempt/:attemptId" element={<ToeicAttempt />} />
       <Route path="/en/toeic/:id/:mode" element={<ToeicExam />} />

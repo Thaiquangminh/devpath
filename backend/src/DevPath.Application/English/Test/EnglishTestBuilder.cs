@@ -50,7 +50,7 @@ public static class EnglishTestBuilder
 
     private static BuiltPart Grammar(IEnglishCatalog catalog, Random random)
     {
-        var pool = catalog.Grammar.SelectMany(u => u.Exercises.Select(e => (Unit: u.Id, Exercise: e))).Where(x => x.Exercise.Type == "choice" && x.Exercise.Options is { Count: >= 2 }).ToList();
+        var pool = catalog.Grammar.Where(u => u.Group is null).SelectMany(u => u.Exercises.Select(e => (Unit: u.Id, Exercise: e))).Where(x => x.Exercise.Type == "choice" && x.Exercise.Options is { Count: >= 2 }).ToList();
         var questions = pool.OrderBy(_ => random.Next()).Take(GrammarCount).Select((x, i) =>
         {
             var e = x.Exercise;

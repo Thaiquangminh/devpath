@@ -77,3 +77,8 @@ mark.hl-pink,.dot.hl-pink,.hl-quote.hl-pink{background:var(--hl-pink)}
 .sql-scroll th,.sql-scroll td{padding:6px 12px;border-bottom:1px solid var(--line);white-space:pre}
 .sql-box .actions,.writing-box+.actions{margin-top:12px}
 main .choices+h3{margin-top:18px}
+
+.grade ul.review-issues{list-style:none;padding:0}
+.review-issues li{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--card);border:2px solid var(--line);border-left:5px solid var(--edge)}
+.review-issues li.critical{border-left-color:var(--bad)}.review-issues li.major{border-left-color:var(--sun)}
+.review-issues b{margin-right:8px;font-size:.85rem}.review-issues p{margin:6px 0 0}

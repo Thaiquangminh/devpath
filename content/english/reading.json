@@ -1564,6 +1564,1366 @@
     ]
   },
   {
+    "id": "office-move",
+    "title": "A notice about the office move",
+    "level": "B1-B2",
+    "text": "To all staff,\n\nAs you know, our lease on Harbour Street ends this spring, and we have found a new home. From Monday 14 April, our office will be on the third and fourth floors of the Linden Building, which is a seven-minute walk from Central Station. The move will take place over the weekend of 12 and 13 April, so the current office will close at 1 p.m. on Friday 11 April. Everyone may go home at that time and will be paid for the full day.\n\nEach of you will receive two boxes and a set of labels on Wednesday 9 April. Please pack your own desk and write your name and your new desk number on every box. You can find your number on the seating plan, which is on the noticeboard next to the kitchen. Do not pack your computer. The IT team will disconnect and move all equipment themselves, and it should be ready when you arrive on Monday.\n\nAnything that is left without a label will be given to a local charity, so please check the cupboards and the fridge. Large plants are a special case: the removal company cannot carry them, and their owners will need to take them home before the move.\n\nThere is less parking at the new building. We have only twelve spaces, and these will go first to employees who have a medical need or who drive to clients during the day. If you think you qualify, write to Marta in Facilities by 28 March. To encourage everyone else to travel by train, the company will pay half the price of a monthly ticket for the first six months.\n\nThank you for your help,\nDaniel Reyes, Office Manager",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Why is the company moving?",
+        "options": [
+          "It needs to be closer to its most important clients",
+          "The old building is being repaired",
+          "Its rental agreement is coming to an end",
+          "The number of employees has doubled"
+        ],
+        "correct": 2,
+        "explain": "\"Our lease on Harbour Street ends this spring\": hợp đồng thuê sắp hết."
+      },
+      {
+        "id": "q2",
+        "text": "What will happen on Friday 11 April?",
+        "options": [
+          "Staff will finish early without losing pay",
+          "Staff will carry their boxes to the new office",
+          "Staff will receive boxes and labels",
+          "Staff will work from home all day"
+        ],
+        "correct": 0,
+        "explain": "Văn phòng đóng cửa lúc 1 giờ chiều và mọi người vẫn được trả lương cả ngày."
+      },
+      {
+        "id": "q3",
+        "text": "What should employees NOT pack?",
+        "options": [
+          "Items from their desks",
+          "Food from the fridge",
+          "Things in the cupboards",
+          "Their computers"
+        ],
+        "correct": 3,
+        "explain": "\"Do not pack your computer\": đội IT sẽ tự tháo và chuyển."
+      },
+      {
+        "id": "q4",
+        "text": "What will happen to unlabelled items?",
+        "options": [
+          "They will be stored in the basement",
+          "They will be donated",
+          "They will be sent to their owners",
+          "They will be sold to staff"
+        ],
+        "correct": 1,
+        "explain": "Đồ không dán nhãn sẽ được tặng cho một tổ chức từ thiện."
+      },
+      {
+        "id": "q5",
+        "text": "Who should write to Marta?",
+        "options": [
+          "Someone who wants a cheaper train ticket",
+          "Someone who owns a large plant",
+          "Someone who cannot find a desk number",
+          "Someone who visits clients by car"
+        ],
+        "correct": 3,
+        "explain": "Chỗ đậu xe ưu tiên cho người có lý do sức khỏe hoặc phải lái xe đi gặp khách; ai thuộc diện này thì viết cho Marta."
+      }
+    ]
+  },
+  {
+    "id": "repair-cafe",
+    "title": "The repair café",
+    "level": "B1-B2",
+    "text": "On the first Sunday of every month, a church hall in our town fills with broken things. People arrive with silent radios, lamps that flicker, trousers with holes and, once, a toy robot that would only walk backwards. This is the repair café, where volunteers fix what visitors bring, and nobody is asked to pay.\n\nThere is one important rule: you cannot drop something off and come back later. You sit next to the person who is repairing your toaster, hold the torch and ask questions. The organisers are very clear about this. They are not trying to offer a free shop. They want people to lose their fear of opening things up.\n\nMy neighbour Irene, a retired engineer, has volunteered since the beginning. She says about two out of three objects leave the hall working. The rest usually fail for the same reason: the case has been glued shut, so it cannot be opened without breaking it. \"The part inside costs less than a coffee,\" she told me, \"but the manufacturer has decided that you should buy a new one.\" She writes the names of these products on a large sheet of paper by the door, as advice for future shoppers.\n\nI went for the first time last winter with my grandmother's sewing machine. The man who helped me found the fault in a few minutes. It was only dust and old oil, and he made me clean it myself while he drank his tea. I had expected to save some money, and I did. What I had not expected was the feeling I had when the needle began to move. The machine had been in our family for fifty years, but that afternoon was the first time it seemed to belong to me.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What must visitors do at the repair café?",
+        "options": [
+          "Pay for any new parts",
+          "Stay and take part in the repair",
+          "Book a place at least a month before",
+          "Leave their items overnight"
+        ],
+        "correct": 1,
+        "explain": "Không được để đồ lại rồi về; khách ngồi cạnh người sửa, cầm đèn và hỏi."
+      },
+      {
+        "id": "q2",
+        "text": "What is the organisers' main aim?",
+        "options": [
+          "To provide a cheap repair service for families with little money",
+          "To collect old objects for a museum",
+          "To make people more confident about repairing things",
+          "To train professional engineers"
+        ],
+        "correct": 2,
+        "explain": "\"They want people to lose their fear of opening things up.\""
+      },
+      {
+        "id": "q3",
+        "text": "Why can some objects not be repaired?",
+        "options": [
+          "They were made in a way that prevents opening",
+          "Their spare parts are too expensive",
+          "The volunteers do not have enough time",
+          "Their owners have lost the instructions for using them"
+        ],
+        "correct": 0,
+        "explain": "Vỏ bị dán keo kín, mở ra là vỡ; linh kiện thì lại rất rẻ."
+      },
+      {
+        "id": "q4",
+        "text": "Why does Irene make a list by the door?",
+        "options": [
+          "To show which repairs were successful",
+          "To ask for missing tools",
+          "To thank companies for their help",
+          "To warn people about certain products"
+        ],
+        "correct": 3,
+        "explain": "Danh sách là lời khuyên cho người mua sau này: tránh các món không sửa được."
+      },
+      {
+        "id": "q5",
+        "text": "What surprised the writer most?",
+        "options": [
+          "The low cost of the repair",
+          "The age of the sewing machine",
+          "The skill and patience of the man who helped with it",
+          "A new sense of connection with the machine"
+        ],
+        "correct": 3,
+        "explain": "Tiết kiệm tiền là điều đã đoán trước; điều bất ngờ là cảm giác chiếc máy thật sự là của mình."
+      }
+    ]
+  },
+  {
+    "id": "tipping-point-traffic",
+    "title": "Why new roads fill up",
+    "level": "B2",
+    "text": "When a road is crowded every morning, the obvious answer is to build another lane. It sounds like simple mathematics: more space, fewer queues. Yet in many cities the extra lane is as busy as the old ones within a few years. Transport planners have a name for this effect. They call it induced demand.\n\nThe idea is easier to understand if we think of a road as something that people buy, paying with time rather than money. When a journey takes an hour, some people decide that it is not worth it. They travel earlier, take the train, work from home or simply stay in their own neighbourhood. When a new lane cuts the journey to forty minutes, the \"price\" has fallen, and these people return to the road. Others go further and move to a cheaper house outside the city, because the drive now seems reasonable. Little by little, the queues come back.\n\nThis does not mean that building roads is always pointless. A new road may allow more people to reach jobs and markets, and that has real value even if the traffic is no faster. The mistake is to promise drivers that congestion will disappear.\n\nWhat does work, then? The evidence points towards measures that keep the price of driving at busy times from falling to zero. Some cities charge drivers who enter the centre during the day. Others take space away from cars and give it to buses and bicycles. Such plans are rarely popular at first. People who rely on their cars feel punished, and shopkeepers fear that customers will stay away. However, opinions often soften once the scheme has been running for some time and the streets become quieter. It seems that we find it easier to accept a change that we can see than one that we can only imagine.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is \"induced demand\"?",
+        "options": [
+          "Extra road space attracting extra traffic",
+          "A rise in the number of road accidents",
+          "Pressure from drivers to build more roads",
+          "A method of calculating travel time"
+        ],
+        "correct": 0,
+        "explain": "Mở thêm đường thì lại có thêm người lái xe, đường đông trở lại."
+      },
+      {
+        "id": "q2",
+        "text": "Why does the writer compare a road to something people buy?",
+        "options": [
+          "To argue that all roads should be privately owned",
+          "To explain why road building is so expensive",
+          "To suggest that time is worth more than money",
+          "To show that people react to the time a trip costs"
+        ],
+        "correct": 3,
+        "explain": "Người ta \"trả\" bằng thời gian; khi thời gian giảm, nhiều người quay lại dùng đường."
+      },
+      {
+        "id": "q3",
+        "text": "What does the writer say about building new roads?",
+        "options": [
+          "It can bring benefits other than faster traffic",
+          "It should be stopped completely",
+          "It is the cheapest answer to congestion in big cities",
+          "It mainly helps people without cars"
+        ],
+        "correct": 0,
+        "explain": "Đoạn 3: đường mới giúp nhiều người tới chỗ làm, chợ; sai lầm là hứa hết kẹt xe."
+      },
+      {
+        "id": "q4",
+        "text": "How do people usually react to charges for driving?",
+        "options": [
+          "They support them at first but complain when they see the results",
+          "They dislike them at first but may change their minds",
+          "They ignore them and continue to drive",
+          "They ask for the money to be spent on roads"
+        ],
+        "correct": 1,
+        "explain": "\"Rarely popular at first… opinions often soften once the scheme has been running.\""
+      },
+      {
+        "id": "q5",
+        "text": "The word \"soften\" in the last paragraph is closest in meaning to",
+        "options": [
+          "become harder to hear",
+          "disappear completely",
+          "become less negative",
+          "spread more widely"
+        ],
+        "correct": 2,
+        "explain": "Ý kiến dịu đi, tức là bớt phản đối."
+      }
+    ]
+  },
+  {
+    "id": "hotel-review",
+    "title": "A hotel that almost got it right",
+    "level": "B1-B2",
+    "text": "We stayed at the Seaview Lodge for four nights in September to celebrate my parents' wedding anniversary. I had booked three rooms, and I chose the hotel because the website promised \"silence, sunshine and sea air\". We certainly got two of those.\n\nLet me begin with the good points. The staff could not have been kinder. When my mother mentioned that she had trouble with stairs, the receptionist moved her to the ground floor at once and carried her suitcase himself. On the night of the anniversary, the kitchen sent out a small cake that we had not ordered. Breakfast was excellent too, with fresh fruit, local cheese and eggs cooked as you like them. It is served until eleven, so nobody has to rush.\n\nNow for the silence. What the website does not say is that the building next door is being turned into a second hotel. Drilling began at half past seven every morning except Sunday. When I asked about it, the manager apologised and explained that the work would continue until spring. He offered us a free dinner, which was generous, but I would rather have been told before I paid. A single line in the confirmation email would have been enough.\n\nA smaller problem was the wi-fi, which worked well in the lobby and hardly at all in the rooms. My father was delighted by this. My teenage nephew was not.\n\nWould I go back? Yes, but not before the builders have gone. The location is perfect, the beds are comfortable and the prices are fair for the area. If the owners learn to be as honest online as their employees are friendly in person, this could be one of the best small hotels on the coast.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Which promise on the website was not kept?",
+        "options": [
+          "Sunshine",
+          "Sea air",
+          "Silence",
+          "Good food"
+        ],
+        "correct": 2,
+        "explain": "Công trình bên cạnh khoan từ 7 giờ rưỡi mỗi sáng nên không hề yên tĩnh."
+      },
+      {
+        "id": "q2",
+        "text": "What did the receptionist do?",
+        "options": [
+          "He ordered an anniversary cake",
+          "He offered a free dinner",
+          "He changed a guest's room",
+          "He repaired the wi-fi"
+        ],
+        "correct": 2,
+        "explain": "Anh lễ tân chuyển mẹ của người viết xuống tầng trệt. Bữa tối miễn phí là do quản lý mời."
+      },
+      {
+        "id": "q3",
+        "text": "What annoyed the writer most about the building work?",
+        "options": [
+          "Nobody had warned the family about it",
+          "It took place on Sundays too",
+          "The manager refused to apologise for it",
+          "It damaged the hotel garden"
+        ],
+        "correct": 0,
+        "explain": "\"I would rather have been told before I paid.\""
+      },
+      {
+        "id": "q4",
+        "text": "How did the writer's father feel about the wi-fi?",
+        "options": [
+          "Angry that he could not work",
+          "Pleased that it was weak",
+          "Worried about his grandson",
+          "Surprised by its speed"
+        ],
+        "correct": 1,
+        "explain": "\"My father was delighted by this\": ông thích việc trong phòng gần như không có mạng."
+      },
+      {
+        "id": "q5",
+        "text": "What is the writer's overall opinion?",
+        "options": [
+          "A poor hotel in a beautiful place",
+          "An expensive hotel with unfriendly staff",
+          "A perfect hotel for people who need to work online",
+          "A good hotel that should be more open with guests"
+        ],
+        "correct": 3,
+        "explain": "Người viết sẽ quay lại, nhưng mong chủ khách sạn trung thực hơn trên trang web."
+      }
+    ]
+  },
+  {
+    "id": "procrastination",
+    "title": "It is not about laziness",
+    "level": "B2",
+    "text": "Almost everyone puts things off. We clean the kitchen instead of starting the report, or we read one more article about how to be productive. For a long time this was explained as poor time management, and the usual cure was a better calendar. Many psychologists now look at it differently. In their view, we delay a task not because we cannot organise our hours, but because the task makes us feel bad.\n\nConsider what we tend to avoid. It is rarely something easy and neutral. It is the phone call that might lead to an argument, the essay that might not be good enough, or the form that we do not fully understand. Each of these comes with a small dose of anxiety, boredom or self-doubt. By turning to something else, we get rid of the feeling at once. The relief is real, and that is exactly the trouble: our brain learns that avoiding works. Later, the task is still there, and now guilt has been added to it.\n\nIf this explanation is right, being hard on yourself is unlikely to help, because it adds another unpleasant feeling to the pile. Some studies of students suggest that those who forgave themselves for delaying their preparation for one exam delayed less before the next.\n\nThere are practical steps as well. One is to make the beginning ridiculously small: open the document and write a single bad sentence. Most of the discomfort sits at the start, and it often fades once we are moving. Another is to name the feeling. Saying \"I am avoiding this because I am afraid it will be criticised\" sounds almost childish, but it turns a vague cloud into a problem of a certain size. None of this makes dull work interesting. It simply makes the door a little lighter to push.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "According to many psychologists, why do people delay tasks?",
+        "options": [
+          "To wait for better ideas",
+          "To escape unpleasant emotions",
+          "Because they have too much work",
+          "Because they lack a good calendar"
+        ],
+        "correct": 1,
+        "explain": "Ta hoãn vì việc đó làm ta thấy khó chịu, không phải vì không biết xếp thời gian."
+      },
+      {
+        "id": "q2",
+        "text": "What is the problem with the relief that delaying brings?",
+        "options": [
+          "It teaches us to delay again",
+          "It lasts for too long",
+          "It makes us forget about the task",
+          "It is only imaginary"
+        ],
+        "correct": 0,
+        "explain": "\"Our brain learns that avoiding works.\" Sự nhẹ nhõm là có thật nên thành thói quen."
+      },
+      {
+        "id": "q3",
+        "text": "What does the research on students suggest?",
+        "options": [
+          "Exams make most students anxious",
+          "Strict students get better results",
+          "Self-forgiveness may reduce later delays",
+          "Students delay less as they get older"
+        ],
+        "correct": 2,
+        "explain": "Người tự tha thứ cho lần trì hoãn trước thì lần sau trì hoãn ít hơn."
+      },
+      {
+        "id": "q4",
+        "text": "Why does the writer recommend writing \"a single bad sentence\"?",
+        "options": [
+          "Because starting is the hardest part",
+          "Because mistakes are a good way to learn",
+          "Because short texts are easier to read",
+          "Because nobody will see the first version"
+        ],
+        "correct": 0,
+        "explain": "Phần lớn sự khó chịu nằm ở lúc bắt đầu và thường tan dần khi đã làm."
+      },
+      {
+        "id": "q5",
+        "text": "What does the last sentence suggest about these methods?",
+        "options": [
+          "They only work for physical tasks",
+          "They should be used every day, even by people who never delay",
+          "They remove the need for hard work",
+          "They make starting easier, not the work more enjoyable"
+        ],
+        "correct": 3,
+        "explain": "\"None of this makes dull work interesting\": chỉ làm cánh cửa nhẹ hơn để đẩy."
+      }
+    ]
+  },
+  {
+    "id": "night-sky",
+    "title": "Losing the night",
+    "level": "B2",
+    "text": "Walk out of a big city on a clear evening and look up. If you are lucky you will count a few dozen stars. From a dark place far from any town, the same sky shows thousands, with the Milky Way stretching across it like pale smoke. Many children who grow up in cities today have never seen it.\n\nThe cause is light that goes where nobody needs it. Streetlamps shine sideways into bedrooms, empty offices glow all night, and advertising boards light up the clouds. Astronomers were the first to complain, because faint objects became impossible to study. But the effects reach much further than the telescope. Many birds migrate at night, and bright buildings can draw them off course. Young sea turtles find the water by crawling towards the brightest horizon, which used to be the sea and is now often a hotel. Insects circle lamps until they are exhausted, which is bad news for the animals that eat them and the plants that depend on them.\n\nCompared with other kinds of pollution, this one has an unusual quality. Dirty rivers take years to recover, and plastic stays in the sea for generations. Light pollution ends the moment someone turns off a switch. Nothing has to be cleaned up.\n\nNobody is asking cities to live in darkness. The suggestions are modest: cover lamps so that they point at the ground, choose warmer colours instead of harsh blue-white, and dim or switch off lights when the streets are empty. People sometimes worry that this will lead to more crime, but brighter is not always safer. A powerful lamp creates deep shadows beside it and makes it harder for our eyes to adjust. Good lighting is a question of where the light falls, not of how much of it there is.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What does the writer say about many city children?",
+        "options": [
+          "They have never seen the Milky Way",
+          "They are afraid of the dark",
+          "They know little about astronomy",
+          "They sleep badly because of noise"
+        ],
+        "correct": 0,
+        "explain": "\"Many children who grow up in cities today have never seen it\" (\"it\" là dải Ngân Hà)."
+      },
+      {
+        "id": "q2",
+        "text": "Why do young sea turtles go the wrong way?",
+        "options": [
+          "They move towards artificial light",
+          "They follow other animals",
+          "They are frightened by people",
+          "They cannot see in the dark"
+        ],
+        "correct": 0,
+        "explain": "Chúng bò về phía đường chân trời sáng nhất, nay thường là khách sạn chứ không phải biển."
+      },
+      {
+        "id": "q3",
+        "text": "How is light pollution different from other pollution?",
+        "options": [
+          "It affects only animals",
+          "It is more expensive to solve",
+          "It was discovered very recently",
+          "It can be stopped immediately"
+        ],
+        "correct": 3,
+        "explain": "Tắt công tắc là hết, không phải dọn gì."
+      },
+      {
+        "id": "q4",
+        "text": "Which suggestion is mentioned in the text?",
+        "options": [
+          "Closing offices earlier",
+          "Using brighter blue lights",
+          "Directing lamps downwards",
+          "Removing all advertising boards"
+        ],
+        "correct": 2,
+        "explain": "\"Cover lamps so that they point at the ground.\""
+      },
+      {
+        "id": "q5",
+        "text": "What is the writer's view of bright lights and safety?",
+        "options": [
+          "More light always reduces crime",
+          "Very strong lamps can make it harder to see",
+          "Safety in the streets matters less than wildlife",
+          "Dark streets are completely safe"
+        ],
+        "correct": 1,
+        "explain": "Đèn quá mạnh tạo bóng tối sâu bên cạnh và làm mắt khó thích nghi."
+      }
+    ]
+  },
+  {
+    "id": "job-offer-email",
+    "title": "An offer and a question",
+    "level": "B1-B2",
+    "text": "From: Hannah Osei, Brightwell Foods\nTo: Tomas Novak\nDate: 6 May\nSubject: Your application\n\nDear Tomas,\n\nThank you for coming to our office last Thursday. The panel enjoyed meeting you, and we were especially impressed by your ideas for reducing waste in the packing area. I am delighted to offer you the position of Assistant Production Manager.\n\nThe salary is $52,000 a year, with a review after the first six months. You would have twenty-two days of holiday, in addition to public holidays, and the company pays for your lunch in the staff restaurant. We would like you to start on Monday 2 June. The first two weeks consist of training at our main factory in Denford, and your hotel and travel would be covered.\n\nPlease let me know your decision by 13 May. If you accept, I will send the contract for you to sign.\n\nKind regards,\nHannah Osei\nHuman Resources\n\nFrom: Tomas Novak\nTo: Hannah Osei\nDate: 7 May\nSubject: Re: Your application\n\nDear Ms Osei,\n\nThank you very much for your email. I was very happy to read it, and I would like to accept the offer.\n\nI do have one difficulty with the start date. My contract with my present employer says that I must give thirty days' notice. If I hand in my letter tomorrow, my last working day will be 7 June, which is a Saturday. Would it be possible to begin on Monday 9 June instead? If the training dates in Denford cannot be changed, I could ask my manager to let me leave earlier, although I cannot promise that he will agree.\n\nI would also like to know whether I need to bring safety shoes or whether these are provided.\n\nI look forward to working with you.\n\nBest wishes,\nTomas Novak",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What impressed the interviewers?",
+        "options": [
+          "Tomas's experience in a restaurant",
+          "Tomas's knowledge of the Denford factory",
+          "Tomas's suggestions for cutting waste",
+          "Tomas's plans for staff training"
+        ],
+        "correct": 2,
+        "explain": "\"We were especially impressed by your ideas for reducing waste.\""
+      },
+      {
+        "id": "q2",
+        "text": "What is mentioned about the salary?",
+        "options": [
+          "It includes the cost of a hotel",
+          "It will be looked at again after half a year",
+          "It is lower during the two weeks of training",
+          "It will be paid twice a month"
+        ],
+        "correct": 1,
+        "explain": "\"With a review after the first six months.\""
+      },
+      {
+        "id": "q3",
+        "text": "Why does Tomas want to change the start date?",
+        "options": [
+          "He has already booked a holiday",
+          "He needs time to find a flat",
+          "He is taking a training course",
+          "He has to work a notice period"
+        ],
+        "correct": 3,
+        "explain": "Hợp đồng hiện tại buộc báo trước ba mươi ngày."
+      },
+      {
+        "id": "q4",
+        "text": "What does Tomas offer to do if the dates are fixed?",
+        "options": [
+          "Start without any training",
+          "Work at weekends in June",
+          "Speak to his current manager",
+          "Travel to Denford at his own cost"
+        ],
+        "correct": 2,
+        "explain": "Anh có thể xin sếp cho nghỉ sớm hơn, dù không chắc được đồng ý."
+      },
+      {
+        "id": "q5",
+        "text": "What will Ms Osei most likely do next?",
+        "options": [
+          "Reply about the start date and the shoes",
+          "Interview another candidate",
+          "Ask Tomas for a letter from his manager",
+          "Increase the number of holidays"
+        ],
+        "correct": 0,
+        "explain": "Tomas đã nhận lời và hỏi hai điều: ngày bắt đầu và giày bảo hộ."
+      }
+    ]
+  },
+  {
+    "id": "coffee-journey",
+    "title": "The long way to your cup",
+    "level": "B2",
+    "text": "A cup of coffee takes three minutes to make and perhaps ten to drink. The plant behind it needs about three or four years before it gives its first real harvest. Between the two lies a chain of work that most drinkers never see.\n\nCoffee grows on small trees, and its \"beans\" are in fact the seeds of a red fruit that looks like a cherry. On steep hillsides the fruit is often picked by hand, because it does not all ripen at the same moment. A careful picker takes only the red cherries and comes back days later for the rest. Machines are much faster, but they remove everything at once, ripe or not.\n\nThe seeds then have to be separated from the fruit. In dry areas the cherries may simply be spread out in the sun for several weeks and turned regularly so that they do not rot. Where water is plentiful, the fruit is usually washed off first. The choice affects the taste: the dry method tends to give a sweeter, fruitier drink, and the washed method a cleaner one.\n\nWhat arrives at the port is still pale green and smells more of grass than of breakfast. Only roasting, which takes around a quarter of an hour or less, produces the brown colour and the familiar smell. For this reason most coffee is shipped green and roasted in the country where it will be drunk. Green beans stay fresh for months, while roasted ones begin to lose their flavour within weeks.\n\nThere is an economic side to this. The roasting, packaging and selling are where much of the profit is made, and these steps often happen far from the farm. Some growers have responded by roasting their own coffee and selling it directly online. It is a demanding business, but it lets them keep a larger share of the price.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Why is coffee often picked by hand on hillsides?",
+        "options": [
+          "The fruit ripens at different times",
+          "Machines damage the trees",
+          "Workers are faster than machines",
+          "The fruit is too small for machines"
+        ],
+        "correct": 0,
+        "explain": "Quả không chín cùng lúc; người hái chọn quả đỏ rồi quay lại sau."
+      },
+      {
+        "id": "q2",
+        "text": "What does the dry method usually produce?",
+        "options": [
+          "A cleaner drink",
+          "A drink with a sweeter taste",
+          "Coffee that lasts longer",
+          "Beans with a much darker colour"
+        ],
+        "correct": 1,
+        "explain": "\"The dry method tends to give a sweeter, fruitier drink.\""
+      },
+      {
+        "id": "q3",
+        "text": "Why is coffee usually transported before it is roasted?",
+        "options": [
+          "Roasted beans are heavier",
+          "Ports do not usually accept roasted coffee",
+          "Farmers do not like the smell",
+          "Unroasted beans keep their quality longer"
+        ],
+        "correct": 3,
+        "explain": "Hạt xanh giữ được nhiều tháng, hạt rang mất mùi sau vài tuần."
+      },
+      {
+        "id": "q4",
+        "text": "What does \"these steps\" refer to?",
+        "options": [
+          "Growing, picking and drying",
+          "Washing and separating the seeds",
+          "Shipping green beans to ports",
+          "Roasting, packaging and selling"
+        ],
+        "correct": 3,
+        "explain": "Chỉ ba khâu vừa nhắc ở đầu câu: rang, đóng gói và bán."
+      },
+      {
+        "id": "q5",
+        "text": "Why have some growers started roasting their own coffee?",
+        "options": [
+          "To improve the taste for local people",
+          "To avoid paying pickers",
+          "To earn more from each sale",
+          "To reduce the time before harvest"
+        ],
+        "correct": 2,
+        "explain": "\"It lets them keep a larger share of the price.\""
+      }
+    ]
+  },
+  {
+    "id": "maps-lie",
+    "title": "Every map tells a small lie",
+    "level": "C1",
+    "text": "Peel an orange and try to press the skin flat on a table. It tears, or it stretches, or it does both. Mapmakers have faced the same difficulty for centuries. The Earth is round, paper is flat, and there is no way of moving from one to the other without distorting something. The only real choice is what to sacrifice.\n\nThe world map that hangs in many classrooms is based on a design published by Gerardus Mercator in 1569. It was made for sailors, and for them it was brilliant. A straight line drawn on it corresponds to a constant compass direction, so a captain could plan a route with a ruler. To achieve this, however, Mercator had to stretch the areas far from the equator. On his map Greenland looks roughly as large as Africa. In reality Africa is about fourteen times bigger.\n\nFew people who see the map today are crossing an ocean with a compass, yet the picture stays in their heads. Critics have argued that it encourages us to think of northern countries as larger, and therefore more important, than they are. Alternative designs show areas correctly, but at a cost: the continents look strangely long, as if they had been hung out to dry. Others compromise, getting everything slightly wrong so that nothing is terribly wrong.\n\nIt would be easy to conclude that maps are not to be trusted. A better lesson is that a map is an argument about what matters. An underground map ignores true distance because passengers need to know where to change trains, not how many metres lie between stations. A hiking map shows every stream but says nothing about house prices. Leaving things out is not a failure of the map. It is what makes it useful. The danger begins only when we forget that somebody, for some reason, decided what to leave out.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Why does the writer mention an orange?",
+        "options": [
+          "To describe the shape of the continents",
+          "To explain how early maps were printed",
+          "To show why a flat map must be inaccurate",
+          "To suggest that maps are easy to damage"
+        ],
+        "correct": 2,
+        "explain": "Vỏ cam ép phẳng thì rách hoặc giãn: bề mặt cầu không thể trải phẳng mà không méo."
+      },
+      {
+        "id": "q2",
+        "text": "Why was Mercator's map valuable to sailors?",
+        "options": [
+          "It made it simple to follow a compass direction",
+          "It showed the true size of countries",
+          "It was smaller than earlier maps",
+          "It included accurate coastlines of Greenland"
+        ],
+        "correct": 0,
+        "explain": "Đường thẳng trên bản đồ ứng với một hướng la bàn không đổi."
+      },
+      {
+        "id": "q3",
+        "text": "What is the criticism of using this map today?",
+        "options": [
+          "It is too complicated for children",
+          "It may give a false idea of countries' importance",
+          "It no longer helps ships to find their way across oceans",
+          "It leaves out small countries"
+        ],
+        "correct": 1,
+        "explain": "Người phê bình cho rằng nó khiến ta nghĩ các nước phía bắc lớn hơn, quan trọng hơn thực tế."
+      },
+      {
+        "id": "q4",
+        "text": "What does the underground map illustrate?",
+        "options": [
+          "Distances should always be shown",
+          "Passengers often misread maps",
+          "Modern maps are always better than old ones",
+          "Leaving out information can be helpful"
+        ],
+        "correct": 3,
+        "explain": "Bản đồ tàu điện bỏ khoảng cách thật vì hành khách chỉ cần biết chỗ đổi tàu."
+      },
+      {
+        "id": "q5",
+        "text": "What is the writer's main point?",
+        "options": [
+          "We should stop using Mercator's map in all classrooms",
+          "We should not trust any map",
+          "We should remember that maps reflect choices",
+          "We should make maps more detailed"
+        ],
+        "correct": 2,
+        "explain": "Câu cuối: nguy hiểm chỉ bắt đầu khi ta quên rằng có người đã quyết định bỏ gì đi."
+      }
+    ]
+  },
+  {
+    "id": "community-garden",
+    "title": "From car park to garden",
+    "level": "B1",
+    "text": "Three years ago, the space behind our apartment building was an old car park. Nobody used it except a few cats, and people threw rubbish there at night. Today it is a garden with tomatoes, herbs, two lemon trees and a long wooden table.\n\nThe idea came from Mrs Hoa on the second floor. She had grown up on a farm and missed having soil under her nails. She put a letter in every mailbox and invited us to a meeting. Only five people came. Some neighbours thought the plan would be expensive, and others were worried about insects. Mrs Hoa did not argue with them. She asked for one small corner and said, \"Give me until summer.\"\n\nThe first months were hard. The ground was so dry and full of stones that we had to bring in new earth, which a building company gave us for free. We planted too early, and a cold week in March killed half of the young plants. But by July there were more tomatoes than five families could eat. We left bags of them outside people's doors with a note: \"From the garden. Come and help.\" The next Saturday, eleven new people arrived.\n\nNow about thirty families take part. Each family looks after one bed, and everybody shares the work of watering. There is a list on the gate, so you always know when it is your turn. Once a month we have dinner together at the long table, and everyone brings a dish made with something from the garden.\n\nThe vegetables are good, but they are not the best part. I have lived here for twelve years, and for the first nine I knew only the names of the people next door. Last week, when I was ill, four different neighbours brought me soup.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What was the place like before?",
+        "options": [
+          "It was full of residents' cars",
+          "It was dirty and almost unused",
+          "It was a small farm",
+          "It was a playground for children"
+        ],
+        "correct": 1,
+        "explain": "Bãi đậu xe cũ không ai dùng, ban đêm có người vứt rác."
+      },
+      {
+        "id": "q2",
+        "text": "What did Mrs Hoa do when some neighbours disagreed?",
+        "options": [
+          "She argued with them at the meeting",
+          "She paid for everything herself",
+          "She asked to try on a small area",
+          "She waited until they moved away"
+        ],
+        "correct": 2,
+        "explain": "Bà không tranh cãi, chỉ xin một góc nhỏ và hẹn đến mùa hè."
+      },
+      {
+        "id": "q3",
+        "text": "Why did half of the plants die?",
+        "options": [
+          "The soil was full of stones",
+          "The weather was too cold",
+          "There were too many insects",
+          "Nobody watered them"
+        ],
+        "correct": 1,
+        "explain": "Trồng quá sớm nên một tuần lạnh tháng Ba làm chết một nửa."
+      },
+      {
+        "id": "q4",
+        "text": "How did the group attract new members?",
+        "options": [
+          "By putting a list on the gate",
+          "By cooking dinner for everyone",
+          "By writing to a building company",
+          "By giving away vegetables"
+        ],
+        "correct": 3,
+        "explain": "Họ để túi cà chua trước cửa các nhà kèm lời mời đến giúp."
+      },
+      {
+        "id": "q5",
+        "text": "What does the writer value most about the garden?",
+        "options": [
+          "Getting to know the neighbours",
+          "Saving money on food",
+          "Learning how to grow lemons",
+          "Having a quiet place to sit"
+        ],
+        "correct": 0,
+        "explain": "Đoạn cuối: rau ngon nhưng chưa phải phần hay nhất; nay hàng xóm mang súp sang khi người viết ốm."
+      }
+    ]
+  },
+  {
+    "id": "placebo",
+    "title": "The pill with nothing in it",
+    "level": "C1",
+    "text": "Give a hundred people with headaches a tablet made of sugar, tell them it is a painkiller, and a surprising number will report that they feel better. This is the placebo effect, and for most of the last century medicine treated it mainly as a nuisance. A new drug had to beat a sugar pill before anyone would take it seriously, so the placebo was simply the background noise that researchers had to subtract.\n\nPart of that noise has nothing to do with belief. Headaches pass and colds end, whatever we swallow. People also tend to visit a doctor when they feel at their worst, and after the worst, things usually improve. A fair test therefore needs a third group who receive nothing at all.\n\nEven after these explanations are removed, something seems to remain, especially for pain, nausea and tiredness. Expectation appears to change how strongly the brain registers a symptom. Details that ought to be irrelevant can matter: in various experiments, injections have tended to outperform pills, and a treatment described as expensive has worked better than the same one described as cheap. The manner of the person who gives it counts as well. A doctor who listens and explains may achieve more than one who stares at a screen.\n\nIt is important not to exaggerate. No sugar pill has been shown to shrink a tumour or mend a broken leg. The effect is on how we experience an illness rather than on the illness itself, and anyone who suggests otherwise is probably selling something.\n\nThere is also an ethical puzzle. If placebos depend on deception, doctors cannot use them honestly. Yet some small studies have found improvement even in patients who were told that their pills contained no medicine. Why this happens is still debated. What it suggests, at least, is that the ritual of being cared for is not merely decoration around the treatment. It may be a modest part of the treatment.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "How did medicine mostly see the placebo effect in the last century?",
+        "options": [
+          "As a cheap replacement for drugs",
+          "As proof that many patients were lying about their pain",
+          "As a promising new treatment",
+          "As something to be removed from test results"
+        ],
+        "correct": 3,
+        "explain": "Nó bị coi là \"tiếng ồn nền\" phải trừ đi khi thử thuốc."
+      },
+      {
+        "id": "q2",
+        "text": "Why is a group that receives nothing useful in a test?",
+        "options": [
+          "It makes the experiment less expensive",
+          "It shows how many people improve on their own",
+          "It increases the patients' expectations",
+          "It proves that the drug is safe"
+        ],
+        "correct": 1,
+        "explain": "Đau đầu, cảm lạnh tự khỏi; nhóm không nhận gì cho biết phần cải thiện tự nhiên."
+      },
+      {
+        "id": "q3",
+        "text": "What do the experiments with injections and prices suggest?",
+        "options": [
+          "Expensive drugs usually contain better and stronger ingredients",
+          "Patients prefer injections to pills",
+          "The way a treatment is presented can affect its results",
+          "Doctors should charge more for their time"
+        ],
+        "correct": 2,
+        "explain": "Cùng một thứ nhưng tiêm hay uống, đắt hay rẻ lại cho kết quả khác."
+      },
+      {
+        "id": "q4",
+        "text": "What limit of the placebo effect does the writer stress?",
+        "options": [
+          "It changes how we feel, not the disease itself",
+          "It works only on young patients",
+          "It disappears after a few hours",
+          "It is weaker than most people's beliefs"
+        ],
+        "correct": 0,
+        "explain": "\"The effect is on how we experience an illness rather than on the illness itself.\""
+      },
+      {
+        "id": "q5",
+        "text": "What does the writer conclude?",
+        "options": [
+          "Doctors should secretly use placebos",
+          "Placebo research should be stopped",
+          "Honest doctors get worse results",
+          "Good care may itself have some value"
+        ],
+        "correct": 3,
+        "explain": "Nghi thức được chăm sóc có thể là một phần nhỏ của việc điều trị."
+      }
+    ]
+  },
+  {
+    "id": "grandfather-recipe",
+    "title": "The missing ingredient",
+    "level": "B1-B2",
+    "text": "My grandfather cooked only one dish, but he cooked it every Sunday for forty years. It was a beef stew, and people in our street used to find reasons to visit at about half past twelve. He never wrote down the recipe. When anyone asked, he would smile and say, \"It's just beef and time.\"\n\nAfter he died, my aunt tried to make it for the whole family. She had watched him a hundred times, and she used the same pot. The stew was good, but we all knew at once that something was missing, and nobody wanted to say it. In the following months each of us made our own attempt. My cousin added red wine. My father was sure the secret was star anise. I spent an entire weekend roasting bones. We sent one another photographs and honest reports, and for the first time in years we were talking every week.\n\nThe answer came by accident. Last spring I was helping my grandmother to clear the kitchen, and I asked her what she remembered about those Sundays. \"Well, he always burned the onions,\" she said. \"I used to complain about the smell.\" He had put them in the pan, gone outside to read the newspaper and forgotten them, week after week, until they were nearly black. What we had thought was a secret was a mistake that he had never corrected.\n\nI tried it the next day. I let the onions go far past the point where any cookbook would tell you to stop. When my father tasted the stew, he put down his spoon and looked out of the window for a while.\n\nI have written the recipe down now, and I have sent it to everyone. Under \"onions\" it says: \"Forget about them. Go and read something.\"",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What did the grandfather say about his recipe?",
+        "options": [
+          "That it was a family secret",
+          "That he had written it down",
+          "That his wife had invented it",
+          "That it was very simple"
+        ],
+        "correct": 3,
+        "explain": "Ông chỉ cười: \"It's just beef and time.\""
+      },
+      {
+        "id": "q2",
+        "text": "How did the family react to the aunt's stew?",
+        "options": [
+          "They thought it was better than the original",
+          "They told her what was missing",
+          "They noticed a difference but kept quiet",
+          "They refused to finish it"
+        ],
+        "correct": 2,
+        "explain": "Ai cũng biết thiếu gì đó nhưng không ai muốn nói."
+      },
+      {
+        "id": "q3",
+        "text": "What was one good result of the attempts?",
+        "options": [
+          "The family opened a restaurant",
+          "The writer learned to take photographs",
+          "The neighbours began to visit again",
+          "The family kept in closer contact"
+        ],
+        "correct": 3,
+        "explain": "\"For the first time in years we were talking every week.\""
+      },
+      {
+        "id": "q4",
+        "text": "What made the original stew special?",
+        "options": [
+          "A spice that the father recognised",
+          "Onions that had been burned by accident",
+          "Bones that had been roasted for hours",
+          "Wine that the grandfather kept hidden"
+        ],
+        "correct": 1,
+        "explain": "Ông để quên hành trên bếp tới gần cháy đen, tuần nào cũng vậy."
+      },
+      {
+        "id": "q5",
+        "text": "How did the father probably feel when he tasted the writer's stew?",
+        "options": [
+          "Moved by the memory",
+          "Annoyed by the burned taste",
+          "Bored with the meal",
+          "Jealous of the writer"
+        ],
+        "correct": 0,
+        "explain": "Ông đặt thìa xuống và nhìn ra cửa sổ một lúc: xúc động vì nhớ bố."
+      }
+    ]
+  },
+  {
+    "id": "open-plan",
+    "title": "The office without walls",
+    "level": "B2",
+    "text": "When companies began to remove the walls between desks, they gave two reasons. The first was that people who could see one another would talk more and share ideas. The second, mentioned less often, was that open offices are cheaper, because more employees fit on the same floor.\n\nThe second promise has certainly been kept. The first is less clear. Researchers who followed staff at two large companies before and after such a change found that face-to-face conversation did not rise. It fell sharply, while the number of emails and messages grew. Surrounded by colleagues, people put on headphones, looked at their screens and tried to appear busy. They had lost their walls, so they built invisible ones.\n\nNoise is the complaint heard most often, but not all noise is equal. A coffee machine or an air conditioner is easy to ignore. What breaks our concentration is speech that we can understand, and especially half of a phone call, because the brain cannot help guessing the other half. This explains why some people who cannot work in an open office are perfectly happy in a crowded café, where the voices blend into a single hum.\n\nIt would be wrong, however, to bring back long corridors of closed doors. Junior staff say that they learn a great deal by overhearing how experienced colleagues handle a difficult client, and a quick question is easier to ask across a table than through a door. The offices that seem to work best offer a mixture: shared tables for those who want company, small rooms for calls, and a quiet area where nobody is allowed to speak. The cost is that no one has a desk of their own. For some, the freedom to choose is worth it. Others simply want a place to put a photograph and a plant.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Which reason for open offices was mentioned less often?",
+        "options": [
+          "They look more modern",
+          "They help people share ideas",
+          "They make staff easier to manage",
+          "They save money"
+        ],
+        "correct": 3,
+        "explain": "Lý do thứ hai, ít được nhắc: rẻ hơn vì xếp được nhiều người hơn."
+      },
+      {
+        "id": "q2",
+        "text": "What happened at the two companies that were studied?",
+        "options": [
+          "People stopped using email",
+          "People worked more quickly",
+          "People asked for larger screens and better chairs",
+          "People spoke to each other less in person"
+        ],
+        "correct": 3,
+        "explain": "Nói chuyện trực tiếp giảm mạnh, email và tin nhắn tăng."
+      },
+      {
+        "id": "q3",
+        "text": "What does the writer mean by \"invisible\" walls?",
+        "options": [
+          "Glass rooms used for meetings",
+          "Rules about where to sit",
+          "Ways of avoiding contact with others",
+          "Differences between levels of staff"
+        ],
+        "correct": 2,
+        "explain": "Đeo tai nghe, dán mắt vào màn hình, tỏ ra bận rộn: các cách tránh tiếp xúc."
+      },
+      {
+        "id": "q4",
+        "text": "Why is half of a phone call so distracting?",
+        "options": [
+          "Our brain tries to fill in the missing part",
+          "It is usually louder than other speech",
+          "It is often about private matters",
+          "It lasts longer than a conversation"
+        ],
+        "correct": 0,
+        "explain": "\"The brain cannot help guessing the other half.\""
+      },
+      {
+        "id": "q5",
+        "text": "What is a disadvantage of the mixed office?",
+        "options": [
+          "Junior staff learn less",
+          "Workers have no personal desk",
+          "There is nowhere to make calls",
+          "Everyone must work in silence"
+        ],
+        "correct": 1,
+        "explain": "\"The cost is that no one has a desk of their own.\""
+      }
+    ]
+  },
+  {
+    "id": "ferry-notice",
+    "title": "Changes to the island ferry",
+    "level": "B1",
+    "text": "Northbay Ferries: winter timetable and important changes\n\nOur winter timetable begins on Sunday 2 November and ends on Saturday 28 March. During this period, boats will leave Northbay at 7 a.m., 11 a.m. and 4 p.m. from Monday to Saturday. On Sundays there will be two boats only, at 10 a.m. and 4 p.m. The crossing takes fifty minutes. Boats return from the island one hour after they arrive.\n\nFrom 2 November, tickets will no longer be sold on board. Please buy your ticket before you travel, either online or from the machine beside the waiting room. The machine accepts cards and coins but not banknotes. Passengers who live on the island can continue to use their yellow residents' card, which gives a 40% discount.\n\nIf you are travelling with a car, you must book a place at least 24 hours before departure and arrive at the port thirty minutes early. Foot passengers and cyclists do not need to book, and bicycles travel free. Dogs are welcome on the outside deck. In bad weather they may come inside if they are on a lead.\n\nStrong winds sometimes make it unsafe to sail. We will decide at least two hours before each departure and send a text message to everyone who has given us a phone number. If we cancel your boat, you can use the same ticket on any other day within three months, or ask for your money back. We cannot pay for hotels or for missed trains and flights, so we strongly advise passengers with connections to choose an earlier boat.\n\nThe café on board will be closed in January for repairs. You are welcome to bring your own food and hot drinks during that month.\n\nFor questions, call 555 0142 between 8 a.m. and 5 p.m.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "How many boats leave Northbay on a Sunday in winter?",
+        "options": [
+          "One",
+          "Two",
+          "Three",
+          "Four"
+        ],
+        "correct": 1,
+        "explain": "\"On Sundays there will be two boats only.\""
+      },
+      {
+        "id": "q2",
+        "text": "How can passengers pay from 2 November?",
+        "options": [
+          "To a member of staff on the boat",
+          "With banknotes in the waiting room",
+          "At a machine at the port",
+          "By phone before 5 p.m."
+        ],
+        "correct": 2,
+        "explain": "Không bán vé trên tàu nữa; mua trực tuyến hoặc ở máy cạnh phòng chờ (không nhận tiền giấy)."
+      },
+      {
+        "id": "q3",
+        "text": "Who must book in advance?",
+        "options": [
+          "A person bringing a car",
+          "A person with a bicycle",
+          "A person with a dog",
+          "A person who lives on the island"
+        ],
+        "correct": 0,
+        "explain": "Người đi ô tô phải đặt chỗ trước ít nhất 24 giờ."
+      },
+      {
+        "id": "q4",
+        "text": "What will the company do if a boat is cancelled?",
+        "options": [
+          "Pay for a hotel room",
+          "Buy new train tickets",
+          "Send a taxi to take passengers home",
+          "Let passengers travel on another day"
+        ],
+        "correct": 3,
+        "explain": "Vé dùng được ngày khác trong ba tháng, hoặc được hoàn tiền; không trả tiền khách sạn, tàu lỡ."
+      },
+      {
+        "id": "q5",
+        "text": "What is true about January?",
+        "options": [
+          "There are no boats to the island",
+          "Passengers cannot buy food on the boat",
+          "The residents' card cannot be used",
+          "Tickets are sold at a lower price"
+        ],
+        "correct": 1,
+        "explain": "Quán cà phê trên tàu đóng cửa để sửa trong tháng Một."
+      }
+    ]
+  },
+  {
+    "id": "seed-vault",
+    "title": "A library of seeds under the ice",
+    "level": "B2",
+    "text": "On a cold Norwegian island, about 1,300 kilometres from the North Pole, a narrow concrete door stands in the side of a mountain. Behind it a tunnel leads more than a hundred metres into the rock, to three rooms kept at minus eighteen degrees. There is no gold inside. The shelves are full of seeds.\n\nThe Svalbard Global Seed Vault opened in 2008 as a kind of insurance policy for farming. Around the world there are well over a thousand collections where scientists keep seeds from different kinds of wheat, rice, beans and other crops. Many of these collections are in danger from war, flooding, or something as ordinary as a broken freezer and a lack of money to repair it. Svalbard keeps copies. Any country or institute may send a box, and the box still belongs to whoever sent it. Nobody else may open it.\n\nWhy should we worry about old varieties when modern ones produce so much more? The answer is that farming now depends on a rather small number of plants. If a new disease attacks them, breeders need something to work with, and the useful quality may be hidden in a forgotten type of barley from a mountain village. Once that type is gone, no laboratory can simply invent it again.\n\nThe vault has already proved its worth. A research centre near Aleppo in Syria had sent copies of its collection before the civil war made its work there impossible. In 2015 the centre became the first to ask for its seeds back. They were planted in Lebanon and Morocco, and fresh seeds were later returned to the mountain.\n\nThe building has had problems of its own. In 2016 unusually warm weather caused water to enter the tunnel, although it did not reach the seeds. The entrance has since been rebuilt. Even a place designed to survive disasters, it turns out, needs someone to look after it.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is the main purpose of the vault?",
+        "options": [
+          "To develop new kinds of crops",
+          "To sell rare seeds to farmers",
+          "To hold spare copies of seed collections",
+          "To study plants that can grow in the cold"
+        ],
+        "correct": 2,
+        "explain": "Kho giữ bản sao của các bộ sưu tập hạt giống trên thế giới, như một dạng bảo hiểm."
+      },
+      {
+        "id": "q2",
+        "text": "Who owns a box of seeds in the vault?",
+        "options": [
+          "The organisation that sent it",
+          "The Norwegian government",
+          "The scientists on the island",
+          "All the countries together"
+        ],
+        "correct": 0,
+        "explain": "\"The box still belongs to whoever sent it.\""
+      },
+      {
+        "id": "q3",
+        "text": "Why are old varieties important?",
+        "options": [
+          "They produce more food than most modern varieties",
+          "They are easier to keep in freezers",
+          "They are popular in mountain villages",
+          "They may contain qualities that are needed later"
+        ],
+        "correct": 3,
+        "explain": "Khi có bệnh mới, đặc tính hữu ích có thể nằm trong một giống đã bị quên."
+      },
+      {
+        "id": "q4",
+        "text": "What happened in 2015?",
+        "options": [
+          "The vault was flooded",
+          "A war destroyed part of the vault's own collection",
+          "A new vault was opened in Morocco",
+          "Some seeds were taken out for the first time"
+        ],
+        "correct": 3,
+        "explain": "Trung tâm gần Aleppo là nơi đầu tiên xin lại hạt giống của mình."
+      },
+      {
+        "id": "q5",
+        "text": "What does the last paragraph show?",
+        "options": [
+          "The vault was built in the wrong country",
+          "The vault itself needs care",
+          "The seeds were badly damaged",
+          "The project is too expensive"
+        ],
+        "correct": 1,
+        "explain": "Nước từng tràn vào đường hầm; nơi được thiết kế để chịu thảm họa vẫn cần người trông nom."
+      }
+    ]
+  },
+  {
+    "id": "reading-aloud",
+    "title": "Never too old for a story",
+    "level": "B1-B2",
+    "text": "Most parents stop reading to their children at about the age when the children learn to read for themselves. It seems natural. The job is done, so the book is handed over. But many teachers believe that this is exactly the wrong moment to stop.\n\nThe reason is a gap between two skills. A child of eight can usually understand a far more complicated story by ear than on the page. If she is left only with books she can read alone, she may spend months with simple sentences about cats and balls, just when her mind is ready for pirates, secrets and difficult choices. Reading aloud keeps the interesting stories coming while her own reading catches up.\n\nListening also teaches things that are hard to explain. A child hears where a voice slows down, how a joke is prepared and what an unfamiliar word might mean from the words around it. Books use a wider vocabulary than everyday conversation, so even a few pages a night introduce many words that would never come up at dinner.\n\nThen there is the matter of closeness. Older children do not always want to talk about their problems, and direct questions often get short answers. A story gives both sides something else to look at. A father I know read to his son until the boy was thirteen. \"He would never have told me that he was being bullied,\" he said. \"But one night we reached a chapter about it, and he asked me to stop reading.\"\n\nIt does not need to take long, and it does not require a talent for acting. Ten minutes is enough. Let the child choose the book, even if you think the choice is silly. And if one evening he takes the book out of your hands and says that he wants to know what happens next, you have not lost a listener. You have gained a reader.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "When do most parents stop reading to their children?",
+        "options": [
+          "When the children start school",
+          "When the children become bored",
+          "When the children can read alone",
+          "When the children are thirteen"
+        ],
+        "correct": 2,
+        "explain": "\"At about the age when the children learn to read for themselves.\""
+      },
+      {
+        "id": "q2",
+        "text": "What is the \"gap between two skills\"?",
+        "options": [
+          "Children speak better than they write",
+          "Children read faster than their parents",
+          "Children learn new words more easily than they learn grammar",
+          "Children understand more by listening than by reading"
+        ],
+        "correct": 3,
+        "explain": "Trẻ tám tuổi nghe hiểu truyện phức tạp hơn nhiều so với tự đọc."
+      },
+      {
+        "id": "q3",
+        "text": "What advantage do books have over daily conversation?",
+        "options": [
+          "They contain a greater variety of words",
+          "They use shorter sentences",
+          "They explain every new word",
+          "They are always more amusing than real life"
+        ],
+        "correct": 0,
+        "explain": "\"Books use a wider vocabulary than everyday conversation.\""
+      },
+      {
+        "id": "q4",
+        "text": "Why does the writer mention the boy of thirteen?",
+        "options": [
+          "To show that older boys usually prefer stories about adventure",
+          "To warn parents about difficult books",
+          "To prove that reading prevents bullying",
+          "To show that stories can help children talk about problems"
+        ],
+        "correct": 3,
+        "explain": "Nhờ một chương truyện, cậu bé mới kể mình bị bắt nạt."
+      },
+      {
+        "id": "q5",
+        "text": "What does the writer advise parents to do?",
+        "options": [
+          "Read for at least an hour",
+          "Accept the child's choice of book",
+          "Practise acting before reading",
+          "Ask questions after every page"
+        ],
+        "correct": 1,
+        "explain": "\"Let the child choose the book, even if you think the choice is silly.\""
+      }
+    ]
+  },
+  {
+    "id": "bike-share",
+    "title": "Lessons from a failed bicycle scheme",
+    "level": "B2",
+    "text": "When our city council launched its bicycle-sharing scheme, the photographs were wonderful. Six hundred bright green bikes stood in neat rows, and the mayor rode one to work. Two years later the scheme was closed. The report published last month explains why, and it is worth reading, because the bikes themselves were hardly to blame.\n\nThe first mistake was where the stations were placed. Most of them were in the centre, near museums and expensive shops. The neighbourhoods where people actually needed a way to reach the metro had almost none. As a result, tourists used the bikes at weekends, while on weekday mornings most of them stood still.\n\nThe second problem was hills. Ours is a city with a river at the bottom and homes at the top. People were glad to ride down in the morning but took the bus back in the evening. By noon the lower stations were full and the upper ones empty, and the council had to pay for trucks to carry bicycles uphill all day. This single task used up a third of the running costs.\n\nFinally, there was the question of safety. In a survey, the most common reason for not trying the scheme was not the price or the weather but fear of traffic. The city had bought bicycles before it had built anywhere safe to ride them.\n\nThe authors do not conclude that the idea was foolish. Instead, they recommend doing things in a different order: protected lanes first, then a small number of stations close to metro stops in residential areas, and electric bikes for the hills. The council has accepted the plan, although it has not said where the money will come from. The green bikes, meanwhile, were sold to residents for a small sum. I bought one. I use it every morning, downhill.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What does the writer think of the bicycles themselves?",
+        "options": [
+          "They were not the main cause of the failure",
+          "They were too old to be safe",
+          "They were badly designed for tourists",
+          "They were much more expensive than necessary"
+        ],
+        "correct": 0,
+        "explain": "\"The bikes themselves were hardly to blame.\""
+      },
+      {
+        "id": "q2",
+        "text": "What was wrong with the location of the stations?",
+        "options": [
+          "They were too close to the metro",
+          "They were hidden behind museums",
+          "They were far from the people who needed them most",
+          "They were all at the top of the hill, far from the river"
+        ],
+        "correct": 2,
+        "explain": "Trạm tập trung ở trung tâm; khu dân cần đi tới metro gần như không có."
+      },
+      {
+        "id": "q3",
+        "text": "Why did the council use trucks?",
+        "options": [
+          "To collect broken bicycles",
+          "To carry passengers home in the evening",
+          "To build new cycle lanes",
+          "To return bicycles to the higher stations"
+        ],
+        "correct": 3,
+        "explain": "Ai cũng đạp xuống dốc rồi đi xe buýt về, nên phải chở xe ngược lên."
+      },
+      {
+        "id": "q4",
+        "text": "What stopped most people from trying the scheme?",
+        "options": [
+          "They thought it was too expensive",
+          "They were afraid of the traffic",
+          "They disliked the weather",
+          "They already had their own bikes"
+        ],
+        "correct": 1,
+        "explain": "Khảo sát: lý do phổ biến nhất là sợ xe cộ, không phải giá hay thời tiết."
+      },
+      {
+        "id": "q5",
+        "text": "According to the report, what should be done first?",
+        "options": [
+          "Building safe lanes for cyclists",
+          "Buying electric bicycles",
+          "Opening stations near shops",
+          "Selling the old bicycles"
+        ],
+        "correct": 0,
+        "explain": "\"Protected lanes first\", rồi mới tới trạm và xe điện."
+      }
+    ]
+  },
+  {
+    "id": "handwriting",
+    "title": "Does handwriting still matter?",
+    "level": "B2",
+    "text": "I can type about seventy words a minute. By hand I manage perhaps twenty, and a day later I cannot read half of them. It is not hard to see which tool I should choose. So why do so many teachers still ask their students to put the laptop away?\n\nOne answer comes from studies of note-taking. Students with laptops tend to write down a lecture almost word for word, because they can keep up with the speaker. Those with pens cannot, so they are forced to listen, decide what matters and put it in their own words. In some experiments the slower group understood the ideas better afterwards. Not every later study has found the same advantage, and the difference may be smaller than the first headlines claimed. Still, the explanation is persuasive. The weakness of the pen is also its strength.\n\nFor small children the case is clearer. Learning to form a letter by hand seems to help them recognise it on the page, in a way that pressing a key does not. Drawing an \"a\" twenty times produces twenty slightly different letters, and from these the child works out what all of them have in common.\n\nThere are good arguments on the other side. Some pupils have physical difficulties that make writing painful, and for them a keyboard is a liberation. Editing is far easier on a screen, which encourages students to improve a text instead of merely finishing it. And few adults are now asked to write more than a birthday card.\n\nPerhaps we are asking the wrong question. Nobody argues about whether we should walk or take the train. It depends on how far we are going and why. I wrote this article on a computer, and I could not have met my deadline in any other way. But the idea for it came to me on paper, in handwriting that only I can read, and only if I hurry.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Why might students with pens understand lectures better?",
+        "options": [
+          "They write down everything they hear",
+          "They have to select and rephrase the ideas",
+          "They are more interested in the subject",
+          "They sit closer to the speaker"
+        ],
+        "correct": 1,
+        "explain": "Viết tay chậm nên phải nghe, chọn ý và diễn đạt lại bằng lời mình."
+      },
+      {
+        "id": "q2",
+        "text": "What does the writer say about later studies?",
+        "options": [
+          "They have proved that laptops are better",
+          "They have not always confirmed the first results",
+          "They have been carried out only on young children",
+          "They have been ignored by teachers"
+        ],
+        "correct": 1,
+        "explain": "\"Not every later study has found the same advantage.\""
+      },
+      {
+        "id": "q3",
+        "text": "How does writing letters by hand help small children?",
+        "options": [
+          "It makes them write more quickly",
+          "It teaches them to type correctly",
+          "It helps them to recognise the letters",
+          "It improves their drawing of animals"
+        ],
+        "correct": 2,
+        "explain": "Viết chữ bằng tay giúp nhận ra chữ đó khi đọc."
+      },
+      {
+        "id": "q4",
+        "text": "Which advantage of computers is mentioned?",
+        "options": [
+          "It is easier to revise a text",
+          "It is easier to check facts",
+          "It is easier to write cards",
+          "It is easier to listen to lectures"
+        ],
+        "correct": 0,
+        "explain": "\"Editing is far easier on a screen.\""
+      },
+      {
+        "id": "q5",
+        "text": "Why does the writer mention walking and trains?",
+        "options": [
+          "To argue that faster is always better",
+          "To describe a journey to work",
+          "To say that many of our old habits are disappearing",
+          "To show that each tool suits different purposes"
+        ],
+        "correct": 3,
+        "explain": "Đi bộ hay đi tàu tùy quãng đường và mục đích; viết tay và gõ máy cũng vậy."
+      }
+    ]
+  },
+  {
+    "id": "silent-partner",
+    "title": "The customer who never complains",
+    "level": "B2",
+    "text": "Managers often worry about angry customers. They should worry more about the quiet ones. A person who writes a furious email at least wants something from you. Most disappointed customers never write at all. They finish their meal, pay the bill, say that everything was fine and never return.\n\nThis silence is easy to misread. A restaurant that receives two complaints a month may believe that only two guests were unhappy. In fact those two may speak for dozens who decided that it was not worth the trouble. People stay quiet for understandable reasons: they do not want to seem rude, they do not know whom to tell, or they assume that nothing will change.\n\nCompanies have tried to solve this with surveys, and most of us now receive a request for five stars after buying a pair of socks. The results are less useful than they look. Those who reply tend to be either delighted or furious, and the large, lukewarm middle throws the message away. In addition, when staff are rewarded for high scores, they learn to ask for high scores. That is not the same as giving good service.\n\nA small hotel chain I visited takes a different approach. Instead of asking, \"Was everything all right?\", the receptionists ask, \"What is one thing we could have done better?\" The first question invites a polite lie. The second assumes that something was imperfect and gives the guest permission to mention it. The answers are usually tiny: a noisy fridge, a lamp too far from the bed. They are written in a notebook, and every Friday the manager fixes three of them.\n\nShe told me that complaints have gone up since they started. She said it with pride. \"They were always there,\" she explained. \"We just couldn't hear them.\"",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What does the writer say about angry customers?",
+        "options": [
+          "They are usually wrong",
+          "They cost the company money",
+          "They write emails to other customers",
+          "They still hope for a response"
+        ],
+        "correct": 3,
+        "explain": "\"A person who writes a furious email at least wants something from you.\""
+      },
+      {
+        "id": "q2",
+        "text": "Why might a restaurant with few complaints have a problem?",
+        "options": [
+          "Its guests may be too easy to please",
+          "Many unhappy guests may have said nothing",
+          "Its staff may have hidden the letters",
+          "Its prices may be too low"
+        ],
+        "correct": 1,
+        "explain": "Hai lời phàn nàn có thể đại diện cho hàng chục người im lặng bỏ đi."
+      },
+      {
+        "id": "q3",
+        "text": "What is one weakness of surveys?",
+        "options": [
+          "People with average opinions rarely answer",
+          "They are too expensive to send",
+          "They ask too many questions",
+          "Customers often do not understand the questions"
+        ],
+        "correct": 0,
+        "explain": "Người trả lời thường rất hài lòng hoặc rất giận; nhóm ở giữa bỏ qua."
+      },
+      {
+        "id": "q4",
+        "text": "Why is the hotel's question more effective?",
+        "options": [
+          "It is shorter than the usual one",
+          "It is asked before guests arrive",
+          "It offers guests a reward",
+          "It makes criticism feel acceptable"
+        ],
+        "correct": 3,
+        "explain": "Câu hỏi mặc định có điều chưa hoàn hảo nên khách thấy được phép nói ra."
+      },
+      {
+        "id": "q5",
+        "text": "Why is the manager proud that complaints have increased?",
+        "options": [
+          "It means the hotel has more guests",
+          "It means the staff are now working much harder",
+          "It means guests are now telling the truth",
+          "It means the rooms have got worse"
+        ],
+        "correct": 2,
+        "explain": "\"They were always there. We just couldn't hear them.\""
+      }
+    ]
+  },
+  {
+    "id": "desert-trees",
+    "title": "Holding back the sand",
+    "level": "C1",
+    "text": "In the 1980s, much of the land around the village of Gourga in Burkina Faso had become too hard to farm. Years of drought had baked the surface, and when rain did come it ran straight off. Many families were leaving. A farmer named Yacouba Sawadogo stayed, and he began to experiment with a traditional technique called zaï, which means digging small pits in the ground before the rains arrive.\n\nThe pits themselves were nothing new. What Sawadogo changed was the scale and the contents. He dug them wider and deeper than his neighbours did, and he filled them with manure and leaves. The organic matter attracted termites, whose tunnels loosened the soil and let water sink in. He also worked in the dry season, when custom said the land should be left alone. Some of his neighbours concluded that he had lost his mind.\n\nThen his millet grew. Something else came up too: trees, from seeds that had been hidden in the manure. Instead of pulling them out to protect his crop, he let them stand. Over the following decades they became a forest of many species on land that had been almost bare. He held gatherings where farmers exchanged seeds and advice, and versions of his method spread well beyond his own region.\n\nThe story is sometimes told as the triumph of one stubborn man, and it is partly that. But it also carries a less romantic message. Expensive projects to plant millions of trees across dry regions have often disappointed, because nobody was responsible for the seedlings once the cameras had left. Sawadogo's trees survived because someone had a reason to look after them every day. He died in 2023, having received international awards late in life. The more telling tribute is on the ground, where farmers who once laughed at the pits now dig their own.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Why had the land around Gourga become difficult to farm?",
+        "options": [
+          "Termites had destroyed the soil",
+          "Too many trees had been planted",
+          "Farmers had used too much manure on their fields",
+          "Rainwater could not enter the hard ground"
+        ],
+        "correct": 3,
+        "explain": "Hạn hán làm mặt đất cứng, mưa xuống là chảy đi hết."
+      },
+      {
+        "id": "q2",
+        "text": "What was new about Sawadogo's method?",
+        "options": [
+          "The size of the pits and what he put in them",
+          "The idea of digging pits before the rains",
+          "The use of machines in the dry season",
+          "The choice of millet as a crop"
+        ],
+        "correct": 0,
+        "explain": "Đào hố vốn là cách truyền thống; ông thay đổi quy mô và bỏ phân, lá vào hố."
+      },
+      {
+        "id": "q3",
+        "text": "Where did the trees come from?",
+        "options": [
+          "An international project",
+          "Young plants bought from neighbours",
+          "Seeds that were in the manure",
+          "An old forest near the village"
+        ],
+        "correct": 2,
+        "explain": "\"Trees, from seeds that had been hidden in the manure.\""
+      },
+      {
+        "id": "q4",
+        "text": "Why, according to the writer, have large planting projects often failed?",
+        "options": [
+          "No one cared for the young trees afterwards",
+          "The trees were of the wrong species",
+          "The projects did not have enough money to begin",
+          "Local farmers cut the trees down"
+        ],
+        "correct": 0,
+        "explain": "\"Nobody was responsible for the seedlings once the cameras had left.\""
+      },
+      {
+        "id": "q5",
+        "text": "What does the writer see as the best recognition of his work?",
+        "options": [
+          "The awards he received",
+          "Other farmers using his technique",
+          "The films made about him",
+          "The number of people who left the village"
+        ],
+        "correct": 1,
+        "explain": "\"The more telling tribute is on the ground\": người từng cười nay tự đào hố."
+      }
+    ]
+  },
+  {
     "id": "volunteer-shelter",
     "title": "A Saturday at the animal shelter",
     "level": "B1",

@@ -17,7 +17,7 @@ public record PassageAnswer(string Id, int Chosen, int Correct, string Explain);
 public record PassageResultResponse(int Score, int Total, List<PassageAnswer> Results);
 
 // Ngữ pháp
-public record GrammarUnitSummaryResponse(string Id, string Title, string Level, string Summary, int Exercises, int? Best, int Attempts);
+public record GrammarUnitSummaryResponse(string Id, string Title, string Level, string Summary, int Exercises, int? Best, int Attempts, string? Group);
 public record GrammarRuleResponse(string Title, string Text, List<string> Examples);
 public record GrammarExerciseResponse(string Id, string Type, string Text, List<string>? Options);
 public record GrammarUnitResponse(string Id, string Title, string Level, string Summary, List<GrammarRuleResponse> Rules, List<GrammarExerciseResponse> Exercises);
@@ -88,3 +88,6 @@ public record ScenarioResponse(string Id, string Title, string Description);
 public record ReportWord(string Word, string Meaning);
 /// <summary>Tổng kết buổi nói: điểm 1–10 cho từng mặt, nhận xét bằng tiếng Việt, từ nên học.</summary>
 public record TalkReportResponse(int Fluency, int Grammar, int Vocabulary, string Summary, List<string> Strengths, List<string> Improve, List<ReportWord> Words);
+
+/// <summary>Một từ tìm thấy trong các bộ từ có sẵn.</summary>
+public record DeckSearchResponse(string Word, string Pos, string Meaning, string Example, bool Added, string Deck);

@@ -10,7 +10,10 @@ export interface Deck { id: string; title: string; level: string; description: s
 
 export interface Define { word: string; pos: string; meaning: string; example: string }
 
+export interface DeckHit { word: string; pos: string; meaning: string; example: string; added: boolean; deck: string }
+
 export const vocabularyApi = {
+  search: (q: string) => send<DeckHit[]>(`/english/decks/search?q=${encodeURIComponent(q)}`, {}),
   list: () => send<{ words: Vocab[]; due: number }>(`/english/vocab?today=${localDate()}`, {}),
   add: (w: { word: string; pos?: string; meaning: string; example?: string; source?: string }) => send<Vocab | undefined>('/english/vocab', json('POST', { ...w, today: localDate() })),
   review: (id: number, correct: boolean) => send<{ box: number; due: string }>(`/english/vocab/${id}/review`, json('POST', { correct, today: localDate() })),

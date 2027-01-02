@@ -52,6 +52,20 @@ public static class Sample
             exercises = new object[] { new { id = "e1", type = "choice", text = "Chọn", options = new[] { "a", "b" }, correct = 1, explain = "vì" }, new { id = "e2", type = "gap", text = "Điền ___", answers = new[] { "have been" }, explain = "vì" } } } }),
         ["dictation.json"] = Json(new[] { new { id = "s1", title = "Bộ câu", level = "B1", sentences = Enumerable.Range(1, 8).Select(i => $"The teacher{i} answered another question quickly.") } }),
         ["writing.json"] = Json(new[] { new { id = "w1", title = "Đề viết", level = "B1", kind = "email", situation = "Tình huống", task = "Write an email.", minWords = 20, maxWords = 60, hints = new[] { "Dear…" }, sample = "Sample." } }),
+        ["ielts/test-01.json"] = Json(new
+        {
+            id = "i1", title = "Đề IELTS mẫu", description = "",
+            listening = new[] { new { id = "l1", title = "Part 1", intro = "", lines = new[] { new { s = "W", t = "Hello." } },
+                groups = new[] { new { instruction = "Chọn", options = new[] { "TRUE", "FALSE" }, questions = new[] { new { num = 1, text = "Một", accept = new[] { "TRUE" }, explain = "" } } } } } },
+            reading = new[] { new { id = "r1", title = "Bài", paragraphs = new[] { "A  Text." },
+                groups = new object[]
+                {
+                    new { instruction = "Chọn", options = new[] { "TRUE", "FALSE" }, questions = new[] { new { num = 1, text = "Một", accept = new[] { "TRUE" }, explain = "" } } },
+                    new { instruction = "Điền", questions = new[] { new { num = 2, text = "Hai ______", accept = new[] { "car park" }, explain = "" } } },
+                } } },
+            writing = new[] { new { task = 1, title = "T1", prompt = "Describe.", minWords = 150, minutes = 20 } },
+            speaking = new { part1 = new[] { "Hi?" }, part2 = new { topic = "Describe a book.", points = new[] { "what" } }, part3 = new[] { "Why?" } },
+        }),
         ["toeic/test-01.json"] = Json(new { id = "t1", title = "Đề mẫu", description = "", groups = Enumerable.Range(1, 7).Select(part => new
         {
             id = $"part{part}", part, lines = new[] { new { s = "M", t = "Hello." } },
