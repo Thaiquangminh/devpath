@@ -1,7 +1,7 @@
 # du-lieu-va-ai: theory and lab expansion
 
-- Done: days 1-12 (theory, lab, answers appended; lab Python run in a container).
-- Remaining: days 13-20.
+- Done: days 1-20 (theory, lab, answers appended; lab Python run in a container).
+- Days 13-20: new lab steps were run and their output is quoted in the answers. Not run: steps that need a real LLM API key, the C# snippets, and the open-ended "write your own cases" tasks.
 
 ## Question round 3
 

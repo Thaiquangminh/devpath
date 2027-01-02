@@ -7,3 +7,7 @@
 
 - Questions: round 1 done (+96).
 - Theory/exercise for weeks 5-8: not expanded by this session.
+
+## Theory and exercises (2027-01-01)
+
+- Days 001-028 expanded (additions only).

@@ -209,3 +209,59 @@ title: Test tuần 5: Chẩn đoán sự cố mạng
 - [ ] Tăng mọi timeout trong hệ thống lên gấp đôi
 - [ ] Khởi động lại các dịch vụ liên quan mỗi đêm
 > Cảnh báo giúp biết trước người dùng. Tăng timeout che triệu chứng.
+
+## Lỗi chỉ với request lớn hơn vài KB, qua đường hầm VPN. Giả thuyết hàng đầu?
+- [x] MTU đường đi nhỏ và ICMP bị chặn
+- [ ] Chứng chỉ của VPN sắp hết hiệu lực
+- [ ] Bản ghi DNS trả về hai địa chỉ
+- [ ] Load balancer dùng round robin
+> Gói lớn không được chia và thông báo cần chia bị lọc mất.
+
+## Server log không có dòng nào cho request khách báo lỗi 502. Kết luận đúng mức?
+- [x] Request có thể chưa tới được ứng dụng
+- [ ] Ứng dụng đã xử lý xong request đó và trả về 200 cho proxy
+- [ ] Lỗi chắc chắn nằm ở máy của khách
+- [ ] Database đã từ chối request đó rồi
+> Xem log proxy trước để biết nó dừng ở đâu.
+
+## Đọc `tcpdump` ở server thấy SYN tới, SYN-ACK đi, SYN lại tới mãi. Nghĩa là?
+- [x] SYN-ACK không về được tới client
+- [ ] Server không có tiến trình nghe cổng
+- [ ] Client gửi sai tên miền trong SNI
+- [ ] Ứng dụng xử lý request quá chậm
+> Không ai nghe thì thấy RST. Client gửi lại SYN nghĩa là chưa nhận trả lời.
+
+## Báo cáo sự cố nên ghi gì để người sau dùng được?
+- [x] Dấu hiệu, lệnh xác nhận, cách chữa và phòng
+- [ ] Tên người gây ra lỗi cùng hình thức xử lý đã áp dụng
+- [ ] Toàn bộ file pcap kèm dữ liệu người dùng
+- [ ] Một câu "đã sửa" kèm giờ đóng sự cố
+> Mục tiêu là nhận ra và xử lý nhanh hơn, không quy lỗi cá nhân.
+
+## Dấu hiệu nào phân biệt quá tải thật với một máy hỏng trong cụm?
+- [x] Lỗi tăng theo tải hay giữ tỉ lệ cố định
+- [ ] Mã lỗi là 500 hay là 502 ở client
+- [ ] Thời điểm là ban ngày hay ban đêm
+- [ ] Client dùng trình duyệt hay app riêng
+> Một máy hỏng cho tỉ lệ gần 1/N bất kể tải.
+
+## Trước khi chạy lệnh đổi tường lửa từ xa, nên chuẩn bị gì?
+- [x] Đường hoàn tác tự động nếu mất kết nối
+- [ ] Một bản chụp màn hình các luật đang có
+- [ ] Tắt ghi log để lệnh chạy nhanh hơn
+- [ ] Mở thêm nhiều cổng quản trị ra ngoài
+> Ví dụ hẹn lệnh khôi phục sau vài phút rồi hủy khi đã xác nhận còn vào được.
+
+## `curl` treo ở bước TLS nhưng `nc -vz host 443` thành công. Lệnh nào soi tiếp?
+- [x] `openssl s_client` kèm `-servername`
+- [ ] `ping` với gói kích thước mặc định
+- [ ] `arp -a` để tìm địa chỉ MAC đích
+- [ ] `dig` loại MX của tên miền đó
+> TCP đã thông, cần xem bắt tay TLS dừng ở đâu.
+
+## Sau khi sửa, làm gì để chắc lỗi đã hết chứ không chỉ tạm ẩn?
+- [x] Tái hiện lại điều kiện lỗi và đo cùng chỉ số
+- [ ] Khởi động lại mọi máy liên quan một lượt
+- [ ] Đợi người dùng báo nếu còn gặp lại lỗi
+- [ ] Tăng mọi timeout lên gấp đôi cho an toàn
+> Không đo lại đúng điều kiện thì không biết thay đổi có tác dụng.

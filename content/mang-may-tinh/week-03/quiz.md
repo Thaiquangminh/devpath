@@ -209,3 +209,59 @@ title: Test tuần 3: DNS, TLS và HTTP
 - [ ] HTTP/2 cấm nhiều server cùng một tên miền
 - [ ] Protobuf buộc các request về cùng một máy
 > L4 chia theo kết nối, không theo request bên trong.
+
+## Đổi nhà cung cấp DNS: thứ tự an toàn nhất?
+- [x] Dựng đủ bản ghi ở nơi mới rồi mới đổi NS
+- [ ] Đổi NS trước rồi tạo dần các bản ghi sau
+- [ ] Xóa vùng cũ trước để khỏi trả lời trùng
+- [ ] Tăng TTL thật cao ngay trước khi đổi NS
+> Trong lúc chuyển, cả hai nơi đều có thể được hỏi nên phải trả giống nhau.
+
+## TLS xác thực server nhưng server muốn biết service nào đang gọi. Dùng?
+- [x] mTLS với chứng chỉ phía client
+- [ ] SNI mang theo tên của service đang gọi
+- [ ] ALPN khai báo mã của client
+- [ ] HSTS kèm danh sách cho phép
+> SNI và ALPN do client tự khai, không chứng minh danh tính.
+
+## Response tải tệp bị cụt mà không lỗi nào. Nghi gì đầu tiên?
+- [x] `Content-Length` nhỏ hơn thân thật
+- [ ] Bản ghi DNS trỏ sang nhầm máy chủ
+- [ ] Chứng chỉ thiếu chuỗi trung gian
+- [ ] Server không hỗ trợ giao thức HTTP/2
+> Client đọc đủ số byte đã khai rồi coi là xong.
+
+## SSE qua proxy có `proxy_read_timeout` 60 giây, sự kiện đến mỗi 5 phút. Sửa gọn nhất?
+- [x] Gửi dòng chú thích giữ nhịp dưới 60 giây
+- [ ] Chuyển sang gửi mỗi sự kiện thành một email cho người dùng
+- [ ] Bật gom đệm để proxy giữ hộ sự kiện
+- [ ] Đóng kết nối ngay sau khi mở nó ra
+> Dòng bắt đầu bằng `:` bị client bỏ qua nhưng giữ kết nối sống.
+
+## `dig` ra `NXDOMAIN` ngay sau khi bạn vừa tạo bản ghi, máy chủ gốc đã trả đúng. Vì sao?
+- [x] Kết quả "không tồn tại" cũ còn trong cache
+- [ ] Bản ghi mới tạo chỉ có hiệu lực từ lúc nửa đêm theo giờ UTC
+- [ ] DNSSEC bắt buộc chờ một ngày mới ký
+- [ ] `dig` luôn đọc `/etc/hosts` trước DNS
+> Negative cache sống theo giá trị trong SOA.
+
+## Điều gì ở HTTP/3 giúp khi điện thoại chuyển từ Wi-Fi sang 4G?
+- [x] Kết nối QUIC nhận diện bằng mã, không bằng IP
+- [ ] Server tự dò ra địa chỉ mới của điện thoại rồi gọi ngược
+- [ ] TCP được giữ nguyên qua hai mạng khác nhau
+- [ ] DNS trả ngay một bản ghi mới cho điện thoại
+> Connection ID cho phép di chuyển kết nối mà không bắt tay lại từ đầu.
+
+## Vì sao ghim chứng chỉ trong app di động là rủi ro khi gia hạn?
+- [x] App cũ từ chối chứng chỉ mới hợp lệ
+- [ ] Chứng chỉ ghim không bao giờ hết hạn
+- [ ] Server không thể cấp thêm chứng chỉ nào
+- [ ] App bỏ qua mọi lỗi chứng chỉ khác nữa
+> Đổi khóa mà chưa cập nhật app thì người dùng bị khóa ngoài; cần ghim khóa dự phòng.
+
+## Một tên miền phục vụ web và API khác origin. Trình duyệt gửi `OPTIONS` trước `PUT` để làm gì?
+- [x] Hỏi server có cho phép request chéo nguồn không
+- [ ] Đo độ trễ của đường truyền trước khi gửi dữ liệu thật đi
+- [ ] Mở sẵn một kết nối TCP dự phòng thứ hai
+- [ ] Kiểm chứng chỉ của API còn hạn hay không
+> Đó là preflight của CORS. Thiếu header cho phép thì trình duyệt không gửi `PUT`.
