@@ -38,6 +38,7 @@
 .side-label{color:var(--muted);font-size:.8rem;font-weight:800;padding:0 12px 4px}
 .side-topic{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700}
 .side-topic .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side-topic small{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+.side-all{color:var(--accent);font-size:.85rem}
 .side-topic:hover{background:var(--soft)}.side-topic.active{background:var(--accent-soft);color:var(--accent-dark)}
 /* Phần giữa cuộn riêng để tài khoản và nút đăng xuất luôn ở đáy */
 .side-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:14px;margin:0 -6px;padding:0 6px 6px}

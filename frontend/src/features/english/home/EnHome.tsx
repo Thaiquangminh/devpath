@@ -47,6 +47,7 @@ export default function EnHome() {
         <Tile label="Từ vựng" value={data.words} sub={data.due ? `${data.due} từ cần ôn hôm nay` : 'Không có từ đến hạn'} />
         <Tile label="Phát âm" value={data.averageReading ? `${data.averageReading}%` : '–'} sub="Tỉ lệ từ đọc đúng, 10 lần gần nhất" />
       </div>
+      <p className="muted small strip-label">14 ngày gần đây: {days.filter(d => d.n).length} ngày có luyện</p>
       <div className="strip" aria-label="Các ngày đã học trong 14 ngày gần đây">
         {days.map((d, i) => <i key={d.k} className={`${d.n ? 'on' : ''} ${i === 13 ? 'today' : ''}`} title={`${d.k}: ${d.n} lượt`} />)}
       </div>

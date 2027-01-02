@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { Stats } from '@/api/stats'
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -13,8 +14,13 @@ export function Heatmap({ days, weeks = 53, steps = [1, 3, 5], unit = 'việc' }
   for (const d = new Date(start); d <= today; d.setDate(d.getDate() + 1))
     cells.push({ key: iso(d), n: days[iso(d)] ?? 0, date: new Date(d) })
   const months = cells.filter((c, i) => c.date.getDate() <= 7 && c.date.getDay() === 1 && i > 0)
+  // Màn hẹp: cuộn sẵn tới cuối để thấy những ngày gần nhất
+  const wrap = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (wrap.current) wrap.current.scrollLeft = wrap.current.scrollWidth
+  }, [weeks])
   return (
-    <div className="heat-wrap" style={{ '--weeks': weeks } as React.CSSProperties}>
+    <div ref={wrap} className="heat-wrap" style={{ '--weeks': weeks } as React.CSSProperties}>
       <div className="heat-months" aria-hidden>
         {months.map(c => <span key={c.key} style={{ gridColumn: Math.floor(cells.indexOf(c) / 7) + 1 }}>Th{c.date.getMonth() + 1}</span>)}
       </div>
