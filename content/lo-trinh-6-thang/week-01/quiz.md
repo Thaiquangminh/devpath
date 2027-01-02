@@ -295,3 +295,59 @@ title: Test tuần 1: Nền tảng SQL và PostgreSQL
 - [ ] `sum` cộng cả mã ảnh vào cột tiền của đơn
 - [ ] Join làm cột tiền đổi sang kiểu số thực nên sai số lớn
 > Join một-nhiều nhân dòng của bảng "một"; gộp bảng con trước khi join.
+
+## `WHERE status <> 'sick'` và cột `status` cho phép NULL. Để giữ cả dòng NULL, dùng gì?
+- [x] `status IS DISTINCT FROM 'sick'`
+- [ ] `status != 'sick' AND status IS NULL`
+- [ ] `NOT (status = 'sick')`
+- [ ] `status NOT IN ('sick', NULL)`
+> `IS DISTINCT FROM` coi NULL là một giá trị so được.
+
+## `LEFT JOIN` rồi `WHERE phai.id IS NULL` dùng để làm gì?
+- [ ] Tìm dòng bên phải có khóa bị thiếu
+- [x] Tìm dòng bên trái không có dòng khớp
+- [ ] Giữ dòng có khóa ngoại bên trái là NULL
+- [ ] Loại dòng trùng nhau sau phép join
+> Gọi là anti-join.
+
+## `UNION` khác `UNION ALL` ở điểm nào đáng chú ý?
+- [ ] `UNION` cho phép hai bên khác số cột
+- [x] `UNION` bỏ dòng trùng nên tốn công hơn
+- [ ] `UNION ALL` tự sắp xếp kết quả trả về
+- [ ] `UNION ALL` bỏ dòng trùng nên chậm hơn
+> Không cần bỏ trùng thì dùng `UNION ALL`.
+
+## Xóa toàn bộ dòng test nhưng lỡ quên `WHERE`. Thói quen nào cứu được?
+- [ ] Chạy `SELECT` sau khi đã xóa để kiểm
+- [ ] Viết câu `DELETE` trên một dòng duy nhất
+- [ ] Thêm `LIMIT 10` vào sau câu `DELETE`
+- [x] Chạy trong giao dịch và xem số dòng trước
+> PostgreSQL không có `DELETE ... LIMIT`; `ROLLBACK` được trước khi commit.
+
+## Bảng `orders` lưu `customer_name` thay vì `customer_id`. Vấn đề lớn nhất?
+- [ ] Chuỗi chiếm chỗ nên bảng đầy nhanh
+- [ ] Không sắp xếp được đơn theo khách hàng
+- [ ] Không đếm được số đơn của mỗi người
+- [x] Trùng tên và đổi tên làm mất liên kết
+> Khóa phải ổn định và duy nhất.
+
+## `count(c.id)` sau `owners LEFT JOIN cats` cho chủ không có mèo ra mấy?
+- [ ] Không có dòng
+- [x] 0
+- [ ] NULL
+- [ ] 1
+> Cột bên phải là NULL nên không được đếm.
+
+## Cần lần khám mới nhất của mỗi mèo kèm cả bác sĩ khám. Cách nào gọn trong PostgreSQL?
+- [ ] `max(ngay), max(bac_si)` gom theo mã mèo
+- [x] `DISTINCT ON (cat_id)` kèm `ORDER BY` phù hợp
+- [ ] `GROUP BY cat_id` và chọn thêm cột bác sĩ
+- [ ] `ORDER BY ngay DESC LIMIT 1` trên cả bảng
+> `max` từng cột có thể ghép hai dòng khác nhau.
+
+## Dữ liệu "quan hệ bạn bè giữa người dùng" là kiểu nào?
+- [x] Nhiều-nhiều tự tham chiếu, cần bảng nối
+- [ ] Một-một, tách thêm một bảng hồ sơ bạn bè
+- [ ] Một-nhiều, thêm cột `friend_id` vào user
+- [ ] Không cần bảng, lưu mảng tên vào user
+> Mỗi người có nhiều bạn, mỗi bạn cũng vậy.

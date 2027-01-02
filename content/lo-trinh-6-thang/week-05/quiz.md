@@ -246,3 +246,59 @@ title: Test tuần 5: Đo hiệu năng và profiling
 - [ ] Mọi request đều chạy cùng một truy vấn chậm
 - [ ] GC chạy ở mọi request làm chậm đều
 > Chờ pool tạo đuôi dài cho một phần request.
+
+## Công cụ đo gửi request mới chỉ sau khi nhận phản hồi. Khi server đứng, số đo?
+- [ ] Xấu hơn thật vì request dồn vào hàng
+- [ ] Đúng vì mỗi request được đo đầy đủ
+- [x] Đẹp hơn thật vì ít request được gửi
+- [ ] Bằng 0 vì công cụ tự dừng lại
+> Coordinated omission.
+
+## p99 của hai máy là 100 và 300 ms. p99 gộp?
+- [ ] Đúng 300 ms
+- [x] Không tính được từ hai số đó
+- [ ] Khoảng 400 ms
+- [ ] Đúng 200 ms
+> Cần histogram hoặc dữ liệu thô.
+
+## Endpoint chậm do chờ kết nối từ pool. Dấu hiệu?
+- [ ] Truy vấn hiện ra rất chậm trong `pg_stat_statements`
+- [x] Thời gian lấy kết nối cao, truy vấn vẫn nhanh
+- [ ] Mọi request trả lỗi xác thực ngay
+- [ ] CPU database đầy còn ứng dụng rảnh
+> Database chỉ tính từ lúc nhận câu.
+
+## Một truy vấn 1 ms gọi 300 lần mỗi request. Nên?
+- [ ] Tối ưu câu đó xuống 0,9 ms
+- [x] Gộp lại thành ít lượt đi về hơn
+- [ ] Thêm một index cho câu đó
+- [ ] Tăng `max_connections` lên
+> Chi phí nằm ở số lần.
+
+## Sửa ba thứ cùng lúc, nhanh hơn 2 lần. Hạn chế?
+- [x] Không biết cái nào có tác dụng
+- [ ] Không còn lùi lại được về bản cũ
+- [ ] Kết quả đo chắc chắn sai
+- [ ] Không đo được p95 nữa
+> Có thể một cái làm chậm mà bị che.
+
+## Nén phản hồi JSON lớn đánh đổi gì?
+- [ ] Mất dữ liệu để bớt dung lượng
+- [x] Tốn thêm CPU để bớt byte truyền
+- [ ] Tốn thêm truy vấn để bớt RAM
+- [ ] Tốn đĩa để bớt thời gian JIT
+> Có lợi khi mạng là phần chậm.
+
+## GC chạy liên tục dưới tải. Nghi gì?
+- [ ] Đồng hồ hệ thống bị lệch giờ
+- [x] Cấp phát quá nhiều đối tượng ngắn hạn
+- [ ] Database trả kết quả về quá nhanh cho GC
+- [ ] Thiếu index ở bảng được đọc
+> Xem tốc độ cấp phát bằng dotnet-counters.
+
+## Cache hit 95%, miss 100 ms, hit 2 ms. Trung bình?
+- [x] Khoảng 7 ms
+- [ ] Khoảng 95 ms
+- [ ] Khoảng 51 ms
+- [ ] Khoảng 2 ms
+> 0,95×2 + 0,05×100 = 6,9.

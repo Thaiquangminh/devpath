@@ -100,6 +100,8 @@ li.locked .kind{opacity:.6}
 .lesson{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;align-items:start}
 .lesson.focus{grid-template-columns:minmax(0,1fr);max-width:880px;margin:0 auto}
 .side{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:thin}
+.topic-search{width:100%;margin-top:28px;padding:12px 16px;min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px}
+.lesson-top .back span{white-space:nowrap}
 .lesson-top{display:flex;align-items:center;gap:4px}.lesson-top .back{margin:0}
 .lesson article:not(.lab),.lab{padding:28px clamp(18px,3.5vw,36px)}
 .lesson .prose{font-size:var(--read-size)}
@@ -152,7 +154,7 @@ textarea.editor{min-height:300px;margin:0 0 12px;font-size:.9rem;line-height:1.6
 [data-theme=dark] .hljs-keyword,[data-theme=dark] .hljs-built_in,[data-theme=dark] .hljs-type{color:#b7a6ff}
 [data-theme=dark] .hljs-string{color:#7ee2b0}[data-theme=dark] .hljs-comment{color:#857ca3}[data-theme=dark] .hljs-number,[data-theme=dark] .hljs-literal{color:#ffcf70}
 @media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr);gap:20px}.side{position:static;max-height:none}.toc{display:none}.toc-mobile{display:block}}
-@media(max-width:600px){.prose .recap{padding:16px 14px}.lesson article:not(.lab),.lab{padding:20px 16px}.lesson .prose{font-size:max(var(--read-size),16px)}.lesson-top{flex-wrap:wrap}.table{margin-left:-6px;margin-right:-6px}.prose pre{font-size:.82rem}.modes .link{margin-left:0}}
+@media(max-width:600px){.prose .recap{padding:14px 12px;margin-top:0}.lesson article:not(.lab),.lab{padding:12px 10px}.lesson .prose{font-size:max(var(--read-size),16px)}.lesson-top{flex-wrap:wrap}.table{margin-left:-6px;margin-right:-6px}.prose pre{font-size:.82rem}.modes .link{margin-left:0}}
 
 /* Thống kê, huy hiệu, bảng xếp hạng */
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}.two .card{margin:0}

@@ -253,3 +253,59 @@ title: Test tuần 6: Caching, Redis và tối ưu API
 - [ ] Đặt TTL bao nhiêu giờ thì tỉ lệ hit đạt mức cao nhất có thể được
 - [ ] Có thể cache mọi bảng trong database để khỏi phải chọn endpoint không
 > Cache thêm độ phức tạp và dữ liệu cũ, chỉ đáng khi đo thấy cần.
+
+## `SET k v NX` khi `k` đã tồn tại. Kết quả?
+- [x] Không ghi và giữ giá trị cũ
+- [ ] Ghi đè luôn bằng giá trị mới
+- [ ] Xóa key rồi báo lỗi
+- [ ] Nối thêm vào giá trị cũ
+> NX là chỉ ghi khi chưa có.
+
+## Vì sao TTL vẫn cần khi đã xóa cache lúc ghi?
+- [x] Phòng lần xóa bị lỗi hoặc bị sót
+- [ ] Để database biết key hết hạn
+- [ ] Để tăng tỉ lệ hit của cache
+- [ ] Redis bắt buộc mọi key có hạn
+> Lưới an toàn.
+
+## Retry 3 lần cho lỗi mạng khi dịch vụ sập hẳn. Lưu lượng tới nó?
+- [ ] Giảm còn một phần ba
+- [x] Tăng gấp nhiều lần
+- [ ] Giữ nguyên như cũ
+- [ ] Giảm dần về 0
+> Cần cầu dao và ngân sách retry.
+
+## Fallback khi dịch vụ gợi ý sập?
+- [x] Trả trang không có phần gợi ý
+- [ ] Thử lại không giới hạn số lần
+- [ ] Chờ tới khi dịch vụ sống lại
+- [ ] Trả 500 cho cả trang chính
+> Tính năng phụ không nên kéo sập tính năng chính.
+
+## Rate limit nên trả lời ở đâu để rẻ nhất?
+- [x] Sớm, trước khi làm việc tốn kém
+- [ ] Sau khi đã truy vấn database
+- [ ] Trong khối `finally` của endpoint
+- [ ] Sau khi dựng xong response
+> Từ chối phải rẻ.
+
+## Cache kết quả kiểm quyền 1 giờ. Rủi ro?
+- [ ] Người dùng bị đăng xuất liên tục
+- [x] Quyền đã thu hồi vẫn còn dùng được
+- [ ] Database bị đọc nhiều hơn trước
+- [ ] Redis không lưu được kết quả kiểu bool
+> Dữ liệu quyết định bảo mật cần hạn rất ngắn hoặc xóa chủ động.
+
+## Hai request: đọc miss lấy bản cũ, ghi và xóa cache, rồi request đọc ghi cache. Kết quả?
+- [ ] Cache giữ bản mới vì xóa sau
+- [ ] Redis từ chối lần ghi muộn
+- [ ] Database bị ghi đè bản cũ
+- [x] Cache giữ bản cũ tới khi hết TTL
+> Cửa sổ hiếm nhưng có thật của cache-aside.
+
+## Đo cache bằng một key duy nhất gọi lặp. Vì sao sai lệch?
+- [ ] Một key không đo được độ trễ
+- [ ] TTL bị kéo dài sau mỗi lần đọc
+- [ ] Redis giới hạn số lần đọc một key
+- [x] Hit gần 100%, khác truy cập thật
+> Phân bố key quyết định tỉ lệ hit.

@@ -295,3 +295,59 @@ title: Test tuần 3: Transaction, concurrency và dữ liệu đúng
 - [ ] Báo lỗi `55P03` ngay lập tức
 - [ ] Đọc được giá trị mới chưa commit
 > Nhờ MVCC, đọc thường không bị chặn và không thấy dữ liệu dở dang.
+
+## Gọi API thanh toán thành công rồi transaction rollback. Kết quả?
+- [ ] Cổng thanh toán tự hoàn tiền cho khách
+- [ ] Rollback hủy luôn cả lời gọi bên ngoài
+- [x] Tiền đã trừ nhưng database không ghi nhận
+- [ ] Database giữ lại riêng dòng thanh toán
+> Hiệu ứng ngoài database không rollback được.
+
+## Mức nào của PostgreSQL chặn được write skew?
+- [x] Serializable
+- [ ] Repeatable Read
+- [ ] Read Committed
+- [ ] Read Uncommitted
+> Repeatable Read vẫn cho write skew.
+
+## `FOR UPDATE SKIP LOCKED` khác `NOWAIT` ở đâu?
+- [ ] Một bên khóa bảng, một bên chỉ khóa dòng
+- [x] Một bên bỏ qua dòng khóa, một bên báo lỗi
+- [ ] Một bên chờ lâu hơn, một bên chờ ngắn hơn
+- [ ] Một bên dùng cho đọc, một bên dùng cho ghi
+> Cả hai đều không chờ.
+
+## Vì sao nên khóa dòng theo thứ tự cố định?
+- [ ] Giúp PostgreSQL bỏ qua việc khóa
+- [ ] Cho phép đọc dữ liệu chưa commit
+- [ ] Làm transaction dùng ít bộ nhớ hơn
+- [x] Không tạo được vòng chờ lẫn nhau
+> Deadlock cần một chu trình chờ.
+
+## Người dùng mở form 10 phút rồi lưu. Vì sao không dùng `FOR UPDATE` suốt?
+- [x] Giữ khóa và kết nối quá lâu cho một người
+- [ ] `FOR UPDATE` tự hết hiệu lực sau một phút
+- [ ] Khóa dòng làm người khác không đọc được
+- [ ] Chỉ dùng được cho bảng không có index
+> Dùng version lạc quan.
+
+## Tiến trình chết khi đang giữ khóa dòng. Khóa ra sao?
+- [ ] Giữ mãi tới khi khởi động lại server
+- [ ] Chuyển sang cho phiên đang chờ lâu nhất commit
+- [x] Được nhả khi transaction bị hủy
+- [ ] Chỉ nhả khi quản trị viên chạy `VACUUM`
+> Mất kết nối thì server rollback, dù có thể trễ một lúc.
+
+## `ON CONFLICT DO NOTHING` không trả dòng nào. Nghĩa là?
+- [ ] Transaction đã bị hủy
+- [ ] Câu lệnh bị lỗi cú pháp
+- [ ] Bảng đang bị khóa toàn bộ
+- [x] Đã có bản ghi trùng khóa
+> Dùng kết quả này để biết ai là người đến trước.
+
+## Thử lại lỗi `40001` nên kèm gì?
+- [ ] Đổi sang mức cô lập thấp hơn
+- [x] Giới hạn số lần và chờ ngẫu nhiên
+- [ ] Chỉ chạy lại câu lệnh cuối cùng
+- [ ] Lặp vô hạn cho tới khi thành công
+> Chạy lại cả transaction.

@@ -153,3 +153,67 @@ title: Test tuần 5: Vận hành an toàn
 - [ ] Viết sẵn thư thông báo mẫu cho khách
 
 > Log chỉ giúp nếu đã bật trước khi cần.
+
+## Log ghi nguyên header `Authorization`. Hậu quả?
+- [x] Ai đọc log cũng mạo danh được
+- [ ] Log quá dài nên bị cắt mất dòng
+- [ ] Token tự hết hạn sớm
+- [ ] Chỉ lộ tên người dùng
+
+> Che hoặc bỏ header trước khi ghi.
+
+## Dấu hiệu nào đáng cảnh báo nhất?
+- [x] Đăng nhập đúng sau hàng trăm lần sai
+- [ ] Một người gõ sai một lần
+- [ ] Một người đăng xuất rồi vào lại ngay
+- [ ] Trang 404 do gõ nhầm địa chỉ
+
+> Gợi ý đã đoán trúng mật khẩu.
+
+## Diễn tập sự cố trên giấy giúp gì?
+- [x] Lộ chỗ thiếu người, thiếu quyền, thiếu log
+- [ ] Tự động vá được hết các lỗ hổng trong mã nguồn
+- [ ] Thay cho sao lưu thật
+- [ ] Giảm số cảnh báo sai
+
+> Rẻ hơn nhiều so với phát hiện lúc đang cháy.
+
+## Thu thập ít dữ liệu cá nhân hơn có lợi gì khi bị lộ?
+- [x] Ít thứ bị mất hơn
+- [ ] Không bị tấn công nữa
+- [ ] Khỏi phải mã hóa
+- [ ] Không cần ghi log
+
+> Dữ liệu không có thì không lộ được.
+
+## Prompt injection qua nội dung trang web mà trợ lý đọc. Coi nội dung đó là gì?
+- [x] Dữ liệu không tin cậy, không phải lệnh
+- [ ] Lệnh hợp lệ từ người dùng
+- [ ] Cấu hình hệ thống
+- [ ] Lệnh an toàn, miễn là trang dùng HTTPS
+
+> Quyền hành động phải giới hạn ngoài mô hình.
+
+## Giới hạn số lần dùng mã giảm giá nên đảm bảo ở đâu?
+- [x] Ràng buộc nguyên tử trong database
+- [ ] Kiểm tra ở giao diện
+- [ ] Đọc số lần rồi mới ghi
+- [ ] Biến đếm nằm trong RAM của một máy
+
+> Kiểm rồi ghi riêng sẽ bị race condition.
+
+## Người báo lỗ hổng muốn được phản hồi. Nên?
+- [x] Xác nhận đã nhận và hẹn thời gian
+- [ ] Im lặng cho tới khi đã sửa xong
+- [ ] Đe dọa kiện ngay
+- [ ] Đăng công khai tên họ
+
+> Phản hồi sớm giữ thiện chí và tránh công bố vội.
+
+## Sau sự cố, bản tổng kết nên dẫn tới gì?
+- [x] Việc cụ thể có người nhận và hạn
+- [ ] Lời nhắc cả đội "cẩn thận hơn"
+- [ ] Danh sách người có lỗi
+- [ ] Một tài liệu cất đi
+
+> Không có hành động thì sự cố lặp lại.

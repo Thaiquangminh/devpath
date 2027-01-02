@@ -253,3 +253,59 @@ title: Test tuần 12: Architecture và clean boundaries
 - [ ] Tách mỗi module thành một thư mục riêng
 - [ ] Đặt tiền tố tên module vào tên từng bảng
 > Vi phạm thành lỗi ngay khi chạy.
+
+## Dấu hiệu tầng trừu tượng thừa?
+- [x] Sửa nhỏ phải đụng nhiều tệp chỉ chuyển tiếp
+- [ ] Domain có test chạy không cần database
+- [ ] Controller ngắn và chỉ gọi một service
+- [ ] Quy tắc nghiệp vụ nằm gọn một chỗ
+> Lớp không thêm giá trị.
+
+## Value object nên?
+- [ ] So sánh theo tham chiếu bộ nhớ
+- [x] Bất biến và so bằng theo giá trị
+- [ ] Có id riêng và thay đổi được
+- [ ] Luôn ứng với một bảng riêng
+> Ví dụ tiền, email.
+
+## Aggregate nên nhỏ vì?
+- [x] Ít dữ liệu phải tải và ít tranh chấp
+- [ ] EF không hỗ trợ quan hệ một-nhiều
+- [ ] Database giới hạn số dòng mỗi lần ghi
+- [ ] Domain event chỉ gửi được từ lớp nhỏ
+> Ranh giới nhất quán tối thiểu.
+
+## Test kiến trúc chạy trong CI để?
+- [ ] Thay thế hoàn toàn việc review mã
+- [ ] Đo độ trễ của từng tầng trong mã
+- [ ] Sinh tài liệu thiết kế tự động
+- [x] Chặn phụ thuộc sai ngay khi mở PR
+> Luật được máy kiểm.
+
+## Đọc danh sách cho màn hình, cách gọn nhất?
+- [x] Chiếu thẳng từ truy vấn ra DTO
+- [ ] Qua repository trả entity được track
+- [ ] Lấy tất cả rồi lọc ở tầng API
+- [ ] Tải aggregate đầy đủ rồi map sang
+> Đường đọc không cần quy tắc ghi.
+
+## Event "đơn đã duyệt" gửi email. Email lỗi thì việc duyệt?
+- [x] Vẫn giữ, email được thử lại sau
+- [ ] Chạy lại toàn bộ từ bước kiểm đơn
+- [ ] Treo tới khi máy chủ thư hồi phục
+- [ ] Bị hủy để hai bên luôn khớp nhau
+> Hiệu ứng phụ tách khỏi transaction chính.
+
+## Trước khi đổi kiến trúc một module cũ, cần?
+- [ ] Viết lại toàn bộ từ đầu cho sạch
+- [x] Test ghi lại hành vi hiện tại
+- [ ] Xóa các endpoint ít người dùng
+- [ ] Đổi database sang loại khác
+> Lưới an toàn.
+
+## Ghi nợ kỹ thuật đã chấp nhận ở đâu là hợp lý?
+- [ ] Tin nhắn riêng trong nhóm chat
+- [x] Tài liệu quyết định kèm điều kiện xem lại
+- [ ] Tên biến có thêm chữ `tam` ở cuối
+- [ ] Trí nhớ của người viết đoạn mã đó
+> Người sau tìm được.

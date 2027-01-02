@@ -153,3 +153,131 @@ title: Test tuần 1: Kernel, file và dòng lệnh
 - [ ] Dùng `awk` phân tích JSON
 
 > Bash giỏi nối chương trình, không giỏi cấu trúc dữ liệu.
+
+## Chương trình xử lý gọi `write` cho từng dòng log, `sy` cao. Đổi nào giảm nhiều nhất?
+- [x] Đệm lại và ghi theo khối
+- [ ] Ghi log sang thư mục `/tmp`
+- [ ] Mở file với quyền rộng hơn
+- [ ] Rút ngắn tên file log
+
+> Số system call là thứ đắt, không phải vị trí file.
+
+## Binary Go hoặc C biên dịch trên Ubuntu chép sang Alpine báo `not found`. Cách xác nhận?
+- [x] Dùng `file` xem trình nạp nó cần
+- [ ] Dùng `chmod +x` rồi chạy lại
+- [ ] Dùng `ls -i` xem số inode của file đó
+- [ ] Dùng `df` xem đĩa còn chỗ không
+
+> Thứ "không tìm thấy" thường là trình nạp của glibc mà Alpine không có.
+
+## Tiến trình nhận `EACCES` khi mở file. `strace` giúp thêm được gì so với thông báo của ứng dụng?
+- [x] Đường dẫn thật mà nó cố mở
+- [ ] Nội dung file nó muốn đọc
+- [ ] Mật khẩu của chủ sở hữu file
+- [ ] Dòng mã nguồn đã gọi lệnh mở
+
+> Ứng dụng thường nuốt đường dẫn; `openat` trong strace cho thấy chính xác.
+
+## `ln -s /data/app/v2 current` khi `current` đã trỏ tới thư mục `v1`. Điều gì dễ xảy ra?
+- [x] Tạo link mới nằm bên trong `v1`
+- [ ] Thay `current` sang `v2` ngay
+- [ ] Báo lỗi vì không link được thư mục
+- [ ] Xóa `v1` rồi trỏ sang `v2`
+
+> `ln` đi theo link tới thư mục. Cần `-sfn`, hoặc tạo link tạm rồi `mv -T`.
+
+## Backup dùng `cp` vào thư mục mà mỗi file là hard link của bản gốc. Sửa bản gốc tại chỗ thì sao?
+- [x] Bản "sao lưu" đổi theo
+- [ ] Bản sao lưu giữ nội dung cũ
+- [ ] Kernel tự tách hai bản ra
+- [ ] Lệnh sửa bị từ chối
+
+> Hard link là cùng một inode, không phải bản sao.
+
+## `grep X f | wc -l || echo lỗi` không in `lỗi` dù `f` không tồn tại. Vì sao?
+- [x] Mã thoát của ống là của `wc`
+- [ ] `grep` không báo lỗi khi thiếu file
+- [ ] `||` chỉ dùng được trong `if`
+- [ ] `wc` đọc thẳng file `f`
+
+> Không có `pipefail` thì chỉ lệnh cuối quyết định.
+
+## Cron chạy `cd /data/x; rm -rf ./*`. Thư mục `/data/x` bị đổi tên. Cách chặn?
+- [x] Dùng `cd /data/x || exit 1`
+- [ ] Thêm `-v` để in file bị xóa
+- [ ] Chạy cron bằng user khác giờ khác
+- [ ] Đổi `./*` thành `*`
+
+> `cd` lỗi thì lệnh sau chạy ở thư mục hiện hành. Phải dừng ngay.
+
+## Vì sao script sao lưu nên ghi vào `f.tmp` rồi `mv f.tmp f`?
+- [x] Người đọc không bao giờ thấy file dở
+- [ ] `mv` nén dữ liệu nhỏ hơn
+- [ ] File tạm không tốn inode
+- [ ] `mv` tự kiểm tra nội dung trước khi thay
+
+> Đổi tên trong cùng hệ thống file là nguyên tử.
+
+## `echo "$PWD"` trong script cron in `/home/u` dù script nằm ở `/opt/app`. Hệ quả?
+- [x] Đường dẫn tương đối trong script sẽ trỏ sai
+- [ ] Cron chạy script bằng một shell không hỗ trợ
+- [ ] Script không có quyền đọc thư mục của nó
+- [ ] Biến `PWD` bị cron đặt ngẫu nhiên mỗi lần
+
+> Cron chạy từ thư mục nhà; hãy `cd` hoặc dùng đường dẫn tuyệt đối.
+
+## Lệnh `find /var/log -mtime +7 -delete`. Trước khi chạy thật nên?
+- [x] Chạy với `-print` để xem danh sách
+- [ ] Thêm `-f` để bỏ qua câu hỏi xác nhận
+- [ ] Chạy bằng root cho khỏi thiếu quyền
+- [ ] Đổi `-mtime` thành `-mmin` cho chính xác
+
+> Xem trước rẻ hơn nhiều so với khôi phục.
+
+## `sudo echo 1 > /proc/sys/x` báo `Permission denied`. Vì sao?
+- [x] Chuyển hướng do shell thường thực hiện
+- [ ] `sudo` không cho chạy lệnh `echo`
+- [ ] `/proc` không ghi được kể cả root
+- [ ] `echo` cần thêm tùy chọn `-e`
+
+> Shell mở file trước khi `sudo` chạy. Dùng `| sudo tee`.
+
+## Lệnh trả mã thoát 126. Ý nghĩa thường gặp?
+- [x] Tìm thấy nhưng không thực thi được
+- [ ] Không tìm thấy lệnh trong `PATH`
+- [ ] Bị dừng bởi `Ctrl+C`
+- [ ] Bị OOM killer giết
+
+> 127 mới là không tìm thấy.
+
+## Vì sao `ls | grep x` trong script nên thay bằng mẫu glob?
+- [x] Tên file lạ làm việc phân tích `ls` sai
+- [ ] `ls` không chạy được bên trong script
+- [ ] Glob nhanh hơn vì dùng nhiều lõi CPU
+- [ ] `grep` không đọc được từ đường ống
+
+> `ls` là để người đọc.
+
+## `head -c 1G /dev/zero | gzip | wc -c` không tốn 1 GB đĩa. Vì sao?
+- [x] Dữ liệu chảy qua ống trong bộ nhớ nhỏ
+- [ ] `gzip` tự xóa file tạm sau khi nén
+- [ ] `/dev/zero` chỉ cho ra đúng một byte
+- [ ] `wc` đọc trước rồi mới cho `head` chạy
+
+> Không có file trung gian nào.
+
+## Symlink `current -> v1`. `cat current/VERSION` sau khi xóa thư mục `v1`?
+- [x] Báo không tồn tại
+- [ ] Vẫn đọc được bản cũ
+- [ ] Trả về nội dung rỗng
+- [ ] Tự trỏ sang `v2`
+
+> Symlink chỉ lưu đường dẫn, không giữ dữ liệu.
+
+## Cần cho nhóm `ops` đọc một file mà không đổi chủ hay nhóm của nó. Dùng?
+- [x] ACL bằng `setfacl`
+- [ ] Bit sticky
+- [ ] Hard link mới
+- [ ] `umask` mới
+
+> ACL thêm quyền cho đối tượng ngoài bộ ba chủ, nhóm, khác.

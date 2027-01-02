@@ -253,3 +253,59 @@ title: Test tuần 13: Testing và chất lượng kiến trúc
 - [ ] Trên mỗi commit ở máy lập trình viên
 - [x] Theo lịch hoặc trước đợt phát hành lớn
 > Nó tốn thời gian và cần môi trường gần thực tế.
+
+## Mock trả về điều dependency thật không bao giờ trả. Test xanh nghĩa là?
+- [ ] Mã chắc chắn đúng khi chạy
+- [ ] Dependency thật chắc đang bị lỗi rồi
+- [ ] Cần thêm mock cho chắc hơn
+- [x] Không nói gì về hành vi thật
+> Cần contract hoặc integration test.
+
+## Test flaky được cho chạy lại tới khi xanh. Vấn đề?
+- [ ] CI không cho phép
+- [x] Che mất lỗi có thật
+- [ ] Làm độ phủ giảm đi
+- [ ] Test chạy nhanh hơn
+> Tìm nguyên nhân.
+
+## Chỉ số nào trong golden signals đo "đầy tới đâu"?
+- [ ] Traffic
+- [x] Saturation
+- [ ] Latency
+- [ ] Errors
+> Mức bão hòa tài nguyên.
+
+## Đồng hồ giả (`TimeProvider`) giúp?
+- [ ] Test chạy trên nhiều lõi hơn
+- [x] Test hết hạn mà không phải chờ
+- [ ] Log có dấu thời gian chuẩn
+- [ ] Database được dùng chung một múi giờ
+> Thời gian thành đầu vào.
+
+## Đo tải trên laptop rồi công bố làm năng lực production?
+- [ ] Được, nếu đo đủ nhiều lần
+- [x] Không suy ra được, môi trường khác
+- [ ] Được, chỉ cần nhân theo số máy production
+- [ ] Không, vì laptop luôn nhanh hơn
+> Chỉ so tương đối trong cùng điều kiện.
+
+## Test duyệt đơn nên khẳng định gì ngoài mã 200?
+- [ ] Tên lớp xử lý đã được dùng
+- [ ] Số dòng log đã được ứng dụng ghi ra
+- [x] Trạng thái trong database đã đúng
+- [ ] Thời gian phản hồi dưới một giây
+> Hiệu ứng thật.
+
+## `CancellationToken` trong test treo nên?
+- [ ] Dùng chung cho cả bộ test
+- [ ] Hủy ngay trước khi gọi mọi hàm
+- [ ] Luôn truyền `None` để cho kết quả được ổn định
+- [x] Có thời hạn để test đỏ thay vì treo
+> CI không bị kẹt.
+
+## Ai hưởng lợi từ trace khi một request qua 3 dịch vụ?
+- [ ] Người dùng cuối xem giao diện
+- [ ] Trình biên dịch khi tối ưu mã
+- [x] Người tìm xem thời gian mất ở đâu
+- [ ] Database khi chọn plan truy vấn
+> Trace cho cấu trúc và độ dài từng bước.

@@ -141,3 +141,59 @@ title: Test tuần 6: Messaging và tích hợp
 - [ ] Message mất sau 12 giờ
 - [ ] Hàng đợi không nhận thêm message
 > Nên gia hạn khi cần. Trùng nhiều hơn là hậu quả của timeout quá ngắn.
+
+## Cần giao mỗi việc cho một worker, không cần đọc lại. Chọn gọn nhất?
+- [x] SQS
+- [ ] Kinesis
+- [ ] SNS thuần
+- [ ] Step Functions
+> Hàng đợi việc đơn giản là SQS.
+
+## Quy trình bốn bước có bù trừ, cần xem đang kẹt ở đâu. Chọn?
+- [x] Step Functions
+- [ ] Một SNS topic
+- [ ] Chuỗi Lambda gọi nhau
+- [ ] Kinesis một shard
+> Điều phối tập trung cho trạng thái nhìn thấy được.
+
+## Vì sao Lambda gọi Lambda đồng bộ thành chuỗi là khó chịu?
+- [x] Trả tiền chờ và lỗi khó xử lý
+- [ ] Lambda không được gọi nhau
+- [ ] Mỗi lần gọi đổi Region
+- [ ] Hàm sau không có log
+> Hàm ngoài chờ cũng bị tính giờ, retry và trạng thái tự lo.
+
+## Tuổi message cũ nhất tăng đều. Hành động hợp lý?
+- [x] Tăng worker hoặc làm việc nhanh hơn
+- [ ] Tăng thời gian lưu giữ message trong queue
+- [ ] Giảm long polling về 0
+- [ ] Xóa DLQ cho nhẹ
+> Đầu vào đang nhanh hơn khả năng xử lý.
+
+## Worker tự co giãn theo CPU nhưng việc chủ yếu chờ I/O. Chỉ số tốt hơn?
+- [x] Số việc tồn trên mỗi worker
+- [ ] Dung lượng đĩa còn trống
+- [ ] Số file log mỗi phút
+- [ ] Tuổi của task definition
+> CPU thấp không nghĩa là theo kịp.
+
+## Cùng sự kiện, ba đội muốn tự quyết cách thử lại. Thiết kế?
+- [x] Mỗi đội một hàng đợi riêng
+- [ ] Một hàng đợi chung ba đội
+- [ ] Producer gọi tuần tự ba API
+- [ ] Một Lambda làm cả ba việc
+> Queue riêng cô lập lỗi và cấu hình.
+
+## Outbox với DynamoDB thường dựa vào gì để phát sự kiện?
+- [x] DynamoDB Streams
+- [ ] TTL của item
+- [ ] Global table
+- [ ] Scan định kỳ cả bảng
+> Thay đổi đã ghi được đẩy ra theo thứ tự từng item.
+
+## Giao trùng xảy ra ở dịch vụ nào trong SQS, SNS, EventBridge?
+- [x] Cả ba đều có thể
+- [ ] Chỉ SQS chuẩn
+- [ ] Chỉ SNS
+- [ ] Không dịch vụ nào
+> Thiết kế consumer idempotent cho mọi đường.

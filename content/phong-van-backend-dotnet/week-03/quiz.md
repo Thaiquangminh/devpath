@@ -141,3 +141,59 @@ title: Test tuần 3: Cơ sở dữ liệu
 - [ ] Nhận ghi cả hai phía rồi gộp sau
 - [ ] Bỏ khả năng chịu chia cắt mạng
 > Ưu tiên nhất quán. Trả dữ liệu cũ hay gộp sau là cách của AP; chia cắt mạng thì không ai chọn bỏ được.
+
+## `WHERE status <> 'paid'` bỏ sót các đơn có `status` là NULL. Viết thế nào để lấy cả chúng?
+- [x] `status IS DISTINCT FROM 'paid'`
+- [ ] `NOT (status = 'paid')`
+- [ ] `status <> 'paid' OR status = NULL`
+- [ ] `status NOT IN ('paid')`
+> So sánh với NULL cho "không biết", và phủ định của "không biết" vẫn vậy. `= NULL` không bao giờ đúng, phải viết `IS NULL`.
+
+## Khách có 3 đơn và 2 địa chỉ. `JOIN` cả hai bảng rồi `sum(orders.total)` cho kết quả gì?
+- [x] Gấp đôi tổng tiền thật
+- [ ] Đúng bằng tổng tiền thật
+- [ ] Gấp ba tổng tiền thật
+- [ ] Gấp sáu tổng tiền thật
+> Mỗi đơn lặp lại theo 2 địa chỉ nên được cộng hai lần. Tính tổng trong truy vấn con trước rồi mới nối.
+
+## Có `UNIQUE (email)` trong PostgreSQL. Thêm được mấy dòng có `email` là NULL, theo mặc định?
+- [x] Bao nhiêu cũng được
+- [ ] Đúng một dòng
+- [ ] Không dòng nào
+- [ ] Tối đa hai dòng
+> Mặc định các NULL được coi là khác nhau. Từ PostgreSQL 15 có `UNIQUE NULLS NOT DISTINCT` để chỉ cho một NULL.
+
+## Bảng `orders` có khóa ngoại `user_id` nhưng không có index trên cột này. Thao tác nào chậm bất ngờ?
+- [x] Xóa một người dùng
+- [ ] Thêm một đơn mới
+- [ ] Đọc đơn theo `id`
+- [ ] Thêm một người dùng
+> Xóa ở bảng cha phải tìm xem còn đơn nào trỏ tới, thành quét cả bảng. PostgreSQL không tự tạo index cho cột khóa ngoại.
+
+## Transaction báo commit thành công, một giây sau server mất điện. Dữ liệu còn không, với cấu hình mặc định?
+- [x] Còn, vì WAL đã xuống đĩa trước khi báo
+- [ ] Mất, vì trang dữ liệu còn nằm trong RAM
+- [ ] Còn, vì trang dữ liệu luôn ghi ngay
+- [ ] Mất, trừ khi có bản sao đọc
+> Khi bật lại, PostgreSQL chạy lại WAL để khôi phục. Trang dữ liệu được ghi xuống sau, nên không cần chờ lúc commit.
+
+## Kiểm tra email chưa có bằng `SELECT`, rồi `INSERT`. Hai người đăng ký cùng lúc. Cách chặn trùng chắc chắn?
+- [x] Ràng buộc `UNIQUE` ở database
+- [ ] Bọc hai câu trong Read Committed
+- [ ] Chạy `SELECT` thêm một lần nữa
+- [ ] Khóa nút đăng ký ở giao diện
+> Cả hai cùng thấy "chưa có" trước khi bên nào ghi. Chỉ ràng buộc ở database mới chặn được, ứng dụng bắt lỗi rồi báo cho người dùng.
+
+## Khi nào nên **bỏ** một index đang có?
+- [x] Khi không truy vấn nào dùng, chỉ làm chậm ghi
+- [ ] Khi bảng vượt quá một triệu dòng
+- [ ] Khi index lớn hơn một phần mười bảng
+- [ ] Khi truy vấn đã được cache ở Redis
+> Xem `idx_scan` trong `pg_stat_user_indexes` đủ lâu, cả trên bản sao đọc. Nhớ chừa index phục vụ khóa chính và `UNIQUE`.
+
+## Dữ liệu sự kiện 5 năm, báo cáo chỉ đọc tháng gần nhất. Phân vùng theo tháng có lợi khi truy vấn thế nào?
+- [x] Có điều kiện trên cột ngày
+- [ ] Có điều kiện trên mã người dùng
+- [ ] Không có điều kiện nào cả
+- [ ] Có `ORDER BY` theo mã sự kiện
+> Có điều kiện ngày thì database bỏ qua các phân vùng khác. Thiếu nó, truy vấn phải chạm mọi phân vùng, có khi chậm hơn bảng thường.

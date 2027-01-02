@@ -153,3 +153,59 @@ title: Test tuần 4: Hiệu năng ở tầng web và dữ liệu
 - [ ] Hiện gợi ý của người dùng khác
 
 > Suy giảm êm: phần phụ hỏng không kéo phần chính. Gợi ý của người khác có thể làm lộ sở thích của họ.
+
+## Pipeline có thử lại nằm **trong** circuit breaker. So với cách đặt ngược lại, breaker đếm khác thế nào?
+- [x] Cả chuỗi thử chỉ tính là một kết quả
+- [ ] Mỗi lần thử đều được tính riêng
+- [ ] Chỉ các lần thử thành công được tính
+- [ ] Breaker không bao giờ mở được
+> Breaker bên ngoài chỉ thấy kết quả cuối, nên phản ứng chậm hơn. Đặt breaker trong lớp thử lại thì từng lần gọi thật đều được đếm.
+
+## API gọi đối tác tối đa 2 giây, người dùng đóng tab sau 0,3 giây. Làm sao để không gọi phí?
+- [x] Truyền `HttpContext.RequestAborted` xuống
+- [ ] Đặt timeout của đối tác còn 0,3 giây
+- [ ] Bật circuit breaker cho đối tác
+- [ ] Kiểm tra `Response.HasStarted` trước khi gọi
+> Token bị hủy khi client ngắt kết nối, cả lời gọi HTTP lẫn truy vấn đều dừng theo. Với việc **ghi**, cân nhắc kỹ: dừng giữa chừng có thể để lại nửa kết quả.
+
+## Trả 100.000 dòng bằng `List<T>` làm bộ nhớ tăng vọt, đổi sang `IAsyncEnumerable` thì đỡ. Rủi ro mới nào cần tính?
+- [x] Lỗi giữa chừng không báo bằng mã HTTP được
+- [ ] Client không đọc được mảng JSON nữa
+- [ ] Thứ tự các dòng không còn bảo đảm
+- [ ] Mỗi dòng thành một request riêng
+> Mã 200 đã gửi trước khi đọc hết. Client vẫn nhận một mảng JSON bình thường, đúng thứ tự, nếu mọi thứ suôn sẻ.
+
+## Định luật Little: API có trung bình 60 request đang xử lý, mỗi request 0,3 giây. Thông lượng là?
+- [x] 200 request/giây
+- [ ] 18 request/giây
+- [ ] 60 request/giây
+- [ ] 180 request/giây
+> Số đang xử lý = thông lượng × thời gian, nên 60 / 0,3 = 200. 18 là khi nhân nhầm hai số.
+
+## `COPY` nhị phân 1 triệu dòng, dòng cuối vi phạm ràng buộc `NOT NULL`. Kết quả?
+- [x] Không dòng nào được lưu
+- [ ] 999.999 dòng được lưu
+- [ ] Dòng lỗi được bỏ qua kèm cảnh báo
+- [ ] Các dòng trước lần gửi cuối được lưu
+> `COPY` là một câu lệnh, hỏng là hỏng cả. Vì vậy nên nạp vào bảng tạm không ràng buộc, làm sạch rồi mới chuyển sang bảng thật.
+
+## p50 là 40 ms, p99 là 3 giây. Trang chủ gọi 20 API như vậy song song. Người dùng thường gặp gì?
+- [x] Gần 1 trong 5 lần tải trang chậm trên 3 giây
+- [ ] 1 trong 100 lần tải trang chậm trên 3 giây
+- [ ] Hầu như luôn khoảng 40 ms
+- [ ] Luôn chậm 3 giây vì lấy giá trị lớn nhất
+> Trang nhanh khi cả 20 lời gọi đều nhanh: 0,99 mũ 20 ≈ 0,82, tức 18% bị ít nhất một lời gọi chậm. Vì vậy phải quan tâm tới p99.
+
+## Đặt `Maximum Pool Size=20` cho 4 máy, database cho 100 kết nối. Còn 20 kết nối dư để làm gì?
+- [x] Cho lúc phát hành, migration và quản trị
+- [ ] Cho Npgsql tự mượn khi pool đầy
+- [ ] Cho transaction dài hơn bình thường
+- [ ] Không để làm gì, nên chia hết cho 4 máy
+> Khi phát hành lần lượt, máy cũ và mới cùng chạy nên tổng pool tăng tạm thời. Pool đầy thì Npgsql **chờ**, không vượt quá mức đã đặt.
+
+## Load test dùng 1.000 tài khoản giống hệt nhau, mỗi tài khoản 5 đơn hàng. Production có khách tới 200.000 đơn. Test bỏ sót gì?
+- [x] Truy vấn chậm ở khách có dữ liệu lệch
+- [ ] Số kết nối cần cho 1.000 người
+- [ ] Chi phí tuần tự hóa JSON
+- [ ] Thời gian đăng nhập đồng loạt
+> Không chỉ tổng số dòng mà cả **độ lệch** của dữ liệu phải giống thật. Kế hoạch truy vấn tốt cho 5 dòng có thể rất tệ cho 200.000.

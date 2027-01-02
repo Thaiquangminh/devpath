@@ -153,3 +153,115 @@ title: Test tuần 1: Nền tảng: từ khung Ethernet tới gói IP
 - [ ] Bảng MAC đầy rồi ngừng chuyển khung
 
 > Broadcast storm.
+
+## Đổi Wi-Fi sang cáp mạng, ứng dụng web không cần sửa gì. Nguyên tắc nào cho phép?
+- [x] Mỗi tầng chỉ dựa vào giao diện của tầng kề nó
+- [ ] Ứng dụng tự phát hiện loại card và đổi giao thức
+- [ ] Hai loại mạng dùng chung một định dạng địa chỉ IP
+- [ ] Trình duyệt lưu lại cấu hình của từng loại mạng
+> Phân tầng cho phép thay tầng liên kết. Ứng dụng không hề biết loại card đang dùng.
+
+## Máy A gửi cho máy B ở mạng khác. Trong khung rời A, IP đích và MAC đích thuộc về ai?
+- [x] IP của B, MAC của gateway
+- [ ] IP của gateway, MAC của B
+- [ ] IP và MAC đều của máy B
+- [ ] IP và MAC đều của gateway
+> IP giữ địa chỉ cuối, MAC chỉ chỉ chặng kế. A không thể biết MAC của máy ở mạng khác.
+
+## Sau khi thêm máy mới, một máy cũ lúc vào được lúc không theo từng phút. Kiểm gì?
+- [x] Hai máy trùng IP làm bảng ARP nhảy qua lại
+- [ ] Máy mới đã chiếm hết cổng trống của switch
+- [ ] TTL của gói tin giảm dần theo số máy trong mạng
+- [ ] Máy chủ DNS đổi bản ghi theo từng phút một
+> Trùng IP khiến MAC ghi trong bảng đổi theo ai trả lời sau cùng. TTL chỉ giảm qua router.
+
+## `10.0.3.200/22` và `10.0.1.20/22` có cùng mạng không?
+- [x] Có, cả hai nằm trong dải 10.0.0.0 tới 10.0.3.255
+- [ ] Không, vì số thứ ba là 3 và 1 nên khác mạng
+- [ ] Không, vì mặt nạ /22 chỉ chứa được tối đa 254 máy mỗi dải
+- [ ] Có, vì mọi địa chỉ 10.x.x.x đều chung một mạng
+> /22 gom 4 giá trị của byte thứ ba và chứa 1.024 địa chỉ. Dải 10/8 là dải riêng chứ không phải một mạng.
+
+## Ứng dụng trong container gọi `http://localhost:5432` để tới database trên máy chủ. Vì sao hỏng?
+- [x] localhost là chính container đó, không phải máy chủ
+- [ ] Container không được phép dùng cổng lớn hơn 1024
+- [ ] Máy chủ chặn mọi gói đến từ các dải địa chỉ riêng của container
+- [ ] Database chỉ nhận kết nối đi qua giao thức UDP
+> Mỗi container có loopback riêng. Muốn tới máy chủ phải dùng địa chỉ hoặc tên máy chủ thật.
+
+## Gỡ đường `default` trên một máy. Điều gì vẫn hoạt động?
+- [x] Gọi tới các máy trong cùng mạng nối trực tiếp
+- [ ] Gọi mọi địa chỉ đã từng truy cập trước đó
+- [ ] Truy cập Internet bình thường nếu dùng tên miền thay cho IP
+- [ ] Không gì cả, vì card mạng bị tắt theo đường
+> Dòng nối trực tiếp vẫn còn trong bảng. Tên miền cũng phải đổi ra IP rồi mới tra bảng.
+
+## Lỗi `Connection refused` và `Connection timed out` khác nhau ở điểm nào về đường đi?
+- [x] Refused nghĩa là có trả lời, timeout là im lặng
+- [ ] Refused do DNS, còn timeout do card mạng hỏng
+- [ ] Refused xảy ra ở UDP, timeout xảy ra ở TCP
+- [ ] Cả hai đều do tường lửa, chỉ khác thời gian chờ
+> RST quay về chứng tỏ đường đi thông. Im lặng gợi ý bị vứt gói, sai IP hoặc thiếu đường về.
+
+## NAT đổi địa chỉ nguồn. Server phía sau nhìn thấy gì khi muốn chặn một người phá?
+- [x] IP công khai dùng chung của cả nhóm người
+- [ ] IP riêng của đúng máy người đang gửi request
+- [ ] Địa chỉ MAC của máy người gửi request đó
+- [ ] Không thấy địa chỉ nguồn nào trong gói nhận
+> Chặn theo IP có thể chặn cả văn phòng. IP riêng và MAC đã bị mất trên đường đi.
+
+## `ping` IP được, `ping` tên báo không phân giải được. Tầng hỏng?
+- [x] Phân giải tên
+- [ ] Định tuyến IP
+- [ ] Liên kết dữ liệu
+- [ ] Giao vận TCP
+> IP đi được nên đường mạng ổn.
+
+## Máy có IP `10.0.0.5/24`, gateway đặt `10.0.1.1`. Hậu quả?
+- [x] Không tới được gateway nên không ra ngoài
+- [ ] Mọi gói trong mạng nội bộ cũng bị chặn
+- [ ] Gateway tự đổi về đúng dải
+- [ ] DNS ngừng phân giải tên trong mạng
+> Gateway phải nằm cùng mạng với máy.
+
+## Gói rời mạng nhà qua NAT, địa chỉ nào bị viết lại?
+- [x] IP và cổng nguồn
+- [ ] MAC đích của máy chủ
+- [ ] IP đích của máy chủ
+- [ ] Nội dung request
+> NAT nhớ ánh xạ để trả về đúng máy.
+
+## Switch và router quyết định chuyển tiếp dựa vào gì?
+- [x] MAC đích và IP đích
+- [ ] IP đích và cổng đích
+- [ ] Cổng đích và MAC đích
+- [ ] Tên miền và MAC
+> Switch ở tầng 2, router ở tầng 3.
+
+## Vì sao phản hồi đi được cần route ở cả hai phía?
+- [x] Mỗi chiều được định tuyến độc lập
+- [ ] TCP gửi phản hồi qua đường broadcast
+- [ ] Router không nhớ địa chỉ của chính nó
+- [ ] ARP chỉ hoạt động theo một chiều
+> Có đường đi không bảo đảm có đường về.
+
+## Container trong mạng bridge ra Internet bằng địa chỉ nào?
+- [x] Địa chỉ của máy chủ sau NAT
+- [ ] Địa chỉ riêng của container
+- [ ] Địa chỉ của DNS resolver
+- [ ] Địa chỉ broadcast của bridge
+> Docker đặt luật masquerade cho dải bridge.
+
+## `df` cờ DF đặt và gói lớn hơn MTU ở chặng giữa. Router làm gì?
+- [x] Bỏ gói và báo ICMP
+- [ ] Chia nhỏ rồi gửi tiếp
+- [ ] Giữ gói chờ MTU tăng
+- [ ] Cắt bớt phần thừa của gói
+> Cờ cấm chia mảnh nên chỉ có thể báo lại cho bên gửi.
+
+## Hai công ty sáp nhập đều dùng `10.0.0.0/16`. Vấn đề khi nối VPN?
+- [x] Không biết gói thuộc bên nào
+- [ ] Băng thông giảm đi đúng một nửa
+- [ ] ARP chạy xuyên qua cả hai mạng
+- [ ] Mọi máy phải đổi địa chỉ MAC
+> Dải chồng nhau thì định tuyến mơ hồ; phải đánh số lại hoặc NAT.

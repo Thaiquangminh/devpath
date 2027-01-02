@@ -167,3 +167,59 @@ title: Test tuần 1: Thống kê cho người làm phần mềm
 - [ ] Độ chính xác trên tập huấn luyện
 
 > P(rác | bị chặn) khác P(bị chặn | rác).
+
+## Đội muốn dùng LLM để đếm khách quay lại mỗi tháng. Phản biện đúng?
+- [ ] Phải dùng ML vì khách quay lại là hành vi khó đoán
+- [x] Một câu SQL đếm chính xác, rẻ và kiểm lại được
+- [ ] LLM đếm được nhưng cần thêm nhiều dữ liệu huấn luyện
+- [ ] LLM chỉ đếm được khi dữ liệu được viết bằng tiếng Anh
+> Đếm là việc có quy tắc rõ. Đây không phải dự đoán nên cũng không cần ML.
+
+## Trung vị thời gian tải giữ nguyên, p99 tăng gấp ba. Nhiều khả năng điều gì đã xảy ra?
+- [ ] Máy chủ nhanh lên nhưng phép đo p99 bị sai số
+- [ ] Một nửa số request chậm đi còn nửa kia nhanh lên
+- [ ] Mọi request chậm đi một chút với mức gần bằng nhau
+- [x] Một phần nhỏ request chậm hẳn đi, đa số như cũ
+> Trung vị tả người điển hình, p99 tả đuôi. Chậm đều thì trung vị cũng phải tăng.
+
+## Một cửa hàng đo 3 đơn trả hàng trên 10, cửa hàng khác 300 trên 1.000. Khác nhau ở đâu?
+- [x] Cùng tỉ lệ nhưng khoảng tin cậy rộng hẹp khác xa
+- [ ] Tỉ lệ của cửa hàng lớn đáng tin hơn vì cao hơn
+- [ ] Hai con số chắc chắn như nhau vì cùng là 30%
+- [ ] Cửa hàng nhỏ có tỉ lệ thật thấp hơn cửa hàng lớn
+> Sai số giảm theo căn của cỡ mẫu. Cùng 30% nhưng 10 đơn gần như chưa nói được gì.
+
+## Mô hình báo gian lận đúng 99% trên đơn gian lận. Sếp hiểu "bị báo thì 99% là gian lận". Sai ở đâu?
+- [ ] Nhầm trung bình với trung vị của điểm số mô hình
+- [x] Đảo chiều xác suất có điều kiện, bỏ quên tỉ lệ nền
+- [ ] Quên tính khoảng tin cậy cho con số 99% đã đo được
+- [ ] Nhầm độ chính xác trên tập huấn luyện với tập kiểm tra
+> P(báo | gian lận) khác P(gian lận | báo). Sự kiện càng hiếm thì hai số càng xa nhau.
+
+## Muốn biết nút mới có làm tăng đơn không, đội so tuần sau khi đổi với tuần trước. Rủi ro chính?
+- [x] Khác biệt có thể do mùa, lễ hoặc chiến dịch khác
+- [ ] Hai tuần có số người dùng khác nhau nên không chia được
+- [ ] Người dùng cũ tự động bị tính vào cả hai nhóm mẫu
+- [ ] Tỉ lệ đơn không tính khoảng tin cậy được theo tuần
+> So trước sau trộn tác dụng của thay đổi với mọi thứ khác đổi theo thời gian.
+
+## Chỉ số chính không đổi nhưng một trong 30 nhóm con tăng mạnh. Làm gì?
+- [ ] Phát hành cho riêng nhóm đó vì đã có ý nghĩa
+- [ ] Kéo dài thử nghiệm đến khi chỉ số chính cũng tăng
+- [x] Coi là gợi ý và kiểm lại bằng một thử nghiệm mới
+- [ ] Đổi chỉ số chính thành chỉ số của nhóm đó
+> Trong 30 phép so, có một cái nổi lên do may rủi là chuyện thường.
+
+## Đo p95 bằng bootstrap trên 40 request. Nên tin tới mức nào?
+- [ ] Cao, miễn lặp lại ít nhất mười nghìn lần
+- [ ] Cao, vì bootstrap tạo thêm được dữ liệu mới
+- [x] Kém, vì chỉ có vài điểm nằm trên mức p95
+- [ ] Kém, vì bootstrap chỉ dùng cho giá trị trung bình
+> Lặp nhiều không thêm thông tin. Bootstrap dùng được cho phân vị nhưng cần đủ điểm ở đuôi.
+
+## Tỉ lệ mua của hai nhóm có khoảng tin cậy chồng nhau một ít. Kết luận?
+- [ ] Hai nhóm chắc chắn khác nhau vì chỉ chồng một ít
+- [ ] Hai nhóm chắc chắn không khác nhau về tỉ lệ mua
+- [x] Chưa nói được, hãy tính khoảng của hiệu hai số
+- [ ] Phải tăng mức ý nghĩa cho đến khi hết chồng nhau
+> Khoảng của hiệu mới trả lời đúng câu hỏi. Hai khoảng chồng nhau vẫn có thể khác biệt thật.

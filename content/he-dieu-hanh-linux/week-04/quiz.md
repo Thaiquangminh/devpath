@@ -153,3 +153,131 @@ title: Test tuần 4: Vận hành máy chủ Linux
 - [ ] Đợi nginx tự phát hiện file đổi tên
 
 > Gọi trong `postrotate`.
+
+## Sửa file `.service` rồi `restart` nhưng thay đổi không có tác dụng. Thiếu gì?
+- [x] `systemctl daemon-reload`
+- [ ] `systemctl restart --force`
+- [ ] `systemctl enable`
+- [ ] `journalctl --rotate`
+
+> systemd giữ bản unit đã nạp.
+
+## Dịch vụ `enable` rồi nhưng chưa chạy. Vì sao?
+- [x] `enable` chỉ đặt chạy lúc khởi động
+- [ ] `enable` cần thêm `daemon-reload` mới chạy
+- [ ] `enable` chạy trễ sau 90 giây
+- [ ] Dịch vụ bị `mask` sau khi enable
+
+> Dùng `enable --now` để làm cả hai.
+
+## Job cron cần mật khẩu database. Cách đặt ít lộ hơn?
+- [x] File quyền `600` mà job đọc
+- [ ] Viết thẳng vào dòng crontab
+- [ ] Truyền qua tham số lệnh
+- [ ] Đặt trong `/etc/profile`
+
+> Dòng lệnh hiện trong `ps` và log.
+
+## Đĩa log của journald phình. Giới hạn ở đâu?
+- [x] `SystemMaxUse=` trong journald.conf
+- [ ] Dòng `rotate` trong logrotate.conf
+- [ ] `LimitFSIZE=` trong từng unit
+- [ ] `MAILTO=` trong crontab
+
+> journald tự quản kho log của nó.
+
+## `ssh` vào máy được bằng khóa. Bước nào nên làm trước khi tắt đăng nhập mật khẩu?
+- [x] Thử một phiên mới chỉ dùng khóa
+- [ ] Đổi cổng SSH sang số khác
+- [ ] Xóa `known_hosts` trên máy mình
+- [ ] Khởi động lại máy chủ một lần
+
+> Giữ phiên cũ để còn đường sửa.
+
+## Container cần thêm quyền mount. Vì sao tránh `--privileged`?
+- [x] Nó mở gần như mọi quyền lên kernel máy chủ
+- [ ] Nó làm mọi thứ trong container chạy chậm đi
+- [ ] Nó tắt cgroup giới hạn mạng
+- [ ] Nó ép container dùng máy ảo riêng
+
+> Cấp đúng capability cần thiết thay vì tất cả.
+
+## Timer và cron: điểm nào timer hơn khi máy tắt lúc đến giờ?
+- [x] `Persistent=true` chạy bù khi bật lại
+- [ ] Timer vẫn chạy được khi máy đang tắt
+- [ ] Cron xóa job bị lỡ khỏi crontab
+- [ ] Timer không phụ thuộc đồng hồ
+
+> Cron thường bỏ lần bị lỡ.
+
+## `memory.high` đặt thấp hơn `memory.max`. Lợi ích?
+- [x] Bị hãm lại trước khi chạm mức bị giết
+- [ ] Được dùng quá `max` trong thời gian ngắn
+- [ ] Tắt hẳn OOM killer cho nhóm
+- [ ] Tăng gấp đôi page cache
+
+> `high` là vùng đệm gây chậm thay vì giết.
+
+## Sau khi sửa `sshd_config`, lệnh kiểm trước khi nạp lại?
+- [x] `sshd -t`
+- [ ] `ssh -V`
+- [ ] `systemctl is-active ssh`
+- [ ] `ssh-keygen -l`
+
+> Kiểm cú pháp để không chết dịch vụ.
+
+## Container dừng, dữ liệu database mất sạch khi tạo lại. Thiếu gì?
+- [x] Volume cho thư mục dữ liệu
+- [ ] Cờ `--restart=always` khi chạy
+- [ ] Giới hạn bộ nhớ
+- [ ] Healthcheck
+
+> Lớp ghi mất theo container.
+
+## Unit đặt `User=app` nhưng cần đọc file khóa `600` của root. Cách gọn?
+- [x] `LoadCredential=` hoặc cấp quyền cho nhóm
+- [ ] Đổi thành `User=root`
+- [ ] `chmod 777` file khóa
+- [ ] Chép nội dung khóa vào thẳng mã nguồn
+
+> Giữ dịch vụ chạy không đặc quyền.
+
+## Job phải chạy sau khi máy boot 5 phút. Dùng?
+- [x] Timer với `OnBootSec=5min`
+- [ ] Cron `5 * * * *`
+- [ ] `sleep 300` trong `ExecStart` của boot
+- [ ] `at` chạy tay
+
+> Timer diễn đạt đúng ý.
+
+## `journalctl` chỉ có log từ lần boot hiện tại. Muốn giữ?
+- [x] Đặt journal lưu bền `Storage=persistent`
+- [ ] Chạy `journalctl --vacuum-time`
+- [ ] Tăng `rotate` của logrotate
+- [ ] Đổi múi giờ máy
+
+> Mặc định một số máy giữ trong RAM.
+
+## Thêm user vào nhóm xong phiên hiện tại chưa có quyền. Vì sao?
+- [x] Nhóm được nạp lúc đăng nhập
+- [ ] `usermod` chạy chậm vài phút
+- [ ] Cần khởi động lại máy
+- [ ] Quyền nhóm chỉ áp cho file mới
+
+> Đăng nhập lại.
+
+## Image `FROM ubuntu` chạy trên máy Debian. Phần nào là Ubuntu?
+- [x] Thư viện và công cụ user space
+- [ ] Kernel đang chạy
+- [ ] Driver phần cứng
+- [ ] Bộ lập lịch CPU và quản lý nhớ
+
+> Kernel là của máy chủ.
+
+## Hai dịch vụ đều cần cổng 80 trên cùng máy. Cách chuẩn?
+- [x] Reverse proxy chia theo tên miền
+- [ ] Chạy cả hai bằng root
+- [ ] Đặt `SO_REUSEADDR` là xong
+- [ ] Dùng hai user khác nhau
+
+> Một tiến trình nghe 80, chuyển vào cổng nội bộ.

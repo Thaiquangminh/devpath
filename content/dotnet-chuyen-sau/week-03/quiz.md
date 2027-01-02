@@ -153,3 +153,67 @@ title: Test tuần 3: Chẩn đoán ứng dụng đang chạy
 - [ ] Callback chạy khi đối tượng đã bị dọn
 
 > Token sống mãi nên danh sách callback của nó cũng vậy. Mỗi request thêm một mục là một kiểu rò rỉ hay gặp.
+
+## API chậm dần suốt tuần, khởi động lại thì nhanh. Hai nhóm nguyên nhân nên nghĩ tới trước?
+- [x] Bộ nhớ hoặc luồng tích lũy dần
+- [ ] Truy vấn thiếu index hoặc mạng chậm
+- [ ] JIT chưa tối ưu hoặc cache còn trống
+- [ ] Cấu hình sai hoặc bản phát hành lỗi
+> Khởi động lại mà khỏi nghĩa là trạng thái **trong tiến trình** hỏng dần. Thiếu index thì khởi động lại vẫn chậm; JIT và cache trống thì chậm lúc mới chạy.
+
+## Cả tuần sau khi khởi động lại, không ai biết vì sao API từng treo. Sai ở quy trình nào?
+- [x] Không giữ stack hoặc dump trước khi khởi động lại
+- [ ] Không bật log mức Debug từ đầu trên mọi máy
+- [ ] Không tăng tài nguyên ngay khi thấy treo
+- [ ] Không để máy treo cho tới khi tìm ra lỗi
+> Lấy stack mất vài giây. Phục vụ người dùng vẫn là ưu tiên, nên giữ một máy đã rút khỏi tải để điều tra, không phải để cả hệ thống treo.
+
+## Đoạn này rò rỉ ở đâu, biết `lifetime` là singleton?
+```csharp
+class Report(IHostApplicationLifetime lifetime)
+{
+    byte[] _data = new byte[1_000_000];
+    public void Run() =>
+        lifetime.ApplicationStopping.Register(() => Save(_data));
+}
+```
+- [x] Callback giữ `Report` tới khi ứng dụng tắt
+- [ ] `_data` nằm trong LOH nên không dọn được
+- [ ] `lifetime` bị giữ bởi từng `Report`
+- [ ] `Register` tạo một luồng mới mỗi lần gọi
+> Token sống suốt đời ứng dụng giữ callback, callback giữ `this`. Giữ kết quả của `Register` rồi `Dispose` khi xong. LOH vẫn được dọn cùng gen 2.
+
+## Trace cho thấy `GET /orders` mất 900 ms, gồm 60 span truy vấn nối tiếp, mỗi span 12 ms. Bệnh gì?
+- [x] N+1: truy vấn trong vòng lặp
+- [ ] Thiếu index trên bảng đơn hàng
+- [ ] Pool kết nối quá nhỏ
+- [ ] Database quá tải nên trả lời chậm
+> Từng truy vấn 12 ms là nhanh, vấn đề là **số lượng**. Thiếu index thì một span dài; cạn pool thì có khoảng chờ trước span.
+
+## Trace cho thấy 800 ms trống trước span truy vấn đầu tiên, truy vấn chỉ 5 ms. Nên nghi gì?
+- [x] Chờ lấy kết nối hoặc chờ luồng rảnh
+- [ ] Truy vấn trả về quá nhiều dòng
+- [ ] Mạng tới người dùng bị chậm
+- [ ] Câu lệnh SQL chưa được chuẩn bị trước
+> Khoảng trống là thời gian không ai đo: chờ pool kết nối, chờ khóa, cạn luồng. Kích thước kết quả và mạng tới người dùng nằm **sau** truy vấn.
+
+## Metric `orders.created` gắn nhãn `channel` (3 giá trị), `city` (60) và `sku` (20.000). Nên bỏ nhãn nào?
+- [x] `sku`
+- [ ] `channel`
+- [ ] `city`
+- [ ] Không cần bỏ, vì mỗi nhãn đều hữu hạn
+> 3 × 60 × 20.000 = 3,6 triệu chuỗi, bỏ `sku` còn 180. Hữu hạn chưa đủ, phải là **tích** đủ nhỏ. Số liệu theo mã hàng nên lấy từ database.
+
+## Cảnh báo tỉ lệ lỗi trên 1% kêu lúc 3 giờ sáng vì 1 trong 40 request lỗi. Sửa quy tắc thế nào?
+- [x] Thêm điều kiện số request tối thiểu
+- [ ] Nâng ngưỡng lên 10% cho cả ngày
+- [ ] Tắt cảnh báo vào ban đêm
+- [ ] Đổi sang cảnh báo theo CPU
+> Ít mẫu thì tỉ lệ nhảy mạnh. Nâng ngưỡng chung làm ban ngày bỏ lọt sự cố thật, tắt ban đêm thì mất luôn sự cố lúc đó.
+
+## Hàm A `lock (x)` rồi `lock (y)`, hàm B `lock (y)` rồi `lock (x)`. Vì sao test chạy cả nghìn lần vẫn qua?
+- [x] Chỉ kẹt khi hai bên xen nhau đúng lúc
+- [ ] Runtime tự phát hiện và nhả một khóa
+- [ ] Hai khóa khác nhau thì không thể kẹt
+- [ ] Test chạy bản Debug nên khóa không có tác dụng
+> Mỗi bên phải giữ xong khóa đầu trước khi bên kia lấy khóa sau. .NET không tự gỡ deadlock như PostgreSQL. Sửa bằng một thứ tự lấy khóa duy nhất.

@@ -141,3 +141,59 @@ title: Test tuần 3: Transaction, khóa và độ bền
 - [ ] Bảng `pg_stat`
 - [ ] Cột `updated_at`
 > Giải mã logic từ nhật ký ghi. Dò theo `updated_at` bỏ sót dòng bị xóa và các lần đổi ở giữa.
+
+## Chuyển tiền bằng hai câu `UPDATE` tương đối trong một transaction Read Committed. Còn thiếu gì để số dư không âm?
+- [x] Điều kiện `balance >= $x` và kiểm tra số dòng
+- [ ] Mức cô lập Serializable, nếu không sẽ sai
+- [ ] Khóa cả bảng tài khoản trước khi trừ
+- [ ] Đọc số dư trước bằng `SELECT` thường
+> Cập nhật tương đối đã không bị mất. Chỉ còn phải chặn trừ quá tay, bằng điều kiện trong chính câu lệnh hoặc `CHECK (balance >= 0)`.
+
+## Hai phiên chờ nhau đã 5 phút mà không có lỗi `40P01`. Kết luận?
+- [x] Không phải deadlock, chỉ là chờ khóa thường
+- [ ] PostgreSQL chưa kịp phát hiện deadlock
+- [ ] Deadlock chỉ được báo khi một bên commit
+- [ ] Tính năng phát hiện deadlock đang bị tắt
+> Deadlock được phát hiện sau khoảng 1 giây. Chờ lâu nghĩa là có người giữ khóa mà chưa xong; dùng `pg_blocking_pids` để tìm.
+
+## Mức cô lập cao nhất (Serializable) có làm mọi transaction chạy lần lượt không?
+- [x] Không, chúng chạy song song và có thể bị hủy
+- [ ] Có, nên thông lượng chỉ bằng một kết nối
+- [ ] Có, nhưng chỉ với transaction có ghi
+- [ ] Không, nó khóa mọi dòng đã đọc
+> PostgreSQL theo dõi phụ thuộc và hủy bên gây xung đột với lỗi `40001`. Vì vậy ứng dụng phải có mã thử lại.
+
+## Báo cáo 20 phút chạy trên máy chính bằng Repeatable Read. Ai chịu ảnh hưởng?
+- [x] Bảng cập nhật nhiều, vì dòng chết dồn lại
+- [ ] Mọi lệnh ghi, vì báo cáo giữ khóa dòng
+- [ ] Không ai, vì báo cáo chỉ đọc
+- [ ] Mọi lệnh đọc, vì chung một ảnh chụp
+> Chỉ đọc không chặn ai, nhưng ảnh chụp cũ cản VACUUM suốt 20 phút. Báo cáo nặng nên chạy ở replica riêng.
+
+## Kiểm tra "không trùng giờ" bằng `SELECT` rồi `INSERT` trong transaction. Hai người đặt cùng lúc vẫn trùng. Vì sao `FOR UPDATE` không cứu?
+- [x] Chưa có dòng nào tồn tại để khóa
+- [ ] `FOR UPDATE` chỉ khóa khi ở Serializable
+- [ ] `INSERT` bỏ qua mọi khóa dòng
+- [ ] `FOR UPDATE` hết hiệu lực sau câu lệnh
+> Khóa dòng chỉ khóa được dòng đang có. Ràng buộc `EXCLUDE` kiểm tra cả dòng do người khác vừa chèn.
+
+## Đặt `max_slot_wal_keep_size = 50GB`, slot CDC ngừng đọc quá lâu. Điều gì xảy ra?
+- [x] Slot mất hiệu lực, phải đồng bộ lại từ đầu
+- [ ] Database ngừng nhận ghi tới khi slot đọc tiếp
+- [ ] WAL cũ được nén lại để slot đọc sau
+- [ ] Slot tự nhảy tới vị trí mới, không mất gì
+> Đây là đánh đổi có chủ đích: hy sinh một bản dẫn xuất để máy chính không đầy đĩa. Vẫn phải cảnh báo trước khi chạm mức.
+
+## Job xóa theo lô 10.000 dòng nhưng đặt **tất cả** các lô trong một transaction. Mất lợi ích nào?
+- [x] Dòng chết không dọn được cho tới khi xong
+- [ ] Mỗi lô phải quét lại cả bảng từ đầu
+- [ ] Index không được dùng khi xóa theo lô
+- [ ] Không mất gì, vì vẫn chia nhỏ từng lô
+> Phải commit sau **từng lô** thì khóa mới nhả, VACUUM mới dọn được và replica mới kịp theo.
+
+## `last_autovacuum` của bảng là 3 tuần trước, bảng có 2% dòng chết. Có cần lo?
+- [x] Chưa, tỉ lệ dòng chết còn thấp
+- [ ] Có, autovacuum phải chạy hằng ngày
+- [ ] Có, chắc chắn có transaction chặn nó
+- [ ] Chưa, vì bảng sẽ tự dọn khi đọc
+> Autovacuum chạy theo **lượng** dòng chết, không theo lịch. Xem kèm tuổi transaction id và tốc độ tăng của dòng chết.

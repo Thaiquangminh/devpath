@@ -253,3 +253,59 @@ title: Test tuần 4: HTTP, API và .NET backend
 - [ ] Mã được ghi vào dòng log của exception handler
 - [ ] Mã được lưu trong biến static của middleware
 > Scope đặt sớm thì mọi dòng, kể cả dòng lỗi, đều mang cùng mã.
+
+## Client gửi `Accept: application/xml`, API chỉ có JSON và muốn từ chối rõ. Mã?
+- [ ] 400
+- [x] 406
+- [ ] 404
+- [ ] 415
+> 415 là khi định dạng gửi lên không hỗ trợ.
+
+## `POST` tạo đơn, mạng đứt trước khi có phản hồi. Để gửi lại an toàn cần?
+- [x] Khóa idempotency kèm request
+- [ ] Tăng thời gian chờ ở client
+- [ ] Kiểm trùng ở giao diện web
+- [ ] Đổi phương thức sang `GET`
+> `POST` không tự idempotent.
+
+## Singleton dùng `Dictionary` thường làm cache cho mọi request. Vấn đề?
+- [x] Không an toàn khi ghi đồng thời
+- [ ] Không chứa được khóa kiểu chuỗi
+- [ ] Bị xóa sạch sau mỗi request mới
+- [ ] Container không cho đăng ký nó
+> Dùng `ConcurrentDictionary`.
+
+## Route `/getAllCats`, `/createCat`. Góp ý?
+- [x] Danh từ cho tài nguyên, phương thức nói hành động
+- [ ] Thêm tên bảng database vào trong đường dẫn
+- [ ] Viết hoa chữ đầu mỗi từ để dễ đọc hơn
+- [ ] Đổi hết sang phương thức `POST` cho thống nhất một kiểu
+> `GET /cats`, `POST /cats`.
+
+## Đọc toàn bộ tệp 1 GB vào `byte[]` rồi trả. Nên đổi thế nào?
+- [x] Truyền theo luồng từng phần
+- [ ] Nén trong bộ nhớ trước khi gửi
+- [ ] Tăng số luồng của thread pool
+- [ ] Chia cho hai instance đọc
+> Bộ nhớ không phình theo kích thước tệp và số người tải.
+
+## Biến môi trường `Jwt__Key` tương ứng khóa nào?
+- [ ] `JwtKey`
+- [ ] `Jwt.Key`
+- [ ] `Jwt_Key`
+- [x] `Jwt:Key`
+> Hai gạch dưới thay cho dấu hai chấm.
+
+## Thread pool bị cạn biểu hiện ra sao?
+- [ ] Database báo lỗi hết dung lượng đĩa
+- [x] Độ trễ tăng vọt dù CPU còn thấp
+- [ ] Mọi request trả về ngay mã 404
+- [ ] CPU luôn 100% và độ trễ giữ nguyên
+> Request xếp hàng chờ luồng.
+
+## Vì sao kiểm dữ liệu ở cả API và database?
+- [ ] Để cùng một lỗi được ghi log hai lần
+- [ ] Database không hiểu được kiểu dữ liệu số
+- [ ] API không kiểm được độ dài của chuỗi
+- [x] API báo lỗi rõ, database giữ chốt cuối
+> Mỗi lớp một vai trò.

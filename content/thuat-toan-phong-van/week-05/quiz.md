@@ -141,3 +141,59 @@ title: Test tuần 5: Quay lui, quy hoạch động và tham lam
 - [ ] Không, vì độ dài phần chung là 0
 - [ ] Có khi gộp, không khi đếm phòng
 > Đầu mút chạm là ca biên: khoảng đóng thì có, khoảng nửa mở như lịch họp thì không. Quy ước do đề, không do loại bài.
+
+## Quay lui sinh kết quả đúng nhưng chậm, và cùng một trạng thái `(vị trí, còn lại)` bị gọi nhiều lần. Bước tiếp?
+- [x] Ghi nhớ kết quả theo trạng thái đó
+- [ ] Đổi sang tham lam để chỉ thử một nhánh
+- [ ] Thêm bản sao danh sách ở mỗi lần gọi
+- [ ] Chuyển đệ quy thành BFS với hàng đợi
+> Trạng thái lặp lại là dấu hiệu DP. Chỉ áp dụng khi cần **số lượng** hay giá trị tốt nhất; cần liệt kê hết thì vẫn phải sinh hết.
+
+## Bài DP có trạng thái `(i, j)` với i ≤ 1.000, j ≤ 1.000, mỗi trạng thái thử 10 lựa chọn. Chi phí?
+- [x] Khoảng 10 triệu phép
+- [ ] Khoảng 1 triệu phép
+- [ ] Khoảng 20 nghìn phép
+- [ ] Khoảng 10 tỉ phép
+> Số trạng thái nhân công việc mỗi trạng thái: 10⁶ × 10. Nói được phép nhân này là đã phân tích xong độ phức tạp.
+
+## Đồng xu `[5, 10]`, cần 3. `dp` khởi tạo `int.MaxValue`, công thức `Math.Min(dp[x], dp[x-c] + 1)`. Lỗi gì chờ sẵn?
+- [x] `int.MaxValue + 1` tràn thành số âm
+- [ ] Vòng lặp chạy mãi khi không đổi được
+- [ ] `dp[0]` phải khởi tạo bằng 1 thay vì 0
+- [ ] Kết quả luôn lớn hơn đáp án đúng một đơn vị
+> Số âm sẽ được chọn làm nhỏ nhất, ví dụ với số tiền 8. Dùng `amount + 1` làm vô cực.
+
+## Bậc thang có thể bước 1, 2 hoặc 3 bậc. Số cách lên 4 bậc?
+- [x] 7
+- [ ] 5
+- [ ] 4
+- [ ] 8
+> f(1)=1, f(2)=2, f(3)=4, f(4)=4+2+1=7. 5 là đáp án khi chỉ bước 1 hoặc 2.
+
+## Chèn khoảng mới vào danh sách khoảng đã sắp, không chồng nhau. Vì sao làm được O(n) mà không sắp lại?
+- [x] Chỉ cần gộp các khoảng chồng với khoảng mới
+- [ ] Vì khoảng mới luôn được đặt ở cuối danh sách
+- [ ] Vì khoảng mới chỉ chồng tối đa với một khoảng
+- [ ] Vì danh sách đã sắp nên không khoảng nào chồng
+> Ba phần: đứng hẳn trước, chồng (gộp lại), đứng hẳn sau. Khoảng mới có thể nuốt nhiều khoảng.
+
+## Mua bán cổ phiếu, được giao dịch không giới hạn, không phí. Cách tham lam đúng?
+- [x] Cộng mọi mức tăng giữa hai ngày liền nhau
+- [ ] Mua ở giá thấp nhất và bán ở giá cao nhất
+- [ ] Chỉ bán khi giá đã tăng ít nhất ba ngày liền
+- [ ] Mua mỗi lần giá giảm, bán hết ở ngày cuối cùng
+> Một đợt tăng dài bằng tổng các mức tăng từng ngày. Mua thấp nhất, bán cao nhất là bài chỉ được một giao dịch, và còn phụ thuộc thứ tự ngày.
+
+## Người phỏng vấn hỏi: "Bài này tham lam hay quy hoạch động?". Cách kiểm tra nhanh nhất tại chỗ?
+- [x] Thử tìm phản ví dụ nhỏ cho tham lam
+- [ ] Chọn quy hoạch động vì nó luôn nhanh hơn
+- [ ] Chọn tham lam nếu dữ liệu đã được sắp xếp
+- [ ] Đếm số vòng lặp trong lời giải vét cạn
+> Một phản ví dụ 3–4 phần tử đủ loại tham lam. Không tìm ra thì thử lập luận đổi chỗ, chưa được thì về DP cho chắc.
+
+## LCS của `"abcde"` và `"ace"`. Và chuỗi con **liên tiếp** chung dài nhất là bao nhiêu?
+- [x] 3 và 1
+- [ ] 3 và 3
+- [ ] 2 và 1
+- [ ] 3 và 2
+> Dãy con được phép cách quãng (`ace`), còn chuỗi liên tiếp thì chỉ có từng chữ. Khi khác ký tự, bài liên tiếp đặt `dp = 0` thay vì lấy max.

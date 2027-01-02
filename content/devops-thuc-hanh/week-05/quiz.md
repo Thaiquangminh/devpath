@@ -167,3 +167,59 @@ title: Test tuần 5: Vận hành
 - [ ] Tăng timeout của load balancer
 
 > Lỗi nhanh và tử tế; thử lại vô hạn làm dồn tải.
+
+## Truy vấn `rate(x[1m])` trong khi Prometheus kéo mỗi 60 giây thường ra trống. Vì sao?
+- [x] Cửa sổ không đủ hai điểm để tính tốc độ
+- [ ] `rate` chỉ dùng được với kiểu số liệu gauge
+- [ ] Prometheus không giữ số liệu cũ hơn một phút
+- [ ] Cần phải `sum` trước thì `rate` mới ra kết quả
+> `rate` cần ít nhất hai mẫu trong cửa sổ. Thói quen tốt là cửa sổ từ bốn lần chu kỳ kéo trở lên.
+
+## Thêm nhãn `version` vào số liệu request để so bản mới và bản cũ. Có gây bùng nổ nhãn không?
+- [x] Thường không, vì mỗi lúc chỉ có vài phiên bản
+- [ ] Có, vì mọi nhãn mới đều nhân đôi số chuỗi đang có
+- [ ] Có, nên chỉ được ghi phiên bản vào log mà thôi
+- [ ] Không, vì Prometheus không tính nhãn dạng chữ vào chuỗi
+> Vấn đề là số giá trị khác nhau, không phải số nhãn. Phiên bản có vài giá trị cùng lúc, còn mã người dùng thì vô hạn.
+
+## Hai cảnh báo cùng bật: "CPU node 95%" và "5% thanh toán lỗi". Cái nào nên gọi người dậy?
+- [x] Thanh toán lỗi, vì khách đang bị ảnh hưởng
+- [ ] CPU 95%, vì đó là nguyên nhân gốc của lỗi kia
+- [ ] Cả hai, vì càng nhiều cảnh báo thì càng dễ tìm lỗi
+- [ ] Không cái nào, vì chưa chắc hai việc có liên quan
+> Gọi người theo triệu chứng. CPU là manh mối để xem khi điều tra; nó có thể cao mà khách vẫn ổn, hoặc không liên quan gì.
+
+## Chỉ huy sự cố thấy chưa rõ nguyên nhân, nhưng có bản triển khai cách đây 10 phút. Quyết định hợp lý?
+- [x] Quay lại bản trước ngay, song song điều tra tiếp
+- [ ] Chờ tìm được dòng code lỗi rồi mới quay lại bản trước
+- [ ] Khởi động lại tất cả dịch vụ để loại trừ lỗi tạm thời
+- [ ] Triển khai thêm bản có nhiều log để thấy rõ nguyên nhân
+> Quay lại rẻ và nhanh, đúng hay sai cũng biết trong vài phút. Chờ chắc chắn thì khách vẫn đang chịu lỗi.
+
+## Bản phân tích sự cố ghi "sẽ cẩn thận hơn khi chạy migration". Vì sao việc này không đạt?
+- [x] Không đổi gì trong hệ thống, không kiểm được
+- [ ] Vì phải ghi rõ tên người đã chạy sai migration
+- [ ] Vì chưa ghi số tiền thiệt hại do sự cố gây ra
+- [ ] Vì việc cần làm phải do cấp quản lý trực tiếp viết
+> Lời hứa không ngăn được lần sau. Việc tốt là một chốt chặn: pipeline từ chối migration không có `lock_timeout`, có người nhận và có hạn.
+
+## Health check từ bên ngoài báo sập, còn dashboard nội bộ đều xanh. Nên nghi phần nào?
+- [x] Đường từ ngoài vào: DNS, chứng chỉ, cân bằng tải
+- [ ] Database, vì đó là phần duy nhất dashboard không đo
+- [ ] Công cụ giám sát bên ngoài, vì số nội bộ đáng tin hơn
+- [ ] Bộ nhớ của ứng dụng, vì rò rỉ không hiện trên dashboard
+> Số nội bộ đo từ trong nên không thấy phần trước nó. Số request giảm mạnh trong khi không có lỗi cũng là một dấu hiệu.
+
+## Dịch vụ phụ thuộc hai dịch vụ khác, mỗi cái đạt 99,9% và phải cùng sống. Tối đa nó đạt khoảng bao nhiêu?
+- [x] Khoảng 99,8%, chưa kể lỗi của chính nó
+- [ ] 99,9%, vì lấy theo dịch vụ yếu nhất trong chuỗi
+- [ ] 99,99%, vì có hai dịch vụ cùng đứng phía sau hỗ trợ
+- [ ] 99,95%, vì lấy trung bình của các dịch vụ liên quan
+> Phụ thuộc nối tiếp thì nhân: 0,999 × 0,999 ≈ 0,998. Muốn cao hơn phải bỏ phụ thuộc cứng: cache, giá trị dự phòng, xử lý sau qua hàng đợi.
+
+## Một người đi nghỉ thì không ai biết triển khai. Trong danh sách sẵn sàng production, thiếu gì?
+- [x] Quy trình tự động và runbook ai cũng làm được
+- [ ] Một người dự phòng được cấp thêm quyền quản trị cao nhất
+- [ ] Lịch cấm phát hành trong những ngày người đó đi vắng
+- [ ] Công cụ gọi điện để liên lạc người đó bất cứ lúc nào
+> Kiến thức nằm trong đầu một người là điểm chết đơn. Cấp thêm quyền mà không có quy trình thì chỉ thêm người có thể làm sai.

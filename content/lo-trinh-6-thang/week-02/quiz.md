@@ -288,3 +288,59 @@ title: Test tuần 2: Index và cách PostgreSQL thực thi truy vấn
 - [ ] Một lần `VACUUM FULL` cho cả database
 - [ ] Một lần `REINDEX` cho mọi index
 > Bảng mới chưa có thống kê nên planner đoán theo hằng số mặc định.
+
+## `WHERE a = 1 OR b = 2`, có index riêng trên `a` và `b`. PostgreSQL có thể?
+- [x] Kết hợp hai index bằng BitmapOr
+- [ ] Cần đúng một index ghép `(a, b)`
+- [ ] Chỉ dùng index đầu tiên được tạo
+- [ ] Không bao giờ dùng index khi có OR
+> Index ghép `(a, b)` không phục vụ tốt nhánh chỉ có `b`.
+
+## Index Only Scan vẫn phải đọc bảng khi nào?
+- [x] Trang chưa được đánh dấu mọi người đều thấy
+- [ ] Câu có `ORDER BY` trên cột nằm trong index
+- [ ] Kết quả trả về nhiều hơn một trăm dòng
+- [ ] Index được tạo với từ khóa `CONCURRENTLY`
+> Visibility map do vacuum cập nhật.
+
+## Điều kiện `lower(email) = 'a@x.vn'` cần index nào?
+- [ ] Index thường trên cột `email`
+- [ ] Partial index `WHERE email IS NOT NULL`
+- [ ] Hash index trên cột `email`
+- [x] Index trên biểu thức `lower(email)`
+> Index phải khớp đúng biểu thức trong điều kiện.
+
+## Một truy vấn nhanh với tham số này, chậm với tham số khác. Vì sao có thể?
+- [ ] Tham số chuỗi luôn làm mất index của cột
+- [ ] Kết nối mới không dùng được index cũ
+- [ ] PostgreSQL chỉ lưu index cho tham số đầu
+- [x] Phân bố lệch làm số dòng khớp khác xa nhau
+> Một plan không hợp cho mọi giá trị.
+
+## Loại sắp xếp nào không cần `work_mem`?
+- [x] Đọc theo thứ tự sẵn có của index
+- [ ] Quicksort trên tập kết quả nhỏ
+- [ ] External merge ghi tạm ra đĩa
+- [ ] Top-N heapsort khi có `LIMIT`
+> Index đã giữ thứ tự nên không phải sắp.
+
+## Kiểm N+1 trong test tự động bằng gì?
+- [ ] Đo thời gian chạy trên máy CI
+- [x] Đếm số câu SQL khi số dòng tăng
+- [ ] So kết quả JSON với bản mẫu
+- [ ] Kiểm xem index đã được tạo chưa
+> Thời gian dao động; số câu thì xác định.
+
+## Khi nào nên giữ `OFFSET`?
+- [ ] Đồng bộ toàn bộ bảng sang hệ thống khác
+- [ ] Dữ liệu lớn và đang được chèn liên tục
+- [ ] Cuộn vô hạn trên bảng hàng triệu dòng
+- [x] Dữ liệu nhỏ và cần nhảy tới trang bất kỳ
+> Đơn giản là đủ khi chi phí nhỏ.
+
+## Thêm index để sửa truy vấn chậm, bước xác nhận đúng?
+- [ ] Chờ một tuần xem có ai còn phàn nàn không
+- [ ] Xem `cost` ước lượng có nhỏ hơn hay không
+- [ ] Kiểm tra index có trong danh sách của bảng
+- [x] Xem plan thật có dùng nó và giảm thời gian
+> Tạo xong chưa chắc được dùng.

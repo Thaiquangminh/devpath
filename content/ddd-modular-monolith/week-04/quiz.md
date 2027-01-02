@@ -141,3 +141,59 @@ title: Test tuần 4: Giữ cho kiến trúc sống lâu
 - [ ] Tăng số bản chạy của service mới
 - [ ] Tăng thời gian chờ cho trang đó
 > Lời gọi mạng tốn kém, phải giảm số vòng. Gọi song song giảm thời gian chờ nhưng vẫn dồn 30 yêu cầu cho mỗi lượt xem.
+
+## Luật kiến trúc cấm `public` trong ruột module, nhưng EF Core và thư viện JSON vẫn chạy với lớp `internal`. Ai bị ảnh hưởng?
+- [x] Dự án kiểm thử, cần khai báo cho phép nhìn vào
+- [ ] Người dùng cuối, vì API sẽ không trả được JSON
+- [ ] Database, vì lớp `internal` thì không ánh xạ được
+- [ ] Host, vì nó không khởi động được các lớp `internal`
+> Dùng `InternalsVisibleTo` cho đúng dự án kiểm thử. Thư viện dùng reflection nên phần lớn vẫn làm việc được; Host chỉ cần thấy lớp module công khai.
+
+## Sau 4 tháng bóp nghẹt dần, 90% luồng đã sang bên mới, đội được giao việc khác. Rủi ro lớn nhất?
+- [x] Nuôi hai hệ thống, sửa gì cũng phải sửa hai nơi
+- [ ] 10% còn lại sẽ tự chuyển nên không cần làm gì thêm
+- [ ] Hệ thống mới mất dữ liệu vì phần cũ vẫn còn chạy
+- [ ] Mặt tiền không chịu được tải vì phải nuôi cả hai bên
+> 10% cuối thường là các trường hợp khó nhất. Lên kế hoạch cho việc xóa phần cũ từ đầu và coi đó mới là xong.
+
+## Thay lời gọi trong tiến trình bằng HTTP, lập trình viên giữ nguyên thử lại 3 lần cho thao tác "tạo hồ sơ". Cần thêm gì?
+- [x] Khóa idempotency để lần gọi lại không tạo thêm hồ sơ
+- [ ] Tăng thời gian chờ để lần gọi đầu tiên luôn thành công
+- [ ] Chuyển sang gRPC vì giao thức này tự loại yêu cầu trùng
+- [ ] Giảm xuống còn thử lại 1 lần để hồ sơ không bị tạo thêm
+> Timeout không cho biết bên kia đã làm hay chưa. Thử lại một lần vẫn đủ để tạo trùng.
+
+## Hai đội tranh cãi có nên tách Care. Số liệu: hai module luôn phát hành cùng nhau, không ai phải chờ ai. Kết luận?
+- [x] Chưa có lý do tách, giữ trong monolith
+- [ ] Nên tách ngay khi chúng còn chưa có vấn đề gì
+- [ ] Nên tách dữ liệu trước, phần chạy để về sau
+- [ ] Nên gộp hai module vì chúng phát hành cùng nhau
+> Trong monolith thì mọi module vốn phát hành cùng nhau, đó không phải bằng chứng phải gộp. Không ai bị chờ thì tách chỉ thêm chi phí.
+
+## Kiểm thử đặc tả đỏ sau khi sửa một lỗi có thật theo yêu cầu nghiệp vụ. Làm gì?
+- [x] Cập nhật kết quả mong đợi và ghi rõ lý do đổi
+- [ ] Hoàn tác bản sửa vì kiểm thử đặc tả không được đỏ
+- [ ] Xóa bộ kiểm thử đặc tả vì nó đã hết tác dụng rồi
+- [ ] Thêm điều kiện để kiểm thử chấp nhận cả hai kết quả
+> Loại kiểm thử này báo "hành vi đã đổi", không báo "sai". Đổi có chủ ý thì cập nhật; đổi ngoài ý muốn thì mới là lỗi.
+
+## Module Notifications gửi email qua nhà cung cấp hay chập chờn. Thiết kế nào bảo vệ được việc duyệt hồ sơ?
+- [x] Nghe sự kiện từ outbox, tự thử lại và để riêng thư hỏng
+- [ ] Gọi nhà cung cấp ngay trong use case và bắt mọi ngoại lệ
+- [ ] Mở thêm một nhà cung cấp và gọi cả hai trong lúc duyệt
+- [ ] Tăng thời gian chờ của lời gọi gửi thư lên thành 60 giây
+> Bắt ngoại lệ thì việc duyệt vẫn chờ và email thì mất. Tách bằng outbox thì nhà cung cấp chết cả giờ cũng chỉ làm thư đến muộn.
+
+## Hai cách đo "phức tạp" và "hay sửa" chỉ ra `ReportHelper.cs`, sửa 80 lần trong 6 tháng, toàn đổi tiêu đề cột. Nên làm gì?
+- [x] Đưa tiêu đề ra cấu hình, chưa cần mô hình lại
+- [ ] Viết lại thành aggregate vì file nằm đầu danh sách
+- [ ] Tách ra thành service riêng vì nhịp thay đổi cao
+- [ ] Bỏ qua, vì báo cáo thì không bao giờ đáng cải tạo
+> Số liệu chỉ ra chỗ cần nhìn, còn cách sửa phải theo **loại** thay đổi. Ở đây thứ hay đổi là chữ, không phải quy tắc.
+
+## Khi trình bày dự án, người hỏi: "Sập giữa lúc lưu hồ sơ và gửi email thì sao?". Câu trả lời thuyết phục nhất?
+- [x] Chạy kịch bản tắt tiến trình, cho thấy thư được gửi bù
+- [ ] Giải thích rằng tình huống đó rất hiếm khi xảy ra thật
+- [ ] Chỉ vào sơ đồ kiến trúc có vẽ một hộp ghi chữ outbox
+- [ ] Nói rằng PostgreSQL bảo đảm mọi thứ được lưu an toàn
+> PostgreSQL chỉ bảo đảm phần trong transaction. Kịch bản chạy lại được chứng minh cả outbox lẫn bên nghe hoạt động đúng.

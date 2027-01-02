@@ -141,3 +141,59 @@ title: Test tuần 5: Phỏng vấn thiết kế hệ thống
 - [ ] Thay từng máy một cho tới khi hết bản cũ
 - [ ] Bật tính năng bằng cờ sau khi đã triển khai
 > Giới hạn ảnh hưởng và có bước đánh giá trước khi đi tiếp. Thay từng máy là rolling, dựng đủ hai môi trường là blue-green.
+
+## Dịch vụ cam kết 99,9% nhưng phụ thuộc cứng vào API ngoài chỉ đạt 99%. Nhận xét đúng?
+- [x] Không đạt được nếu thiếu phương án dự phòng
+- [ ] Vẫn đạt, vì API ngoài không tính vào mình
+- [ ] Đạt được nếu thêm máy ứng dụng của mình
+- [ ] Đạt được nếu tăng timeout khi gọi API đó
+> Phụ thuộc nối tiếp kéo mức chung xuống dưới 99%. Cần cache, hàng đợi hoặc nhà cung cấp thứ hai để API đó hỏng mà mình vẫn chạy.
+
+## Lưu ảnh người dùng ở đâu khi mỗi ngày thêm 250 GB?
+- [x] Object storage, database chỉ giữ đường dẫn
+- [ ] Cột `bytea` trong bảng bài viết chính
+- [ ] Ổ đĩa của máy ứng dụng nhận tệp tải lên
+- [ ] Redis, để đọc ảnh nhanh nhất có thể
+> Database phình ra thì sao lưu rất chậm. Ổ đĩa của một máy thì máy khác không thấy và mất khi thay máy.
+
+## Bộ đếm lượt bấm gộp trong RAM, ghi database mỗi 5 giây. Máy sập thì mất gì?
+- [x] Nhiều nhất vài giây lượt bấm chưa ghi
+- [ ] Toàn bộ lượt bấm từ đầu ngày
+- [ ] Không mất gì, vì RAM được chép ra đĩa
+- [ ] Các liên kết tạo trong 5 giây đó
+> Thống kê thường chấp nhận được sai số này. Nếu tính tiền theo lượt bấm thì cần hàng đợi bền.
+
+## Vì sao trung bình độ trễ 80 ms có thể che một sự cố?
+- [x] Vài phần trăm rất chậm bị số đông kéo xuống
+- [ ] Trung bình chỉ tính các request bị lỗi
+- [ ] Trung bình luôn bằng phân vị p99
+- [ ] Trung bình bỏ qua request nhanh nhất
+> 98 request 20 ms và 2 request 3 giây cho trung bình khoảng 80 ms. Nhìn p99 mới thấy nhóm người đang khổ.
+
+## Mỗi máy ứng dụng tự giới hạn 100 request/phút cho một người, có 5 máy sau load balancer. Giới hạn thật là?
+- [x] Có thể tới 500 mỗi phút
+- [ ] Đúng 100 mỗi phút
+- [ ] Khoảng 20 mỗi phút
+- [ ] Không có giới hạn nào
+> Mỗi máy đếm riêng nên cộng lại gấp năm. Muốn đúng thì đếm ở nơi chung như Redis, hoặc ở gateway.
+
+## Saga chạy bước bù trừ "hoàn tiền" thì lỗi mạng. Bước này phải có đặc điểm gì?
+- [x] Chạy lại nhiều lần vẫn an toàn
+- [ ] Chỉ được chạy đúng một lần duy nhất
+- [ ] Nằm trong cùng transaction với kho
+- [ ] Tự bỏ qua sau lần lỗi đầu tiên
+> Bù trừ phải được thử lại tới khi xong nên cần idempotent. Quá nhiều lần không được thì báo người xử lý.
+
+## Bản mới xóa cột `phone`, đang triển khai rolling. Chạy migration xóa cột **trước** thì sao?
+- [x] Các máy còn chạy bản cũ sẽ lỗi
+- [ ] Các máy chạy bản mới sẽ lỗi
+- [ ] Không ảnh hưởng, vì cột đã bỏ
+- [ ] PostgreSQL chặn vì cột đang dùng
+> Bản cũ vẫn đọc cột đó. Trước hết phát hành bản không dùng cột, chạy ổn rồi mới xóa ở lần sau.
+
+## Người phỏng vấn nói: "Giờ tải tăng 100 lần." Bước phản ứng đầu tiên hợp lý?
+- [x] Chỉ ra thành phần nào nghẽn trước
+- [ ] Thay toàn bộ bằng microservices
+- [ ] Nhân mọi thành phần lên 100 lần
+- [ ] Đổi sang ngôn ngữ chạy nhanh hơn
+> Tính lại vài con số để tìm chỗ nghẽn, sửa chỗ đó rồi tìm chỗ kế tiếp. Không phải phần nào cũng cần lớn lên như nhau.

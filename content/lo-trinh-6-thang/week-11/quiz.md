@@ -253,3 +253,59 @@ title: Test tuần 11: Security và bảo vệ API
 - [x] Theo khả năng xảy ra nhân với thiệt hại
 - [ ] Theo mối nào sửa nhanh nhất thì làm trước
 > Ước lượng thô nhưng buộc nhóm tranh luận và ưu tiên.
+
+## 401 và 403 trong phân quyền?
+- [ ] Hết hạn mức, và sai định dạng
+- [ ] Lỗi server, và không tìm thấy
+- [x] Chưa xác thực, và không đủ quyền
+- [ ] Không đủ quyền, và chưa xác thực
+> Hai câu hỏi khác nhau.
+
+## Salt cần giữ bí mật không?
+- [ ] Có, phải để trong biến môi trường
+- [ ] Có, lộ salt là giải được mật khẩu
+- [x] Không, nó chỉ cần riêng cho mỗi người
+- [ ] Không, và dùng chung một salt cũng được
+> Chống bảng tính sẵn.
+
+## Kiểm JWT bỏ qua `exp`. Hậu quả?
+- [ ] Người dùng bị thoát liên tục
+- [ ] Token bị đổi nội dung
+- [ ] Chữ ký không kiểm được
+- [x] Token cũ dùng được mãi
+> Phải kiểm hạn, issuer, audience.
+
+## Dependency có lỗ hổng đã công bố. Thói quen nên có?
+- [ ] Không bao giờ đổi phiên bản
+- [x] Quét và cập nhật định kỳ
+- [ ] Chỉ xem khi có sự cố
+- [ ] Chép mã thư viện vào repo
+> Gắn quét vào CI.
+
+## HTTPS bảo vệ điều gì?
+- [ ] Dữ liệu đã lưu trong database
+- [ ] Kiểm quyền giữa người dùng
+- [x] Dữ liệu trên đường truyền
+- [ ] Chống SQL injection ở server
+> Chỉ đoạn đường.
+
+## Lỗi trả về có stack trace và chuỗi kết nối. Loại rủi ro?
+- [ ] Chối bỏ hành động
+- [ ] Giả mạo danh tính
+- [ ] Từ chối dịch vụ
+- [x] Lộ thông tin
+> Information disclosure.
+
+## Regex thảm họa trên đầu vào người dùng gây?
+- [ ] Giả mạo token
+- [ ] Lộ mật khẩu
+- [ ] Sửa dữ liệu
+- [x] Từ chối dịch vụ
+> Đặt timeout cho regex.
+
+## Service account dùng chung cho mọi dịch vụ. Vấn đề?
+- [ ] Mật khẩu sẽ hết hạn nhanh gấp nhiều lần
+- [ ] Ứng dụng không dùng được pool kết nối nữa
+- [x] Không giới hạn và không truy được ai làm
+- [ ] Database chỉ cho một kết nối mỗi tài khoản
+> Mỗi dịch vụ một danh tính.

@@ -167,3 +167,59 @@ title: Test tuần 3: Machine Learning căn bản
 - [ ] Không, vì hoán vị chỉ đúng cho mô hình tuyến tính
 
 > Thử bỏ một cột, hoặc xáo cả hai cùng lúc.
+
+## Mô hình đoán nhãn giao dịch đạt AUC 0,999; một cột là "trạng thái khiếu nại". Làm gì trước?
+- [ ] Thêm nhiều cây hơn để đạt đúng AUC bằng 1
+- [ ] Phát hành ngay vì điểm trên tập test rất cao
+- [ ] Bỏ tập kiểm định để có thêm dữ liệu huấn luyện
+- [x] Hỏi cột đó được ghi vào thời điểm nào
+> Điểm quá đẹp thường là rò rỉ. Khiếu nại thường xảy ra sau giao dịch.
+
+## Chia ngẫu nhiên từng dòng khi một khách có 30 dòng. Điểm đo được thế nào?
+- [x] Lạc quan, vì mô hình đã thấy khách đó rồi
+- [ ] Bi quan, vì mỗi khách bị chia nhỏ ra nhiều nơi
+- [ ] Không đo được, vì nhãn của khách bị trùng
+- [ ] Đúng, vì mỗi dòng là một giao dịch độc lập
+> Khi dùng thật có khách mới. Chia theo nhóm khách.
+
+## Đường cong học: train 0,99, validation 0,80 và còn đang tăng theo số dòng. Kết luận?
+- [ ] Thêm dữ liệu vô ích vì train đã rất cao
+- [x] Thêm dữ liệu nhiều khả năng sẽ giúp
+- [ ] Tập validation bị rò rỉ từ tập huấn luyện
+- [ ] Mô hình đang khớp thiếu, cần phức tạp hơn
+> Khoảng cách lớn và đang thu hẹp: khớp quá, dữ liệu thêm sẽ giúp.
+
+## Đặc trưng lớn gấp nghìn lần cột khác làm gradient descent phân kỳ. Cách sửa gốc?
+- [ ] Tăng tốc độ học để theo kịp cột lớn
+- [ ] Bỏ cột lớn ra khỏi mô hình hồi quy
+- [ ] Tăng số vòng lặp lên một triệu lần
+- [x] Chuẩn hóa các đặc trưng trước khi học
+> Giảm tốc độ học cho khỏi nổ thì các hệ số còn lại lại học quá chậm.
+
+## Xác suất hiệu chỉnh tốt, gọi tốn 50 nghìn, cứu được 2 triệu. Gọi khi nào?
+- [ ] Khi xác suất trên khoảng 97%
+- [ ] Khi xác suất trên khoảng 50%
+- [x] Khi xác suất trên khoảng 2,5%
+- [ ] Khi xác suất trên khoảng 25%
+> Ngưỡng ≈ 50/2.000 = 0,025.
+
+## Hai mô hình cùng ROC AUC. Đội chỉ xử lý được 50 ca mỗi ngày. So bằng gì?
+- [ ] Log loss trung bình trên toàn bộ tập test
+- [ ] F1 ở ngưỡng làm F1 của mỗi bên cao nhất
+- [x] Precision trong 50 ca điểm cao nhất
+- [ ] Accuracy ở ngưỡng mặc định 0,5 của hai bên
+> Đo đúng cách sẽ dùng: chỉ phần đầu bảng xếp hạng được xử lý.
+
+## Muốn xác suất đúng nghĩa từ một mô hình cây xếp hạng tốt. Làm gì?
+- [ ] Chia mọi điểm cho điểm lớn nhất của mô hình đó
+- [x] Hiệu chỉnh trên dữ liệu không dùng để huấn luyện
+- [ ] Đổi ngưỡng phân loại từ 0,5 sang tỉ lệ nền
+- [ ] Huấn luyện thêm cây cho tới khi train đạt 1,0
+> Hiệu chỉnh học cách đổi điểm thành xác suất. Đổi ngưỡng không sửa xác suất.
+
+## Dự đoán doanh thu bằng cây, công ty tăng trưởng đều. Đầu ra năm sau sẽ?
+- [ ] Giảm dần về 0 vì thiếu dữ liệu mới
+- [x] Mắc kẹt trong khoảng giá trị đã thấy
+- [ ] Dao động ngẫu nhiên quanh giá trị lớn nhất
+- [ ] Tiếp tục tăng theo đúng xu hướng cũ
+> Lá cây trả trung bình của dữ liệu đã thấy. Dự đoán tỉ lệ tăng hoặc dùng mô hình có xu hướng.

@@ -153,3 +153,59 @@ title: Test tuần 3: Nhất quán, thời gian và đồng thuận
 - [ ] Hai ứng viên bầu mãi không xong
 
 > Dữ liệu rẽ nhánh vì cả hai cùng nhận ghi. Mất đa số rồi ngừng ghi chính là cách **tránh** split brain.
+
+## Hai bản sao cùng nhận ghi khi đứt mạng. Khi nối lại phải làm gì mà hệ một leader tránh được?
+- [x] Giải quyết xung đột giữa hai giá trị
+- [ ] Bầu lại đa số trước khi đọc dữ liệu
+- [ ] Phát lại toàn bộ log từ đầu
+- [ ] Đổi múi giờ của cả hai máy
+> Nhiều nơi nhận ghi thì sẵn sàng hơn, đổi lại xung đột.
+
+## Dùng khóa lạc quan với cột phiên bản. Khi nào kém hơn khóa bi quan?
+- [x] Khi tranh chấp cao, phải thử lại liên tục
+- [ ] Khi hầu như không bao giờ có ai sửa trùng nhau
+- [ ] Khi chỉ có một máy ghi dữ liệu
+- [ ] Khi transaction rất ngắn và đơn giản
+> Xung đột nhiều thì công làm rồi bỏ rất lớn.
+
+## Leader chết với sao chép bất đồng bộ. Điều gì có thể xảy ra với ghi đã báo thành công?
+- [x] Mất vì chưa kịp tới bản sao
+- [ ] Được client tự gửi lại đầy đủ
+- [ ] Nằm chờ ở load balancer
+- [ ] Luôn còn nhờ WAL của leader cũ
+> Bản sao được đưa lên có thể thiếu phần cuối.
+
+## Worker đọc cờ "tôi là leader" một lần lúc khởi động. Rủi ro?
+- [x] Vẫn hành động sau khi đã mất quyền
+- [ ] Không bao giờ bắt đầu được công việc
+- [ ] Bầu chọn bị lặp lại liên tục
+- [ ] Đồng hồ của worker bị lệch dần
+> Quyền leader có hạn và có thể mất bất kỳ lúc nào; cần fencing.
+
+## Đọc từ mô hình đọc để quyết định còn hàng. Vì sao nguy hiểm?
+- [x] Dữ liệu trễ cho phép bán quá số lượng
+- [ ] Mô hình đọc không lưu được kiểu số lượng
+- [ ] Truy vấn mô hình đọc chậm hơn
+- [ ] Sự kiện bị tiêu thụ khi đọc
+> Quyết định cần bất biến phải dựa vào phía ghi.
+
+## Cùng một phiên bản được hai lệnh ghi. UNIQUE từ chối một bên. Bên đó làm gì?
+- [x] Nạp lại trạng thái rồi xét lệnh lần nữa
+- [ ] Ghi đè sự kiện đã có ở phiên bản đó
+- [ ] Tăng số phiên bản và chèn mà không xét
+- [ ] Bỏ lệnh và báo thành công cho người dùng
+> Trạng thái đã đổi, quyết định cũ có thể không còn hợp lệ.
+
+## Vì sao số Lamport cho được thứ tự toàn phần nhưng không cho biết đồng thời?
+- [x] Hai việc độc lập cũng nhận số so được
+- [ ] Số Lamport tăng theo giờ tường của máy
+- [ ] Mỗi máy đếm riêng và không trao đổi
+- [ ] Số bị đặt lại sau mỗi thông điệp
+> Chiều ngược không đúng: nhỏ hơn không nghĩa là gây ra.
+
+## Đĩa đầy vì replication slot. Cảnh báo nên đặt trên gì?
+- [x] Lượng WAL slot đang giữ lại
+- [ ] Số sự kiện CDC đã phát ra
+- [ ] Số bảng đang được theo dõi
+- [ ] CPU của máy chạy consumer
+> Slot không tiến thì WAL không được xóa.

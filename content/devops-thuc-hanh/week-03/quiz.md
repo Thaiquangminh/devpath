@@ -167,3 +167,59 @@ title: Test tuần 3: Kubernetes
 - [ ] `imagePullPolicy: Always` cho mọi container
 
 > Không gắn token thì kẻ xấu không có sẵn chìa khóa vào API của cụm.
+
+## Service trỏ tới Pod bằng nhãn `app: miu`. Bản canary cũng gắn `app: miu` và có 1 Pod, bản cũ có 9 Pod. Canary nhận bao nhiêu?
+- [x] Khoảng 10% số kết nối, tùy số Pod mỗi bên
+- [ ] 50%, vì Service chia đều cho hai Deployment
+- [ ] 0%, vì Service chỉ nhận Pod của Deployment cũ
+- [ ] Đúng 10% số request dù khách giữ kết nối lâu
+> Service không biết Deployment, chỉ thấy 10 địa chỉ. Nó chia theo kết nối nên tỉ lệ request chỉ gần đúng. Muốn chính xác từng phần trăm thì cần định tuyến tầng 7.
+
+## Pod `Pending`, Events ghi `didn't match Pod's node affinity/selector`. Cách xử lý?
+- [x] Sửa điều kiện chọn máy hoặc gắn nhãn cho máy
+- [ ] Giảm `requests` để Pod vừa với chỗ trống còn lại
+- [ ] Xóa Pod để scheduler chọn lại một máy ngẫu nhiên
+- [ ] Đăng nhập lại kho image vì máy chưa kéo được image
+> Không máy nào có nhãn mà Pod đòi. Thiếu tài nguyên thì Events ghi `Insufficient cpu/memory`, còn lỗi kéo image chỉ xảy ra sau khi đã xếp máy.
+
+## Đội đặt cả readiness và liveness trỏ cùng `/health/ready` có kiểm database, cùng ngưỡng. Hậu quả?
+- [x] Database lỗi thì Pod vừa bị rút khách vừa bị giết
+- [ ] Hai probe trùng nhau nên Kubernetes chỉ chạy một cái
+- [ ] Liveness chờ readiness thành công rồi mới bắt đầu chạy
+- [ ] Pod không khởi động được vì hai probe tranh cùng cổng
+> Hai probe chạy độc lập. Liveness phải hỏi câu khác: chỉ "tiến trình có bị treo không".
+
+## CPU request 100m, limit 200m; đo được đang dùng 90m trung bình nhưng bị throttle nhiều. Vì sao có thể?
+- [x] Tải đến theo cụm ngắn, vượt hạn mức từng khoảng
+- [ ] Số đo sai, dùng dưới limit thì không thể bị throttle
+- [ ] Request thấp hơn limit nên Kubernetes luôn bóp CPU
+- [ ] Throttle xảy ra vì Pod khác trên máy dùng hết bộ nhớ
+> Hạn mức CPU tính theo từng chu kỳ khoảng 100 ms. Trung bình cả phút thấp vẫn che được những đợt dùng nhiều luồng cùng lúc và cạn hạn mức trong chu kỳ đó.
+
+## StatefulSet database 3 bản sao có nghĩa là dữ liệu tự được sao chép giữa ba Pod không?
+- [x] Không, phần mềm database phải tự lo việc sao chép
+- [ ] Có, Kubernetes đồng bộ ổ đĩa giữa các Pod
+- [ ] Có, vì cả ba Pod dùng chung một ổ đĩa duy nhất
+- [ ] Không, mỗi lúc chỉ có một Pod được chạy
+> StatefulSet chỉ cho tên, thứ tự và ổ đĩa riêng cố định. Sao chép, bầu máy chính, khôi phục là việc của database hoặc một operator.
+
+## `kubectl rollout undo` đưa Deployment về bản trước. Thứ gì không quay lại theo?
+- [x] Schema database và ConfigMap đã sửa tại chỗ
+- [ ] Tag image của container trong mẫu của Deployment
+- [ ] Biến môi trường ghi thẳng trong mẫu của Deployment
+- [ ] Mức requests và limits ghi trong mẫu Deployment đó
+> Lịch sử rollout chỉ lưu mẫu Pod. ConfigMap cùng tên bị sửa nội dung thì mẫu không đổi, nên không có gì để quay lại; đó là lý do gắn mã băm vào tên ConfigMap.
+
+## Chuyển từ Compose sang Kubernetes cho một ứng dụng nội bộ, một máy chủ, một người trông. Lý do nào đủ thuyết phục?
+- [x] Sắp có nhiều dịch vụ cần tự phục hồi trên nhiều máy
+- [ ] Kubernetes làm ứng dụng nhanh hơn so với khi dùng Compose
+- [ ] Compose không chạy được ở production nên bắt buộc phải đổi
+- [ ] Có Kubernetes thì không cần sao lưu database thường xuyên nữa
+> Kubernetes giải bài toán nhiều máy, nhiều đội; cái giá là nâng cấp, bảo mật và người trực. Nó không làm code nhanh hơn và không thay sao lưu.
+
+## Node báo `MemoryPressure` và đuổi Pod. Pod `Guaranteed` của bạn vẫn sống còn Pod khác bị đuổi. Nhờ đâu?
+- [x] Dùng không vượt request nên được xếp đuổi sau cùng
+- [ ] Pod `Guaranteed` được giữ riêng một máy không chia sẻ
+- [ ] Pod `Guaranteed` không bao giờ bị giết vì hết bộ nhớ
+- [ ] Pod `Guaranteed` được phép dùng quá limit khi máy thiếu
+> Khi thiếu bộ nhớ, kubelet ưu tiên đuổi Pod dùng vượt request. Nhưng chính Pod `Guaranteed` vượt limit của mình thì vẫn bị giết.

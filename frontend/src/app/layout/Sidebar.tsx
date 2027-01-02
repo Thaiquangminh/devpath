@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ModeMenu } from './ModeMenu'
 import { topicsApi } from '@/api/topics'
 import { urls } from '@/api/urls'
@@ -39,7 +39,7 @@ export function Sidebar({ onSearch, onHelp, themeButton }: { onSearch: () => voi
   )
 }
 
-/** Các chủ đề đang mở, kèm vòng tiến độ. Tải lại khi tick xong bài ở trang khác. */
+/** Vài chủ đề đang học (và chủ đề đang xem), kèm vòng tiến độ; danh sách đầy đủ ở trang chủ. Tải lại khi tick xong bài ở trang khác. */
 function Topics() {
   const { data: topics, reload } = useLoad(topicsApi.list, [], urls.topics)
   useEffect(() => {
@@ -49,11 +49,17 @@ function Topics() {
   const last = useRef(topics)   // giữ danh sách cũ trong lúc tải lại để khỏi nháy
   if (topics) last.current = topics
   const ready = last.current?.filter(t => t.status === 'ready') ?? []
+  const { pathname } = useLocation()
   if (!ready.length) return null
+  const open = pathname.startsWith('/t/') ? pathname.split('/')[2] : ''
+  const started = ready.filter(t => t.done > 0).slice(0, 5)
+  const shown = started.length ? started : ready.slice(0, 3)
+  const viewing = ready.find(t => t.id === open)
+  const list = viewing && !shown.includes(viewing) ? [...shown, viewing] : shown
   return (
     <div className="side-section">
       <small className="side-label">Chủ đề</small>
-      {ready.map(t => {
+      {list.map(t => {
         const pct = t.total ? Math.round(t.done * 100 / t.total) : 0
         return (
           <NavLink key={t.id} to={`/t/${t.id}`} className="side-topic" title={t.title}>
@@ -63,6 +69,7 @@ function Topics() {
           </NavLink>
         )
       })}
+      {ready.length > list.length && <Link className="side-topic side-all" to="/#chu-de">Tất cả {ready.length} chủ đề →</Link>}
     </div>
   )
 }

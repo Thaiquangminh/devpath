@@ -141,3 +141,59 @@ title: Test tuần 2: Mô hình chiến thuật
 - [ ] `if` theo mã trại ở những chỗ khác nhau
 - [ ] Cột `rule_type` để giao diện xử lý
 > Sự khác biệt là khái niệm nghiệp vụ, nên đặt tên. Lấy luật chặt nhất là tự đổi nghiệp vụ của các trại còn lại.
+
+## Kiểu `CatId` bọc `Guid`, API JSON trả về `{"catId": {"value": "…"}}` làm giao diện hỏng. Sửa ở đâu?
+- [x] Ở lớp chuyển đổi JSON hoặc DTO của biên API
+- [ ] Bỏ `CatId` và quay lại dùng `Guid` ở mọi nơi
+- [ ] Sửa giao diện để đọc thêm một tầng `value` nữa
+- [ ] Đổi `CatId` thành `class` để JSON tự bỏ một tầng
+> Hình dạng JSON là chuyện của biên. Không nên để cách hiển thị quyết định kiểu trong domain.
+
+## Aggregate `Cat` có `ApplicationIds` là danh sách mã 3.000 hồ sơ từng nộp. Quy tắc nào của mèo dùng nó?
+- [x] Không có, nên bỏ danh sách này khỏi aggregate
+- [ ] Có, vì mèo phải biết hết các hồ sơ của chính nó
+- [ ] Có, vì tham chiếu bằng id thì không tốn chi phí gì
+- [ ] Không có, nên đổi danh sách mã thành danh sách hồ sơ
+> Aggregate chỉ giữ thứ cần để ra quyết định. "Hồ sơ của mèo này" là câu truy vấn, không phải trạng thái của mèo.
+
+## Hai value object `DateRange` khác nhau ở `To`, một bên là ngày cuối tính cả, một bên không tính. Hậu quả?
+- [x] Lệch một ngày ở những chỗ rất khó thấy
+- [ ] Trình biên dịch báo lỗi vì hai kiểu trùng tên
+- [ ] Hai khoảng không bao giờ so sánh được với nhau
+- [ ] Database từ chối lưu vì sai định dạng ngày tháng
+> Chọn một quy ước (nửa mở) cho cả hệ thống, và chỉ đổi sang cách nói "đến hết ngày" ở giao diện.
+
+## "Mỗi người tối đa 2 hồ sơ đang mở." Cách nào giữ được luật khi có request đồng thời?
+- [x] Khóa dòng của người đó rồi mới đếm và ghi
+- [ ] Đếm hai lần liên tiếp trước khi ghi hồ sơ mới
+- [ ] Kiểm tra ở giao diện và khóa nút sau khi bấm
+- [ ] Đếm trong domain service vì hàm thuần chạy nhanh hơn
+> Phải có thứ khiến hai request xếp hàng: khóa dòng, aggregate riêng có phiên bản, hoặc mức cô lập serializable. Đếm hai lần vẫn có khe hở.
+
+## Kiểm thử của `Approve` phải dựng 7 đối tượng giả. Nói lên điều gì về thiết kế?
+- [x] Quyết định đang trộn lẫn với việc nạp dữ liệu
+- [ ] Cần thư viện tạo đối tượng giả mạnh hơn
+- [ ] Kiểm thử domain luôn cần đối tượng giả
+- [ ] Cần chuyển sang kiểm thử qua giao diện
+> Theo kiểu bánh kẹp, phần quyết định chỉ nhận dữ liệu đã nạp nên không cần giả thứ gì.
+
+## Xóa một mèo thì hồ sơ của nó phải đóng. Lập trình viên đặt `ON DELETE CASCADE`. Điều gì mất?
+- [x] Quy tắc đóng hồ sơ và sự kiện báo cho người nộp
+- [ ] Khả năng tạo lại mèo mới có cùng tên với mèo đã xóa
+- [ ] Tính nhất quán, vì cascade chạy ở ngoài transaction chính
+- [ ] Hiệu năng, vì cascade luôn phải quét hết mọi bảng liên quan
+> Cascade xóa dòng trong im lặng: không lý do, không thông báo. Trong nghiệp vụ thường cũng không có "xóa", mà là "mèo rời trại".
+
+## Domain event `CatReserved` được đặt trong Contracts để module khác nghe trực tiếp. Cần sửa gì?
+- [x] Dịch sang một sự kiện tích hợp riêng
+- [ ] Không cần, vì Contracts là nơi để mọi sự kiện
+- [ ] Chuyển module khác vào chung module để nghe được
+- [ ] Thêm số phiên bản vào domain event rồi giữ nguyên
+> Sự kiện nội bộ phải đổi tự do theo mô hình. Bản công khai chỉ có kiểu đơn giản và đổi theo luật tương thích.
+
+## Cần thêm bước "phỏng vấn" giữa nộp và duyệt. Thiết kế có sơ đồ trạng thái trong aggregate thì sửa thế nào?
+- [x] Thêm trạng thái và phương thức, sửa luật duyệt
+- [ ] Thêm một cột `bool` ở bảng và kiểm tra ở giao diện
+- [ ] Thêm điều kiện vào từng Controller có gọi tới duyệt
+- [ ] Thêm một bảng phỏng vấn, còn quy tắc duyệt giữ nguyên
+> Luật chuyển trạng thái nằm một chỗ nên thay đổi cũng nằm một chỗ, và kiểm thử cũ chỉ ra ngay các luồng bị ảnh hưởng.

@@ -141,3 +141,59 @@ title: Test tuần 5: NoSQL và chọn đúng kho dữ liệu
 - [ ] Gộp các file nhanh hơn
 - [ ] Nén dữ liệu trong file
 > Đọc ít file hơn. Nó chỉ trả lời “chắc chắn không” hoặc “có thể có” cho từng khóa, nên không giúp tìm khoảng.
+
+## Cache trúng 99%, database nhận 100 truy vấn/giây. Tỉ lệ trúng tụt còn 90% thì database nhận bao nhiêu?
+- [x] 1.000 truy vấn/giây
+- [ ] 109 truy vấn/giây
+- [ ] 190 truy vấn/giây
+- [ ] 900 truy vấn/giây
+> Tổng là 10.000 mỗi giây; trượt từ 1% lên 10% là gấp 10. Giảm 9 điểm phần trăm nghe nhỏ nhưng có thể làm sập database.
+
+## Khóa Redis hạn 30 giây, việc chạy 45 giây rồi `DEL` khóa. Ngoài việc hai bên cùng chạy, còn lỗi gì?
+- [x] Xóa nhầm khóa của người đang giữ
+- [ ] `DEL` lỗi vì khóa đã hết hạn
+- [ ] Khóa mới được gia hạn thêm 30 giây
+- [ ] Redis chặn mọi lần lấy khóa sau đó
+> Ở giây 30 người khác đã lấy khóa cùng tên. Phải so mã ngẫu nhiên rồi mới xóa, trong một script Lua.
+
+## Hash `phien:123` có 5 trường, mỗi request sửa một trường. So với lưu cả JSON trong một String thì?
+- [x] Hai request sửa hai trường không đè nhau
+- [ ] Hash luôn bền hơn vì ghi ra đĩa ngay
+- [ ] Hash cho phép tìm phiên theo giá trị trường
+- [ ] Hash không cần đặt thời hạn sống
+> Với JSON phải đọc, sửa, ghi lại cả khối nên dễ mất cập nhật. `HSET` chỉ đụng đúng một trường.
+
+## Outbox đẩy thay đổi sang Elasticsearch, có lúc gửi trùng hoặc đảo thứ tự. Làm sao kết quả vẫn đúng?
+- [x] Ghi đè theo id kèm số phiên bản
+- [ ] Xóa index rồi nạp lại sau mỗi lần lỗi
+- [ ] Bỏ các sự kiện tới sau một giây
+- [ ] Tắt thử lại để không bao giờ gửi trùng
+> Cùng id thì gửi trùng là vô hại, số phiên bản cũ hơn thì bị bỏ. Tắt thử lại sẽ làm **mất** sự kiện.
+
+## Muốn thêm Neo4j vì có tính năng "bạn của bạn". Bước rẻ nhất nên làm trước?
+- [x] Thử CTE đệ quy trên dữ liệu cỡ thật
+- [ ] Chuyển bảng người dùng sang Neo4j
+- [ ] Chép toàn bộ quan hệ vào Redis Set
+- [ ] Dựng Neo4j rồi ghi song song hai nơi
+> Hai bước quan hệ thường vẫn ổn với join và index. Đo không đạt mới thêm kho, và chỉ cho đúng phần đó.
+
+## Tài liệu MongoDB nhúng tên tác giả vào 2 triệu bình luận. Tác giả đổi tên. Cách xử lý hợp lý?
+- [x] Cập nhật dần ở nền, tạm chấp nhận tên cũ
+- [ ] Dùng một transaction sửa cả 2 triệu bình luận
+- [ ] Cấm đổi tên vì dữ liệu đã chép
+- [ ] Xóa bình luận cũ để không hiện tên sai
+> Đó là cái giá đã chấp nhận khi chép dữ liệu để đọc nhanh. Transaction khổng lồ vừa chậm vừa dễ vượt giới hạn thời gian.
+
+## Kho LSM ghi rất nhanh trong 2 giờ thử, tới ngày thứ ba thì đọc chậm và đĩa bận. Nghi gì?
+- [x] Việc gộp tệp không theo kịp tốc độ ghi
+- [ ] Bộ nhớ đệm ghi đã bị tắt sau hai ngày
+- [ ] B-tree bên trong bị phân mảnh
+- [ ] Bloom filter báo thiếu dữ liệu đang có
+> Compaction chạy nền; bị tụt lại thì số tệp phải tìm khi đọc tăng dần. Bloom filter có thể báo nhầm **có**, không bao giờ báo nhầm **không có**.
+
+## Bán vé: điều nào buộc phải đúng ngay, điều nào được trễ?
+- [x] Giữ ghế đúng ngay, doanh thu được trễ
+- [ ] Tìm kiếm đúng ngay, giữ ghế được trễ
+- [ ] Doanh thu đúng ngay, giữ ghế được trễ
+- [ ] Mọi thứ đều phải đúng ngay như nhau
+> Phân loại này quyết định phần nào ở PostgreSQL chính, phần nào được đọc từ replica, cache hay kho tìm kiếm. Bắt mọi thứ đúng ngay thì đắt mà không ai cần.

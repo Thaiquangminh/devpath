@@ -153,3 +153,67 @@ title: Test tuần 2: Danh tính: đăng nhập và phiên
 - [ ] Buộc đổi mật khẩu trước khi vào
 
 > Đánh giá rủi ro: mật khẩu đúng chưa đủ khi các dấu hiệu khác bất thường. Kẻ có mật khẩu cũng đổi được mật khẩu.
+
+## `SameSite=Strict` gây phiền gì?
+- [x] Bấm link từ email vào thấy như chưa đăng nhập
+- [ ] Không gửi được request POST ngay trong cùng một trang
+- [ ] Cookie mất mỗi khi tải lại trang
+- [ ] Không dùng được cùng với HTTPS
+
+> Strict không gửi cookie khi điều hướng từ trang khác.
+
+## So phiên lưu ở server với JWT tự chứa, phiên hơn ở đâu?
+- [x] Thu hồi có hiệu lực ngay
+- [ ] Không cần kho lưu nào
+- [ ] Kiểm được mà không tra cứu
+- [ ] Dùng được giữa mọi tổ chức
+
+> Đổi lại là phải tra kho ở mỗi request.
+
+## Đăng nhập thành công nên làm gì với mã phiên cũ?
+- [x] Hủy và cấp mã mới
+- [ ] Giữ để khỏi mất giỏ hàng
+- [ ] Ghi vào log để đối chiếu
+- [ ] Gửi lại qua URL cho chắc
+
+> Chống cố định phiên; dữ liệu giỏ hàng chuyển sang phiên mới được.
+
+## Hai API dùng chung nơi phát token. Phân biệt token nào cho API nào bằng gì?
+- [x] `aud`
+- [ ] `iat`
+- [ ] `kid`
+- [ ] `jti`
+
+> `aud` nói token phát cho ai nhận.
+
+## MFA đã bật nhưng API cũ cho đăng nhập chỉ bằng mật khẩu. Kết quả?
+- [x] Kẻ xấu đi vòng qua MFA
+- [ ] MFA vẫn áp cho API cũ
+- [ ] Chỉ quản trị viên bị ảnh hưởng
+- [ ] API cũ tự ngừng hoạt động
+
+> Độ an toàn bằng đường đăng nhập yếu nhất.
+
+## Vì sao passkey không bị lộ hàng loạt như mật khẩu khi database bị lấy?
+- [x] Server chỉ giữ khóa công khai
+- [ ] Server mã hóa passkey bằng AES
+- [ ] Passkey đổi sau mỗi lần đăng nhập
+- [ ] Passkey không lưu ở đâu cả
+
+> Khóa riêng nằm ở thiết bị người dùng.
+
+## Link đăng nhập gửi qua email nên có tính chất gì?
+- [x] Hạn ngắn và chỉ dùng một lần
+- [ ] Dùng nhiều lần trong một tuần
+- [ ] Chứa mật khẩu đã mã hóa
+- [ ] Giống nhau cho mọi lần gửi
+
+> Link lộ trong lịch sử hay chuyển tiếp thì ít giá trị.
+
+## `redirect_uri` cho khớp theo mẫu `https://*.app.vn/*`. Rủi ro?
+- [x] Một tên miền con bị chiếm lấy được mã
+- [ ] Trình duyệt không hiểu được dấu sao
+- [ ] PKCE bị vô hiệu hoàn toàn
+- [ ] Token không còn hạn sử dụng
+
+> So khớp chính xác từng URL đã đăng ký.

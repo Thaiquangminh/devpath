@@ -141,3 +141,67 @@ title: Test tuần 2: Mạng trên AWS
 - [ ] Bật private DNS cho endpoint
 - [ ] Xóa NAT Gateway khỏi VPC
 > Gateway Endpoint hoạt động bằng route. Security group và private DNS là của Interface Endpoint.
+
+## Thứ tự NACL xử lý luật?
+- [x] Số nhỏ trước, khớp là dừng
+- [ ] Mọi luật gộp lại rồi so
+- [ ] Luật Deny luôn được xét trước
+- [ ] Luật mới tạo được xét trước
+
+> Khác security group, nơi mọi luật Allow được gộp.
+
+## Subnet private cần kéo image từ ECR mà không NAT. Cần những gì?
+- [x] Endpoint ECR API, ECR DKR và gateway S3
+- [ ] Chỉ cần một gateway endpoint cho ECR là đủ
+- [ ] Một Internet Gateway gắn vào route table đó
+- [ ] Public IP cho mỗi task trong subnet private
+
+> Lớp image nằm trên S3 nên cần cả ba.
+
+## Security group của app dùng nguồn là security group của ALB. Lợi ích?
+- [x] Máy ALB đổi IP không phải sửa luật
+- [ ] Lưu lượng được mã hóa giữa hai lớp
+- [ ] Không tốn phí truyền giữa các AZ
+- [ ] App nhận được IP thật của người dùng
+
+> Tham chiếu theo nhóm chứ không theo địa chỉ.
+
+## Máy ở subnet private gọi API ngoài, đối tác cần allowlist IP. Đưa IP nào?
+- [x] Elastic IP của NAT Gateway
+- [ ] IP private của máy gọi
+- [ ] Dải CIDR của toàn VPC
+- [ ] IP của ALB phía trước
+
+> Đối tác chỉ thấy địa chỉ nguồn sau NAT.
+
+## Route 53 failover cần gì để tự chuyển?
+- [x] Health check gắn vào bản ghi chính
+- [ ] TTL bằng 0 cho cả hai bản ghi
+- [ ] Một NLB đứng trước hai bản ghi
+- [ ] Hai bản ghi có cùng một địa chỉ IP
+
+> Không có health check thì DNS không biết nguồn chính hỏng.
+
+## Ứng dụng sau ALB cần IP client thật. Lấy ở đâu?
+- [x] Header `X-Forwarded-For`
+- [ ] Địa chỉ nguồn của kết nối TCP
+- [ ] Trường `Host` của request
+- [ ] VPC Flow Logs theo thời gian thực
+
+> Kết nối tới app đến từ ALB.
+
+## Muốn chặn truy cập trực tiếp bucket, chỉ qua CloudFront. Ngoài OAC cần gì?
+- [x] Bucket policy chỉ cho distribution đó
+- [ ] Bật static website hosting công khai
+- [ ] Đặt ACL public-read cho từng object
+- [ ] Thêm CNAME trỏ thẳng vào bucket
+
+> OAC ký request; bucket policy phải cho đúng nguồn đó.
+
+## Kết nối giữa hai máy cùng VPC bị từ chối ngay (refused). Nghi gì?
+- [x] Đích không có tiến trình nghe cổng đó
+- [ ] Security group đích đang chặn cổng
+- [ ] NACL của subnet đang chặn chiều vào
+- [ ] Route `local` của VPC đã bị xóa
+
+> Lọc mạng thường làm treo; refused là máy đích trả lời.

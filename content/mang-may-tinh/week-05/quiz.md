@@ -153,3 +153,115 @@ title: Test tuần 5: Chẩn đoán sự cố mạng
 - [ ] Khởi động lại mọi dịch vụ phụ thuộc
 
 > Giảm thiệt hại trước, tìm nguyên nhân sau.
+
+## Người dùng báo "web chậm". Câu hỏi đầu nào thu hẹp nhanh nhất?
+- [x] Chậm với ai, từ lúc nào, ở thao tác nào?
+- [ ] Máy chủ đang dùng hệ điều hành phiên bản nào?
+- [ ] Lần gần nhất khởi động lại máy là khi nào?
+- [ ] Trình duyệt của người dùng đang cài gì thêm?
+> Phạm vi và thời điểm quyết định nên soi tầng nào và đối chiếu với thay đổi nào.
+
+## `dns` 2,0 s, `tcp` 2,01 s, `tls` 2,03 s, `byte đầu` 2,05 s. Sửa ở đâu?
+- [x] Phân giải tên đang mất khoảng 2 giây
+- [ ] Bắt tay TCP đang mất khoảng 2 giây
+- [ ] Server xử lý request mất khoảng 2 giây
+- [ ] Bắt tay TLS đang mất khoảng 2 giây
+> Các số tính từ đầu; chỉ đoạn DNS lớn, các bước sau chênh vài chục ms.
+
+## Vì sao runbook nên ghi lệnh chỉ đọc trước, lệnh thay đổi sau?
+- [x] Thu bằng chứng trước khi làm trạng thái đổi
+- [ ] Lệnh chỉ đọc thường tự nó đã sửa được phần lớn lỗi
+- [ ] Lệnh thay đổi không chạy được lúc sự cố
+- [ ] Để người trực khỏi cần quyền quản trị
+> Khởi động lại sớm xóa mất dấu vết cần để tìm nguyên nhân.
+
+## Cùng một request, từ máy trong VPC thì được, từ văn phòng thì timeout. Nghĩ tới gì trước?
+- [x] Luật tường lửa hoặc đường đi từ dải văn phòng
+- [ ] Ứng dụng phía sau đang bị sập hoàn toàn
+- [ ] Chứng chỉ TLS của server đã hết hạn
+- [ ] Database phía sau không còn nhận thêm được kết nối mới nào
+> Trong VPC vẫn được nên ứng dụng, chứng chỉ và database ổn.
+
+## Sau sự cố, ghi "nguyên nhân: mạng chập chờn" rồi đóng. Vì sao chưa đủ?
+- [x] Không nêu cơ chế nên không biết sửa hay phòng gì
+- [ ] Không nêu tên người trực ca hôm đó để còn hỏi lại về sau
+- [ ] Không kèm toàn bộ tệp pcap vào báo cáo
+- [ ] Không ghi phiên bản hệ điều hành các máy
+> Kết luận phải cho ra hành động kiểm được, hoặc ghi rõ là chưa tìm ra và cần đo thêm gì.
+
+## Timeout: client 10 s, gateway 8 s, service 5 s, database 3 s. Thiết kế này tốt ở điểm nào?
+- [x] Tầng trong bỏ cuộc trước nên lỗi trả về được
+- [ ] Mọi tầng đều chờ đủ lâu cho truy vấn chậm
+- [ ] Client luôn nhận được kết quả trước 3 giây
+- [ ] Gateway không bao giờ phải trả lỗi 504
+> Tầng ngoài còn thời gian xử lý lỗi của tầng trong, không để việc mồ côi chạy tiếp.
+
+## Muốn biết gói có rời máy mình không khi `curl` treo. Công cụ?
+- [x] `tcpdump` trên card ra, lọc theo đích
+- [ ] `dig` hỏi tên miền của máy đích
+- [ ] `ip route` xem đường mặc định
+- [ ] `ss -ltn` xem các cổng máy mình đang nghe
+> Chỉ bắt gói mới cho thấy gói thật sự đi ra và có gì quay về.
+
+## Sửa xong lỗi mạng, việc nào nên làm thêm để lần sau phát hiện sớm?
+- [x] Thêm cảnh báo theo đúng triệu chứng đã gặp
+- [ ] Ghi nhớ cách sửa để người trực tự làm lại
+- [ ] Tăng mọi timeout trong hệ thống lên gấp đôi
+- [ ] Khởi động lại các dịch vụ liên quan mỗi đêm
+> Cảnh báo giúp biết trước người dùng. Tăng timeout che triệu chứng.
+
+## Lỗi chỉ với request lớn hơn vài KB, qua đường hầm VPN. Giả thuyết hàng đầu?
+- [x] MTU đường đi nhỏ và ICMP bị chặn
+- [ ] Chứng chỉ của VPN sắp hết hiệu lực
+- [ ] Bản ghi DNS trả về hai địa chỉ
+- [ ] Load balancer dùng round robin
+> Gói lớn không được chia và thông báo cần chia bị lọc mất.
+
+## Server log không có dòng nào cho request khách báo lỗi 502. Kết luận đúng mức?
+- [x] Request có thể chưa tới được ứng dụng
+- [ ] Ứng dụng đã xử lý xong request đó và trả về 200 cho proxy
+- [ ] Lỗi chắc chắn nằm ở máy của khách
+- [ ] Database đã từ chối request đó rồi
+> Xem log proxy trước để biết nó dừng ở đâu.
+
+## Đọc `tcpdump` ở server thấy SYN tới, SYN-ACK đi, SYN lại tới mãi. Nghĩa là?
+- [x] SYN-ACK không về được tới client
+- [ ] Server không có tiến trình nghe cổng
+- [ ] Client gửi sai tên miền trong SNI
+- [ ] Ứng dụng xử lý request quá chậm
+> Không ai nghe thì thấy RST. Client gửi lại SYN nghĩa là chưa nhận trả lời.
+
+## Báo cáo sự cố nên ghi gì để người sau dùng được?
+- [x] Dấu hiệu, lệnh xác nhận, cách chữa và phòng
+- [ ] Tên người gây ra lỗi cùng hình thức xử lý đã áp dụng
+- [ ] Toàn bộ file pcap kèm dữ liệu người dùng
+- [ ] Một câu "đã sửa" kèm giờ đóng sự cố
+> Mục tiêu là nhận ra và xử lý nhanh hơn, không quy lỗi cá nhân.
+
+## Dấu hiệu nào phân biệt quá tải thật với một máy hỏng trong cụm?
+- [x] Lỗi tăng theo tải hay giữ tỉ lệ cố định
+- [ ] Mã lỗi là 500 hay là 502 ở client
+- [ ] Thời điểm là ban ngày hay ban đêm
+- [ ] Client dùng trình duyệt hay app riêng
+> Một máy hỏng cho tỉ lệ gần 1/N bất kể tải.
+
+## Trước khi chạy lệnh đổi tường lửa từ xa, nên chuẩn bị gì?
+- [x] Đường hoàn tác tự động nếu mất kết nối
+- [ ] Một bản chụp màn hình các luật đang có
+- [ ] Tắt ghi log để lệnh chạy nhanh hơn
+- [ ] Mở thêm nhiều cổng quản trị ra ngoài
+> Ví dụ hẹn lệnh khôi phục sau vài phút rồi hủy khi đã xác nhận còn vào được.
+
+## `curl` treo ở bước TLS nhưng `nc -vz host 443` thành công. Lệnh nào soi tiếp?
+- [x] `openssl s_client` kèm `-servername`
+- [ ] `ping` với gói kích thước mặc định
+- [ ] `arp -a` để tìm địa chỉ MAC đích
+- [ ] `dig` loại MX của tên miền đó
+> TCP đã thông, cần xem bắt tay TLS dừng ở đâu.
+
+## Sau khi sửa, làm gì để chắc lỗi đã hết chứ không chỉ tạm ẩn?
+- [x] Tái hiện lại điều kiện lỗi và đo cùng chỉ số
+- [ ] Khởi động lại mọi máy liên quan một lượt
+- [ ] Đợi người dùng báo nếu còn gặp lại lỗi
+- [ ] Tăng mọi timeout lên gấp đôi cho an toàn
+> Không đo lại đúng điều kiện thì không biết thay đổi có tác dụng.

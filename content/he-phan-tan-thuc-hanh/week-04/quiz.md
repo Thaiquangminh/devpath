@@ -153,3 +153,59 @@ title: Test tuần 4: Vận hành và dự án cuối
 - [ ] Consumer tạo vận đơn đang chậm
 
 > Lưới an toàn cuối. Phải tìm nguyên nhân: chậm thì tuổi hàng đợi đã báo, còn đây là việc không ai biết đã mất.
+
+## Trace đẹp, log đủ, nhưng không ai biết đơn nào kẹt. Thiếu loại kiểm tra nào?
+- [x] Đối soát trạng thái theo nghiệp vụ
+- [ ] Tăng tỉ lệ lấy mẫu trace của mọi service
+- [ ] Ghi thêm log ở mức Debug
+- [ ] Thêm biểu đồ CPU cho worker
+> Trace cho thấy việc đã chạy; đối soát tìm việc đã không chạy.
+
+## Đổi kiểu trường rồi rollback bên gửi. Vì sao bên nhận vẫn có thể lỗi?
+- [x] Tin kiểu mới còn nằm trong hàng đợi
+- [ ] Rollback làm broker mất mọi tin cũ
+- [ ] Bên nhận tự đổi kiểu vĩnh viễn
+- [ ] Consumer group bị xóa khi rollback
+> Thông điệp sống lâu hơn bản code đã gửi nó.
+
+## Muốn giới hạn chính xác toàn cụm 100/giây. Cái giá?
+- [x] Mỗi request phải hỏi một kho chung
+- [ ] Cả cụm chỉ được chạy một máy ứng dụng
+- [ ] Không còn trả được mã 429
+- [ ] Bộ đếm phải đặt ở trình duyệt
+> Chính xác đổi lấy độ trễ và thêm điểm phụ thuộc.
+
+## Phụ thuộc chậm làm luồng cạn. Cơ chế nào giới hạn thiệt hại trực tiếp nhất?
+- [x] Trần số lời gọi đồng thời tới nó
+- [ ] Thử lại nhiều lần hơn mỗi khi thấy chậm
+- [ ] Tăng timeout cho đủ chờ nó
+- [ ] Ghi log mỗi lời gọi chậm
+> Bulkhead giữ phần còn lại của hệ sống.
+
+## Vì sao kỳ vọng phải viết trước khi chạy thí nghiệm?
+- [x] Để không diễn giải theo kết quả đã thấy
+- [ ] Để công cụ biết lỗi nào cần gây ra
+- [ ] Để khỏi phải đưa hệ thống về trạng thái cũ
+- [ ] Để thí nghiệm chạy được tự động
+> Viết sau thì hành vi nào cũng "đúng như dự đoán".
+
+## Consumer chậm, producer nhanh. Ai nên được báo giảm tốc?
+- [x] Bên gửi, qua áp lực ngược hoặc giới hạn
+- [ ] Broker, bằng cách tự xóa bớt các tin cũ nhất
+- [ ] Database, bằng cách tắt ghi log
+- [ ] Người dùng cuối, bằng trang bảo trì
+> Không giảm đầu vào hay tăng năng lực thì tồn đọng cứ lớn.
+
+## Sự kiện chứa thông tin cá nhân nằm trong topic lưu 30 ngày. Cần tính gì?
+- [x] Yêu cầu xóa dữ liệu và ai được đọc
+- [ ] Kafka tự ẩn trường cá nhân khi đọc
+- [ ] Dữ liệu trong topic không tính là lưu trữ
+- [ ] Chỉ database mới cần chính sách xóa
+> Topic cũng là nơi lưu dữ liệu.
+
+## Khách lớn và khách nhỏ chung hàng đợi. Chỉ số nào cho thấy đang bất công?
+- [x] Thời gian chờ tính riêng theo khách
+- [ ] Tổng số việc hệ thống xử lý mỗi giây
+- [ ] Kích thước đĩa của broker
+- [ ] Số lần khởi động lại worker
+> Trung bình chung che mất việc khách nhỏ chờ rất lâu.

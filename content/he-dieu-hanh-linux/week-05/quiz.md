@@ -153,3 +153,131 @@ title: Test tuần 5: Chẩn đoán máy chủ
 - [ ] Cron trên máy tự gửi mail khi lỗi
 
 > Máy tắt thì không tự báo được.
+
+## Máy chậm, `wa` cao, `r` thấp, nhiều tiến trình `b`. Nhìn đâu tiếp?
+- [x] `iostat -x` để xem đĩa
+- [ ] `top` sắp theo CPU
+- [ ] `ss -s` xem kết nối
+- [ ] `free -h` rồi kết luận
+
+> Tiến trình đang bị chặn vì I/O.
+
+## Một API chậm nhưng CPU, RAM, đĩa đều thấp. Bước hợp lý?
+- [x] Xem nó đang chờ gì: stack, kết nối ra
+- [ ] Nâng cấu hình lên máy lớn hơn rồi đo lại
+- [ ] Khởi động lại theo lịch
+- [ ] Tăng số luồng gấp mười
+
+> Chậm mà tài nguyên rảnh thường là đang chờ bên khác.
+
+## Sau sự cố, bệnh án nên tập trung vào gì?
+- [x] Hệ thống để lỗi xảy ra và lọt ra sao
+- [ ] Người đã gõ đúng lệnh gây ra sự cố đó
+- [ ] Danh sách mọi lệnh đã chạy
+- [ ] Thời gian mỗi người trực
+
+> Sửa hệ thống mới ngăn lặp lại.
+
+## Muốn biết tiến trình nào mở file cấu hình nào trên toàn máy, ít ảnh hưởng nhất?
+- [x] eBPF gắn vào tracepoint `openat`
+- [ ] `strace -f` vào PID 1
+- [ ] `lsof` chạy lặp lại mỗi giây
+- [ ] Bật log debug mọi dịch vụ
+
+> `lsof` chỉ thấy file đang mở tại một thời điểm.
+
+## Dịch vụ chạy tốt tới khi khởi động lại máy thì không lên. Kiểm hai thứ nào?
+- [x] `is-enabled` và mount trong `fstab`
+- [ ] CPU và băng thông mạng
+- [ ] `ulimit` của shell và biến `PATH`
+- [ ] Page cache và swap
+
+> Cấu hình chỉ đúng ở phiên đang chạy.
+
+## CPU máy burstable tụt sau giờ cao điểm, `st` cao. Giải thích?
+- [x] Hypervisor đang hạn chế CPU cấp cho máy
+- [ ] Ứng dụng tự giảm số luồng
+- [ ] Đĩa hết IOPS dự trữ
+- [ ] Kernel tự chuyển CPU sang chế độ tiết kiệm
+
+> `st` là thời gian CPU bị lấy mất.
+
+## Muốn chứng minh một thay đổi cấu hình có tác dụng. Cách làm?
+- [x] Đổi một thứ, đo trước và sau
+- [ ] Đổi vài thứ cùng lúc cho nhanh
+- [ ] Hỏi người dùng thấy sao
+- [ ] So với máy khác cấu hình
+
+> Nếu không, không biết nhờ đâu.
+
+## Giám sát chỉ chạy trên chính máy được giám sát. Lỗ hổng?
+- [x] Máy chết thì không còn ai báo
+- [ ] Số đo CPU bị nhân đôi
+- [ ] Không đo được dung lượng ổ đĩa
+- [ ] Không ghi được lịch sử
+
+> Cần một kiểm tra từ bên ngoài.
+
+## Máy chậm định kỳ mỗi giờ. Cách bắt?
+- [x] Ghi số liệu liên tục rồi đối chiếu lịch job
+- [ ] Đợi tới đúng lúc máy chậm rồi vào gõ `top` xem
+- [ ] Khởi động lại mỗi giờ
+- [ ] Tăng RAM gấp đôi
+
+> `sar` hay giám sát giữ lịch sử.
+
+## Khôi phục dịch vụ và tìm nguyên nhân, ưu tiên nào trước?
+- [x] Khôi phục, nhưng giữ lại bằng chứng
+- [ ] Tìm xong nguyên nhân mới khôi phục
+- [ ] Khôi phục và xóa log cho sạch
+- [ ] Chờ người viết mã
+
+> Giảm thiệt hại trước.
+
+## `ss -s` cho hàng chục nghìn `TIME-WAIT`. Đó nói gì?
+- [x] Nhiều kết nối ngắn do phía này đóng
+- [ ] Ứng dụng quên gọi `close`
+- [ ] Server đang bị hết RAM
+- [ ] Đĩa đang đầy
+
+> `CLOSE-WAIT` mới là quên đóng.
+
+## Cảnh báo tốt nhất nên dựa vào gì?
+- [x] Triệu chứng người dùng cảm nhận
+- [ ] Mọi lần CPU vượt 50%
+- [ ] Mọi dòng log mức info
+- [ ] Số tiến trình đang có
+
+> Nguyên nhân dùng để điều tra.
+
+## `dmesg` báo lỗi I/O trên ổ. Việc hợp lý?
+- [x] Sao lưu gấp và thay ổ
+- [ ] Chạy `fsck` khi đang mount
+- [ ] Xóa log để hết lỗi
+- [ ] Tăng swap
+
+> Phần cứng đang hỏng.
+
+## Một tiến trình ăn 100% một lõi, không phản hồi. Trước khi giết?
+- [x] Lấy vài mẫu stack
+- [ ] Đổi `nice` thành 19
+- [ ] Xóa file log của nó
+- [ ] Tắt swap
+
+> Sau khi giết là mất manh mối.
+
+## Runbook tốt cho một cảnh báo gồm gì?
+- [x] Cách xác minh, giảm thiệt hại, leo thang
+- [ ] Lịch sử đầy đủ của mọi sự cố công ty từng gặp
+- [ ] Toàn bộ tài liệu kernel
+- [ ] Tên người hay sửa nhất
+
+> Người trực cần làm được ngay.
+
+## Diễn tập mất database cho thấy khôi phục mất 6 giờ, cam kết là 1 giờ. Làm gì?
+- [x] Đổi cách sao lưu hoặc sửa cam kết
+- [ ] Diễn tập lại cho tới khi nhanh
+- [ ] Ghi nhận rồi để đó
+- [ ] Sao lưu ít đi
+
+> Số đo thật phải khớp lời hứa.

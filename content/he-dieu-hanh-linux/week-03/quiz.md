@@ -153,3 +153,131 @@ title: Test tuần 3: File descriptor, đĩa và I/O
 - [ ] Giá trị trong `/etc/profile`
 
 > Soft tự nâng được tới hard; chỉ root nâng hard.
+
+## API gọi dịch vụ ngoài, số `CLOSE-WAIT` tăng dần. Lỗi .NET thường gặp?
+- [x] Không dispose phản hồi hoặc stream
+- [ ] Đặt timeout HTTP quá dài
+- [ ] Bật HTTP/2 cho client
+- [ ] Dùng gọi async thay cho gọi đồng bộ
+
+> Kết nối không được trả lại khi phản hồi không được giải phóng.
+
+## Máy dev `ulimit -n` một triệu, production 1024. Rủi ro?
+- [x] Rò rỉ fd chỉ lộ ra trên production
+- [ ] Code sẽ chạy chậm hơn hẳn trên máy dev
+- [ ] Production không mở được socket
+- [ ] Dev không tạo được file lớn
+
+> Giới hạn cao che lỗi lâu hơn.
+
+## Vừa ghi `config.tmp` và `fsync`, rồi `rename`. Còn bước nào để bền?
+- [x] `fsync` thư mục chứa nó
+- [ ] `fsync` lại file cũ đã bị thay
+- [ ] Gọi `sync` trước khi ghi
+- [ ] Đổi quyền file thành `600`
+
+> Tên mới nằm trong thư mục.
+
+## `w_await` tăng vọt khi job sao lưu chạy, database chậm theo. Giải thích?
+- [x] Hai bên tranh cùng một hàng đợi đĩa
+- [ ] Lệnh sao lưu khóa mọi bảng của database
+- [ ] CPU bị sao lưu chiếm hết
+- [ ] Page cache bị tắt khi sao lưu
+
+> `w_await` gồm cả thời gian xếp hàng.
+
+## Vì sao vòng lặp sự kiện đơn luồng không cần khóa cho biến trong bộ nhớ?
+- [x] Các handler không chạy song song nhau
+- [ ] Kernel khóa hộ mọi biến toàn cục
+- [ ] epoll bảo đảm thứ tự ghi bộ nhớ
+- [ ] Mỗi biến được chép riêng cho từng kết nối
+
+> Nhưng qua một điểm `await`, trạng thái vẫn có thể đã đổi.
+
+## Server đọc file trên đĩa trong vòng lặp sự kiện. Vì sao nên đẩy sang luồng khác?
+- [x] Đọc file thường chặn dù dùng epoll
+- [ ] File không có file descriptor
+- [ ] epoll báo file lỗi khi đăng ký chậm
+- [ ] Đĩa chỉ đọc được từ luồng phụ
+
+> File thường luôn "sẵn sàng" nhưng `read` vẫn phải chờ đĩa.
+
+## Đĩa đầy 100% trên máy database. Việc nên tránh?
+- [x] Xóa tay file trong thư mục dữ liệu
+- [ ] Dọn những file log cũ đã được xoay vòng
+- [ ] Mở rộng ổ đĩa
+- [ ] Tìm file lớn bằng `du`
+
+> File của database liên quan nhau; xóa tay dễ làm hỏng.
+
+## Gắn ổ dữ liệu mới, thêm vào `fstab`. Vì sao dùng `UUID`?
+- [x] Tên `/dev/sdX` có thể đổi sau khởi động
+- [ ] UUID giúp đọc ghi nhanh hơn
+- [ ] `/dev/sdX` không dùng được trong `fstab`
+- [ ] UUID tự sao lưu dữ liệu
+
+> Thứ tự phát hiện thiết bị không cố định.
+
+## `lsof -p PID | wc -l` tăng theo số request, không giảm. Bước tiếp?
+- [x] Nhóm theo loại và đích để tìm chỗ rò
+- [ ] Nâng `LimitNOFILE` rồi đóng phiếu
+- [ ] Khởi động lại mỗi giờ
+- [ ] Giảm số request cho phép
+
+> Loại fd cho biết đoạn mã nào.
+
+## Ứng dụng ghi 1.000 file nhỏ, mỗi file `fsync`. Chậm. Cách nào vẫn bền?
+- [x] Gom vào một file ghi nối rồi `fsync` theo nhóm
+- [ ] Bỏ hẳn `fsync` vì từng file đều rất nhỏ
+- [ ] Ghi vào `/tmp` trên `tmpfs`
+- [ ] Tăng số CPU
+
+> `tmpfs` mất khi khởi động lại.
+
+## `iostat` cho `aqu-sz` 30, `w_await` 80 ms. Đọc thế nào?
+- [x] Yêu cầu đang xếp hàng dài ở ổ
+- [ ] Ổ đang rảnh phần lớn thời gian
+- [ ] CPU không đủ để ghi
+- [ ] Page cache quá lớn
+
+> Hàng đợi dài kéo độ trễ.
+
+## Đĩa đầy vì image và container cũ của Docker. Lệnh xem trước khi dọn?
+- [x] `docker system df`
+- [ ] `docker system prune -af`
+- [ ] `rm -rf /var/lib/docker`
+- [ ] `docker ps`
+
+> Xem trước; prune xóa không lấy lại được.
+
+## `accept` báo `EMFILE` trong server. Hành vi nào tệ nhất?
+- [x] Lặp lại ngay, đốt CPU liên tục
+- [ ] Ghi log rồi chờ một chút
+- [ ] Đóng bớt kết nối rảnh
+- [ ] Từ chối sớm ở tầng trên
+
+> Kết nối vẫn nằm chờ nên vòng lặp quay không nghỉ.
+
+## `rename` qua hai hệ thống file khác nhau báo lỗi gì?
+- [x] `EXDEV`, không đổi tên chéo được
+- [ ] `ENOSPC`, ổ đích đầy
+- [ ] `EPERM`, thiếu quyền root
+- [ ] Thành công nhưng chậm
+
+> `mv` khi đó chép rồi xóa, không còn nguyên tử.
+
+## Vì sao ghi file tạm phải cùng thư mục với đích?
+- [x] Để `rename` nằm trong một hệ thống file
+- [ ] Để file tạm thừa kế nội dung của file đích
+- [ ] Để khỏi cần quyền ghi
+- [ ] Để `fsync` chạy nhanh
+
+> `/tmp` có thể là hệ thống file khác.
+
+## Máy có 64 GB RAM, database đọc nhiều. `free` cho cache 50 GB. Tốt hay xấu?
+- [x] Tốt, dữ liệu được phục vụ từ RAM
+- [ ] Xấu, phải xóa cache định kỳ
+- [ ] Xấu, sắp bị OOM
+- [ ] Không liên quan tới hiệu năng
+
+> Cache thu hồi được khi cần.

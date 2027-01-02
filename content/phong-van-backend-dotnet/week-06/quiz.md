@@ -141,3 +141,59 @@ title: Test tuần 6: DevOps, hành vi và phỏng vấn thử
 - [ ] Một bản 5 phút thật kỹ
 - [ ] Ba: cho HR, kỹ sư, sếp
 > Theo thời gian người hỏi cho. Người nghe khác nhau thì đổi trọng tâm, vẫn từ ba độ dài đó.
+
+## Pod bị `OOMKilled` đều đặn mỗi 6 giờ. Tăng `limits` gấp đôi thì mỗi 12 giờ bị một lần. Kết luận?
+- [x] Có rò rỉ, cần tìm thứ giữ bộ nhớ
+- [ ] Đã sửa xong, vì lỗi thưa đi một nửa
+- [ ] Node thiếu CPU nên GC không kịp chạy
+- [ ] `requests` đang đặt thấp hơn `limits`
+> Bộ nhớ tăng đều theo thời gian thì tăng giới hạn chỉ hoãn lại. Lấy dump ở hai thời điểm rồi so kiểu nào tăng.
+
+## Unit test giả lập (mock) mọi thứ và đều xanh, nhưng câu SQL sai cú pháp. Loại test nào bắt được?
+- [x] Integration test với database thật
+- [ ] Thêm unit test cho repository giả
+- [ ] Kiểm tra kiểu lúc biên dịch C#
+- [ ] Đo độ phủ mã đạt 100 phần trăm
+> Mock trả về đúng thứ bạn dặn, không hề chạy SQL. Độ phủ cao vẫn không chứng minh câu lệnh đúng.
+
+## Tính năng mới bật sau feature flag cho 5% người dùng. Lợi ích chính khi có lỗi?
+- [x] Tắt ngay mà không cần phát hành lại
+- [ ] Lỗi được tự sửa cho 95% còn lại
+- [ ] Không cần viết test cho tính năng đó
+- [ ] Database tự quay về trạng thái cũ
+> Tắt cờ chỉ mất vài giây. Dữ liệu đã ghi thì không tự hoàn lại, và cờ dùng xong nên dọn để mã không rối.
+
+## Postmortem ghi "Nguyên nhân: anh B gõ nhầm lệnh". Vì sao chưa đạt?
+- [x] Chưa hỏi vì sao một lệnh nhầm gây hại được
+- [ ] Chưa ghi rõ họ tên đầy đủ của anh B
+- [ ] Chưa nêu hình thức kỷ luật với anh B
+- [ ] Chưa gửi báo cáo cho toàn bộ khách hàng
+> Ai cũng có lúc gõ nhầm. Cần tìm lỗ hổng của hệ thống: thiếu quyền hạn chế, thiếu bước xác nhận, thiếu bản sao lưu.
+
+## Người phỏng vấn nói một điều kỹ thuật mà bạn tin là sai. Nên làm gì?
+- [x] Nêu cách hiểu của mình kèm lý do, lịch sự
+- [ ] Đồng ý ngay để không làm mất lòng họ
+- [ ] Nói thẳng là họ sai rồi chuyển câu khác
+- [ ] Im lặng và ghi nhớ để phàn nàn sau
+> Có khi họ đang thử bạn, có khi bạn hiểu khác ngữ cảnh. Đề nghị cách kiểm chứng cho thấy bạn dựa vào bằng chứng.
+
+## Hai ứng viên cùng làm được bài coding. Điều gì thường tạo khác biệt?
+- [x] Giải thích lựa chọn và tự kiểm tra ca biên
+- [ ] Gõ nhanh hơn và không nói gì khi làm
+- [ ] Dùng nhiều cú pháp mới của ngôn ngữ
+- [ ] Viết mã ngắn nhất, tên biến một ký tự
+> Người phỏng vấn hình dung việc làm cùng bạn mỗi ngày. Mã dễ đọc và cách trao đổi quan trọng không kém đáp án.
+
+## Bị từ chối sau vòng thiết kế hệ thống. Việc nào có ích nhất ngay hôm đó?
+- [x] Ghi lại câu hỏi và chỗ mình bị bí
+- [ ] Nộp lại đúng vị trí đó bằng email khác
+- [ ] Viết thư tranh luận về kết quả chấm
+- [ ] Ngừng nộp nơi khác cho tới khi giỏi hẳn
+> Trí nhớ về buổi phỏng vấn phai rất nhanh. Danh sách này là kế hoạch ôn sát nhất cho lần sau.
+
+## "Bạn có câu hỏi nào không?" Câu nào nên để dành cho vòng nhân sự thay vì vòng kỹ thuật?
+- [x] "Chính sách bảo hiểm và ngày phép thế nào?"
+- [ ] "Đội xử lý sự cố ngoài giờ ra sao?"
+- [ ] "Phần nào của hệ thống khó sửa nhất?"
+- [ ] "Một thay đổi mất bao lâu để lên production?"
+> Người phỏng vấn kỹ thuật thường không nắm chính sách. Hỏi họ về công việc hằng ngày thì được câu trả lời thật hơn.

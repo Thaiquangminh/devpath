@@ -141,3 +141,59 @@ title: Test tuần 1: C# và .NET cốt lõi
 - [ ] Vẫn ở gen 0
 - [ ] Large Object Heap
 > GC theo thế hệ, mỗi lần sống sót lên một bậc. LOH dành cho đối tượng lớn, quyết định theo kích thước lúc cấp phát.
+
+## `object o = 5; long n = (long)o;` cho kết quả gì?
+- [x] Ném `InvalidCastException`
+- [ ] `n` bằng 5
+- [ ] Lỗi biên dịch
+- [ ] `n` bằng 0
+> Unboxing phải đúng kiểu đã gói, ở đây là `int`. Viết `(long)(int)o` hoặc `Convert.ToInt64(o)`.
+
+## `record Order(int Id, List<string> Items)`. `var b = a with { Id = 2 }; b.Items.Add("x");`. `a.Items` thế nào?
+- [x] Cũng có `"x"`
+- [ ] Giữ nguyên như cũ
+- [ ] Thành `null`
+- [ ] Ném lỗi vì record bất biến
+> `with` chép nông, hai record chung một danh sách. Record chỉ khóa việc gán lại thuộc tính, không khóa nội dung bên trong.
+
+## Lớp `ReportService` có 9 tham số trong constructor. Đây là dấu hiệu của gì?
+- [x] Lớp ôm quá nhiều trách nhiệm
+- [ ] Thiếu DI container đủ mạnh
+- [ ] Phải chuyển sang service locator
+- [ ] Phải gom chúng vào một biến static
+> Constructor dài là triệu chứng nhìn thấy được, nên tách lớp. Service locator hay static chỉ **giấu** phụ thuộc đi.
+
+## 5 lời gọi `await` nối tiếp tới 5 API độc lập, mỗi cái 100 ms. Đổi sang `Task.WhenAll`. Điều cần cẩn thận nhất?
+- [x] Các lời gọi có dùng chung `DbContext` không
+- [ ] Phải có ít nhất 5 nhân CPU để chạy
+- [ ] Kết quả trả về bị đảo thứ tự
+- [ ] Tổng thời gian vẫn là 500 ms
+> Chờ I/O không cần nhân CPU, và `WhenAll` trả kết quả đúng thứ tự truyền vào. Thứ hay vỡ là trạng thái dùng chung không an toàn đa luồng.
+
+## `static readonly List<string> Logs` được nhiều request cùng `Add`. Triệu chứng có thể gặp?
+- [x] Mất phần tử hoặc lỗi chỉ số ngẫu nhiên
+- [ ] Luôn ném ngoại lệ ở lần `Add` thứ hai
+- [ ] Không sao, vì `readonly` làm nó an toàn
+- [ ] Mỗi request thấy một danh sách riêng
+> `readonly` chỉ khóa việc gán lại biến. `List<T>` không an toàn đa luồng, và danh sách này còn tăng mãi thành rò rỉ.
+
+## Finalizer của một lớp chạy lúc nào?
+- [x] Sau khi GC thấy đối tượng không ai dùng
+- [ ] Ngay khi biến ra khỏi phạm vi
+- [ ] Ngay sau khi gọi `Dispose`
+- [ ] Khi gán biến bằng `null`
+> Thời điểm không đoán được, có khi rất lâu sau. `Dispose` đúng cách còn gọi `GC.SuppressFinalize` để khỏi chạy finalizer.
+
+## `Dictionary` tra cứu trung bình O(1). Khi nào nó tệ thành O(n)?
+- [x] Khi rất nhiều khóa có cùng mã băm
+- [ ] Khi có trên một triệu phần tử
+- [ ] Khi khóa là chuỗi thay vì số
+- [ ] Khi vừa tăng kích thước xong
+> Mọi khóa rơi vào một ngăn thì phải dò từng cái, ví dụ `GetHashCode` luôn trả 1. Mở rộng tốn O(n) một lần nhưng chia đều ra vẫn là O(1).
+
+## Người phỏng vấn hỏi điều bạn không biết về GC. Cách trả lời nào ghi điểm nhất?
+- [x] Nói rõ phần chưa biết và cách sẽ kiểm chứng
+- [ ] Đoán một câu trả lời thật tự tin
+- [ ] Chuyển ngay sang chủ đề mình giỏi
+- [ ] Nói rằng công việc thật không cần tới
+> Người phỏng vấn thường đào tới giới hạn hiểu biết. Họ xem cách bạn suy luận; đoán sai một cách chắc chắn làm mất tin cậy cho cả các câu đúng.

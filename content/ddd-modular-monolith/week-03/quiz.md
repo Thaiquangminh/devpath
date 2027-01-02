@@ -141,3 +141,59 @@ title: Test tuần 3: Từ mô hình tới ứng dụng chạy được
 - [ ] Không, vì các module phải cùng cấu trúc
 - [ ] Được, nếu bảng có dưới mười cột
 > Mỗi module chọn cách phù hợp. Số cột không nói lên số quy tắc cần bảo vệ.
+
+## Repository `Save` mở transaction riêng, còn use case cần lưu hồ sơ và khóa idempotency cùng nhau. Nên sửa gì?
+- [x] Để use case mở transaction, repository tham gia vào
+- [ ] Gọi `Save` hai lần để bảo đảm cả hai đều được ghi lại
+- [ ] Đưa khóa idempotency vào aggregate để lưu chung bảng
+- [ ] Lưu khóa ở Redis vì nhanh hơn và không cần transaction
+> Ranh giới transaction thuộc về use case. Redis không cùng transaction với PostgreSQL nên lại có khe hở giữa hai lần ghi.
+
+## Xung đột phiên bản xảy ra 30% số lần lưu hồ sơ. Kết luận hợp lý nhất?
+- [x] Aggregate quá lớn hoặc nhiều việc cùng sửa một chỗ
+- [ ] Khóa lạc quan bị lỗi và cần tắt đi để hệ thống chạy tiếp
+- [ ] Cần tăng số lần thử lại lên 10 cho tới khi hết xung đột
+- [ ] Database quá chậm nên phải chuyển sang máy có cấu hình mạnh
+> Khóa lạc quan hợp khi xung đột hiếm. Xung đột nhiều là thông tin về ranh giới: tách phần hay bị sửa riêng ra.
+
+## Một request lỗi vì vi phạm unique index "mỗi mèo một hồ sơ duyệt". Application nên làm gì với lỗi này?
+- [x] Dịch thành lỗi nghiệp vụ "mèo đã có người nhận"
+- [ ] Trả nguyên thông báo của PostgreSQL về giao diện
+- [ ] Bắt lỗi, bỏ qua và báo thành công cho người dùng
+- [ ] Thử lại nhiều lần vì xung đột này chỉ là tạm thời
+> Ràng buộc database là chốt cuối, nhưng người dùng cần câu nói của nghiệp vụ. Thử lại không giúp gì vì mèo đã có chủ thật.
+
+## Handler dùng `DateTime.Now` để tính hạn 90 ngày, máy chủ đặt giờ UTC, trại ở Việt Nam. Lỗi xuất hiện khi nào?
+- [x] Từ 0 giờ tới 7 giờ sáng theo giờ Việt Nam
+- [ ] Luôn luôn, vì hai múi giờ không bao giờ khớp
+- [ ] Chỉ vào ngày cuối tháng khi số ngày khác nhau
+- [ ] Không bao giờ, vì phép trừ ngày không xét múi giờ
+> Lúc đó UTC vẫn là ngày hôm trước nên "hôm nay" lệch một ngày. Application phải xác định ngày theo múi giờ của trại rồi truyền vào domain.
+
+## Danh sách hồ sơ 20 dòng mất 2 giây, log cho thấy 61 câu truy vấn. Nguyên nhân thường gặp?
+- [x] Nạp từng aggregate rồi tải thêm dữ liệu cho mỗi dòng
+- [ ] Thiếu chỉ mục nên database phải đọc hết cả bảng hồ sơ
+- [ ] Phân trang theo mốc chậm hơn so với dùng `OFFSET` thường
+- [ ] Kết nối database bị đóng và mở lại sau mỗi trang dữ liệu
+> 1 + 20 × 3 = 61. Thiếu chỉ mục thì chậm trong ít câu. Đường đọc nên là một câu `JOIN` trả DTO.
+
+## Hai module cần cùng một hàm định dạng số điện thoại. Đặt ở đâu?
+- [x] Ở Shared, vì nó ổn định và không có nghiệp vụ
+- [ ] Ở module nào viết trước, module kia tham chiếu vào ruột
+- [ ] Ở Contracts của một module, vì hàm này là hợp đồng
+- [ ] Ở một service riêng, để hai bên gọi qua mạng khi cần
+> Shared hợp với thứ nhỏ, kỹ thuật, ít đổi. Chép ở hai nơi cũng chấp nhận được; điều cần tránh là đưa quy tắc nghiệp vụ vào Shared.
+
+## Bên nhận lưu mã sự kiện vào inbox và commit, rồi mới xử lý ở transaction khác. Sập ở giữa thì sao?
+- [x] Sự kiện bị coi là xong nhưng chưa có tác dụng
+- [ ] Sự kiện được xử lý hai lần khi hệ thống chạy lại
+- [ ] Inbox tự phát hiện việc dở và chạy lại từ đầu
+- [ ] Không sao, vì outbox ở bên gửi sẽ gửi lại cho đủ
+> Bên gửi có gửi lại thì inbox cũng chặn vì tưởng trùng. Ghi mã và tác dụng phải nằm chung một transaction.
+
+## Kết quả `Result.Fail("het_hang", …)` được trả về nhưng nơi gọi quên kiểm `Ok`. Điểm yếu này nói lên gì?
+- [x] Kiểu kết quả cần kỷ luật hoặc công cụ bắt buộc kiểm
+- [ ] Kiểu kết quả luôn tệ hơn ngoại lệ trong mọi hoàn cảnh
+- [ ] Trình biên dịch C# mặc định báo lỗi khi bỏ qua kết quả
+- [ ] Mã lỗi dạng chuỗi làm cho nơi gọi không so sánh được
+> Ngoại lệ bị quên thì vẫn nổ ra; kết quả bị quên thì im lặng. Dùng kiểu buộc phải xử lý cả hai nhánh, hoặc analyzer.

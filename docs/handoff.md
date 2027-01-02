@@ -1,6 +1,6 @@
 # Handoff: work in progress
 
-Generated 2026-12-30 00:44. Branch `feat/more-quiz-questions`.
+Generated 2026-12-30 04:56. Branch `feat/more-quiz-questions`.
 
 Task: make theory, exercises and answers more detailed for every day. Quiz sections must stay as they are.
 Per-course notes written by each session are in `docs/handoff/`.
@@ -12,21 +12,23 @@ Per-course notes written by each session are in `docs/handoff/`.
 | co-so-du-lieu-chuyen-sau | 0/20 | - |
 | ddd-modular-monolith | 0/16 | - |
 | design-doc-va-dan-dat-ky-thuat | 0/8 | - |
-| devops-thuc-hanh | 0/20 | - |
-| dotnet-chuyen-sau | 0/16 | - |
-| du-lieu-va-ai | 4/20 | - |
-| he-dieu-hanh-linux | 4/20 | - |
+| devops-thuc-hanh | 2/20 | - |
+| dotnet-chuyen-sau | 4/16 | - |
+| du-lieu-va-ai | 12/20 | - |
+| he-dieu-hanh-linux | 16/20 | - |
 | he-phan-tan-thuc-hanh | 0/16 | - |
 | lo-trinh-6-thang | 0/182 | - |
-| mang-may-tinh | 3/20 | - |
+| mang-may-tinh | 8/20 | - |
 | phong-van-backend-dotnet | 0/24 | - |
 | thuat-toan-phong-van | 0/24 | - |
 
 ## Remaining days in courses already started
 
-- **du-lieu-va-ai**: not yet expanded: 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020
-- **he-dieu-hanh-linux**: not yet expanded: 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020
-- **mang-may-tinh**: not yet expanded: 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020
+- **devops-thuc-hanh**: not yet expanded: 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020
+- **dotnet-chuyen-sau**: not yet expanded: 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016
+- **du-lieu-va-ai**: not yet expanded: 013, 014, 015, 016, 017, 018, 019, 020
+- **he-dieu-hanh-linux**: not yet expanded: 017, 018, 019, 020
+- **mang-may-tinh**: not yet expanded: 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020
 
 ## Not done yet in earlier work
 
